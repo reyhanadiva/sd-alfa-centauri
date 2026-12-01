@@ -32,7 +32,7 @@ export function WhyChoose({ lang }: { lang: Lang }) {
           {/* 1. Akreditasi: huruf raksasa */}
           <article id="akreditasi" className="relative flex min-h-[22rem] scroll-mt-24 flex-col overflow-hidden rounded-[1.25rem] bg-brand-100 p-7 sm:col-span-2 lg:col-span-4 lg:row-span-2 lg:min-h-0">
             <h3 className="text-2xl font-semibold">{why.acc.title}</h3>
-            <p className="mt-1.5 max-w-[17rem] text-[16px] leading-snug text-navy-700">
+            <p className="mt-2 max-w-[17rem] text-[16px] leading-snug text-navy-700">
               {why.acc.text}
             </p>
             <p
@@ -57,7 +57,7 @@ export function WhyChoose({ lang }: { lang: Lang }) {
             />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/90 via-navy-900/35 to-transparent" />
             <h3 className="text-2xl font-semibold !text-white sm:text-[1.75rem]">{why.prog.title}</h3>
-            <p className="mt-1.5 max-w-md text-[16px] leading-snug text-white/85">
+            <p className="mt-2 max-w-md text-[16px] leading-snug text-white/85">
               {why.prog.text}
             </p>
             <ExpandChips items={why.prog.pills} lang={lang} />
@@ -72,15 +72,15 @@ export function WhyChoose({ lang }: { lang: Lang }) {
               SSC
             </p>
             <h3 className="relative text-2xl font-semibold !text-white">{why.bimbel.title}</h3>
-            <p className="relative mt-1.5 text-[16px] leading-snug text-white/80">
+            <p className="relative mt-2 text-[16px] leading-snug text-white/80">
               {why.bimbel.text}
             </p>
             {ssc.href ? (
               <a
                 href={ssc.href}
-                className="relative mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[14px] font-bold text-navy-900 transition hover:bg-brand-50"
+                className="btn-md relative mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-white font-semibold text-navy-900 transition hover:bg-brand-50"
               >
-                {why.bimbel.more} <ArrowUpRight size={15} aria-hidden />
+                {why.bimbel.more} <ArrowUpRight size={16} aria-hidden />
               </a>
             ) : null}
           </article>
@@ -92,12 +92,12 @@ export function WhyChoose({ lang }: { lang: Lang }) {
             rel="noopener noreferrer"
             className="group relative flex min-h-[10rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-brand-600 p-6 text-white transition hover:bg-brand-700 sm:col-span-2 lg:col-span-3 lg:min-h-0"
           >
-            <span className="grid size-11 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
-              <MessageCircle size={21} aria-hidden />
+            <span className="grid size-10 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+              <MessageCircle size={20} aria-hidden />
             </span>
             <div>
               <h3 className="text-xl font-semibold !text-white">{why.ask.title}</h3>
-              <p className="mt-1 inline-flex items-center gap-1.5 text-[15px] font-semibold text-white">
+              <p className="mt-1 inline-flex items-center gap-2 text-[15px] font-semibold text-white">
                 {why.ask.cta} <ArrowUpRight size={16} aria-hidden className="transition group-hover:translate-x-0.5" />
               </p>
             </div>

@@ -6,7 +6,7 @@ export function LangToggle({ lang, label, className = "", onDark = false }: { la
     <div
       role="group"
       aria-label={label}
-      className={`flex items-center rounded-full p-0.5 text-[13px] font-bold transition-colors ${onDark ? "bg-white/15" : "bg-brand-50"} ${className}`}
+      className={`flex items-center rounded-full p-0.5 text-[13px] font-semibold transition-colors ${onDark ? "bg-white/15" : "bg-brand-50"} ${className}`}
     >
       {(["id", "en"] as const).map((l) => (
         <a
@@ -15,7 +15,7 @@ export function LangToggle({ lang, label, className = "", onDark = false }: { la
           hrefLang={l}
           lang={l}
           aria-current={lang === l ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1 uppercase transition ${
+          className={`grid h-7 place-items-center rounded-full px-2.5 uppercase transition ${
             lang === l
               ? "bg-white text-navy-900 shadow-sm"
               : onDark

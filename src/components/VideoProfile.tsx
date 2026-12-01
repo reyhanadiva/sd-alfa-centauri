@@ -104,7 +104,7 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
               type="button"
               onClick={toggle}
               aria-label={playing ? v18.pause : v18.play}
-              className="grid size-11 place-items-center rounded-full bg-navy-900/70 text-white backdrop-blur transition hover:bg-navy-900"
+              className="grid size-10 place-items-center rounded-full bg-navy-900/70 text-white backdrop-blur transition hover:bg-navy-900"
             >
               {playing ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
             </button>
@@ -144,7 +144,7 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
             </span>
           </div>
           {!youtubeId && (
-            <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1 text-[13px] font-bold text-navy-800">
+            <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[13px] font-semibold text-navy-800">
               {v18.soon}
             </span>
           )}

@@ -24,7 +24,7 @@ export function Faq({ lang }: { lang: Lang }) {
           <Words text={faq.title[0] + faq.title[1]} />
         </h2>
 
-        <div className="mt-8 grid gap-3.5 lg:mt-9 lg:min-h-[32rem] lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-8 grid gap-4 lg:mt-9 lg:min-h-[32rem] lg:grid-cols-[0.8fr_1.2fr]">
           {/* Kiri: foto + tanya admin */}
           <div className="reveal relative isolate min-h-[22rem] overflow-hidden rounded-[1.25rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />
@@ -35,7 +35,7 @@ export function Faq({ lang }: { lang: Lang }) {
                 href={faq.askWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-[15px] font-bold text-white transition hover:bg-brand-700"
+                className="btn-md mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 font-semibold text-white transition hover:bg-brand-700"
               >
                 <MessageCircle size={18} aria-hidden /> {faq.ask}
               </a>
@@ -63,9 +63,9 @@ export function Faq({ lang }: { lang: Lang }) {
                       </span>
                     </button>
                   </h3>
-                  <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} inert={!on} className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                  <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} inert={!on} className={`grid transition-[grid-template-rows] duration-300 ease-brand ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <p className="overflow-hidden px-5 pr-6 text-[15px] leading-relaxed text-navy-700">
-                      <span className="block pb-3.5">{f.a}</span>
+                      <span className="block pb-4">{f.a}</span>
                     </p>
                   </div>
                 </li>

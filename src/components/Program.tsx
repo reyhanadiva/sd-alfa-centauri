@@ -31,7 +31,7 @@ export function Program({ lang }: { lang: Lang }) {
           <Words text={program.title[0] + program.title[1]} />
         </h2>
 
-        <div className="mt-8 grid gap-3.5 lg:mt-9 lg:min-h-[31rem] lg:grid-cols-[1.45fr_1fr]">
+        <div className="mt-8 grid gap-4 lg:mt-9 lg:min-h-[31rem] lg:grid-cols-[1.45fr_1fr]">
           {/* Tab ranah */}
           <div className="reveal flex min-w-0 flex-col rounded-[1.25rem] bg-paper p-6 sm:p-7">
             {/* Tab dengan indikator yang bergeser */}
@@ -42,7 +42,7 @@ export function Program({ lang }: { lang: Lang }) {
             >
               <span
                 aria-hidden
-                className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-brand-600 shadow-md shadow-brand-600/30 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-brand-600 shadow-md shadow-brand-600/30 transition-transform duration-500 ease-brand"
                 style={{ transform: `translateX(${active * 100}%)` }}
               />
               {ranah.map((x, i) => (
@@ -63,7 +63,7 @@ export function Program({ lang }: { lang: Lang }) {
                     select(to);
                     document.getElementById(`tab-${ranah[to].key}`)?.focus();
                   }}
-                  className={`relative z-10 rounded-full px-2 py-2 text-[15px] font-bold transition-colors duration-300 ${
+                  className={`relative z-10 h-8 rounded-full px-2 text-[15px] font-semibold transition-colors duration-300 ${
                     active === i ? "text-white" : "text-navy-700 hover:text-brand-700"
                   }`}
                 >
@@ -98,7 +98,7 @@ export function Program({ lang }: { lang: Lang }) {
                 </ul>
               </div>
 
-              <div className="fade-in relative min-h-[14rem] overflow-hidden rounded-3xl sm:min-h-0 sm:w-[38%]">
+              <div className="fade-in relative min-h-[14rem] overflow-hidden rounded-xl sm:min-h-0 sm:w-[38%]">
                 <Photo
                   src={r.photo}
                   alt=""

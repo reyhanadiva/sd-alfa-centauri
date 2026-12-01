@@ -32,7 +32,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
                   <a
                     href={c.href}
                     {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-4 py-3.5"
+                    className="group flex items-center gap-4 py-4"
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600">
                       <c.icon size={18} aria-hidden />
@@ -41,7 +41,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
                       <span className="block text-[14px] text-navy-700">{c.label}</span>
                       <span className="block text-[17px] font-semibold tabular-nums text-navy-900">{c.value}</span>
                     </span>
-                    <span className="rounded-full bg-brand-50 px-3.5 py-1.5 text-[14px] font-bold text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">{c.cta}</span>
+                    <span className="btn-sm inline-flex items-center rounded-full bg-brand-50 font-semibold text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">{c.cta}</span>
                   </a>
                 </li>
               ))}
@@ -50,7 +50,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
               href={lokasi.mapLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-navy-700"
+              className="btn-md mt-5 inline-flex items-center gap-2 rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700"
             >
               {t.directions} <ArrowUpRight size={16} aria-hidden />
             </a>

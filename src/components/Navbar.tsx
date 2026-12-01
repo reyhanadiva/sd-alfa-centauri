@@ -33,9 +33,9 @@ export function Navbar({ lang }: { lang: Lang }) {
       const d = hide ? 650 : 450;
       h.style.transition = [
         `transform ${d}ms cubic-bezier(0.22,1,0.36,1)`,
-        `opacity ${hide ? 500 : 300}ms cubic-bezier(0.4,0,0.2,1)`,
+        `opacity ${hide ? 500 : 300}ms cubic-bezier(0.22,1,0.36,1)`,
         `visibility 0s linear ${hide ? d : 0}ms`,
-        "background-color 300ms, box-shadow 300ms, border-color 300ms",
+        "background-color 300ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms cubic-bezier(0.22,1,0.36,1), border-color 300ms cubic-bezier(0.22,1,0.36,1)",
       ].join(", ");
       h.style.transform = `translate3d(0, ${hide ? -H : 0}px, 0)`;
       h.style.opacity = hide ? "0" : "1";
@@ -117,14 +117,14 @@ export function Navbar({ lang }: { lang: Lang }) {
               <div key={item.label} className="group relative">
                 <a
                   href={item.href}
-                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold transition ${
+                  className={`inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition ${
                     solid ? "text-navy-800 hover:bg-brand-50 hover:text-brand-700" : "text-white hover:bg-white/15"
                   }`}
                 >
                   {item.label}
                   {item.children && (
                     <ChevronDown
-                      size={14}
+                      size={16}
                       aria-hidden
                       className="transition group-hover:rotate-180 group-focus-within:rotate-180"
                     />
@@ -135,7 +135,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                     <ul className="rounded-2xl border border-brand-100 bg-white p-2 shadow-lift">
                       {item.children.map((c) => (
                         <li key={c.label}>
-                          <a href={c.href} className="block rounded-xl px-4 py-2.5 transition hover:bg-brand-50">
+                          <a href={c.href} className="block rounded-lg px-4 py-2 transition hover:bg-brand-50">
                             <span className="block text-[15px] font-semibold text-navy-900">{c.label}</span>
                             {c.desc && <span className="block text-[14px] text-navy-700">{c.desc}</span>}
                           </a>
@@ -153,18 +153,18 @@ export function Navbar({ lang }: { lang: Lang }) {
             <div className="group relative hidden xl:block">
               <button
                 type="button"
-                className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14px] font-semibold transition ${
+                className={`inline-flex h-10 items-center gap-1 rounded-full px-3 text-[15px] font-semibold transition ${
                   solid ? "text-navy-700 hover:bg-brand-50" : "text-white hover:bg-white/15"
                 }`}
               >
                 {ui.portal}
-                <ChevronDown size={14} aria-hidden className="transition group-hover:rotate-180 group-focus-within:rotate-180" />
+                <ChevronDown size={16} aria-hidden className="transition group-hover:rotate-180 group-focus-within:rotate-180" />
               </button>
               <div className="invisible absolute right-0 top-full w-52 translate-y-2 pt-3 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 <ul className="rounded-2xl border border-brand-100 bg-white p-2 shadow-lift">
                   {portals.map((p) => (
                     <li key={p.label}>
-                      <a href={p.href} className="block rounded-xl px-4 py-2.5 text-[15px] font-semibold text-navy-900 transition hover:bg-brand-50">
+                      <a href={p.href} className="block rounded-lg px-4 py-2 text-[15px] font-semibold text-navy-900 transition hover:bg-brand-50">
                         {p.label}
                       </a>
                     </li>
@@ -177,22 +177,20 @@ export function Navbar({ lang }: { lang: Lang }) {
 
             <a
               href={spmb.href}
-              className={`hidden items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[15px] font-bold transition sm:inline-flex ${
-                "btn-gold"
-              }`}
+              className="btn-gold btn-md hidden items-center gap-2 whitespace-nowrap rounded-full font-semibold sm:inline-flex"
             >
-              <Send size={15} aria-hidden /> {ui.register}
+              <Send size={16} aria-hidden /> {ui.register}
             </a>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={ui.openMenu}
               aria-expanded={open}
-              className={`grid size-11 place-items-center rounded-full transition xl:hidden ${
+              className={`grid size-10 place-items-center rounded-full transition xl:hidden ${
                 solid ? "bg-brand-50 text-navy-800" : "bg-white/15 text-white"
               }`}
             >
-              <Menu size={22} aria-hidden />
+              <Menu size={20} aria-hidden />
             </button>
           </div>
         </div>
@@ -217,9 +215,9 @@ export function Navbar({ lang }: { lang: Lang }) {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={ui.closeMenu}
-              className="grid size-11 place-items-center rounded-full bg-brand-50"
+              className="grid size-10 place-items-center rounded-full bg-brand-50"
             >
-              <X size={22} aria-hidden />
+              <X size={20} aria-hidden />
             </button>
           </div>
 
@@ -229,7 +227,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                 <li key={item.label}>
                   {item.children ? (
                     <details className="group">
-                      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-bold text-navy-900">
+                      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-semibold text-navy-900">
                         {item.label}
                         <ChevronDown size={20} aria-hidden className="transition group-open:rotate-180" />
                       </summary>
@@ -239,7 +237,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                             <a
                               href={c.href}
                               onClick={() => setOpen(false)}
-                              className="block rounded-xl px-3 py-2.5 text-[16px] text-navy-700 hover:bg-brand-50"
+                              className="block rounded-lg px-3 py-2 text-[16px] text-navy-700 hover:bg-brand-50"
                             >
                               {c.label}
                             </a>
@@ -248,7 +246,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                       </ul>
                     </details>
                   ) : (
-                    <a href={item.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-bold text-navy-900">
+                    <a href={item.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-semibold text-navy-900">
                       {item.label}
                     </a>
                   )}
@@ -258,7 +256,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                 <p className="text-sm font-semibold text-navy-700">{ui.portal}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {portals.map((p) => (
-                    <a key={p.label} href={p.href} className="rounded-full bg-brand-50 px-4 py-2 text-[15px] font-semibold text-brand-700">
+                    <a key={p.label} href={p.href} className="btn-sm inline-flex items-center rounded-full bg-brand-50 font-semibold text-brand-700">
                       {p.label}
                     </a>
                   ))}
@@ -277,7 +275,7 @@ export function Navbar({ lang }: { lang: Lang }) {
             <a
               href={spmb.href}
               onClick={() => setOpen(false)}
-              className="btn-gold flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-bold"
+              className="btn-gold btn-lg flex w-full items-center justify-center gap-2 rounded-full font-semibold"
             >
               <Send size={18} aria-hidden /> {ui.registerOnline}
             </a>

@@ -37,7 +37,7 @@ export function SnapRail({
         role="list"
         tabIndex={0}
         aria-label={label}
-        className={`flex snap-x snap-mandatory gap-3.5 overflow-x-auto max-sm:-mx-5 max-sm:px-5 max-sm:pb-1 [scrollbar-width:none] sm:snap-none sm:overflow-visible [&::-webkit-scrollbar]:hidden ${className}`}
+        className={`flex snap-x snap-mandatory gap-4 overflow-x-auto max-sm:-mx-5 max-sm:px-5 max-sm:pb-1 [scrollbar-width:none] sm:snap-none sm:overflow-visible [&::-webkit-scrollbar]:hidden ${className}`}
       >
         {items.map((c, i) => (
           <div
@@ -50,7 +50,7 @@ export function SnapRail({
           </div>
         ))}
       </div>
-      <div aria-hidden className="mt-3 flex justify-center gap-1.5 sm:hidden">
+      <div aria-hidden className="mt-3 flex justify-center gap-2 sm:hidden">
         {items.map((_, i) => (
           <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === idx ? "w-5 bg-brand-600" : "w-1.5 bg-brand-200"}`} />
         ))}

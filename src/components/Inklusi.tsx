@@ -34,17 +34,17 @@ export function Inklusi({ lang }: { lang: Lang }) {
       <Curve edge="bottom" />
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Star className="absolute -right-10 top-10 size-64 rotate-12 text-white/[0.04]" />
-        <div className="absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand-600/25 blur-[110px]" />
+        <div className="absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_44rem_24rem_at_50%_10rem,rgb(47_107_234/0.22)_0%,rgb(47_107_234/0.18)_45%,rgb(47_107_234/0.06)_75%,transparent_100%)]" />
       </div>
 
       <div className="flex flex-col items-center justify-center gap-8 py-16 text-center lg:gap-10 lg:py-16">
         <div className="px-5 sm:px-8">
-          <p className="mx-auto w-fit rounded-full bg-white/10 px-4 py-1.5 text-[14px] font-semibold text-white/85 ring-1 ring-white/20">
+          <p className="text-[15px] font-semibold text-brand-200">
             {k.badge}
           </p>
           <h2
             id="inklusi-title"
-            className="mx-auto mt-5 max-w-5xl text-[2.6rem] font-medium leading-[1.02] !text-white sm:text-6xl lg:text-[3.7rem]"
+            className="mx-auto mt-3 max-w-5xl text-4xl font-medium leading-[1.05] !text-white sm:text-5xl lg:text-[3.75rem]"
           >
             <Words text={k.title[0] + k.title[1]} />
           </h2>
@@ -56,10 +56,10 @@ export function Inklusi({ lang }: { lang: Lang }) {
           {k.points.map((p, i) => (
             <li
               key={p.title}
-              className={`flex items-start gap-3.5 sm:px-6 ${i > 0 ? "sm:border-l sm:border-white/15" : ""}`}
+              className={`flex items-start gap-3 sm:px-6 ${i > 0 ? "sm:border-l sm:border-white/15" : ""}`}
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-500/25 text-brand-200 ring-1 ring-brand-300/30">
-                <Icon name={p.icon} size={21} />
+                <Icon name={p.icon} size={20} />
               </span>
               <div>
                 <p className="text-[17px] font-semibold leading-snug text-white">{p.title}</p>

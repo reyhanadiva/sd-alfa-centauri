@@ -36,7 +36,7 @@ function Stack({ f, i, sizes = "100vw" }: { f: F; i: number; sizes?: string }) {
         <div
           key={x.title}
           aria-hidden={k !== i}
-          className={`absolute inset-0 transition-[opacity,transform] duration-[1200ms] ease-out ${k === i ? "scale-100 opacity-100" : "scale-[1.1] opacity-0"}`}
+          className={`absolute inset-0 transition-[opacity,transform] duration-[1200ms] ease-brand ${k === i ? "scale-100 opacity-100" : "scale-[1.1] opacity-0"}`}
         >
           <Photo src={x.photo} alt={x.title} label={x.title} sizes={sizes} />
         </div>
@@ -93,20 +93,20 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
               aria-label={lang === "en" ? (running ? "Pause slideshow" : "Play slideshow") : running ? "Jeda tampilan otomatis" : "Putar tampilan otomatis"}
-              className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-navy-900/60 text-white backdrop-blur transition hover:bg-navy-900"
+              className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-navy-900/60 text-white backdrop-blur transition hover:bg-navy-900"
             >
               {running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
             </button>
           </div>
 
-          <ul ref={chips} aria-label={fas.listAria} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:grid lg:auto-rows-fr lg:gap-1.5 [&::-webkit-scrollbar]:hidden">
+          <ul ref={chips} aria-label={fas.listAria} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:grid lg:auto-rows-fr lg:gap-2 [&::-webkit-scrollbar]:hidden">
             {fasilitas.map((x, k) => (
               <li key={x.title} className="shrink-0 lg:shrink">
                 <button
                   type="button"
                   onClick={() => { setI(k); setPaused(true); }}
                   aria-current={k === i}
-                  className={`relative flex min-h-11 w-full items-center overflow-hidden rounded-full px-4 py-2.5 text-left text-[15px] font-semibold transition-colors duration-300 lg:rounded-2xl lg:px-5 ${k === i ? "bg-navy-900 text-white" : "bg-brand-50 text-navy-800 ring-1 ring-brand-100 hover:bg-brand-100"}`}
+                  className={`relative flex min-h-10 w-full items-center overflow-hidden rounded-full px-4 py-2 text-left text-[15px] font-semibold transition-colors duration-300 lg:rounded-2xl lg:px-5 ${k === i ? "bg-navy-900 text-white" : "bg-brand-50 text-navy-800 ring-1 ring-brand-100 hover:bg-brand-100"}`}
                 >
                   {x.title}
                   {k === i && running && <span key={i} className="bar-fill absolute inset-x-0 bottom-0 h-0.5 bg-brand-400" />}

@@ -4,10 +4,9 @@ import { Photo } from "./Photo";
 import { SnapRail } from "./SnapRail";
 import { Words } from "./Words";
 
-const pastel = ["bg-brand-100", "bg-[#e3f4ff]", "bg-[#e6f9f0]", "bg-[#fff1e6]"];
 
 // Berita: judul + pengantar + tautan "Semua berita" di satu baris; kartu pertama jadi sorotan
-// (dua kolom, foto besar, kutipan), tiga lainnya kartu pastel yang lebih ringkas.
+// (dua kolom, foto besar, kutipan), tiga lainnya kartu kertas hangat yang lebih ringkas.
 // Isi masih mockup, lihat `berita` di site.ts.
 export function Berita({ lang }: { lang: Lang }) {
   const berita = getT(lang).berita;
@@ -25,7 +24,7 @@ export function Berita({ lang }: { lang: Lang }) {
             </h2>
             <p className="mt-3 max-w-md text-[17px] text-navy-700">{berita.sub}</p>
           </div>
-          <a href="#" className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-navy-700">
+          <a href="#" className="btn-md inline-flex items-center gap-2 rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700">
             {berita.all} <ArrowUpRight size={16} aria-hidden />
           </a>
         </div>
@@ -38,12 +37,13 @@ export function Berita({ lang }: { lang: Lang }) {
               <div key={b.title} className={feat ? "sm:col-span-2 lg:col-span-1" : ""}>
                 <a
                   href={b.href}
-                  className={`group flex h-full min-h-[22rem] flex-col rounded-[1.25rem] p-5 transition hover:-translate-y-1 hover:shadow-lift lg:min-h-0 ${feat ? "bg-navy-900 text-white" : pastel[i % pastel.length]}`}
+                  className={`group flex h-full min-h-[22rem] flex-col rounded-[1.25rem] p-5 transition hover:-translate-y-1 hover:shadow-lift lg:min-h-0 ${feat ? "bg-navy-900 text-white" : "bg-paper"}`}
                 >
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold">
-                    <span className={`rounded-full px-3 py-1 ${feat ? "bg-brand-700 text-white" : "bg-white text-navy-900"}`}>{b.cat}</span>
+                    <span className={feat ? "text-white" : "text-navy-900"}>{b.cat}</span>
+                    <span aria-hidden className={feat ? "text-white/40" : "text-navy-900/30"}>·</span>
                     <span className={`whitespace-nowrap ${feat ? "text-white/80" : "text-navy-700"}`}>{b.date}</span>
-                    {feat && <span className="ml-auto rounded-full bg-white/15 px-3 py-1 text-white">{berita.featured}</span>}
+                    {feat && <span className="ml-auto text-gold-300">{berita.featured}</span>}
                     {!feat && (
                       <span className="ml-auto grid size-8 shrink-0 place-items-center rounded-full bg-white text-navy-900 transition group-hover:rotate-45 group-hover:bg-navy-900 group-hover:text-white">
                         <ArrowUpRight size={16} aria-hidden />
@@ -54,7 +54,7 @@ export function Berita({ lang }: { lang: Lang }) {
                     <h3 className={`font-semibold leading-snug ${feat ? "text-[1.6rem] !text-white" : "line-clamp-4 h-[5.9rem] text-[1rem] xl:line-clamp-3 xl:h-[4.5rem] xl:text-[1.1rem]"}`}>{b.title}</h3>
                     {feat && (
                     <span className={`grid size-9 shrink-0 place-items-center rounded-full transition group-hover:rotate-45 bg-white text-navy-900`}>
-                      <ArrowUpRight size={17} aria-hidden />
+                      <ArrowUpRight size={16} aria-hidden />
                     </span>
                     )}
                   </div>

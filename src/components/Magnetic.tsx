@@ -23,7 +23,7 @@ export function Magnetic({ children, strength = 0.28, className = "" }: { childr
   const leave = () => {
     const el = ref.current;
     if (!el) return;
-    el.style.transition = "translate 600ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+    el.style.transition = "translate 600ms cubic-bezier(0.22, 1, 0.36, 1)";
     el.style.translate = "0 0";
   };
 

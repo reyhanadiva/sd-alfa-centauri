@@ -63,7 +63,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
                 {items.map((t, k) => (
                   <div
                     key={t.name}
-                    className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${k === i ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
+                    className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-brand ${k === i ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
                   >
                     {t.photo ? (
                       <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="352px" />
@@ -82,7 +82,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
                 ))}
               </div>
               {/* Penanda posisi */}
-              <div className="mt-4 flex gap-1.5">
+              <div className="mt-4 flex gap-2">
                 {items.map((t, k) => (
                   <span key={t.name} className={`h-1 rounded-full transition-all duration-500 ${k === i ? "w-10 bg-gold-400" : "w-4 bg-navy-900/15"}`} />
                 ))}
@@ -131,7 +131,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
                       aria-expanded={opened.has(k)}
                       aria-controls={`testi-full-${k}`}
                       onClick={() => toggle(k)}
-                      className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full text-[15px] font-bold text-brand-700 lg:hidden"
+                      className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full text-[15px] font-semibold text-brand-700 lg:hidden"
                     >
                       {opened.has(k) ? ui.close : ui.readMore}
                       <ChevronDown size={18} aria-hidden className={`transition-transform duration-300 ${opened.has(k) ? "rotate-180" : ""}`} />
@@ -147,7 +147,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
           })}
         </ol>
         {/* Ponsel/tablet: penanda posisi geser */}
-        <div aria-hidden className="mt-4 flex justify-center gap-1.5 lg:hidden">
+        <div aria-hidden className="mt-4 flex justify-center gap-2 lg:hidden">
           {items.map((t, k) => (
             <span key={t.name} className={`h-1.5 rounded-full transition-all duration-300 ${k === slide ? "w-6 bg-gold-400" : "w-1.5 bg-navy-900/20"}`} />
           ))}

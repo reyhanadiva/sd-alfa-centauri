@@ -52,21 +52,21 @@ export function Hero({ lang }: { lang: Lang }) {
             <Magnetic>
             <a
                 href={spmb.href}
-                className="btn-gold group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[16px] font-bold"
+                className="btn-gold btn-lg group inline-flex items-center gap-2 rounded-full font-semibold"
               >
                 {hero.register}
-                <ArrowRight size={17} aria-hidden className="transition group-hover:translate-x-1" />
+                <ArrowRight size={18} aria-hidden className="transition group-hover:translate-x-1" />
               </a>
             </Magnetic>
           </div>
         </div>
 
         {/* Dua chip kaca, sengaja kecil */}
-        <div className="animate-fade-up flex flex-col gap-2.5 sm:flex-row lg:shrink-0" style={{ animationDelay: "1050ms" }}>
-          <div className="flex items-center gap-3.5 rounded-2xl bg-white/[0.13] px-4 py-3 ring-1 ring-white/25 backdrop-blur-xl">
+        <div className="animate-fade-up flex flex-col gap-2 sm:flex-row lg:shrink-0" style={{ animationDelay: "1050ms" }}>
+          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.13] px-4 py-3 ring-1 ring-white/25 backdrop-blur-xl">
             <span aria-hidden className="font-display text-[2.6rem] font-semibold leading-none">A</span>
             <div className="text-[14px] leading-snug">
-              <p className="font-bold">{hero.accredited}</p>
+              <p className="font-semibold">{hero.accredited}</p>
               <CertificateDialog variant="link" lang={lang} />
             </div>
           </div>

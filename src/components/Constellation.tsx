@@ -91,7 +91,7 @@ export function Constellation({ items, label }: { items: readonly Item[]; label:
         x1={pos[a][0]} y1={pos[a][1]} x2={pos[b][0]} y2={pos[b][1]}
         vectorEffect="non-scaling-stroke"
         strokeLinecap="round"
-        className={`transition-[opacity,stroke,stroke-width] ease-out ${lit(a, b) ? "stroke-gold-300" : "stroke-white"}`}
+        className={`transition-[opacity,stroke,stroke-width] ease-brand ${lit(a, b) ? "stroke-gold-300" : "stroke-white"}`}
         style={{
           opacity: seen ? (lit(a, b) ? 0.95 : 0.25) : 0,
           strokeWidth: lit(a, b) ? 2 : 1.25,
@@ -118,7 +118,7 @@ export function Constellation({ items, label }: { items: readonly Item[]; label:
       {/* Debu bintang, bergeser berlawanan arah kursor */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-[10%] -inset-y-16 transition-transform duration-700 ease-out [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)]"
+        className="pointer-events-none absolute -inset-x-[10%] -inset-y-16 transition-transform duration-700 ease-brand [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)]"
         style={{ transform: "translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px))" }}
       >
         {DUST.map((s, i) => (
@@ -156,16 +156,16 @@ export function Constellation({ items, label }: { items: readonly Item[]; label:
                   className={`absolute inset-[-14px] rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.55),transparent_65%)] transition duration-500 ${active ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
                 />
                 <Star
-                  className={`relative size-7 transition duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${active ? "rotate-[36deg] scale-[1.45] text-gold-300" : "text-white/85"}`}
+                  className={`relative size-7 transition duration-500 ease-brand ${active ? "rotate-[36deg] scale-[1.45] text-gold-300" : "text-white/85"}`}
                 />
               </span>
               <span
-                className={`flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3.5 text-[14px] font-semibold ring-1 transition duration-500 ${
+                className={`flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 text-[14px] font-semibold ring-1 transition duration-500 ${
                   active ? "bg-white text-navy-900 ring-white" : "bg-navy-900/60 text-white ring-white/20 backdrop-blur"
                 }`}
               >
                 <span className={`grid size-7 place-items-center rounded-full transition ${active ? "bg-gold-300 text-navy-900" : "bg-white/10 text-brand-200"}`}>
-                  <Icon name={a.icon} size={15} />
+                  <Icon name={a.icon} size={16} />
                 </span>
                 {a.label}
               </span>

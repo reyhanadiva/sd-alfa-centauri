@@ -9,10 +9,11 @@ export function CertificateDialog({ variant = "solid", lang }: { variant?: "soli
   const { cert } = getT(lang);
   const ref = useRef<HTMLDialogElement>(null);
   const [press, setPress] = useState(false);
-  // Tombol "ditekan" sebentar (0,24 dtk), baru dialog terbuka dengan transisi halus.
+  // Dialog langsung terbuka; efek "ditekan" tetap berjalan bersamaan (tidak lagi menunda 0,24 dtk).
   const openDialog = () => {
     setPress(true);
-    setTimeout(() => { setPress(false); ref.current?.showModal(); }, 240);
+    ref.current?.showModal();
+    setTimeout(() => setPress(false), 240);
   };
 
   return (
@@ -22,13 +23,13 @@ export function CertificateDialog({ variant = "solid", lang }: { variant?: "soli
         onClick={openDialog}
         className={`${press ? "pressing " : ""}${
           variant === "link"
-            ? "relative z-10 -my-3 inline-flex min-h-11 items-center gap-1.5 py-3 text-[14px] font-bold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
+            ? "relative z-10 -my-3 inline-flex min-h-11 items-center gap-2 py-3 text-[14px] font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
             : variant === "dark"
-              ? "inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-[14px] font-bold text-white transition hover:bg-navy-700"
-              : "inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[15px] font-bold text-brand-700 transition hover:bg-brand-50"
+              ? "btn-md inline-flex items-center gap-2 rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700"
+              : "btn-md inline-flex items-center gap-2 rounded-full bg-white font-semibold text-brand-700 transition hover:bg-brand-50"
         }`}
       >
-        <Award size={variant === "link" ? 14 : 17} aria-hidden /> {cert.open}
+        <Award size={16} aria-hidden /> {cert.open}
       </button>
 
       <dialog
@@ -40,7 +41,7 @@ export function CertificateDialog({ variant = "solid", lang }: { variant?: "soli
         className="pop-dialog m-auto w-[min(94vw,52rem)] rounded-3xl bg-white p-0 shadow-lift"
       >
         <div className="flex items-center justify-between px-6 pt-5">
-          <h3 className="font-display text-lg font-bold">{cert.title}</h3>
+          <h3 className="font-display text-lg font-semibold">{cert.title}</h3>
           <button
             type="button"
             onClick={() => ref.current?.close()}
@@ -54,7 +55,7 @@ export function CertificateDialog({ variant = "solid", lang }: { variant?: "soli
           <div className="relative aspect-[1306/924] overflow-hidden rounded-2xl bg-brand-50 ring-1 ring-brand-100">
             <Image src={cert.img} alt={cert.alt} fill sizes="52rem" className="object-contain" />
           </div>
-          <p className="mt-3 text-center text-[14.5px] text-navy-700">{cert.info}</p>
+          <p className="mt-3 text-center text-[14px] text-navy-700">{cert.info}</p>
         </div>
       </dialog>
     </>

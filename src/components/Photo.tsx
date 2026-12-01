@@ -51,7 +51,7 @@ export function Photo({ src, alt, label, sizes, priority, className = "" }: Prop
         >
           <Camera aria-hidden strokeWidth={1.25} className="absolute -right-6 -top-6 size-40 rotate-12 text-white/40" />
           <div className="absolute inset-0 grid place-items-center p-4">
-            <span className="max-w-[85%] rounded-full bg-white/80 px-3.5 py-1.5 text-center text-[14px] font-bold leading-tight text-navy-800 shadow-sm backdrop-blur">
+            <span className="max-w-[85%] rounded-full bg-white/80 px-3.5 py-1.5 text-center text-[14px] font-semibold leading-tight text-navy-800 shadow-sm backdrop-blur">
               {label}
             </span>
           </div>

@@ -84,7 +84,7 @@ export function Galeri({ lang }: { lang: Lang }) {
           aria-label={g.zoom.replace("{x}", x.title)}
           className={`group/t relative isolate block w-full overflow-hidden rounded-xl bg-navy-800 text-left transition-opacity duration-500 group-has-[[data-card]:hover]/m:opacity-55 hover:!opacity-100 ${ratio[k % ratio.length]}`}
         >
-          <span className="absolute inset-0 -z-20 transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover/t:scale-[1.06]">
+          <span className="absolute inset-0 -z-20 transition-transform duration-[900ms] ease-brand group-hover/t:scale-[1.06]">
             <Photo src={x.photo} alt="" label={x.title} sizes="(min-width: 1024px) 300px, 48vw" />
           </span>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/85 via-navy-900/5 to-transparent" />
@@ -103,7 +103,7 @@ export function Galeri({ lang }: { lang: Lang }) {
 
   return (
     <section ref={sec} id="galeri" aria-labelledby="galeri-title" className="relative overflow-clip bg-navy-900 px-5 py-20 text-white sm:px-8 lg:py-28">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-1/3 h-[30rem] w-[40rem] rounded-full bg-brand-600/20 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_35rem_30rem_at_10rem_calc(33%_+_15rem),rgb(47_107_234/0.2)_0%,rgb(47_107_234/0.16)_40%,rgb(47_107_234/0.05)_75%,transparent_100%)]" />
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>
           <h2 id="galeri-title" className="text-[clamp(3rem,10vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] !text-white lg:sticky lg:top-[calc(50svh-5rem)] lg:text-[5.25rem]">
@@ -136,7 +136,7 @@ export function Galeri({ lang }: { lang: Lang }) {
       <div
         ref={chip}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-30 grid size-16 scale-0 place-items-center rounded-full bg-gold-300 text-[13px] font-bold text-navy-900 opacity-0 shadow-lg transition-[scale,opacity,translate] duration-200 ease-out data-[on=1]:scale-100 data-[on=1]:opacity-100"
+        className="pointer-events-none fixed left-0 top-0 z-30 grid size-16 scale-0 place-items-center rounded-full bg-gold-300 text-[13px] font-semibold text-navy-900 opacity-0 shadow-lg transition-[scale,opacity,translate] duration-200 ease-brand data-[on=1]:scale-100 data-[on=1]:opacity-100"
       >
         {lang === "en" ? "View" : "Lihat"}
       </div>
@@ -182,9 +182,9 @@ export function Galeri({ lang }: { lang: Lang }) {
             )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
               <h3 className="font-display text-3xl font-medium !text-white">{z.title}</h3>
-              <p className="mt-1.5 text-[16px] text-white/85">{z.caption}</p>
+              <p className="mt-2 text-[16px] text-white/85">{z.caption}</p>
               {album.length > 1 && (
-                <div aria-hidden className="mt-3 flex gap-1.5">
+                <div aria-hidden className="mt-3 flex gap-2">
                   {album.map((_, k) => <span key={k} className={`h-1.5 rounded-full transition-all duration-300 ${k === slide ? "w-5 bg-white" : "w-1.5 bg-white/50"}`} />)}
                 </div>
               )}

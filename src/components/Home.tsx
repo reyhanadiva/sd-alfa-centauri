@@ -11,7 +11,7 @@ import { Closing } from "./Closing";
 import { Berita } from "./Berita";
 import { Faq } from "./Faq";
 import { Lokasi } from "./Lokasi";
-import { Prestasi } from "./Prestasi";
+// import { Prestasi } from "./Prestasi";
 import { Program } from "./Program";
 import { Inklusi } from "./Inklusi";
 
@@ -28,7 +28,9 @@ export function Home({ lang }: { lang: Lang }) {
         <FasilitasDaftar lang={lang} />
         <Inklusi lang={lang} />
         {/* Praktis (info cepat orang tua) dikeluarkan dulu; komponen masih ada di Praktis.tsx */}
-        <Prestasi lang={lang} />
+        {/* Prestasi disembunyikan dulu: semua angka dan nama lomba masih contoh (lihat `prestasi` di src/content/*.ts).
+            Isi data asli, lalu aktifkan lagi baris di bawah. */}
+        {/* <Prestasi lang={lang} /> */}
         <Galeri lang={lang} />
         <Testimoni lang={lang} />
         <Berita lang={lang} />

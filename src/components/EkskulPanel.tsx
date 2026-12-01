@@ -51,7 +51,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
         <div role="group" aria-label={ui.view} className="relative flex shrink-0 rounded-full bg-white/10 p-1">
           <span
             aria-hidden
-            className="absolute inset-y-1 left-1 w-9 rounded-full bg-white shadow transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute inset-y-1 left-1 w-9 rounded-full bg-white shadow transition-transform duration-500 ease-brand"
             style={{ transform: `translateX(${mode === "grid" ? 0 : 100}%)` }}
           />
           {(
@@ -77,7 +77,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
       </div>
 
       {mode === "grid" ? (
-        <ul key="grid" className="fade-in mt-5 grid flex-1 grid-cols-3 gap-2.5">
+        <ul key="grid" className="fade-in mt-5 grid flex-1 grid-cols-3 gap-2">
           {ekskul.map((e, i) => (
             <li key={e.label} className="flex">
               <button
@@ -87,7 +87,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
                 className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.07] p-2 py-4 text-center ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95"
               >
                 <span className="grid size-10 place-items-center rounded-full bg-white text-brand-600">
-                  <Icon name={e.icon} size={19} />
+                  <Icon name={e.icon} size={18} />
                 </span>
                 <span className="text-[14px] font-semibold leading-tight">{e.label}</span>
               </button>
@@ -107,7 +107,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
               <li key={e.label} className="relative isolate size-full shrink-0 snap-center">
                 <Photo src={e.photo} alt={e.label} label={e.label} sizes="(min-width:1024px) 460px, 90vw" className="-z-20" />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent" />
-                <p className="absolute bottom-4 left-4 rounded-full bg-navy-900/65 px-4 py-1.5 text-lg font-semibold backdrop-blur">{e.label}</p>
+                <p className="absolute bottom-4 left-4 rounded-full bg-navy-900/65 px-4 py-1 text-lg font-semibold backdrop-blur">{e.label}</p>
               </li>
             ))}
           </ul>

@@ -36,7 +36,7 @@ export function About({ lang }: { lang: Lang }) {
               href={links.yayasan}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/l -mx-1 rounded-sm px-1 font-bold text-navy-900 [background:linear-gradient(transparent_58%,var(--color-gold-300)_58%)] [box-decoration-break:clone] hover:[background:var(--color-gold-300)]"
+              className="group/l -mx-1 rounded-sm px-1 font-semibold text-navy-900 [background:linear-gradient(transparent_58%,var(--color-gold-300)_58%)] [box-decoration-break:clone] hover:[background:var(--color-gold-300)]"
             >
               {split(about.link, nLead + nQuote + nTail)}
               <ArrowUpRight aria-hidden className="ml-0.5 inline size-[0.8em] -translate-y-0.5 transition-transform group-hover/l:-translate-y-1 group-hover/l:translate-x-0.5" />
@@ -58,7 +58,7 @@ export function About({ lang }: { lang: Lang }) {
                 2009
               </p>
               <div>
-                <p className="text-[17px] font-bold text-navy-900">{about.founded}</p>
+                <p className="text-[17px] font-semibold text-navy-900">{about.founded}</p>
                 <p className="mt-1 text-[15px] leading-snug text-navy-700">
                   {about.under}
                   <br />
@@ -80,11 +80,11 @@ export function About({ lang }: { lang: Lang }) {
                 <Star className="star-b absolute left-9 top-0 size-10 rotate-6 text-white" />
               </div>
               <div>
-                <p className="text-[17px] font-bold leading-snug text-white">
+                <p className="text-[17px] font-semibold leading-snug text-white">
                   {about.twinTitle}
                 </p>
                 <p className="mt-1 text-[15px] leading-snug text-white/80">
-                  <Rich text={about.twinText} strong="font-bold text-white" />
+                  <Rich text={about.twinText} strong="font-semibold text-white" />
                 </p>
               </div>
             </div>

@@ -21,7 +21,7 @@ export function Prestasi({ lang }: { lang: Lang }) {
           <Words text={prestasi.title[0] + prestasi.title[1]} />
         </h2>
 
-        <div className="mt-8 grid gap-3.5 lg:mt-9 lg:h-[min(32rem,calc(100svh-17rem))] lg:grid-cols-[0.8fr_1.4fr]">
+        <div className="mt-8 grid gap-4 lg:mt-9 lg:h-[min(32rem,calc(100svh-17rem))] lg:grid-cols-[0.8fr_1.4fr]">
           <div className="reveal relative flex min-h-[18rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-navy-900 p-8 text-white">
             <Star className="absolute -right-10 -top-10 size-56 rotate-12 text-white/[0.06]" />
             <p className="relative text-[17px] font-semibold text-white/80">{prestasi.totalLabel}</p>
@@ -40,10 +40,10 @@ export function Prestasi({ lang }: { lang: Lang }) {
                   <h3 className="text-xl font-semibold">{c.name}</h3>
                   <p className="font-display text-[1.9rem] font-semibold leading-none tracking-[-0.03em] text-brand-600">{c.count}</p>
                 </div>
-                <ul className="mt-auto space-y-2.5 pt-4">
+                <ul className="mt-auto space-y-3 pt-4">
                   {c.items.map(([rank, text]) => (
-                    <li key={text} className="flex items-start gap-3 text-[14.5px] leading-snug text-navy-700">
-                      <span className="mt-px shrink-0 rounded-full bg-navy-900 px-2.5 py-0.5 text-[13px] font-bold text-white">{rank}</span>
+                    <li key={text} className="flex items-start gap-3 text-[14px] leading-snug text-navy-700">
+                      <span className="shrink-0 font-semibold text-navy-900">{rank}</span>
                       {text}
                     </li>
                   ))}
