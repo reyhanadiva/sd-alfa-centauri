@@ -15,6 +15,9 @@ export function About({ lang }: { lang: Lang }) {
   const nLead = count(about.lead);
   const nQuote = count(about.quote);
   const nTail = count(about.tail);
+  // Kata pertama tautan; stabilo kuning digoreskan mulai saat kata ini muncul.
+  const iLink = nLead + nQuote + nTail;
+  const nLink = count(about.link);
   return (
     <section
       id="tentang"
@@ -36,12 +39,15 @@ export function About({ lang }: { lang: Lang }) {
               href={links.yayasan}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/l -mx-1 rounded-sm px-1 font-semibold text-navy-900 [background:linear-gradient(transparent_58%,var(--color-gold-300)_58%)] [box-decoration-break:clone] hover:[background:var(--color-gold-300)]"
+              className="hl-draw group/l -mx-1 rounded-sm px-1 font-semibold text-navy-900"
+              style={{ "--i0": iLink } as React.CSSProperties}
             >
-              {split(about.link, nLead + nQuote + nTail)}
-              <ArrowUpRight aria-hidden className="ml-0.5 inline size-[0.8em] -translate-y-0.5 transition-transform group-hover/l:-translate-y-1 group-hover/l:translate-x-0.5" />
+              {split(about.link, iLink)}
+              <span className="fade" style={{ "--i": iLink + nLink } as React.CSSProperties}>
+                <ArrowUpRight aria-hidden className="ml-0.5 inline size-[0.8em] -translate-y-0.5 transition-transform group-hover/l:-translate-y-1 group-hover/l:translate-x-0.5" />
+              </span>
             </a>
-            .
+            <span className="fade" style={{ "--i": iLink + nLink } as React.CSSProperties}>.</span>
           </Rise>
         </h2>
 
