@@ -24,7 +24,7 @@ export function Closing({ lang }: { lang: Lang }) {
       {/* ---------- CTA ---------- */}
       <section id="spmb" aria-labelledby="cta-title" className="relative px-5 pb-24 pt-20 text-center sm:px-8 sm:pt-28">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
-          <div aria-hidden className="depth absolute -top-[25rem] left-[calc(50%-15rem)] h-[64rem] w-[90rem] bg-[radial-gradient(closest-side,rgb(47_107_234/0.33)_0%,rgb(47_107_234/0.28)_50%,rgb(47_107_234/0.1)_78%,transparent_100%)]" style={{ "--depth": "40px" } as React.CSSProperties} />
+          <div aria-hidden className="depth absolute -top-40 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-brand-600/35 blur-[120px]" style={{ "--depth": "40px" } as React.CSSProperties} />
           <div className="depth absolute -inset-8" style={{ "--depth": "-8px" } as React.CSSProperties}><StarDust /></div>
           <div className="depth absolute -inset-8" style={{ "--depth": "-20px" } as React.CSSProperties}><Twinkles color="text-white" /></div>
         </div>
@@ -37,32 +37,32 @@ export function Closing({ lang }: { lang: Lang }) {
           <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-white/80">
             {c.text}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Magnetic>
             <a
               href={c.registerWa}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gold btn-lg inline-flex items-center gap-2 rounded-full font-semibold"
+              className="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-4 text-[17px] font-bold"
             >
-              {c.register} <ArrowUpRight size={18} aria-hidden />
+              {c.register} <ArrowUpRight size={20} aria-hidden />
             </a>
             </Magnetic>
             <a
               href={c.askWa}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-lg inline-flex items-center gap-2 rounded-full font-semibold ring-1 ring-white/45 transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full px-7 py-4 text-[17px] font-bold ring-2 ring-white/45 transition hover:bg-white/10"
             >
-              <MessageCircle size={18} aria-hidden /> {c.ask}
+              <MessageCircle size={19} aria-hidden /> {c.ask}
             </a>
           </div>
           <a
             href={site.brosur[lang]}
             download
-            className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-200 underline decoration-brand-300/50 underline-offset-4 transition hover:text-white"
+            className="mt-6 inline-flex items-center gap-2 text-[15.5px] font-semibold text-brand-200 underline decoration-brand-300/50 underline-offset-4 transition hover:text-white"
           >
-            <Download size={16} aria-hidden /> {c.brosur}
+            <Download size={17} aria-hidden /> {c.brosur}
           </a>
         </div>
       </section>
@@ -96,7 +96,7 @@ export function Closing({ lang }: { lang: Lang }) {
 
             <nav aria-label={c.explore} className="order-3 lg:order-none">
               <h3 className="text-[14px] font-semibold tracking-wide !text-white/80">{c.explore}</h3>
-              <ul className="mt-3 space-y-2 text-[15px] lg:mt-4">
+              <ul className="mt-3 space-y-2 text-[15px] lg:mt-4 lg:space-y-2.5">
                 {c.explorer.map(([l, h]) => (
                   <li key={h}><a href={h} className="text-white/80 hover:text-white">{l}</a></li>
                 ))}
@@ -105,7 +105,7 @@ export function Closing({ lang }: { lang: Lang }) {
 
             <div className="order-2 col-span-2 lg:order-none lg:col-span-1">
               <h3 className="text-[14px] font-semibold tracking-wide !text-white/80">{c.visit}</h3>
-              <ul className="mt-4 space-y-3 text-[15px] text-white/80">
+              <ul className="mt-4 space-y-3.5 text-[15px] text-white/80">
                 <li className="flex gap-3"><MapPin size={18} aria-hidden className="mt-0.5 shrink-0 text-brand-300" /><a href={lokasi.mapLink} target="_blank" rel="noopener noreferrer" className="hover:text-white">{loc.street} {loc.city}</a></li>
                 <li className="flex gap-3"><Phone size={18} aria-hidden className="mt-0.5 shrink-0 text-brand-300" /><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
                 <li className="flex gap-3"><MessageCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-brand-300" /><a href={c.askWa} target="_blank" rel="noopener noreferrer" className="hover:text-white">{site.whatsappDisplay} {c.wa}</a></li>
@@ -116,12 +116,12 @@ export function Closing({ lang }: { lang: Lang }) {
 
             <div className="order-4 lg:order-none">
               <h3 className="text-[14px] font-semibold tracking-wide !text-white/80">{c.network}</h3>
-              <ul className="mt-3 space-y-2 text-[15px] lg:mt-4">
+              <ul className="mt-3 space-y-2 text-[15px] lg:mt-4 lg:space-y-2.5">
                 {c.jaringan.map((j) => (
                   <li key={j.href}>
-                    <a href={j.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-white/80 hover:text-white">
+                    <a href={j.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-white/80 hover:text-white">
                       {j.label}
-                      <ArrowUpRight size={16} aria-hidden className="text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-300" />
+                      <ArrowUpRight size={14} aria-hidden className="text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-300" />
                     </a>
                   </li>
                 ))}

@@ -5,8 +5,7 @@ lalu hapus tanda TODO di kode.
 
 ## Wajib dikonfirmasi
 
-- [ ] **Jumlah siswa aktif, guru, alumni**: angka yang belum ada tidak ditampilkan (sekarang hanya "17+ tahun melayani"). Isi `nums` di `src/components/Angka.tsx`
-- [ ] **Prestasi siswa**: section disembunyikan karena semua angka dan nama lomba masih contoh. Isi `prestasi` di `src/content/id.ts` + `en.ts`, lalu aktifkan lagi `<Prestasi />` di `src/components/Home.tsx`
+- [ ] **Jumlah siswa aktif**: stat bar masih "XXX+" (`stats` di `src/lib/site.ts`)
 - [ ] **Jadwal SPMB**: tanggal penutupan dan gelombang masih placeholder (`spmb` di `src/lib/site.ts`)
 - [ ] **LSU, "Layanan Terapi Terintegrasi"**: apakah layanan ini benar ada?
 - [ ] **LSU, alur 3 langkah** (asesmen, rencana pendampingan, evaluasi bersama orang tua): sesuai proses sebenarnya?
