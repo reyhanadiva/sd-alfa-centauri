@@ -1,57 +1,66 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { CountUp } from "./CountUp";
-import { Star } from "./Doodles";
-import { SnapRail } from "./SnapRail";
 import { Words } from "./Words";
 
-// Total prestasi (angka besar) + sorotan per kategori. Tanpa tombol: halaman prestasi lengkap belum ada.
-// Semua angka/nama lomba masih placeholder (lihat `prestasi` di site.ts).
-const tones = ["bg-paper", "bg-white ring-1 ring-paper-line", "bg-white ring-1 ring-paper-line", "bg-paper"];
+// Prestasi dikelompokkan per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN).
+// Warna kelompok = warna ranah di tab Program. Angka `null` tampil "XX" (belum ada data). Isian masih contoh.
+const TONE = {
+  taqwa: { planet: "radial-gradient(circle at 32% 28%, #c9f5e7, #2fb894 55%, #0f5c48)", chip: "bg-taqwa-soft text-taqwa-ink", bar: "bg-taqwa" },
+  cerdas: { planet: "radial-gradient(circle at 32% 28%, #d6e3ff, #4884fe 55%, #1a2160)", chip: "bg-cerdas-soft text-cerdas-ink", bar: "bg-cerdas" },
+  kreatif: { planet: "radial-gradient(circle at 32% 28%, #ffe1d8, #ff8a6b 55%, #7a2f3c)", chip: "bg-kreatif-soft text-kreatif-ink", bar: "bg-kreatif" },
+} as const;
 
 export function Prestasi({ lang }: { lang: Lang }) {
   const { prestasi } = getT(lang);
   return (
-    <section
-      id="prestasi"
-      aria-labelledby="prestasi-title"
-      className="px-5 py-16 sm:px-8 lg:py-20"
-    >
+    <section id="prestasi" aria-labelledby="prestasi-title" className="bg-paper px-5 py-14 sm:px-8 lg:py-20">
       <div className="mx-auto w-full max-w-[78rem]">
-        <h2 id="prestasi-title" className="text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
-          <Words text={prestasi.title[0] + prestasi.title[1]} />
-        </h2>
-
-        <div className="mt-8 grid gap-3.5 lg:mt-9 lg:h-[min(32rem,calc(100svh-17rem))] lg:grid-cols-[0.8fr_1.4fr]">
-          <div className="reveal relative flex min-h-[18rem] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-navy-900 p-8 text-white">
-            <Star className="absolute -right-10 -top-10 size-56 rotate-12 text-white/[0.06]" />
-            <p className="relative text-[17px] font-semibold text-white/80">{prestasi.totalLabel}</p>
-            <div className="relative">
-              <p className="font-display text-[6rem] font-semibold leading-none tracking-[-0.05em] sm:text-[7.5rem]">
-                <CountUp to={prestasi.total} suffix="+" />
-              </p>
-              <p className="mt-2 text-[17px] text-white/80">{prestasi.sinceText.replace("{y}", String(prestasi.since))}</p>
-            </div>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div className="max-w-xl">
+            <h2 id="prestasi-title" className="h-section">
+              <Words text={prestasi.title} />
+            </h2>
+            <p className="mt-3 text-[17px] text-navy-700">{prestasi.sub}</p>
           </div>
+          <p className="flex items-baseline gap-3">
+            <span className="font-display text-[3.2rem] font-extrabold leading-none tracking-[-0.05em] text-navy-900 sm:text-[4rem]">
+              {typeof prestasi.total === "number" ? <CountUp to={prestasi.total} suffix="+" /> : "XX+"}
+            </span>
+            <span className="max-w-[9rem] text-[14px] leading-snug text-navy-700">{prestasi.totalLabel.replace("{y}", String(prestasi.since))}</span>
+          </p>
+        </div>
 
-          <SnapRail label={prestasi.aria} basis="86%" wrapperClassName="lg:h-full" className="sm:grid sm:grid-cols-2 lg:h-full lg:grid-rows-2">
-            {prestasi.categories.map((c, i) => (
-              <article key={c.name} className={`flex flex-col rounded-[1.25rem] p-6 ${tones[i]}`}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-xl font-semibold">{c.name}</h3>
-                  <p className="font-display text-[1.9rem] font-semibold leading-none tracking-[-0.03em] text-brand-600">{c.count}</p>
+        <ul aria-label={prestasi.aria} className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3">
+          {prestasi.groups.map((g) => {
+            const t = TONE[g.tone];
+            return (
+              <li key={g.key} className="reveal relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 ring-1 ring-paper-line sm:p-7">
+                <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${t.bar}`} />
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className="size-9 shrink-0 rounded-full shadow-[inset_-3px_-4px_8px_rgb(9_13_48/0.35)]" style={{ background: t.planet }} />
+                    <div>
+                      <h3 className="text-[1.6rem] font-bold leading-none tracking-[-0.03em]">{g.key}</h3>
+                      <p className="mt-1.5 text-[14px] leading-snug text-navy-700">{g.scope}</p>
+                    </div>
+                  </div>
+                  <p className="shrink-0 text-right">
+                    <span className="block font-display text-[2rem] font-bold leading-none tracking-[-0.04em] text-navy-900">{g.count ?? "XX"}</span>
+                    <span className="text-[12.5px] text-navy-700">{prestasi.countLabel}</span>
+                  </p>
                 </div>
-                <ul className="mt-auto space-y-2.5 pt-4">
-                  {c.items.map(([rank, text]) => (
-                    <li key={text} className="flex items-start gap-3 text-[14.5px] leading-snug text-navy-700">
-                      <span className="mt-px shrink-0 rounded-full bg-navy-900 px-2.5 py-0.5 text-[13px] font-bold text-white">{rank}</span>
+                <ul className="mt-6 space-y-3 border-t border-paper-line pt-5">
+                  {g.items.map(([rank, text]) => (
+                    <li key={text} className="flex flex-col items-start gap-1.5 text-[14.5px] leading-snug text-navy-800">
+                      <span className={`rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold ${t.chip}`}>{rank}</span>
                       {text}
                     </li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </SnapRail>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

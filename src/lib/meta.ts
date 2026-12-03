@@ -3,7 +3,7 @@ import { getT, type Lang } from "./i18n";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sdalfacentauri.sch.id";
 
-export const viewport: Viewport = { themeColor: "#4884fe", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0e1442", width: "device-width", initialScale: 1 };
 
 export function metaFor(lang: Lang): Metadata {
   const t = getT(lang);

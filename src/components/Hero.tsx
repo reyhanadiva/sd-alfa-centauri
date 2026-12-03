@@ -1,77 +1,104 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { spmb } from "@/lib/site";
 import { CertificateDialog } from "./CertificateDialog";
-import { Rich } from "./Rich";
 import { getT, type Lang } from "@/lib/i18n";
 import { Magnetic } from "./Magnetic";
+import { MotionToggle } from "./MotionToggle";
+import { Orrery } from "./Orrery";
+import { PointerSky } from "./PointerSky";
+import { ShootingStars, StarDust, Twinkles } from "./Sky";
 
-const W = ({ i, children, className = "" }: { i: number; children: React.ReactNode; className?: string }) => (
-  <span className={`word ${className}`} style={{ "--i": i } as React.CSSProperties}>{children}</span>
+const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
+  <span className="word" style={{ "--i": i } as React.CSSProperties}>{children}</span>
 );
 
-// Hero penuh layar tanpa kotak: foto gedung edge-to-edge, headline besar di kiri bawah,
-// dua chip kaca kecil di kanan bawah (akreditasi dan SPMB). Navbar transparan melayang di atasnya.
+// Tiga kata ranah di subjudul diberi warna ranahnya (sama dengan tab Program dan kelompok Prestasi).
+const RANAH = ["text-[#7ee6c8]", "text-[#a9c4ff]", "text-[#ffb7a3]"];
+function SubRanah({ text }: { text: string }) {
+  let k = 0;
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 ? <strong key={i} className={`font-semibold ${RANAH[k++ % 3]}`}>{part}</strong> : <span key={i}>{part}</span>,
+      )}
+    </>
+  );
+}
+
+// Hero "langit malam": tagline sekolah di kiri, orrery (foto siswa dikitari planet) di kanan.
+// Bawah hero melengkung seperti tepi planet bercahaya: halaman di bawahnya adalah "permukaan planet".
+// Gerak: kata naik bergiliran, cincin digambar, planet mengorbit, bintang berkedip & sesekali bintang jatuh,
+// lapisan bergeser mengikuti kursor. Semua berhenti saat "reduce motion" dan dijeda saat hero keluar layar.
 export function Hero({ lang }: { lang: Lang }) {
   const { hero } = getT(lang);
   return (
-    <section
+    <PointerSky
+      as="section"
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden text-white lg:max-h-[62rem]"
+      className="relative isolate overflow-hidden bg-navy-900 text-white"
     >
-      <div className="hero-par absolute inset-0 -z-20">
-        <Image
-          src="/images/siswa-olahraga.jpg"
-          alt={hero.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="hero-zoom object-cover object-[52%_30%] lg:object-[60%_28%]"
-        />
+      {/* Langit: gradasi nila, debu bintang, bintang berkedip, bintang jatuh */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_72%_42%,#2a347e_0%,#18205c_42%,#0e1442_78%)]" />
+        <div className="depth absolute -inset-8" style={{ "--depth": "-8px" } as React.CSSProperties}><StarDust /></div>
+        <div className="depth absolute -inset-8" style={{ "--depth": "-18px" } as React.CSSProperties}><Twinkles color="text-white/80" /></div>
+        <ShootingStars />
       </div>
-      {/* Atas gelap tipis untuk navbar, bawah gelap untuk headline */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/60 via-transparent to-transparent [mask-image:linear-gradient(to_bottom,black,transparent_30%)]" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/90 via-navy-900/25 to-transparent" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/40 via-transparent to-transparent" />
 
-      <div className="mx-auto flex w-full max-w-[88rem] flex-col gap-8 px-5 pb-8 pt-32 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:pb-12 lg:pr-24">
-        <div>
+      <div className="mx-auto grid min-h-[100svh] w-full max-w-[84rem] items-center gap-6 px-5 pb-28 pt-24 sm:px-8 lg:min-h-[min(100svh,58rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-4 lg:pb-32 lg:pt-28">
+        {/* Teks */}
+        <div className="order-2 lg:order-1">
           <h1
             id="hero-title"
-            className="text-[clamp(2.6rem,6.1vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.025em] !text-white"
+            className="text-[clamp(2.75rem,1.2rem+5.2vw,5.9rem)] font-extrabold leading-[0.95] tracking-[-0.038em] !text-white"
           >
-            <W i={0}>To</W> <W i={1}>Be</W> <W i={2}>The</W> <W i={3} className="em-serif pr-1 text-[1.06em] text-gold-300">Finest</W>
+            <W i={0}>To</W> <W i={1}>Be</W> <W i={2}>The</W>
             <br />
-            <W i={4}>School</W> <W i={5}>In</W> <W i={6}>The</W> <W i={7}>World</W>
+            <W i={3}>Finest</W> <W i={4}>School</W>
+            <br />
+            <W i={5}>In</W> <W i={6}>The</W> <W i={7}>World</W>
           </h1>
-          <p className="animate-fade-up mt-4 text-lg text-white/85 sm:text-xl" style={{ animationDelay: "750ms" }}>
-            <Rich text={hero.sub} />
+          <p className="animate-fade-up mt-5 max-w-[30rem] text-[17px] leading-relaxed text-white/80 sm:text-xl" style={{ animationDelay: "750ms" }}>
+            <SubRanah text={hero.sub} />
           </p>
-          <div className="animate-fade-up mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "900ms" }}>
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "900ms" }}>
             <Magnetic>
-            <a
-                href={spmb.href}
-                className="btn-gold btn-lg group inline-flex items-center gap-2 rounded-full font-semibold"
-              >
+              <a href={spmb.href} className="btn-gold btn-lg group inline-flex items-center gap-2 rounded-full font-semibold">
                 {hero.register}
                 <ArrowRight size={18} aria-hidden className="transition group-hover:translate-x-1" />
               </a>
             </Magnetic>
+            <a href="#program" className="btn-lg inline-flex items-center rounded-full font-semibold text-white ring-1 ring-white/35 transition hover:bg-white/10">
+              {hero.explore}
+            </a>
           </div>
-        </div>
-
-        {/* Dua chip kaca, sengaja kecil */}
-        <div className="animate-fade-up flex flex-col gap-2 sm:flex-row lg:shrink-0" style={{ animationDelay: "1050ms" }}>
-          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.13] px-4 py-3 ring-1 ring-white/25 backdrop-blur-xl">
-            <span aria-hidden className="font-display text-[2.6rem] font-semibold leading-none">A</span>
+          <div className="animate-fade-up mt-8 inline-flex items-center gap-3 rounded-2xl bg-white/[0.08] py-2.5 pl-3 pr-4 ring-1 ring-white/15 backdrop-blur" style={{ animationDelay: "1050ms" }}>
+            <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-gold-400 font-display text-2xl font-extrabold text-navy-900">A</span>
             <div className="text-[14px] leading-snug">
               <p className="font-semibold">{hero.accredited}</p>
               <CertificateDialog variant="link" lang={lang} />
             </div>
           </div>
         </div>
+
+        {/* Orrery */}
+        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+          <Orrery
+            src="/images/siswa-olahraga.jpg"
+            alt={hero.alt}
+            className="w-[min(82vw,24rem)] sm:w-[min(70vw,30rem)] lg:w-[min(100%,calc(100svh-9rem),40rem)]"
+          />
+        </div>
       </div>
-    </section>
+
+      {/* Jeda animasi berulang (WCAG 2.2.2) */}
+      <div className="absolute bottom-24 right-5 z-10 sm:right-8 lg:bottom-28">
+        <MotionToggle target="hero" pauseLabel={hero.pauseMotion} playLabel={hero.playMotion} />
+      </div>
+
+      {/* Tepi planet: lengkung putih dengan atmosfer biru, menyambung ke section berikutnya */}
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[calc(100%-4.5rem)] aspect-square w-[320vw] -translate-x-1/2 rounded-full bg-white shadow-[0_-14px_50px_6px_rgb(111_157_255/0.55),0_-2px_0_1px_rgb(164_192_255/0.6)] sm:top-[calc(100%-5.5rem)] sm:w-[240vw]" />
+    </PointerSky>
   );
 }

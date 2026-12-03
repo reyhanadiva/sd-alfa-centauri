@@ -17,16 +17,16 @@ export function Faq({ lang }: { lang: Lang }) {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="px-5 py-16 sm:px-8 lg:py-20"
+      className="bg-paper px-5 py-16 sm:px-8 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[78rem]">
-        <h2 id="faq-title" className="text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+        <h2 id="faq-title" className="h-section">
           <Words text={faq.title[0] + faq.title[1]} />
         </h2>
 
-        <div className="mt-8 grid gap-4 lg:mt-9 lg:min-h-[32rem] lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-8 grid items-start gap-4 lg:mt-10 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Kiri: foto + tanya admin */}
-          <div className="reveal relative isolate min-h-[22rem] overflow-hidden rounded-[1.25rem]">
+          <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:sticky lg:top-24 lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-lift">
               <p className="text-[17px] font-semibold leading-snug text-navy-900">{faq.noAnswer}</p>
@@ -43,11 +43,11 @@ export function Faq({ lang }: { lang: Lang }) {
           </div>
 
           {/* Kanan: daftar pertanyaan */}
-          <ul className="reveal flex flex-col gap-2 lg:justify-between">
+          <ul className="reveal flex flex-col gap-2">
             {faqs.map((f, i) => {
               const on = open === i;
               return (
-                <li key={f.q} className={`overflow-hidden rounded-xl ring-1 transition-colors duration-300 ${on ? "bg-brand-50 ring-brand-200" : "bg-white ring-brand-100 hover:bg-brand-50/60"}`}>
+                <li key={f.q} className={`overflow-hidden rounded-xl ring-1 transition-colors duration-300 ${on ? "bg-white ring-brand-300 shadow-soft" : "bg-white ring-paper-line hover:ring-brand-200"}`}>
                   <h3>
                     <button
                       type="button"

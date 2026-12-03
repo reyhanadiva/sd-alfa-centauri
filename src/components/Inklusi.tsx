@@ -34,17 +34,18 @@ export function Inklusi({ lang }: { lang: Lang }) {
       <Curve edge="bottom" />
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Star className="absolute -right-10 top-10 size-64 rotate-12 text-white/[0.04]" />
+        <div className="star-field absolute inset-0 opacity-60" />
         <div className="absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_44rem_24rem_at_50%_10rem,rgb(47_107_234/0.22)_0%,rgb(47_107_234/0.18)_45%,rgb(47_107_234/0.06)_75%,transparent_100%)]" />
       </div>
 
       <div className="flex flex-col items-center justify-center gap-8 py-16 text-center lg:gap-10 lg:py-16">
         <div className="px-5 sm:px-8">
-          <p className="text-[15px] font-semibold text-brand-200">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[14px] font-semibold text-brand-200 ring-1 ring-white/15">
             {k.badge}
           </p>
           <h2
             id="inklusi-title"
-            className="mx-auto mt-3 max-w-5xl text-4xl font-medium leading-[1.05] !text-white sm:text-5xl lg:text-[3.75rem]"
+            className="h-section mx-auto mt-4 max-w-5xl !text-white"
           >
             <Words text={k.title[0] + k.title[1]} />
           </h2>
@@ -69,12 +70,18 @@ export function Inklusi({ lang }: { lang: Lang }) {
           ))}
         </ul>
 
-        {/* Aktivitas pendampingan */}
-        <div className="reveal w-full">
-          <p className="mb-4 text-[14px] font-semibold tracking-wide text-white/80">
-            {k.activitiesLabel}
-          </p>
-          <div className="px-5 sm:px-8 -mt-2"><Constellation items={k.activities} label={k.activitiesLabel} /></div>
+        {/* Aktivitas pendampingan: judul jelas (h3 besar) + satu kalimat penjelas, lalu rasi bintang */}
+        <div className="reveal w-full border-t border-white/10 pt-10 lg:pt-12">
+          <div className="mx-auto max-w-2xl px-5 sm:px-8">
+            <h3 id="kegiatan-title" className="text-[1.75rem] font-bold leading-tight !text-white sm:text-[2.25rem]">
+              {k.activitiesLabel}
+            </h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-white/75 sm:text-[17px]">
+              <span className="hidden [@media(pointer:fine)]:inline">{k.activitiesSub}</span>
+              <span className="[@media(pointer:fine)]:hidden">{k.activitiesSubTouch}</span>
+            </p>
+          </div>
+          <div className="mt-2 px-5 sm:px-8"><Constellation items={k.activities} label={k.activitiesLabel} /></div>
         </div>
       </div>
     </section>

@@ -31,8 +31,8 @@ export function Closing({ lang }: { lang: Lang }) {
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
           <div className="depth" style={{ "--depth": "18px" } as React.CSSProperties}><BinaryStar className="size-28 sm:size-36" /></div>
-          <h2 id="cta-title" className="mt-9 text-[2.6rem] font-medium leading-[1.02] !text-white sm:text-6xl lg:text-[4.4rem]">
-            {c.title[0]}<span className="em-serif text-brand-300">{c.title[1]}</span>
+          <h2 id="cta-title" className="mt-9 text-[2.6rem] font-extrabold leading-[1] tracking-[-0.045em] !text-white sm:text-6xl lg:text-[4.4rem]">
+            {c.title[0]}{c.title[1]}
           </h2>
           <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-white/80">
             {c.text}
@@ -70,15 +70,15 @@ export function Closing({ lang }: { lang: Lang }) {
       {/* ---------- Bukit + sekolah ---------- */}
       <div aria-hidden className="relative -mb-px h-48 overflow-hidden sm:h-72">
         <svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 size-full">
-          <path d="M0 120C200 60 380 70 560 110s360 70 560 20 240-40 320-20V260H0Z" fill="#173a7a" />
+          <path d="M0 120C200 60 380 70 560 110s360 70 560 20 240-40 320-20V260H0Z" fill="#232c72" />
         </svg>
         {/* Awan melayang menyeberang di antara bukit belakang dan depan, ikut bergeser sedikit mengikuti kursor */}
         <div className="depth absolute inset-0" style={{ "--depth": "14px" } as React.CSSProperties}>
           <DriftingClouds />
         </div>
         <svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 size-full">
-          <path d="M0 160c220-60 460-40 700 10s520 40 740-20V260H0Z" fill="#0f2a5c" />
-          <path d="M0 215c260-40 560-30 820 0s400 25 620-5V260H0Z" fill="#0a1c40" />
+          <path d="M0 160c220-60 460-40 700 10s520 40 740-20V260H0Z" fill="#18205c" />
+          <path d="M0 215c260-40 560-30 820 0s400 25 620-5V260H0Z" fill="#0e1442" />
         </svg>
       </div>
 

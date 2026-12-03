@@ -1,157 +1,203 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Rich } from "./Rich";
 import { Words } from "./Words";
 
-// Testimoni orang tua sebagai "scrollytelling": di layar lebar, kolom kiri menempel (foto, nama, persona berganti),
-// kolom kanan berisi kutipan yang menyala satu per satu mengikuti scroll. Kutipan lengkap langsung terbaca,
-// tanpa autoplay, tanpa dialog. Ponsel/tablet: kartu bertumpuk biasa, foto kecil di atas tiap kutipan.
-// Isi: `testimoni` di content/*.ts.
+// Testimoni (gabungan dua referensi): deretan potret yang tingginya berbeda; potret aktif mengembang berwarna,
+// yang lain hitam-putih. Di sampingnya: bintang, kalimat sorotan besar, kutipan lengkap, garis pendek, nama & peran.
+// Berganti otomatis tiap 7 dtk saat terlihat; berhenti saat disorot/difokus, dan berhenti seterusnya setelah pengunjung memilih.
+// Semua panel teks ditumpuk di satu sel grid, jadi tinggi tidak melompat saat berganti. Isi: `testimoni` di content/*.ts.
+const AUTOPLAY = 7000;
+const IDLE_H = ["h-[7rem] lg:h-[10rem]", "h-[8.5rem] lg:h-[12.5rem]", "h-[7.5rem] lg:h-[11rem]", "h-[8rem] lg:h-[12rem]"];
+
 export function Testimoni({ lang }: { lang: Lang }) {
   const ui = getT(lang).testimoni;
   const items = ui.items;
+  const n = items.length;
   const [i, setI] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
+  const [auto, setAuto] = useState(true);
+  const [hold, setHold] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [open, setOpen] = useState(false); // kutipan lengkap di ponsel
+  const sec = useRef<HTMLElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Kutipan "aktif" = yang melewati garis tengah layar
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) setI(Number((e.target as HTMLElement).dataset.k)); }),
-      { rootMargin: "-48% 0px -48% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const on = () => setReduced(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    if (sec.current) io.observe(sec.current);
+    return () => {
+      mq.removeEventListener("change", on);
+      io.disconnect();
+    };
   }, []);
 
-  // Ponsel/tablet: kartu digeser ke samping; titik penanda mengikuti kartu yang terlihat
-  const rail = useRef<HTMLOListElement>(null);
-  const [slide, setSlide] = useState(0);
-  // Ponsel/tablet: kutipan lengkap disembunyikan, dibuka per kartu (kalimat utama tetap jadi fokus)
-  const [opened, setOpened] = useState<Set<number>>(new Set());
-  const toggle = (k: number) =>
-    setOpened((o) => {
-      const n = new Set(o);
-      if (n.has(k)) n.delete(k);
-      else n.add(k);
-      return n;
-    });
-  const onRail = () => {
-    const el = rail.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first || el.scrollWidth <= el.clientWidth) return;
-    setSlide(Math.min(items.length - 1, Math.round(el.scrollLeft / (first.offsetWidth + 16))));
+  const running = auto && !hold && inView && !reduced;
+  useEffect(() => {
+    if (!running) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), AUTOPLAY);
+    return () => clearTimeout(t);
+  }, [running, i, n]);
+
+  const choose = (k: number) => {
+    setAuto(false);
+    setOpen(false);
+    setI(((k % n) + n) % n);
   };
 
-  const initial = (name: string) => name.replace(/^(dr\.|Dr\.)\s*/, "").replace("[", "").charAt(0);
+  // Geser jari: kiri = berikutnya, kanan = sebelumnya
+  const touchX = useRef<number | null>(null);
 
   return (
-    <section id="testimoni" aria-labelledby="testimoni-title" className="bg-paper px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid w-full max-w-[78rem] gap-10 lg:grid-cols-[22rem_1fr] lg:gap-20">
-        {/* ---------- Kiri: menempel di tengah layar (desktop) ---------- */}
-        <div>
-          <div className="lg:sticky lg:top-[max(6rem,calc(50svh-19rem))]">
-            <h2 id="testimoni-title" className="text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
-              <Words text={ui.title[0] + ui.title[1]} />
-            </h2>
+    <section
+      ref={sec}
+      id="testimoni"
+      aria-labelledby="testimoni-title"
+      className="relative isolate overflow-hidden px-5 py-16 sm:px-8 lg:py-24"
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHold(false)}
+    >
+      <div aria-hidden className="dot-field absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_60%,black,transparent_75%)]" />
 
-            <div aria-hidden className="mt-8 hidden lg:block">
-              <div className="relative h-[min(27.5rem,46svh)] w-full overflow-hidden rounded-xl bg-paper-line">
-                {items.map((t, k) => (
-                  <div
-                    key={t.name}
-                    className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-brand ${k === i ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
-                  >
+      <div className="mx-auto w-full max-w-[78rem]">
+        <h2 id="testimoni-title" className="h-section max-w-3xl">
+          <Words text={ui.title} />
+        </h2>
+
+        <div
+          className="mt-10 grid items-end gap-8 lg:mt-12 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-14"
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 50) choose(i + (dx < 0 ? 1 : -1));
+          }}
+        >
+          {/* Deretan potret */}
+          <div role="tablist" aria-label={ui.pick} className="flex items-end gap-2.5 sm:gap-3.5">
+            {items.map((t, k) => {
+              const on = k === i;
+              return (
+                <button
+                  key={t.name}
+                  ref={(el) => { tabs.current[k] = el; }}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls={`testi-panel-${k}`}
+                  id={`testi-tab-${k}`}
+                  tabIndex={on ? 0 : -1}
+                  aria-label={ui.item.replace("{n}", String(k + 1)).replace("{p}", t.name)}
+                  onClick={() => choose(k)}
+                  onKeyDown={(e) => {
+                    const to = e.key === "ArrowRight" ? k + 1 : e.key === "ArrowLeft" ? k - 1 : null;
+                    if (to === null) return;
+                    e.preventDefault();
+                    const m = (to + n) % n;
+                    choose(m);
+                    tabs.current[m]?.focus();
+                  }}
+                  className={`group relative isolate shrink-0 overflow-hidden transition-[width,height,border-radius,box-shadow] duration-700 ease-brand ${
+                    on
+                      ? "h-[17rem] w-[min(13rem,46vw)] rounded-[1.75rem] shadow-lift sm:h-[22rem] sm:w-[17rem] xl:h-[clamp(22rem,30vw,27rem)] xl:w-[clamp(17rem,24vw,21rem)]"
+                      : `${IDLE_H[k % IDLE_H.length]} w-[2.75rem] rounded-full sm:w-[4rem] lg:w-[5rem]`
+                  }`}
+                >
+                  <span className={`absolute inset-0 -z-10 transition-[filter,scale] duration-700 ${on ? "grayscale-0" : "scale-110 grayscale group-hover:grayscale-[0.4]"}`}>
                     {t.photo ? (
-                      <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="352px" />
+                      <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="(min-width:1024px) 21rem, 52vw" />
                     ) : (
-                      <span className="grid size-full place-items-center font-display text-[6rem] text-brand-600">{initial(t.name)}</span>
+                      <span className="grid size-full place-items-center bg-brand-100 font-display text-4xl font-bold text-brand-600">{t.name.replace(/^(dr\.|Dr\.)\s*/, "").charAt(0)}</span>
                     )}
-                  </div>
-                ))}
-              </div>
-              <div className="relative mt-5 h-[5.5rem]">
-                {items.map((t, k) => (
-                  <div key={t.name} className={`absolute inset-0 transition-[opacity,translate] duration-500 ${k === i ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
-                    <p className="text-[17px] font-semibold leading-snug text-navy-900">{t.name}</p>
-                    <p className="mt-0.5 line-clamp-2 text-[15px] leading-snug text-navy-700">{t.persona}</p>
-                  </div>
-                ))}
-              </div>
-              {/* Penanda posisi */}
-              <div className="mt-4 flex gap-2">
-                {items.map((t, k) => (
-                  <span key={t.name} className={`h-1 rounded-full transition-all duration-500 ${k === i ? "w-10 bg-gold-400" : "w-4 bg-navy-900/15"}`} />
-                ))}
-              </div>
+                  </span>
+                  {/* Progres pergantian otomatis */}
+                  {on && running && (
+                    <span aria-hidden className="absolute inset-x-4 bottom-4 h-1 overflow-hidden rounded-full bg-white/35">
+                      <span key={i} className="bar-fill block h-full rounded-full bg-white" style={{ animationDuration: `${AUTOPLAY}ms` }} />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Teks: semua panel ditumpuk agar tinggi stabil */}
+          <div className="min-w-0">
+            <div className="grid">
+              {items.map((t, k) => {
+                const on = k === i;
+                return (
+                  <figure
+                    key={t.name}
+                    id={`testi-panel-${k}`}
+                    role="tabpanel"
+                    aria-labelledby={`testi-tab-${k}`}
+                    inert={!on}
+                    className={`[grid-area:1/1] transition-[opacity,translate] duration-500 ease-brand ${on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+                  >
+                    <div aria-hidden className="flex gap-1 text-gold-400">
+                      {Array.from({ length: 5 }, (_, s) => <Star key={s} size={22} fill="currentColor" strokeWidth={0} />)}
+                    </div>
+                    <blockquote className="mt-5">
+                      <p className="font-display text-[1.65rem] font-semibold leading-[1.15] tracking-[-0.025em] text-navy-900 sm:text-[2.1rem] lg:text-[2.4rem]">
+                        <Rich text={`“${t.highlight}”`} strong="font-bold text-brand-600" />
+                      </p>
+                      <p id={`testi-full-${k}`} className={`mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-navy-700 lg:block ${on && open ? "" : "max-lg:line-clamp-3"}`}>
+                        {t.quote}
+                      </p>
+                      <button
+                        type="button"
+                        aria-expanded={on && open}
+                        aria-controls={`testi-full-${k}`}
+                        onClick={() => setOpen((o) => !o)}
+                        className="mt-2 inline-flex min-h-10 items-center text-[15px] font-semibold text-brand-700 lg:hidden"
+                      >
+                        {on && open ? ui.close : ui.readMore}
+                      </button>
+                    </blockquote>
+                    <span aria-hidden className="mt-6 block h-0.5 w-12 rounded-full bg-brand-300" />
+                    <figcaption className="mt-5">
+                      <p className="text-[17px] font-semibold leading-snug text-navy-900">{t.name}</p>
+                      <p className="mt-1 text-[14.5px] leading-snug text-navy-700">{t.persona}</p>
+                      <p className="mt-0.5 text-[14px] text-navy-700/80">{t.note}</p>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 flex items-center gap-2">
+              <button type="button" onClick={() => choose(i - 1)} aria-label={ui.prev} className="grid size-11 place-items-center rounded-full bg-white text-navy-900 ring-1 ring-paper-line transition hover:bg-brand-50">
+                <ChevronLeft size={20} aria-hidden />
+              </button>
+              <button type="button" onClick={() => choose(i + 1)} aria-label={ui.next} className="grid size-11 place-items-center rounded-full bg-white text-navy-900 ring-1 ring-paper-line transition hover:bg-brand-50">
+                <ChevronRight size={20} aria-hidden />
+              </button>
+              <p className="ml-2 text-[14px] font-semibold tabular-nums text-navy-700" aria-live="polite">{i + 1} / {n}</p>
+              {!reduced && (
+                <button
+                  type="button"
+                  onClick={() => setAuto((a) => !a)}
+                  aria-pressed={!auto}
+                  aria-label={auto ? ui.pause : ui.play}
+                  className="ml-auto grid size-11 place-items-center rounded-full text-navy-700 transition hover:bg-paper"
+                >
+                  {auto ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
+                </button>
+              )}
             </div>
           </div>
-        </div>
-
-        {/* ---------- Kanan: kutipan ---------- */}
-        <div className="min-w-0">
-        <ol
-          ref={rail}
-          onScroll={onRail}
-          tabIndex={0}
-          aria-label={ui.title[0] + ui.title[1]}
-          className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:snap-none lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
-        >
-          {items.map((t, k) => {
-            const on = k === i;
-            return (
-              <li
-                key={t.name}
-                ref={(el) => { refs.current[k] = el; }}
-                data-k={k}
-                className="w-[86%] shrink-0 snap-center self-start sm:w-[62%] lg:flex lg:min-h-[78svh] lg:w-auto lg:shrink lg:items-center"
-              >
-                <figure data-on={on || undefined} className="group/q rounded-xl bg-white p-6 ring-1 ring-paper-line sm:p-7 lg:h-auto lg:rounded-none lg:bg-transparent lg:p-0 lg:py-10 lg:ring-0">
-                  {/* Ponsel/tablet: foto dan nama di atas kutipan */}
-                  <figcaption className="mb-6 flex items-center gap-4 lg:hidden">
-                    <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-paper-line font-display text-2xl text-brand-600">
-                      {t.photo ? <Photo src={t.photo} alt="" label="" sizes="64px" /> : initial(t.name)}
-                    </span>
-                    <span className="leading-snug">
-                      <span className="block text-[17px] font-semibold text-navy-900">{t.name}</span>
-                      <span className="block text-[14px] text-navy-700">{t.persona}</span>
-                    </span>
-                  </figcaption>
-
-                  <blockquote>
-                    <p className="font-display text-[1.6rem] font-normal leading-[1.15] tracking-[-0.02em] text-navy-900 transition-colors duration-700 sm:text-[2.6rem] lg:text-[3.1rem] lg:text-[#737888] lg:group-data-[on]/q:text-navy-900">
-                      <Rich text={`“${t.highlight}”`} strong="em-serif text-brand-700 transition-colors duration-700 lg:text-[#737888] lg:group-data-[on]/q:text-brand-700" />
-                    </p>
-                    <p id={`testi-full-${k}`} className={`mt-5 max-w-2xl text-[15px] leading-relaxed text-navy-700 sm:text-[16px] lg:mt-6 lg:block lg:text-[17px] ${opened.has(k) ? "" : "max-lg:hidden"}`}>{t.quote}</p>
-                    <button
-                      type="button"
-                      aria-expanded={opened.has(k)}
-                      aria-controls={`testi-full-${k}`}
-                      onClick={() => toggle(k)}
-                      className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full text-[15px] font-semibold text-brand-700 lg:hidden"
-                    >
-                      {opened.has(k) ? ui.close : ui.readMore}
-                      <ChevronDown size={18} aria-hidden className={`transition-transform duration-300 ${opened.has(k) ? "rotate-180" : ""}`} />
-                    </button>
-                  </blockquote>
-                  <p className="mt-5 text-[14px] font-semibold text-navy-700">
-                    <span className="hidden lg:inline">{t.name} · </span>
-                    {t.note}
-                  </p>
-                </figure>
-              </li>
-            );
-          })}
-        </ol>
-        {/* Ponsel/tablet: penanda posisi geser */}
-        <div aria-hidden className="mt-4 flex justify-center gap-2 lg:hidden">
-          {items.map((t, k) => (
-            <span key={t.name} className={`h-1.5 rounded-full transition-all duration-300 ${k === slide ? "w-6 bg-gold-400" : "w-1.5 bg-navy-900/20"}`} />
-          ))}
-        </div>
         </div>
       </div>
     </section>

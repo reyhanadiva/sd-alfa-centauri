@@ -89,7 +89,7 @@ export function Galeri({ lang }: { lang: Lang }) {
           </span>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/85 via-navy-900/5 to-transparent" />
           <span className="absolute inset-x-4 bottom-4 block">
-            <span className="block font-display text-[1.15rem] font-medium leading-tight text-white sm:text-[1.35rem]">{x.title}</span>
+            <span className="block font-display text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[1.35rem]">{x.title}</span>
             <span className="hidden max-h-0 overflow-hidden text-[14px] leading-snug text-white/85 opacity-0 transition-all duration-500 group-hover/t:mt-1 group-hover/t:max-h-12 group-hover/t:opacity-100 lg:block">
               {x.caption}
             </span>
@@ -103,12 +103,13 @@ export function Galeri({ lang }: { lang: Lang }) {
 
   return (
     <section ref={sec} id="galeri" aria-labelledby="galeri-title" className="relative overflow-clip bg-navy-900 px-5 py-20 text-white sm:px-8 lg:py-28">
+      <div aria-hidden className="star-field pointer-events-none absolute inset-0 opacity-60" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_35rem_30rem_at_10rem_calc(33%_+_15rem),rgb(47_107_234/0.2)_0%,rgb(47_107_234/0.16)_40%,rgb(47_107_234/0.05)_75%,transparent_100%)]" />
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>
-          <h2 id="galeri-title" className="text-[clamp(3rem,10vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] !text-white lg:sticky lg:top-[calc(50svh-5rem)] lg:text-[5.25rem]">
+          <h2 id="galeri-title" className="text-[clamp(3rem,10vw,5.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em] !text-white lg:sticky lg:top-[calc(50svh-5rem)] lg:text-[5rem]">
             {g.title[0]}
-            <span className="em-serif block text-gold-300">{g.title[1]}</span>
+            <span className="block">{g.title[1]}</span>
           </h2>
         </div>
 
@@ -181,7 +182,7 @@ export function Galeri({ lang }: { lang: Lang }) {
               </>
             )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
-              <h3 className="font-display text-3xl font-medium !text-white">{z.title}</h3>
+              <h3 className="text-3xl font-bold !text-white">{z.title}</h3>
               <p className="mt-2 text-[16px] text-white/85">{z.caption}</p>
               {album.length > 1 && (
                 <div aria-hidden className="mt-3 flex gap-2">

@@ -11,11 +11,11 @@ export function Lokasi({ lang }: { lang: Lang }) {
       aria-labelledby="lokasi-title"
       className="px-5 py-16 sm:px-8 lg:py-20"
     >
-      <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.25rem] bg-white shadow-lift ring-1 ring-brand-100 lg:h-[min(34rem,calc(100svh-9rem))] lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-brand-100 lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col justify-between gap-8 p-7 sm:p-10">
           <p className="text-[14px] font-semibold text-navy-700">{t.label}</p>
           <div>
-            <h2 id="lokasi-title" className="text-[2.4rem] font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">
+            <h2 id="lokasi-title" className="text-[2.4rem] leading-[1.05] sm:text-5xl">
               <span className="text-brand-600">{t.street}</span>
               <br />
               {t.city}

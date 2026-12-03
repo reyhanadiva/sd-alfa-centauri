@@ -127,3 +127,20 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [ ] Testimoni: kalimat sorotan kini dipotong pendek dari kalimat asli orang tua (mis. "Sekolah sebagai rumah kedua bagi putri kami"), dengan frasa kunci berwarna; bullet dihapus. Mohon konfirmasi masing-masing orang tua.
 - [ ] Galeri: tiap kegiatan bisa punya beberapa foto (`more` di `galeri` id.ts). Baru Reading Challenge dan Pekan Kreativitas yang punya lebih dari satu foto; tambahkan foto serupa lain agar tiap kartu jadi album yang bisa digeser.
 - [ ] Berita: judul mockup disamakan panjangnya; tanggal ("Sep/Okt 2026") hanya contoh.
+
+## Putaran 12 (Des 2026: tema space + perbaikan tampilan laptop)
+
+- [ ] **Tema space**: nama planet hanya dekorasi di hero (orrery). Nama kelas tidak ditulis di situs (keputusan: "hanya tema visual").
+- [x] **Bug laptop** (bento terpotong, fasilitas, berita menabrak FAQ, lokasi terpotong): penyebabnya tinggi tetap berbasis layar (`lg:h-[min(..., calc(100svh-..))]`) + `overflow-hidden`. Semua diganti tinggi mengikuti isi. Dicek di 1280×650, 1366×657, 1440×780, 1536×730, 1920×960, 1024×700, 390×844.
+- [ ] **Section "Mengapa memilih" dilebur jadi "Alfa Centauri dalam angka"** (`angka` di content). Pasti: 17 tahun (dihitung otomatis dari 2009), Akreditasi A nilai 95, 11 ekskul. Masih `XX+`: siswa aktif, guru & tendik, prestasi, alumni. Kartu Kemitraan Bimbel SSC dan "Bisa kami bantu?" ikut hilang dari halaman (info SSC tetap ada di jawaban asisten).
+- [ ] Kalimat "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami." adalah tulisan saya.
+- [ ] **Program Cerdas**: Reading Challenge dihapus. "Gakko Tosho" (dulu salah ditulis "budaya literasi") dan "Surala" digabung jadi **"Matematika Gakko Tosho & Surala"** = buku matematika dari penerbit Jepang Gakko Tosho (seri *Belajar Bersama Temanmu Matematika*, Kurikulum Merdeka) + e-learning matematika Surala (Surala Ninja!, SuRaLa Net). Konfirmasi rumusan resminya.
+- [ ] Tagline tab Cerdas diganti jadi "Bernalar, berhitung, dan berkarya dengan teknologi." (tulisan saya; "literasi" dihapus karena Reading Challenge tidak ada lagi).
+- [ ] Galeri: kartu "Reading Challenge" diganti judulnya jadi "Perpustakaan" (foto tetap). Hapus bila tidak sesuai.
+- [ ] **Ekskul 11**: Pramuka, Tahsin, Robotik, Komik, Menari, Renang, Futsal, Badminton, Panahan, Karate, Pencak Silat. "Menari" masih dari transkrip lama: pastikan masih ada.
+- [ ] **LSU → LSSC** (Learning Support & Stimulation Center): judul "Kegiatan pendampingan" kini h3 besar + kalimat penjelas (tulisan saya: "Latihan motorik, keseimbangan, dan konsentrasi lewat kegiatan sehari-hari.").
+- [ ] **Prestasi** per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN). Semua angka tampil `XX` dan isian lomba masih contoh bertanda [ ].
+- [ ] **Section Guru & staf (baru)**: semua kartu placeholder (`guru` di content). Manajemen tanpa pills; Guru: Guru Kelas / Guru Mapel / Guru LSSC; Staf: Caraka / Security / Staf IT, Kepegawaian & Perpustakaan / Staf TU & Keuangan. Isi nama, jabatan, foto potret 4:5 di `public/images/guru/`. Pastikan izin foto. Label "Guru Mapel" (permintaan: "guru MP") bisa diganti.
+- [ ] **Testimoni**: gaya baru gabungan dua referensi. Lima bintang hanya hiasan (tidak ada angka "5,0" karena tidak ada data rating).
+- [ ] Judul testimoni "Cerita mereka, tentang sekolah." diambil dari referensi.
+- [ ] Font: Bricolage Grotesque (judul) + Poppins (teks). Font brand "Funtastic" tidak dipakai (berbayar/tidak tersedia di npm); bisa dipasang bila sekolah punya berkas lisensinya.

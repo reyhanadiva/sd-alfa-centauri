@@ -2,16 +2,16 @@
 // Ini juga bentuk data yang kelak diisi dari panel admin. Isi non-teks (foto, ikon, tautan) ikut di sini
 // supaya satu entri = satu objek utuh. TODO(data real) / TODO(foto) menandai isian yang masih contoh.
 import { jaringan as _j } from "./shared";
-import { lokasi, px, site, spmb, waLink, ssc } from "@/lib/site";
+import { lokasi, px, site, spmb, waLink } from "@/lib/site";
 
 const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
 const waLabel = "Lanjut ke admin (WhatsApp)";
 
 const faqItems = [
-  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki Learning Support Unit (LSU) di bawah pengawasan psikolog, dengan pendampingan individual untuk akademik dan perilaku serta layanan terapi." },
+  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki Learning Support & Stimulation Center (LSSC) di bawah pengawasan psikolog, dengan pendampingan individual untuk akademik dan perilaku serta layanan terapi." },
   { q: "Kurikulum apa yang digunakan?", a: "Kurikulum nasional Kemendikbud yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang sesuai bakat dan keunikannya." },
   { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran berpusat pada siswa dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan 7 karakter siswa." },
-  { q: "Apa saja ekstrakurikulernya?", a: "Sinematografi, marching band, musik, Pramuka, renang, futsal, robotik, menari, dan taekwondo." },
+  { q: "Apa saja ekstrakurikulernya?", a: "Ada 11 pilihan: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
   { q: "Kapan pendaftaran SPMB dibuka dan apa syaratnya?", a: "Jadwal dan syarat terbaru ada di bagian SPMB. Admin kami siap membantu lewat WhatsApp." },
   { q: "Berapa biaya pendidikan?", a: "Rincian biaya diinformasikan oleh admin sesuai jenjang kelas dan program. Silakan tanyakan lewat WhatsApp." },
   { q: "Apakah ada program tahfidz?", a: "Ada. Siswa mengikuti program Tahfidz dengan munaqosyah, serta shalat dhuha dan shalat wajib berjamaah." },
@@ -35,16 +35,18 @@ export const id = {
   nav: [
     { label: "Tentang", href: "#tentang", children: [
       { label: "Profil Sekolah", href: "#tentang", desc: "Sejarah dan visi" },
-      { label: "Akreditasi", href: "#akreditasi", desc: "Terakreditasi A" },
+      { label: "Dalam Angka", href: "#angka", desc: "Akreditasi A dan data sekolah" },
+      { label: "Guru & Staf", href: "#guru", desc: "Manajemen, guru, dan staf" },
     ] },
     { label: "Program", href: "#program", children: [
-      { label: "Pendampingan Inklusi", href: "#inklusi", desc: "Learning Support Unit" },
-      { label: "Gakko Tosho", href: "#program", desc: "Budaya literasi" },
+      { label: "Pendampingan Inklusi", href: "#inklusi", desc: "Learning Support & Stimulation Center" },
+      { label: "Matematika Gakko Tosho & Surala", href: "#program", desc: "Buku matematika Jepang dan e-learning" },
       { label: "Tahfidz", href: "#program", desc: "Program hafalan Al-Qur'an" },
-      { label: "Ekstrakurikuler", href: "#ekskul", desc: "Pilihan kegiatan siswa" },
+      { label: "Ekstrakurikuler", href: "#ekskul", desc: "11 pilihan kegiatan" },
     ] },
     { label: "Info Orang Tua", href: "#fasilitas", children: [
       { label: "Fasilitas", href: "#fasilitas", desc: "Ruang belajar dan penunjang" },
+      { label: "Prestasi", href: "#prestasi", desc: "Taqwa, Cerdas, Kreatif" },
       { label: "FAQ", href: "#faq", desc: "Pertanyaan umum" },
     ] },
     { label: "Berita", href: "#berita" },
@@ -53,7 +55,7 @@ export const id = {
   ui: {
     mainMenu: "Menu utama", openMenu: "Buka menu", closeMenu: "Tutup menu", mobileMenu: "Menu seluler",
     portal: "Portal", register: "Daftar SPMB", registerOnline: "Daftar SPMB Online",
-    home: "SD Alfa Centauri, ke beranda", language: "Bahasa",
+    home: "SD Alfa Centauri, ke beranda", language: "Bahasa", skip: "Lewati ke konten utama",
   },
   portals: [
     { label: "Portal Orang Tua", href: "#" }, // TODO: isi URL portal sebenarnya
@@ -64,7 +66,9 @@ export const id = {
     alt: "Dua siswa SD Alfa Centauri berseragam olahraga tersenyum memegang raket dan bola basket",
     sub: "Menumbuhkan anak yang **Taqwa**, **Cerdas**, dan **Kreatif**.",
     register: "Daftar SPMB",
-    accredited: "Terakreditasi BAN-S/M",
+    explore: "Lihat program",
+    pauseMotion: "Jeda animasi latar", playMotion: "Putar animasi latar",
+    accredited: "Terakreditasi A oleh BAN-S/M",
   },
   cert: {
     open: "Lihat sertifikat", title: "Sertifikat Akreditasi A", aria: "Sertifikat akreditasi", close: "Tutup",
@@ -87,22 +91,20 @@ export const id = {
     unmute: "Nyalakan suara", mute: "Matikan suara", soon: "Video profil menyusul",
   },
 
-  why: {
-    title: ["Mengapa memilih ", "SD Alfa Centauri?"],
-    aria: "Alasan memilih",
-    acc: { title: "Terakreditasi A", text: "Standar mutu pendidikan yang diakui BAN-S/M." },
-    prog: {
-      title: "Program Unggulan Terpadu", text: "Mengembangkan potensi, minat, dan bakat setiap siswa.",
-      alt: "Siswa SD Alfa Centauri membaca buku di luar kelas", label: "Kegiatan siswa",
-      pills: ["Tahfidz & Munaqosyah", "Pembinaan FLS2N", "Reading Challenge", "Fieldtrip Edukatif", "Parents Day", "Lomba & Olimpiade"],
-    },
-    bimbel: { title: "Kemitraan Bimbel", text: `Jam belajar tambahan bersama ${ssc.name}.`, more: "Selengkapnya" },
-    ask: { title: "Bisa kami bantu?", cta: "Chat admin", wa: wa("saya ingin bertanya tentang SPMB.") },
-    more: "+{n} lainnya", close: "Tutup",
-  },
-  stats: {
-    aria: "Alfa Centauri dalam angka",
-    labels: ["tahun melayani pendidikan", "siswa aktif", "guru dan tenaga pendidik", "alumni"], // TODO(data real): angka XX+
+  // Pengganti "Mengapa memilih": hanya angka. `n: null` = belum ada data (tampil "XX+"). TODO(data real): siswa, guru, alumni, prestasi.
+  angka: {
+    title: "Alfa Centauri dalam angka",
+    aria: "Data sekolah",
+    yearsLabel: "tahun berdiri",
+    yearsNote: "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami.",
+    items: [
+      { id: "akreditasi", value: "A", label: "Akreditasi BAN-S/M, nilai 95", cert: true },
+      { id: "siswa", n: null, label: "siswa aktif" },
+      { id: "guru", n: null, label: "guru dan tenaga kependidikan" },
+      { id: "ekskul", n: 11, label: "pilihan ekstrakurikuler" },
+      { id: "prestasi", n: null, label: "prestasi siswa" },
+      { id: "alumni", n: null, label: "alumni" },
+    ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean }[],
   },
 
   program: {
@@ -115,11 +117,11 @@ export const id = {
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
           { icon: "masjid", title: "Shalat wajib berjamaah", desc: "Dilaksanakan berjamaah di sekolah" },
         ] },
-      { key: "Cerdas", photo: "/images/kelas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar dan membaca", tagline: "Numerasi, literasi, dan teknologi.",
+      { key: "Cerdas", photo: "/images/kelas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
-          { icon: "book", title: "Gakko Tosho", desc: "Budaya literasi" },
-          { icon: "calc", title: "Surala", desc: "Belajar matematika lewat e-learning" },
-          { icon: "read", title: "Reading Challenge", desc: "Tantangan membaca berkala" },
+          // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
+          // Surala = e-learning matematika dari Jepang (Surala Ninja!). TODO(konfirmasi): rumusan resmi dari sekolah.
+          { icon: "calc", title: "Matematika Gakko Tosho & Surala", desc: "Buku matematika dari Jepang, diperkuat latihan e-learning Surala" },
           { icon: "project", title: "Project Based Learning", desc: "Belajar lewat proyek nyata" },
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ] },
@@ -132,19 +134,21 @@ export const id = {
           { icon: "trip", title: "Fieldtrip Edukatif", desc: "Belajar langsung di luar kelas" },
         ] },
     ],
+    // 11 ekskul (Des 2026). `photo` opsional untuk nanti; tampilan sekarang kisi ikon.
     ekskul: {
-      title: "Ekstrakurikuler", sub: "Beragam kegiatan sesuai minat ananda.", view: "Tampilan", viewLabel: "Tampilan {x}",
-      grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya",
+      title: "Ekstrakurikuler", short: "Ekskul", sub: "Pilihan kegiatan sesuai minat ananda.", countLabel: "pilihan kegiatan",
       items: [
-        { icon: "film", label: "Sinematografi", photo: px(18918155) },
-        { icon: "drum", label: "Marching Band", photo: px(4720175) },
-        { icon: "music", label: "Musik", photo: px(9643921) },
         { icon: "tent", label: "Pramuka", photo: px(9302795) },
+        { icon: "tahsin", label: "Tahsin" },
+        { icon: "bot", label: "Robotik", photo: px(7868892) },
+        { icon: "komik", label: "Komik" },
+        { icon: "dance", label: "Menari", photo: "/images/tari-fls2n.jpg" },
         { icon: "swim", label: "Renang", photo: px(12615996) },
         { icon: "goal", label: "Futsal", photo: px(8813564) },
-        { icon: "bot", label: "Robotik", photo: px(7868892) },
-        { icon: "dance", label: "Menari", photo: "/images/tari-fls2n.jpg" },
-        { icon: "medal", label: "Taekwondo", photo: px(7045594) },
+        { icon: "shuttle", label: "Badminton" },
+        { icon: "target", label: "Panahan" },
+        { icon: "fist", label: "Karate" },
+        { icon: "silat", label: "Pencak Silat" },
       ] as { icon: string; label: string; photo?: string }[],
     },
   },
@@ -168,7 +172,7 @@ export const id = {
   },
 
   inklusi: {
-    badge: "Learning Support Unit (LSU)",
+    badge: "Learning Support & Stimulation Center (LSSC)",
     title: ["Program Pendidikan ", "Inklusif"],
     sub: "Setiap anak belajar dengan caranya.",
     points: [
@@ -177,6 +181,9 @@ export const id = {
       { icon: "terapi", title: "Layanan Terapi Terintegrasi", desc: "Terpadu dengan kegiatan belajar." },
     ],
     activitiesLabel: "Kegiatan pendampingan",
+    // TODO(konfirmasi): kalimat ini rumusan saya dari daftar kegiatan.
+    activitiesSub: "Latihan motorik, keseimbangan, dan konsentrasi lewat kegiatan sehari-hari. Arahkan kursor ke bintang untuk menyalakannya.",
+    activitiesSubTouch: "Latihan motorik, keseimbangan, dan konsentrasi lewat kegiatan sehari-hari.",
     activities: [
       { icon: "manik", label: "Menyusun Manik-manik" },
       { icon: "yoga", label: "Yoga" },
@@ -187,22 +194,51 @@ export const id = {
     ],
   },
 
+  // Dikelompokkan per ranah. SEMUA isian masih contoh (TODO(data real)): nama lomba, juara, tingkat, tahun, jumlah.
   prestasi: {
-    title: ["Prestasi ", "siswa"],
-    totalLabel: "Total prestasi", sinceText: "sejak {y}, di tingkat kota hingga nasional", aria: "Prestasi per kategori",
-    total: 120, since: 2009, // placeholder
-    categories: [
-      { name: "Akademik", count: 40, items: [["Juara 1", "[Nama lomba], tingkat kota, 20XX"], ["Juara 2", "[Nama olimpiade], tingkat provinsi, 20XX"]] },
-      { name: "Olahraga", count: 30, items: [["Juara 1", "[Cabang], tingkat kota, 20XX"], ["Juara 3", "[Cabang], tingkat provinsi, 20XX"]] },
-      { name: "Seni & Kreativitas", count: 30, items: [["Juara 1", "[Lomba seni], tingkat kota, 20XX"], ["Finalis", "[FLS2N], tingkat provinsi, 20XX"]] },
-      { name: "Tahfidz", count: 20, items: [["Juara 2", "[Lomba tahfidz], tingkat kota, 20XX"], ["Lulus", "Munaqosyah juz [X], 20XX"]] },
-    ] as { name: string; count: number; items: string[][] }[],
+    title: "Prestasi siswa",
+    sub: "Dikelompokkan menurut tiga ranah sekolah.",
+    totalLabel: "prestasi sejak {y}", total: null as number | null, since: 2009,
+    countLabel: "prestasi",
+    aria: "Prestasi per ranah",
+    groups: [
+      { key: "Taqwa", tone: "taqwa", scope: "Lomba keagamaan", count: null as number | null,
+        items: [["Juara 1", "[Lomba tahfidz], tingkat kota, 20XX"], ["Juara 2", "[MTQ/MHQ], tingkat provinsi, 20XX"], ["Juara 3", "[Lomba adzan/kaligrafi], tingkat kota, 20XX"]] },
+      { key: "Cerdas", tone: "cerdas", scope: "Akademik dan OSN", count: null as number | null,
+        items: [["Juara 1", "[Olimpiade matematika], tingkat kota, 20XX"], ["Medali perak", "[OSN IPA], tingkat provinsi, 20XX"], ["Finalis", "[Lomba sains], tingkat nasional, 20XX"]] },
+      { key: "Kreatif", tone: "kreatif", scope: "Seni dan olahraga, FLS2N, O2SN", count: null as number | null,
+        items: [["Juara 1", "[FLS2N: tari], tingkat kota, 20XX"], ["Juara 2", "[O2SN: renang], tingkat provinsi, 20XX"], ["Juara 3", "[Lomba seni rupa], tingkat kota, 20XX"]] },
+    ] as { key: string; tone: "taqwa" | "cerdas" | "kreatif"; scope: string; count: number | null; items: string[][] }[],
+  },
+
+  // Guru & staf. SEMUA masih placeholder (TODO(data real)): isi `name`, `role`, `photo` ("/images/guru/nama.jpg", potret 4:5).
+  guru: {
+    title: "Guru dan staf",
+    sub: "Orang-orang yang menemani ananda belajar dan tumbuh setiap hari.",
+    tabsAria: "Kelompok guru dan staf", pillsAria: "Pilih bagian",
+    photoSoon: "Foto menyusul",
+    tabs: [
+      { key: "manajemen", label: "Manajemen", groups: [
+        { label: "", people: [{ name: "[Nama]", role: "Kepala Sekolah" }, { name: "[Nama]", role: "Wakil Kepala Sekolah" }, { name: "[Nama]", role: "[Jabatan]" }] },
+      ] },
+      { key: "guru", label: "Guru", groups: [
+        { label: "Guru Kelas", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Nama]", role: `Guru Kelas ${k}` })) },
+        { label: "Guru Mapel", people: [{ name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }] },
+        { label: "Guru LSSC", people: [{ name: "[Nama]", role: "Psikolog" }, { name: "[Nama]", role: "Guru Pendamping" }, { name: "[Nama]", role: "Guru Pendamping" }] },
+      ] },
+      { key: "staf", label: "Staf", groups: [
+        { label: "Caraka", people: [{ name: "[Nama]", role: "Caraka" }, { name: "[Nama]", role: "Caraka" }] },
+        { label: "Security", people: [{ name: "[Nama]", role: "Security" }, { name: "[Nama]", role: "Security" }] },
+        { label: "Staf IT, Kepegawaian & Perpustakaan", people: [{ name: "[Nama]", role: "Staf IT" }, { name: "[Nama]", role: "Staf Kepegawaian" }, { name: "[Nama]", role: "Staf Perpustakaan" }] },
+        { label: "Staf TU & Keuangan", people: [{ name: "[Nama]", role: "Staf Tata Usaha" }, { name: "[Nama]", role: "Staf Keuangan" }] },
+      ] },
+    ] as { key: string; label: string; groups: { label: string; people: { name: string; role: string; photo?: string }[] }[] }[],
   },
 
   galeri: {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
-      { title: "Reading Challenge", caption: "Siswa menamatkan buku bersama.", photo: "/images/perpustakaan.jpg", more: ["/images/siswa-membaca.jpg"] },
+      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/perpustakaan.jpg", more: ["/images/siswa-membaca.jpg"] },
       { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: px(7656985) },
       { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: px(4261270) },
       { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/munaqosyah.jpg" },
@@ -217,7 +253,7 @@ export const id = {
   // Testimoni asli dari orang tua (dikirim Mas Reyhan, 29 Okt 2026). Pastikan sudah ada izin tertulis untuk dimuat.
   // `photo`: foto orang tua (mis. "/images/testimoni/bu-sari.jpg", persegi 600x600), kosong = inisial.
   testimoni: {
-    title: ["Kata ", "orang tua"], readMore: "Baca selengkapnya", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya", pick: "Pilih testimoni", item: "Testimoni {n}: {p}", photoAlt: "Foto {x}", photoLabel: "orang tua",
+    title: "Cerita mereka, tentang sekolah.", readMore: "Baca selengkapnya", close: "Tutup", prev: "Testimoni sebelumnya", next: "Testimoni berikutnya", pick: "Pilih testimoni", item: "Testimoni {n}: {p}", photoAlt: "Foto {x}", photoLabel: "orang tua", stars: "Lima bintang", pause: "Jeda pergantian otomatis", play: "Putar pergantian otomatis",
     items: [
       { quote: "Kami dengan yakin memilih SD Alfa Centauri sebagai langkah awal putri kami untuk bertumbuh. SD Alfa Centauri memiliki banyak poin yang kami harapkan, di antaranya pembentukan & penanaman karakter, pendidikan agama yang menyeluruh, tenaga pengajar yang berkualitas, komunikasi antara guru & orang tua yang intens, penerapan adab dan kebiasaan baik yang diterapkan juga di rumah, dan selalu mendapatkan motivasi yang terarah. SD Alfa Centauri membuat kami merasakan telah menemukan partner yang tepat untuk pendidikan putri kami.", name: "Arzhusinta Kumala Dewi", highlight: "Menemukan **partner yang tepat** untuk pendidikan putri kami.", persona: "Ibu Rumah Tangga", note: "Orang tua siswa kelas 1", photo: "/images/testimoni/arzhusinta.jpg" },
       { quote: "Hasil riset tentang sekolah, jatuh cinta sama Misi SD Alfa Centauri: “Menciptakan suasana lingkungan sekolah yang aman dan ramah untuk seluruh siswa dengan karakteristiknya masing-masing”. Tenaga ahli sekolah dalam hal ini Psikolog dan siapa saja gurunya, rupanya orang-orang yang saya kenal dan tahu persis etos kerja. Sehingga makin yakin untuk berkolaborasi dengan SD Alfa Centauri untuk mendidik anak saya di sekolah ini.", name: "Dr. M. Zein Permana, S.Psi., M.Si.", highlight: "Jatuh cinta sama **Misi SD Alfa Centauri.**", persona: "Akademisi Psikologi, dosen UNJANI, Founder & BOC sintesawellness.com", note: "Orang tua siswa kelas 3", photo: "/images/testimoni/zein-permana.jpg" },
@@ -260,7 +296,7 @@ export const id = {
     brosur: "Unduh brosur",
     about: "Sekolah dasar inklusif di Bandung, terakreditasi A.",
     explore: "Jelajahi", visit: "Kunjungi kami", network: "Jaringan pendidikan",
-    explorer: [["Tentang", "#tentang"], ["Program", "#program"], ["Fasilitas", "#fasilitas"], ["Berita", "#berita"], ["FAQ", "#faq"], ["Lokasi", "#lokasi"]] as string[][],
+    explorer: [["Tentang", "#tentang"], ["Program", "#program"], ["Fasilitas", "#fasilitas"], ["Guru & Staf", "#guru"], ["Prestasi", "#prestasi"], ["Berita", "#berita"], ["FAQ", "#faq"], ["Lokasi", "#lokasi"]] as string[][],
     wa: "(WhatsApp)", rights: "Seluruh hak cipta dilindungi.",
     jaringan: _j("Language Course for Da'wah dan Ummah"),
   },
@@ -283,8 +319,8 @@ export const id = {
     kb: [
       { chip: "Cara daftar SPMB", keys: ["daftar", "spmb", "syarat", "pendaftaran", "masuk sd", "penerimaan"], text: faqItems[4].a, links: [{ label: waLabel, href: wa("saya ingin bertanya: cara dan jadwal pendaftaran SPMB") }] },
       { chip: "Biaya pendidikan", keys: ["biaya", "spp", "uang", "bayar", "harga", "tarif", "gratis"], text: faqItems[5].a, links: [{ label: waLabel, href: wa("saya ingin bertanya: biaya pendidikan") }] },
-      { chip: "Anak berkebutuhan khusus", keys: ["khusus", "abk", "inklusi", "inklusif", "lsu", "psikolog", "terapi", "autis", "adhd", "disleksia"], text: faqItems[0].a },
-      { chip: "Ekstrakurikuler", keys: ["ekskul", "ekstra", "futsal", "renang", "pramuka", "robotik", "musik", "marching", "taekwondo", "menari", "sinematografi"], text: faqItems[3].a },
+      { chip: "Anak berkebutuhan khusus", keys: ["khusus", "abk", "inklusi", "inklusif", "lsu", "lssc", "stimulasi", "psikolog", "terapi", "autis", "adhd", "disleksia"], text: faqItems[0].a },
+      { chip: "Ekstrakurikuler", keys: ["ekskul", "ekstra", "futsal", "renang", "pramuka", "robotik", "menari", "badminton", "bulu tangkis", "karate", "silat", "pencak", "panahan", "memanah", "tahsin", "komik"], text: faqItems[3].a },
       { chip: "Tahun berdiri", keys: ["berdiri", "didirikan", "sejarah", "tahun berapa", "sejak kapan", "dibuka tahun", "usia sekolah", "umur sekolah"], text: "SD Alfa Centauri berdiri pada 12 Juli 2009." },
       { keys: ["akreditasi", "terakreditasi", "sertifikat", "ban "], text: "SD Alfa Centauri terakreditasi A oleh BAN-S/M." },
       { keys: ["motto", "visi", "slogan", "tagline", "finest"], text: `Motto kami: "${site.tagline}".` },
@@ -292,7 +328,8 @@ export const id = {
       { keys: ["kurikulum", "mapel", "mata pelajaran"], text: faqItems[1].a },
       { keys: ["cara belajar", "metode", "pembelajaran", "belajar di kelas", "student centered"], text: faqItems[2].a },
       { keys: ["tahfidz", "quran", "qur'an", "hafal", "hafalan", "munaqosyah", "dhuha", "shalat", "sholat"], text: faqItems[6].a },
-      { keys: ["gakko", "tosho", "surala", "literasi", "membaca", "reading", "matematika"], text: "Kami memiliki budaya literasi Gakko Tosho, Surala untuk belajar matematika lewat e-learning, dan Reading Challenge." },
+      { keys: ["gakko", "tosho", "surala", "matematika", "berhitung", "numerasi"], text: "Matematika diajarkan dengan buku Gakko Tosho dari Jepang dan diperkuat latihan e-learning Surala." },
+      { keys: ["guru", "pengajar", "staf", "kepala sekolah", "wali kelas"], text: "Profil manajemen, guru (guru kelas, guru mapel, guru LSSC), dan staf ada di bagian Guru dan staf halaman ini." },
       { keys: ["bimbel", "ssc", "sony", "les ", "kelas 5", "kelas lima"], text: "Tersedia bimbel kelas 5 bersama Sony Sugema College (SSC)." },
       { keys: ["portal", "rapor", "raport", "nilai anak", "perkembangan anak"], text: "Portal Orang Tua memungkinkan orang tua memantau perkembangan akademik dan karakter ananda." },
       { chip: "Fasilitas", keys: ["fasilitas", "cctv", "proyektor", "internet", "wifi", "mushola", "musholla", "multimedia", "ruang kelas", "tv interaktif"], text: "Di setiap kelas ada proyektor, AC, CCTV, dan internet 24 jam. Tersedia juga TV interaktif, ruang multimedia, mushola, dan Portal Orang Tua." },

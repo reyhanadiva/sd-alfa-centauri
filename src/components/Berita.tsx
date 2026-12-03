@@ -19,7 +19,7 @@ export function Berita({ lang }: { lang: Lang }) {
       <div className="mx-auto w-full max-w-[78rem]">
         <div className="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>
-            <h2 id="berita-title" className="text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+            <h2 id="berita-title" className="h-section">
               <Words text={berita.title[0] + berita.title[1]} />
             </h2>
             <p className="mt-3 max-w-md text-[17px] text-navy-700">{berita.sub}</p>
@@ -30,14 +30,14 @@ export function Berita({ lang }: { lang: Lang }) {
         </div>
 
         <div className="mt-8 lg:mt-9">
-        <SnapRail label={berita.aria} basis="80%" className="sm:grid sm:grid-cols-2 lg:h-[min(28rem,calc(100svh-19rem))] lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
+        <SnapRail label={berita.aria} basis="80%" className="sm:grid sm:grid-cols-2 sm:items-stretch lg:grid-cols-[1.25fr_1fr_1fr_1fr]">
           {berita.items.map((b, i) => {
             const feat = i === 0;
             return (
               <div key={b.title} className={feat ? "sm:col-span-2 lg:col-span-1" : ""}>
                 <a
                   href={b.href}
-                  className={`group flex h-full min-h-[22rem] flex-col rounded-[1.25rem] p-5 transition hover:-translate-y-1 hover:shadow-lift lg:min-h-0 ${feat ? "bg-navy-900 text-white" : "bg-paper"}`}
+                  className={`group flex h-full flex-col rounded-[1.5rem] p-5 transition hover:-translate-y-1 hover:shadow-lift ${feat ? "bg-navy-900 text-white" : "bg-paper"}`}
                 >
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold">
                     <span className={feat ? "text-white" : "text-navy-900"}>{b.cat}</span>
@@ -51,15 +51,15 @@ export function Berita({ lang }: { lang: Lang }) {
                     )}
                   </p>
                   <div className="mt-4 flex items-start justify-between gap-3">
-                    <h3 className={`font-semibold leading-snug ${feat ? "text-[1.6rem] !text-white" : "line-clamp-4 h-[5.9rem] text-[1rem] xl:line-clamp-3 xl:h-[4.5rem] xl:text-[1.1rem]"}`}>{b.title}</h3>
+                    <h3 className={`font-bold leading-snug ${feat ? "text-[1.5rem] !text-white lg:text-[1.6rem]" : "line-clamp-3 min-h-[4.2em] text-[1.05rem] xl:text-[1.12rem]"}`}>{b.title}</h3>
                     {feat && (
                     <span className={`grid size-9 shrink-0 place-items-center rounded-full transition group-hover:rotate-45 bg-white text-navy-900`}>
                       <ArrowUpRight size={16} aria-hidden />
                     </span>
                     )}
                   </div>
-                  {feat && <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/80">{b.excerpt}</p>}
-                  <div className="relative isolate mt-4 min-h-[9rem] flex-1 overflow-hidden rounded-xl">
+                  {feat && <p className="mt-2 line-clamp-3 max-w-md text-[15px] leading-relaxed text-white/80">{b.excerpt}</p>}
+                  <div className={`relative isolate overflow-hidden rounded-xl ${feat ? "mt-5 aspect-[16/10] lg:mt-auto" : "mt-4 min-h-[11rem] flex-1"}`}>
                     <Photo src={b.photo} alt="" label={berita.photoLabel} sizes="(min-width:1024px) 460px, 94vw" className="transition duration-700 group-hover:scale-105" />
                   </div>
                 </a>

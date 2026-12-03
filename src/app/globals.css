@@ -1,37 +1,55 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces/opsz.css";
-@import "@fontsource-variable/fraunces/opsz-italic.css";
-@import "@fontsource-variable/plus-jakarta-sans/index.css";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
 
 /*
-  Palet diambil dari logo SD Alfa Centauri (biru muda cerah ≈ #4884FE).
-  Navy dipakai sebagai pendamping gelap untuk teks heading dan blok kontras.
+  Tema "space" SD Alfa Centauri (nama sekolah dari bintang kembar Alfa Centauri; nama kelas memakai nama planet).
+  - Kosmos (navy-*): biru-nila malam, bukan hitam. Dipakai di hero, LSSC, galeri, panel angka, footer.
+  - Biru logo (brand-500 #4884FE) dan emas bintang (gold-400) tetap: warna identitas & tombol SPMB.
+  - Lunar (paper): latar terang selang-seling, dingin seperti permukaan bulan (menggantikan krem).
+  - Warna ranah punya arti: Taqwa = mint, Cerdas = biru, Kreatif = koral (tab Program, kelompok Prestasi).
+  Huruf: Bricolage Grotesque (judul, angka) + Poppins (teks, font brand sekolah).
 */
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
-  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --color-gold-300: #ffd96b;
   --color-gold-400: #ffc93c;
   --color-gold-500: #f2b200;
-  --color-paper: #f6f4ef;
-  --color-paper-line: #e6e1d6;
-  --color-brand-50: #f3f8ff;
-  --color-brand-100: #e4efff;
-  --color-brand-200: #cfe2ff;
-  --color-brand-300: #a6c8ff;
-  --color-brand-400: #6fa2ff;
+  --color-paper: #f2f4fb;
+  --color-paper-line: #e0e4f2;
+  --color-brand-50: #f3f7ff;
+  --color-brand-100: #e4edff;
+  --color-brand-200: #cddcff;
+  --color-brand-300: #a4c0ff;
+  --color-brand-400: #6f9dff;
   --color-brand-500: #4884fe;
   --color-brand-600: #2f6bea;
   --color-brand-700: #2456c4;
 
-  --color-navy-700: #173a7a;
-  --color-navy-800: #0f2a5c;
-  --color-navy-900: #0a1c40;
+  --color-navy-600: #3a45a0;
+  --color-navy-700: #2a347e;
+  --color-navy-800: #1a2160;
+  --color-navy-900: #0e1442;
+  --color-navy-950: #090d30;
+
+  /* Warna ranah: versi terang untuk bidang/ikon, versi -ink untuk teks di latar terang (kontras >= 4.5:1) */
+  --color-taqwa: #2fb894;
+  --color-taqwa-soft: #ddf5ee;
+  --color-taqwa-ink: #12735a;
+  --color-cerdas: #4884fe;
+  --color-cerdas-soft: #e4edff;
+  --color-cerdas-ink: #2456c4;
+  --color-kreatif: #ff8a6b;
+  --color-kreatif-soft: #ffe7e0;
+  --color-kreatif-ink: #b64529;
 
   --color-sky: #0394ff;
-  --color-coral: #ff7a59;
+  --color-coral: #ff8a6b;
   --color-sun: #ffc83d;
 
   --radius-card: 1.5rem;
@@ -41,7 +59,7 @@
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
   --shadow-soft: 0 10px 30px -12px rgb(47 107 234 / 0.25);
-  --shadow-lift: 0 24px 60px -24px rgb(15 42 92 / 0.35);
+  --shadow-lift: 0 24px 60px -24px rgb(14 20 66 / 0.35);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-float: float 6s ease-in-out infinite;
@@ -86,8 +104,8 @@ html {
     background: #ffffff;
     color: var(--color-navy-800);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -101,30 +119,54 @@ html {
   h2,
   h3,
   h4 {
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 650;
+    letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--color-navy-900);
     text-wrap: balance;
   }
 
-  /* Judul besar: serif optis (Fraunces), satu warna. Judul kecil (h3/h4) tetap sans agar mudah dipindai. */
+  /* Judul besar: Bricolage tebal & rapat. Ukuran optis otomatis membuat huruf besar lebih berkarakter. */
   h1,
   h2 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.022em;
-    line-height: 1.04;
-    font-optical-sizing: auto;
+    font-weight: 760;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
   }
 }
 
-/* Kata penekanan di judul: serif miring, kontras dengan grotesque di sekitarnya */
+/* Penekanan di dalam judul (dulu serif miring). Kini tetap satu keluarga, hanya lebih ringan. */
 .em-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Judul section standar (satu ukuran untuk semua section terang). */
+.h-section {
+  font-size: clamp(2.15rem, 1.4rem + 2.9vw, 3.6rem);
+}
+
+/* Langit berbintang ringan dari CSS (tanpa elemen): dipakai di panel gelap. */
+.star-field {
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgb(255 255 255 / 0.75), transparent 60%),
+    radial-gradient(1px 1px at 28% 64%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 44% 32%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 58% 82%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 71% 12%, rgb(255 255 255 / 0.65), transparent 60%),
+    radial-gradient(1px 1px at 86% 54%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 93% 88%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 6% 90%, rgb(255 255 255 / 0.45), transparent 60%);
+  background-size: 340px 280px;
+}
+/* Titik halus untuk latar terang (seperti peta bintang) */
+.dot-field {
+  background-image: radial-gradient(rgb(26 33 96 / 0.09) 1.3px, transparent 1.5px);
+  background-size: 26px 26px;
 }
 
 /* Highlighter di bawah kata kunci judul */
@@ -198,6 +240,7 @@ html {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none !important; }
   .marquee {
     animation: none !important;
   }
@@ -280,7 +323,7 @@ html {
   70%, 100% { box-shadow: 0 0 0 22px rgb(255 255 255 / 0); }
 }
 @keyframes glow-pulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.12); } }
-.shoot { animation: shoot var(--dur, 11s) ease-out var(--delay, 0s) infinite; }
+.shoot { opacity: 0; animation: shoot var(--dur, 11s) ease-out var(--delay, 0s) infinite both; }
 .halo { animation: halo 2.4s ease-out infinite; }
 .glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: translateX(-1.2rem); } 50% { transform: translateX(1.2rem); } }
@@ -442,4 +485,54 @@ html {
 .blur-in[data-armed][data-in] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .blur-in { transition: none; }
+}
+
+/* ===================================================================
+   SPACE: orrery hero, orbit, planet. Semua dekorasi aria-hidden.
+   Hormati "reduce motion" (blok global di atas mematikan durasi), dan
+   [data-paused] menjeda loop saat hero tidak terlihat (hemat baterai).
+   =================================================================== */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after,
+[data-hold] *,
+[data-hold] *::before,
+[data-hold] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Orbit: pembungkus berputar, planet di dalamnya diputar balik supaya bayangannya tetap ke arah bintang */
+@keyframes spin { from { rotate: var(--a, 0deg); } to { rotate: calc(var(--a, 0deg) + 360deg); } }
+@keyframes spin-rev { from { rotate: calc(var(--a, 0deg) * -1); } to { rotate: calc(var(--a, 0deg) * -1 - 360deg); } }
+.spin { rotate: var(--a, 0deg); animation: spin var(--dur, 60s) linear infinite; }
+.spin-rev { rotate: calc(var(--a, 0deg) * -1); animation: spin-rev var(--dur, 60s) linear infinite; }
+
+/* Cincin orbit digambar saat halaman dibuka (pathLength=1 pada <circle>) */
+@keyframes ring-draw { from { stroke-dasharray: 0 1; opacity: 0.2; } to { stroke-dasharray: 1 0; opacity: 1; } }
+.ring-draw { stroke-dasharray: 1 0; animation: ring-draw 1.8s var(--ease-brand) var(--delay, 0s) both; }
+
+/* Planet muncul: dari kecil dan redup ke ukuran penuh */
+@keyframes planet-in { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
+.planet-in { animation: planet-in 1s var(--ease-brand) var(--delay, 0.6s) both; }
+
+/* Foto "planet rumah" membesar halus saat dibuka */
+@keyframes disc-in { from { opacity: 0; scale: 0.86; } to { opacity: 1; scale: 1; } }
+.disc-in { animation: disc-in 1.4s var(--ease-brand) 0.15s both; }
+
+/* Atmosfer: halo biru berdenyut sangat pelan */
+@keyframes breathe { 0%, 100% { opacity: 0.55; scale: 1; } 50% { opacity: 0.85; scale: 1.035; } }
+.breathe { animation: breathe 7s ease-in-out infinite; }
+
+/* Titik yang mengitari ikon (kartu ekskul, tab): muncul saat disorot/aktif */
+.orbit-dot { position: absolute; inset: -5px; border-radius: 9999px; border: 1px dashed currentColor; opacity: 0; transition: opacity 300ms var(--ease-brand); }
+.orbit-dot::after { content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 9999px; background: currentColor; }
+.group:hover .orbit-dot, .group:focus-visible .orbit-dot, [data-active] .orbit-dot { opacity: 0.6; animation: spin 4s linear infinite; }
+
+/* Jejak bintang di panel angka: titik berjalan di cincin terluar */
+@keyframes trail { to { stroke-dashoffset: -1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .spin-rev, .breathe, .shoot { animation: none !important; }
+  .shoot { display: none; }
+  .ring-draw { stroke-dasharray: 1 0 !important; opacity: 1 !important; }
 }

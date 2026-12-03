@@ -1,5 +1,5 @@
 // English version. Same shape as id.ts (typed as Content). Non-text fields (photo, icon, href) are inherited from id.
-import { lokasi, site, spmb, waLink, ssc } from "@/lib/site";
+import { lokasi, site, spmb, waLink } from "@/lib/site";
 import { id, type Content } from "./id";
 import { jaringan as _j } from "./shared";
 
@@ -8,10 +8,10 @@ const waLabel = "Continue with admin (WhatsApp)";
 const mix = <A extends object, B extends object>(a: readonly A[], b: readonly B[]) => a.map((x, i) => ({ ...x, ...b[i] }));
 
 const faqItems = [
-  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a Learning Support Unit (LSU) supervised by psychologists, with individual support for academics and behavior, plus integrated therapy services." },
+  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a Learning Support & Stimulation Center (LSSC) supervised by psychologists, with individual support for academics and behavior, plus integrated therapy services." },
   { q: "Which curriculum do you use?", a: "The national curriculum (Kemendikbud), adapted to students' needs so every child can grow according to their talents and uniqueness." },
   { q: "How do children learn in class?", a: "Learning is student-centered and collaborative, makes use of technology, and is paired with good daily habits to instill our 7 student characters." },
-  { q: "What extracurriculars are offered?", a: "Cinematography, marching band, music, Scouts, swimming, futsal, robotics, dance, and taekwondo." },
+  { q: "What extracurriculars are offered?", a: "There are 11 options: Scouts, Tahsin (Qur'an recitation), robotics, comics, dance, swimming, futsal, badminton, archery, karate, and pencak silat." },
   { q: "When does SPMB (admissions) open and what are the requirements?", a: "The latest schedule and requirements are in the admissions (SPMB) section. Our admin team is happy to help via WhatsApp." },
   { q: "How much is tuition?", a: "Fees are shared by our admin team based on grade level and program. Please ask via WhatsApp." },
   { q: "Is there a tahfidz program?", a: "Yes. Students join the Tahfidz (Qur'an memorization) program with munaqosyah assessments, along with Dhuha prayer and congregational obligatory prayers." },
@@ -35,16 +35,18 @@ export const en: Content = {
   nav: [
     { label: "About", href: "#tentang", children: [
       { label: "School Profile", href: "#tentang", desc: "History and vision" },
-      { label: "Accreditation", href: "#akreditasi", desc: "Accredited A" },
+      { label: "In Numbers", href: "#angka", desc: "Accredited A and school facts" },
+      { label: "Teachers & Staff", href: "#guru", desc: "Leadership, teachers, and staff" },
     ] },
     { label: "Programs", href: "#program", children: [
-      { label: "Inclusive Support", href: "#inklusi", desc: "Learning Support Unit" },
-      { label: "Gakko Tosho", href: "#program", desc: "Literacy culture" },
+      { label: "Inclusive Support", href: "#inklusi", desc: "Learning Support & Stimulation Center" },
+      { label: "Gakko Tosho & Surala Math", href: "#program", desc: "Japanese math books and e-learning" },
       { label: "Tahfidz", href: "#program", desc: "Qur'an memorization program" },
-      { label: "Extracurriculars", href: "#ekskul", desc: "Activities students can join" },
+      { label: "Extracurriculars", href: "#ekskul", desc: "11 activities to choose from" },
     ] },
     { label: "For Parents", href: "#fasilitas", children: [
       { label: "Facilities", href: "#fasilitas", desc: "Classrooms and support" },
+      { label: "Achievements", href: "#prestasi", desc: "Taqwa, Cerdas, Kreatif" },
       { label: "FAQ", href: "#faq", desc: "Common questions" },
     ] },
     { label: "News", href: "#berita" },
@@ -53,7 +55,7 @@ export const en: Content = {
   ui: {
     mainMenu: "Main menu", openMenu: "Open menu", closeMenu: "Close menu", mobileMenu: "Mobile menu",
     portal: "Portals", register: "Apply Now", registerOnline: "Apply Online",
-    home: "SD Alfa Centauri, back to top", language: "Language",
+    home: "SD Alfa Centauri, back to top", language: "Language", skip: "Skip to main content",
   },
   portals: [
     { label: "Parent Portal", href: "#" },
@@ -64,7 +66,9 @@ export const en: Content = {
     alt: "Two SD Alfa Centauri students in sports uniform smiling, holding a racket and a basketball",
     sub: "Raising children who are **Taqwa** (devout), **Cerdas** (smart), and **Kreatif** (creative).",
     register: "Apply Now",
-    accredited: "Accredited by BAN-S/M",
+    explore: "See programs",
+    pauseMotion: "Pause background animation", playMotion: "Play background animation",
+    accredited: "Accredited A by BAN-S/M",
   },
   cert: {
     open: "View certificate", title: "Accreditation Certificate A", aria: "Accreditation certificate", close: "Close",
@@ -87,22 +91,19 @@ export const en: Content = {
     unmute: "Turn sound on", mute: "Turn sound off", soon: "Profile video coming soon",
   },
 
-  why: {
-    title: ["Why choose ", "SD Alfa Centauri?"],
-    aria: "Reasons to choose us",
-    acc: { title: "Accredited A", text: "A quality standard recognized by BAN-S/M." },
-    prog: {
-      title: "Integrated Flagship Programs", text: "Developing every student's potential, interests, and talents.",
-      alt: "SD Alfa Centauri students reading a book outside the classroom", label: "Student activities",
-      pills: ["Tahfidz & Munaqosyah", "FLS2N Coaching", "Reading Challenge", "Educational Fieldtrips", "Parents Day", "Contests & Olympiads"],
-    },
-    bimbel: { title: "Tutoring Partnership", text: `Extra learning hours with ${ssc.name}.`, more: "Learn more" },
-    ask: { title: "How can we help?", cta: "Chat with admin", wa: wa("I would like to ask about admissions (SPMB).") },
-    more: "+{n} more", close: "Close",
-  },
-  stats: {
-    aria: "Alfa Centauri in numbers",
-    labels: ["years serving education", "active students", "teachers and staff", "alumni"],
+  angka: {
+    title: "Alfa Centauri in numbers",
+    aria: "School facts",
+    yearsLabel: "years since founding",
+    yearsNote: "Since 12 July 2009, the Earth has circled the Sun {n} times with us.",
+    items: mix(id.angka.items, [
+      { label: "BAN-S/M accreditation, score 95" },
+      { label: "active students" },
+      { label: "teachers and education staff" },
+      { label: "extracurricular options" },
+      { label: "student achievements" },
+      { label: "alumni" },
+    ]),
   },
 
   program: {
@@ -115,11 +116,9 @@ export const en: Content = {
           { title: "Dhuha Prayer", desc: "Practiced together at school" },
           { title: "Congregational prayers", desc: "Obligatory prayers performed together at school" },
         ]) },
-      { key: "Cerdas", photoLabel: "Students learning and reading", tagline: "Numeracy, literacy, and technology.",
+      { key: "Cerdas", photoLabel: "Students in the computer lab", tagline: "Reasoning, counting, and creating with technology.",
         items: mix(id.program.ranah[1].items, [
-          { title: "Gakko Tosho", desc: "A culture of literacy" },
-          { title: "Surala", desc: "Learning math through e-learning" },
-          { title: "Reading Challenge", desc: "Regular reading challenges" },
+          { title: "Gakko Tosho & Surala Math", desc: "Math textbooks from Japan, reinforced with Surala e-learning practice" },
           { title: "Project Based Learning", desc: "Learning through real projects" },
           { title: "FLS2N & Olympiad Coaching", desc: "Guidance toward contests and olympiads" },
         ]) },
@@ -133,11 +132,10 @@ export const en: Content = {
         ]) },
     ]),
     ekskul: {
-      title: "Extracurriculars", sub: "Many activities to match your child's interests.", view: "View", viewLabel: "{x} view",
-      grid: "Grid", photo: "Photo", see: "See photo: {x}", prev: "Previous", next: "Next",
+      title: "Extracurriculars", short: "Clubs", sub: "Activities to match your child's interests.", countLabel: "activities to choose from",
       items: mix(id.program.ekskul.items, [
-        { label: "Cinematography" }, { label: "Marching Band" }, { label: "Music" }, { label: "Scouts" }, { label: "Swimming" },
-        { label: "Futsal" }, { label: "Robotics" }, { label: "Dance" }, { label: "Taekwondo" },
+        { label: "Scouts" }, { label: "Tahsin" }, { label: "Robotics" }, { label: "Comics" }, { label: "Dance" }, { label: "Swimming" },
+        { label: "Futsal" }, { label: "Badminton" }, { label: "Archery" }, { label: "Karate" }, { label: "Pencak Silat" },
       ]),
     },
   },
@@ -155,7 +153,7 @@ export const en: Content = {
   },
 
   inklusi: {
-    badge: "Learning Support Unit (LSU)",
+    badge: "Learning Support & Stimulation Center (LSSC)",
     title: ["Inclusive Education ", "Program"],
     sub: "Every child learns in their own way.",
     points: mix(id.inklusi.points, [
@@ -164,27 +162,53 @@ export const en: Content = {
       { title: "Integrated Therapy Services", desc: "Woven into everyday learning." },
     ]),
     activitiesLabel: "Support activities",
+    activitiesSub: "Motor, balance, and focus practice through everyday activities. Move your cursor over a star to light it up.",
+    activitiesSubTouch: "Motor, balance, and focus practice through everyday activities.",
     activities: mix(id.inklusi.activities, [
       { label: "Bead Stringing" }, { label: "Yoga" }, { label: "Puzzles" }, { label: "Balance Training" }, { label: "Drawing" }, { label: "Buttoning" },
     ]),
   },
 
   prestasi: {
-    title: ["Student ", "achievements"],
-    totalLabel: "Total achievements", sinceText: "since {y}, from city to national level", aria: "Achievements by category",
-    total: id.prestasi.total, since: id.prestasi.since,
-    categories: [
-      { name: "Academics", count: 40, items: [["1st place", "[Contest name], city level, 20XX"], ["2nd place", "[Olympiad name], provincial level, 20XX"]] },
-      { name: "Sports", count: 30, items: [["1st place", "[Sport], city level, 20XX"], ["3rd place", "[Sport], provincial level, 20XX"]] },
-      { name: "Arts & Creativity", count: 30, items: [["1st place", "[Arts contest], city level, 20XX"], ["Finalist", "[FLS2N], provincial level, 20XX"]] },
-      { name: "Tahfidz", count: 20, items: [["2nd place", "[Tahfidz contest], city level, 20XX"], ["Passed", "Munaqosyah juz [X], 20XX"]] },
-    ],
+    title: "Student achievements",
+    sub: "Grouped by the school's three domains.",
+    totalLabel: "achievements since {y}", total: id.prestasi.total, since: id.prestasi.since,
+    countLabel: "achievements",
+    aria: "Achievements by domain",
+    groups: mix(id.prestasi.groups, [
+      { scope: "Religious competitions", items: [["1st place", "[Tahfidz contest], city level, 20XX"], ["2nd place", "[MTQ/MHQ], provincial level, 20XX"], ["3rd place", "[Adhan/calligraphy contest], city level, 20XX"]] },
+      { scope: "Academics and OSN", items: [["1st place", "[Math olympiad], city level, 20XX"], ["Silver medal", "[OSN science], provincial level, 20XX"], ["Finalist", "[Science contest], national level, 20XX"]] },
+      { scope: "Arts and sports, FLS2N, O2SN", items: [["1st place", "[FLS2N: dance], city level, 20XX"], ["2nd place", "[O2SN: swimming], provincial level, 20XX"], ["3rd place", "[Art contest], city level, 20XX"]] },
+    ]),
+  },
+
+  guru: {
+    title: "Teachers and staff",
+    sub: "The people who walk alongside your child every day.",
+    tabsAria: "Teacher and staff groups", pillsAria: "Choose a team",
+    photoSoon: "Photo coming soon",
+    tabs: mix(id.guru.tabs, [
+      { label: "Leadership", groups: mix(id.guru.tabs[0].groups, [
+        { label: "", people: [{ name: "[Name]", role: "Principal" }, { name: "[Name]", role: "Vice Principal" }, { name: "[Name]", role: "[Position]" }] },
+      ]) },
+      { label: "Teachers", groups: mix(id.guru.tabs[1].groups, [
+        { label: "Class Teachers", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Name]", role: `Grade ${k} Teacher` })) },
+        { label: "Subject Teachers", people: [1, 2, 3, 4].map(() => ({ name: "[Name]", role: "[Subject] Teacher" })) },
+        { label: "LSSC Team", people: [{ name: "[Name]", role: "Psychologist" }, { name: "[Name]", role: "Support Teacher" }, { name: "[Name]", role: "Support Teacher" }] },
+      ]) },
+      { label: "Staff", groups: mix(id.guru.tabs[2].groups, [
+        { label: "Caretakers", people: [{ name: "[Name]", role: "Caretaker" }, { name: "[Name]", role: "Caretaker" }] },
+        { label: "Security", people: [{ name: "[Name]", role: "Security" }, { name: "[Name]", role: "Security" }] },
+        { label: "IT, HR & Library", people: [{ name: "[Name]", role: "IT Staff" }, { name: "[Name]", role: "HR Staff" }, { name: "[Name]", role: "Library Staff" }] },
+        { label: "Administration & Finance", people: [{ name: "[Name]", role: "Administration Staff" }, { name: "[Name]", role: "Finance Staff" }] },
+      ]) },
+    ]),
   },
 
   galeri: {
     title: ["Activity ", "gallery"], aria: "Activity gallery", zoom: "Enlarge: {x}", close: "Close", prev: "Previous", next: "Next",
     items: mix(id.galeri.items, [
-      { title: "Reading Challenge", caption: "Students finish books together." },
+      { title: "Library", caption: "Reading together in the school library." },
       { title: "River Clean Up", caption: "Learning to care for the environment through real action." },
       { title: "Parents Day", caption: "A day of togetherness for school and parents." },
       { title: "Munaqosyah", caption: "Students' Qur'an memorization exams." },
@@ -197,7 +221,7 @@ export const en: Content = {
   },
 
   testimoni: {
-    title: ["What ", "parents say"], readMore: "Read full testimonial", close: "Close", prev: "Previous", next: "Next", pick: "Choose a testimonial", item: "Testimonial {n}: {p}", photoAlt: "Photo of {x}", photoLabel: "parent",
+    title: "Their stories, about our school.", readMore: "Read full testimonial", close: "Close", prev: "Previous testimonial", next: "Next testimonial", pick: "Choose a testimonial", item: "Testimonial {n}: {p}", photoAlt: "Photo of {x}", photoLabel: "parent", stars: "Five stars", pause: "Pause auto-rotation", play: "Play auto-rotation",
     items: mix(id.testimoni.items, [
       { quote: "We confidently chose SD Alfa Centauri as our daughter's first step in growing up. It offers many of the things we hoped for: character building, comprehensive religious education, quality teachers, close communication between teachers and parents, manners and good habits that are also practiced at home, and consistently well-directed motivation. SD Alfa Centauri made us feel we have found the right partner for our daughter's education.", highlight: "Found the **right partner** for our daughter's education.", persona: "Homemaker", note: "Parent of a Grade 1 student" },
       { quote: "After researching schools, I fell in love with SD Alfa Centauri's mission: “Creating a safe and friendly school environment for all students, each with their own characteristics.” The school's experts, in this case the psychologists, and its teachers turned out to be people I know and whose work ethic I know well. That made me even more confident to collaborate with SD Alfa Centauri in educating my child.", highlight: "Fell in love with **SD Alfa Centauri's mission.**", persona: "Psychology academic, lecturer at UNJANI, Founder & BOC of sintesawellness.com", note: "Parent of a Grade 3 student" },
@@ -238,7 +262,7 @@ export const en: Content = {
     brosur: "Download brochure",
     about: "An inclusive elementary school in Bandung, accredited A.",
     explore: "Explore", visit: "Visit us", network: "Education network",
-    explorer: [["About", "#tentang"], ["Programs", "#program"], ["Facilities", "#fasilitas"], ["News", "#berita"], ["FAQ", "#faq"], ["Location", "#lokasi"]],
+    explorer: [["About", "#tentang"], ["Programs", "#program"], ["Facilities", "#fasilitas"], ["Teachers & Staff", "#guru"], ["Achievements", "#prestasi"], ["News", "#berita"], ["FAQ", "#faq"], ["Location", "#lokasi"]],
     wa: "(WhatsApp)", rights: "All rights reserved.",
     jaringan: net,
   },
@@ -259,8 +283,8 @@ export const en: Content = {
     kb: [
       { chip: "How to apply", keys: ["apply", "admission", "admissions", "enroll", "enrol", "register", "registration", "spmb", "requirement", "requirements", "join"], text: faqItems[4].a, links: [{ label: waLabel, href: wa("I would like to ask: how and when to apply for SPMB") }] },
       { chip: "Tuition", keys: ["fee", "fees", "tuition", "cost", "price", "pay", "payment", "spp", "free", "how much"], text: faqItems[5].a, links: [{ label: waLabel, href: wa("I would like to ask: tuition fees") }] },
-      { chip: "Special needs", keys: ["special need", "special needs", "inclusive", "inclusion", "lsu", "psychologist", "therapy", "autism", "autistic", "adhd", "dyslexia", "disability"], text: faqItems[0].a },
-      { chip: "Extracurriculars", keys: ["extracurricular", "extracurriculars", "club", "clubs", "futsal", "swimming", "scout", "scouts", "robotics", "music", "marching", "taekwondo", "dance", "cinematography", "sports"], text: faqItems[3].a },
+      { chip: "Special needs", keys: ["special need", "special needs", "inclusive", "inclusion", "lsu", "lssc", "stimulation", "psychologist", "therapy", "autism", "autistic", "adhd", "dyslexia", "disability"], text: faqItems[0].a },
+      { chip: "Extracurriculars", keys: ["extracurricular", "extracurriculars", "club", "clubs", "futsal", "swimming", "scout", "scouts", "robotics", "dance", "badminton", "karate", "silat", "archery", "tahsin", "comic", "comics", "sports"], text: faqItems[3].a },
       { chip: "Founded", keys: ["founded", "established", "history", "when was", "since when", "how old", "opened"], text: "SD Alfa Centauri was founded on 12 July 2009." },
       { keys: ["accreditation", "accredited", "certificate", "ban "], text: "SD Alfa Centauri is accredited A by BAN-S/M." },
       { keys: ["motto", "vision", "slogan", "tagline", "finest"], text: `Our motto: "${site.tagline}".` },
@@ -268,7 +292,8 @@ export const en: Content = {
       { keys: ["curriculum", "subjects"], text: faqItems[1].a },
       { keys: ["teaching", "method", "learning style", "how do children learn", "student centered"], text: faqItems[2].a },
       { keys: ["tahfidz", "quran", "qur'an", "memorize", "memorization", "munaqosyah", "dhuha", "prayer", "pray"], text: faqItems[6].a },
-      { keys: ["gakko", "tosho", "surala", "literacy", "reading", "math", "maths", "mathematics"], text: "We have the Gakko Tosho literacy culture, Surala for learning math through e-learning, and the Reading Challenge." },
+      { keys: ["gakko", "tosho", "surala", "math", "maths", "mathematics", "numeracy"], text: "Math is taught with Gakko Tosho textbooks from Japan and reinforced with Surala e-learning practice." },
+      { keys: ["teacher", "teachers", "staff", "principal", "homeroom"], text: "Our leadership, teachers (class, subject, and LSSC), and staff are introduced in the Teachers and staff section of this page." },
       { keys: ["tutoring", "ssc", "sony", "grade 5", "extra lessons", "extra class"], text: "Grade 5 tutoring is available with Sony Sugema College (SSC)." },
       { keys: ["portal", "report card", "progress", "grades"], text: "The Parent Portal lets parents follow their child's academic and character progress." },
       { chip: "Facilities", keys: ["facility", "facilities", "cctv", "projector", "internet", "wifi", "prayer room", "mushola", "multimedia", "classroom", "interactive tv"], text: "Every classroom has a projector, air conditioning, CCTV, and 24-hour internet. We also have interactive TVs, a multimedia room, a prayer room, and the Parent Portal." },

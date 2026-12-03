@@ -13,7 +13,7 @@ import { Words } from "./Words";
 type F = ReturnType<typeof getT>["fasilitas"];
 
 const H2 = ({ f, className = "", light = false, id = "fasilitas-title" }: { f: F; className?: string; light?: boolean; id?: string }) => (
-  <h2 id={id} className={`text-4xl font-medium leading-[1.05] sm:text-5xl lg:text-[3.75rem] ${light ? "!text-white" : ""} ${className}`}>
+  <h2 id={id} className={`h-section ${light ? "!text-white" : ""} ${className}`}>
     <Words text={f.title[0] + f.title[1]} />
   </h2>
 );
@@ -80,12 +80,12 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
     <section id="fasilitas" aria-labelledby="fasilitas-title" className="px-5 py-14 sm:px-8 lg:py-20">
       <div className="mx-auto w-full max-w-[78rem]">
         <H2 f={fas} />
-        <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_21rem] lg:gap-5">
-          <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.25rem] text-white shadow-lift sm:aspect-[16/9] lg:aspect-auto lg:h-[min(30rem,calc(100svh-14rem))]">
+        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+          <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.5rem] text-white shadow-lift sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[24rem]">
             <Stack f={fas} i={i} sizes="(min-width: 1024px) 760px, 94vw" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-navy-900/10" />
             <div aria-live="off" key={i} className="fade-in absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-7">
-              <h3 className="text-2xl font-semibold !text-white sm:text-4xl">{f.title}</h3>
+              <h3 className="text-2xl font-bold !text-white sm:text-4xl">{f.title}</h3>
               {f.caption && <p className="mt-1 max-w-md text-[15px] leading-snug text-white/90 sm:text-[16px]">{f.caption}</p>}
             </div>
             <button
@@ -106,7 +106,7 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
                   type="button"
                   onClick={() => { setI(k); setPaused(true); }}
                   aria-current={k === i}
-                  className={`relative flex min-h-10 w-full items-center overflow-hidden rounded-full px-4 py-2 text-left text-[15px] font-semibold transition-colors duration-300 lg:rounded-2xl lg:px-5 ${k === i ? "bg-navy-900 text-white" : "bg-brand-50 text-navy-800 ring-1 ring-brand-100 hover:bg-brand-100"}`}
+                  className={`relative flex min-h-10 w-full items-center overflow-hidden rounded-full px-4 py-2 text-left text-[15px] font-semibold transition-colors duration-300 lg:rounded-2xl lg:px-5 ${k === i ? "bg-navy-900 text-white" : "bg-white text-navy-800 ring-1 ring-paper-line hover:bg-brand-50"}`}
                 >
                   {x.title}
                   {k === i && running && <span key={i} className="bar-fill absolute inset-x-0 bottom-0 h-0.5 bg-brand-400" />}

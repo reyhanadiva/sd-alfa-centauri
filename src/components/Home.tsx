@@ -1,8 +1,10 @@
 import type { Lang } from "@/lib/lang";
+import { getT } from "@/lib/i18n";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { About } from "./About";
-import { WhyChoose } from "./WhyChoose";
+import { Angka } from "./Angka";
+import { Guru } from "./Guru";
 import { FasilitasDaftar } from "./Fasilitas";
 import { Galeri } from "./Galeri";
 import { AskWidget } from "./AskWidget";
@@ -15,19 +17,22 @@ import { Prestasi } from "./Prestasi";
 import { Program } from "./Program";
 import { Inklusi } from "./Inklusi";
 
-// Tiap section dirancang muat satu layar di desktop (tanpa harus scroll di dalam section).
+// Tinggi tiap section mengikuti isinya (tidak ada tinggi tetap berbasis layar), supaya tidak terpotong di laptop pendek.
 export function Home({ lang }: { lang: Lang }) {
   return (
     <>
+      <a href="#konten" className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-gold-400 px-5 py-3 font-semibold text-navy-900 shadow-lift transition-transform focus:translate-y-0">
+        {getT(lang).ui.skip}
+      </a>
       <Navbar lang={lang} />
-      <main className="flex-1">
+      <main id="konten" tabIndex={-1} className="flex-1 outline-none">
         <Hero lang={lang} />
         <About lang={lang} />
-        <WhyChoose lang={lang} />
+        <Angka lang={lang} />
         <Program lang={lang} />
         <FasilitasDaftar lang={lang} />
         <Inklusi lang={lang} />
-        {/* Praktis (info cepat orang tua) dikeluarkan dulu; komponen masih ada di Praktis.tsx */}
+        <Guru lang={lang} />
         <Prestasi lang={lang} />
         <Galeri lang={lang} />
         <Testimoni lang={lang} />
