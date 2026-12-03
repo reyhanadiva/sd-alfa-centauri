@@ -5,6 +5,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { BinaryStar, DriftingClouds, StarDust, Twinkles } from "./Sky";
 import { Magnetic } from "./Magnetic";
 import { PointerSky } from "./PointerSky";
+import { RingPlanet, Rocket } from "./space/Art";
 
 function InstagramIcon() {
   return (
@@ -24,14 +25,19 @@ export function Closing({ lang }: { lang: Lang }) {
       {/* ---------- CTA ---------- */}
       <section id="spmb" aria-labelledby="cta-title" className="relative px-5 pb-24 pt-20 text-center sm:px-8 sm:pt-28">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
-          <div aria-hidden className="depth absolute -top-40 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-brand-600/35 blur-[120px]" style={{ "--depth": "40px" } as React.CSSProperties} />
-          <div className="depth absolute -inset-8" style={{ "--depth": "-8px" } as React.CSSProperties}><StarDust /></div>
-          <div className="depth absolute -inset-8" style={{ "--depth": "-20px" } as React.CSSProperties}><Twinkles color="text-white" /></div>
+          <div aria-hidden className="depth absolute -top-40 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-brand-600/35 blur-[120px]" style={{ "--depth": "14px" } as React.CSSProperties} />
+          <div className="depth absolute -inset-8" style={{ "--depth": "-3px" } as React.CSSProperties}><StarDust /></div>
+          <div className="depth absolute -inset-8" style={{ "--depth": "-6px" } as React.CSSProperties}><Twinkles color="text-white" /></div>
+          {/* roket merah-putih lepas landas & planet bercincin: aksen hangat di langit malam */}
+          <div className="absolute bottom-16 left-[6%] hidden w-20 rotate-[18deg] md:block lg:left-[10%] lg:w-24">
+            <Rocket uid="cta-rk" className="bob" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties} />
+          </div>
+          <RingPlanet uid="cta-planet" colors={["#ffe2a8", "#ffb347", "#b4561c"]} ring="#ffd27a" className="bob absolute -right-14 top-24 hidden w-48 opacity-90 md:block lg:right-[4%] lg:w-56" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          <div className="depth" style={{ "--depth": "18px" } as React.CSSProperties}><BinaryStar className="size-28 sm:size-36" /></div>
-          <h2 id="cta-title" className="mt-9 text-[2.6rem] font-extrabold leading-[1] tracking-[-0.045em] !text-white sm:text-6xl lg:text-[4.4rem]">
+          <div className="depth" style={{ "--depth": "6px" } as React.CSSProperties}><BinaryStar className="size-28 sm:size-36" /></div>
+          <h2 id="cta-title" className="mt-9 text-balance text-[2.6rem] font-black leading-[1.02] tracking-[-0.025em] !text-white sm:text-6xl lg:text-[4.4rem]">
             {c.title[0]}{c.title[1]}
           </h2>
           <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-white/80">
@@ -73,7 +79,7 @@ export function Closing({ lang }: { lang: Lang }) {
           <path d="M0 120C200 60 380 70 560 110s360 70 560 20 240-40 320-20V260H0Z" fill="#232c72" />
         </svg>
         {/* Awan melayang menyeberang di antara bukit belakang dan depan, ikut bergeser sedikit mengikuti kursor */}
-        <div className="depth absolute inset-0" style={{ "--depth": "14px" } as React.CSSProperties}>
+        <div className="depth absolute inset-0" style={{ "--depth": "5px" } as React.CSSProperties}>
           <DriftingClouds />
         </div>
         <svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 size-full">

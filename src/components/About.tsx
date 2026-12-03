@@ -3,6 +3,7 @@ import { links } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { Rich } from "./Rich";
 import { Star } from "./Doodles";
+import { RingPlanet, Sparkle } from "./space/Art";
 import { VideoProfile } from "./VideoProfile";
 import { BlurIn, Rise } from "./Words";
 import { split } from "./split";
@@ -22,8 +23,15 @@ export function About({ lang }: { lang: Lang }) {
     <section
       id="tentang"
       aria-labelledby="tentang-title"
-      className="px-5 py-16 sm:px-8 lg:py-20"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef3ff_0%,#f1f1ff_55%,#f3efff_100%)] px-5 pb-6 pt-14 sm:px-8 lg:pb-8 lg:pt-16"
     >
+      {/* Aksen tipis: planet biru mengintip di kanan, bintang kecil. Section ini lanjut mulus ke "Catatan perjalanan". */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <RingPlanet uid="about-planet" colors={["#d6e3ff", "#6f9dff", "#2a347e"]} ring="#cddcff" className="bob absolute -right-16 top-24 hidden w-48 opacity-80 sm:block lg:-right-10 lg:w-64" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[6%] top-28 w-5" color="#ffc93c" />
+        <Sparkle className="twinkle absolute left-[14%] top-48 w-3 [animation-delay:1.1s]" color="#a4c0ff" />
+        <Sparkle className="twinkle absolute right-[20%] bottom-16 w-4 [animation-delay:.6s]" color="#ff8a6b" />
+      </div>
       <div className="mx-auto flex w-full max-w-[78rem] flex-col gap-8 lg:gap-6">
         <h2
           id="tentang-title"
@@ -59,7 +67,7 @@ export function About({ lang }: { lang: Lang }) {
           </div>
 
           <BlurIn delay={550} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="flex flex-col justify-between gap-3 rounded-[1.25rem] bg-paper p-6">
+            <div className="flex flex-col justify-between gap-3 rounded-[1.5rem] bg-white/80 p-6 ring-1 ring-white shadow-[0_14px_40px_-24px_rgb(42_52_126/0.45)] backdrop-blur">
               <p className="font-display text-[3.4rem] font-semibold leading-none tracking-[-0.05em] text-brand-600">
                 2009
               </p>

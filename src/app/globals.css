@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/rubik/wght.css";
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
@@ -11,11 +11,12 @@
   - Biru logo (brand-500 #4884FE) dan emas bintang (gold-400) tetap: warna identitas & tombol SPMB.
   - Lunar (paper): latar terang selang-seling, dingin seperti permukaan bulan (menggantikan krem).
   - Warna ranah punya arti: Taqwa = mint, Cerdas = biru, Kreatif = koral (tab Program, kelompok Prestasi).
-  Huruf: Bricolage Grotesque (judul, angka) + Poppins (teks, font brand sekolah).
+  Huruf: Rubik Black (judul, angka; pengganti gratis paling mirip "Funtastic" di Canva yang dipakai brosur) + Poppins (teks).
+  Ganti font judul cukup di --font-display.
 */
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rubik Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --color-gold-300: #ffd96b;
   --color-gold-400: #ffc93c;
@@ -120,19 +121,18 @@ html {
   h3,
   h4 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     color: var(--color-navy-900);
     text-wrap: balance;
   }
 
-  /* Judul besar: Bricolage tebal & rapat. Ukuran optis otomatis membuat huruf besar lebih berkarakter. */
+  /* Judul besar: Rubik Black, rapat seperti Funtastic */
   h1,
   h2 {
-    font-weight: 760;
-    letter-spacing: -0.035em;
+    font-weight: 900;
+    letter-spacing: -0.025em;
     line-height: 1.02;
   }
 }
@@ -141,8 +141,8 @@ html {
 .em-serif {
   font-family: var(--font-display);
   font-style: normal;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* Judul section standar (satu ukuran untuk semua section terang). */
@@ -535,4 +535,43 @@ html {
   .spin, .spin-rev, .breathe, .shoot { animation: none !important; }
   .shoot { display: none; }
   .ring-draw { stroke-dasharray: 1 0 !important; opacity: 1 !important; }
+}
+
+/* ===================================================================
+   ILUSTRASI ANGKASA (components/space/Art.tsx)
+   =================================================================== */
+@keyframes rk-flicker { 0%, 100% { transform: scaleY(1) scaleX(1); } 25% { transform: scaleY(1.18) scaleX(.94); } 50% { transform: scaleY(.9) scaleX(1.04); } 75% { transform: scaleY(1.1) scaleX(.97); } }
+.rk-flame { animation: rk-flicker .32s steps(4, end) infinite; }
+@keyframes astro-wave { 0%, 100% { rotate: 0deg; } 50% { rotate: 16deg; } }
+.astro-wave { animation: astro-wave 1.6s ease-in-out infinite; }
+@keyframes ufo-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.ufo-light { animation: ufo-blink 1.4s ease-in-out infinite; }
+@keyframes ufo-beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.ufo-beam { animation: ufo-beam 2.2s ease-in-out infinite; }
+/* melayang naik-turun pelan; --r = kemiringan dasar, --b = jarak ayun */
+@keyframes bob { 0%, 100% { translate: 0 0; rotate: var(--r, 0deg); } 50% { translate: 0 var(--b, -10px); rotate: calc(var(--r, 0deg) + 3deg); } }
+.bob { animation: bob var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; }
+/* menyeberang layar pelan (satelit, komet, awan) */
+@keyframes drift-x { from { translate: -20vw 0; } to { translate: 120vw 0; } }
+.drift-x { animation: drift-x var(--dur, 60s) linear var(--delay, 0s) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-flame, .astro-wave, .ufo-light, .ufo-beam, .bob, .drift-x { animation: none !important; }
+}
+
+/* UFO berkunjung sebentar tiap 26 detik: masuk dari kanan atas, melayang, pergi ke atas */
+@keyframes ufo-visit {
+  0%, 6% { opacity: 0; translate: 30vw -6vh; rotate: -8deg; }
+  14% { opacity: 1; translate: 0 0; rotate: 4deg; }
+  20% { translate: 0 1.2vh; rotate: -2deg; }
+  28% { translate: 0 -0.6vh; rotate: 2deg; }
+  34% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  42%, 100% { opacity: 0; translate: -14vw -40vh; rotate: -14deg; }
+}
+.ufo-visit { animation: ufo-visit 26s cubic-bezier(.45,0,.25,1) 3s infinite both; }
+@keyframes rise-in { from { opacity: 0; translate: 0 6%; } to { opacity: 1; translate: 0 0; } }
+.rise-in { animation: rise-in 1.2s var(--ease-brand) .15s both; }
+@media (prefers-reduced-motion: reduce) {
+  .ufo-visit { animation: none !important; opacity: 1; }
+  .rise-in { animation: none !important; }
 }

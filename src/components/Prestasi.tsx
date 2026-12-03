@@ -1,55 +1,61 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { CountUp } from "./CountUp";
+import { Rocket, Sparkle, Trophy } from "./space/Art";
 import { Words } from "./Words";
 
-// Prestasi dikelompokkan per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN).
-// Warna kelompok = warna ranah di tab Program. Angka `null` tampil "XX" (belum ada data). Isian masih contoh.
+// Prestasi (tata letak versi lama yang disukai): angka total besar di panel kiri, kelompok di kanan.
+// Kelompok kini per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN),
+// dengan warna ranah yang sama seperti tab Program. Angka `null` tampil "XX"/"XX+" (belum ada data). Isian masih contoh.
 const TONE = {
-  taqwa: { planet: "radial-gradient(circle at 32% 28%, #c9f5e7, #2fb894 55%, #0f5c48)", chip: "bg-taqwa-soft text-taqwa-ink", bar: "bg-taqwa" },
-  cerdas: { planet: "radial-gradient(circle at 32% 28%, #d6e3ff, #4884fe 55%, #1a2160)", chip: "bg-cerdas-soft text-cerdas-ink", bar: "bg-cerdas" },
-  kreatif: { planet: "radial-gradient(circle at 32% 28%, #ffe1d8, #ff8a6b 55%, #7a2f3c)", chip: "bg-kreatif-soft text-kreatif-ink", bar: "bg-kreatif" },
+  taqwa: { card: "bg-[linear-gradient(160deg,#e8faf3,#ffffff_70%)] ring-[#c9eedf]", planet: "radial-gradient(circle at 32% 28%, #c9f5e7, #2fb894 55%, #0f5c48)", chip: "bg-taqwa-soft text-taqwa-ink", num: "text-taqwa-ink" },
+  cerdas: { card: "bg-[linear-gradient(160deg,#eaf1ff,#ffffff_70%)] ring-[#d3e1ff]", planet: "radial-gradient(circle at 32% 28%, #d6e3ff, #4884fe 55%, #1a2160)", chip: "bg-cerdas-soft text-cerdas-ink", num: "text-cerdas-ink" },
+  kreatif: { card: "bg-[linear-gradient(160deg,#fff0eb,#ffffff_70%)] ring-[#ffd9cc]", planet: "radial-gradient(circle at 32% 28%, #ffe1d8, #ff8a6b 55%, #7a2f3c)", chip: "bg-kreatif-soft text-kreatif-ink", num: "text-kreatif-ink" },
 } as const;
 
 export function Prestasi({ lang }: { lang: Lang }) {
   const { prestasi } = getT(lang);
   return (
-    <section id="prestasi" aria-labelledby="prestasi-title" className="bg-paper px-5 py-14 sm:px-8 lg:py-20">
+    <section id="prestasi" aria-labelledby="prestasi-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#fff9ec_0%,#fff6e2_100%)] px-5 pb-20 pt-10 sm:px-8 lg:pb-24 lg:pt-12">
       <div className="mx-auto w-full max-w-[78rem]">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <div className="max-w-xl">
-            <h2 id="prestasi-title" className="h-section">
-              <Words text={prestasi.title} />
-            </h2>
-            <p className="mt-3 text-[17px] text-navy-700">{prestasi.sub}</p>
-          </div>
-          <p className="flex items-baseline gap-3">
-            <span className="font-display text-[3.2rem] font-extrabold leading-none tracking-[-0.05em] text-navy-900 sm:text-[4rem]">
-              {typeof prestasi.total === "number" ? <CountUp to={prestasi.total} suffix="+" /> : "XX+"}
-            </span>
-            <span className="max-w-[9rem] text-[14px] leading-snug text-navy-700">{prestasi.totalLabel.replace("{y}", String(prestasi.since))}</span>
-          </p>
-        </div>
+        <h2 id="prestasi-title" className="h-section">
+          <Words text={prestasi.title} />
+        </h2>
+        <p className="mt-3 max-w-xl text-[17px] text-navy-700">{prestasi.sub}</p>
 
-        <ul aria-label={prestasi.aria} className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3">
-          {prestasi.groups.map((g) => {
+        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto]">
+          {/* Panel total: angka besar */}
+          <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-navy-900 p-7 text-white lg:row-span-2 lg:min-h-0 lg:p-8">
+            <div aria-hidden className="star-field absolute inset-0 -z-10 opacity-70" />
+            <div aria-hidden className="absolute -right-10 -top-10 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.3),transparent_65%)]" />
+            <Trophy uid="pres-trophy" className="bob absolute right-6 top-6 w-24 lg:w-28" style={{ "--dur": "6s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
+            <div aria-hidden className="absolute right-[38%] top-10 w-6 rotate-[25deg]"><Rocket uid="pres-rk" /></div>
+            <Sparkle className="twinkle absolute left-[48%] top-[42%] w-4" color="#ffd96b" />
+            <p className="text-[16px] font-semibold text-white/85">{prestasi.totalTitle}</p>
+            <div className="mt-16">
+              <p className="font-display text-[clamp(5rem,13vw,8.5rem)] font-black leading-[0.9] tracking-[-0.05em] text-gold-300">
+                {typeof prestasi.total === "number" ? <CountUp to={prestasi.total} suffix="+" /> : "XX+"}
+              </p>
+              <p className="mt-3 max-w-xs text-[16px] leading-snug text-white/80">{prestasi.totalLabel.replace("{y}", String(prestasi.since))}</p>
+            </div>
+          </div>
+
+          {/* Kelompok per ranah: Taqwa & Cerdas di atas, Kreatif melebar di bawah */}
+          {prestasi.groups.map((g, i) => {
             const t = TONE[g.tone];
             return (
-              <li key={g.key} className="reveal relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 ring-1 ring-paper-line sm:p-7">
-                <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${t.bar}`} />
+              <article key={g.key} className={`reveal relative isolate flex flex-col overflow-hidden rounded-[1.75rem] p-6 ring-1 sm:p-7 ${t.card} ${i === 2 ? "lg:col-span-2" : ""}`}>
+                <span aria-hidden className="absolute -bottom-14 -right-14 -z-10 size-40 rounded-full opacity-15" style={{ background: t.planet }} />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span aria-hidden className="size-9 shrink-0 rounded-full shadow-[inset_-3px_-4px_8px_rgb(9_13_48/0.35)]" style={{ background: t.planet }} />
+                    <span aria-hidden className="size-10 shrink-0 rounded-full shadow-[inset_-3px_-4px_8px_rgb(9_13_48/0.35)]" style={{ background: t.planet }} />
                     <div>
-                      <h3 className="text-[1.6rem] font-bold leading-none tracking-[-0.03em]">{g.key}</h3>
+                      <h3 className="text-[1.7rem] font-black leading-none">{g.key}</h3>
                       <p className="mt-1.5 text-[14px] leading-snug text-navy-700">{g.scope}</p>
                     </div>
                   </div>
-                  <p className="shrink-0 text-right">
-                    <span className="block font-display text-[2rem] font-bold leading-none tracking-[-0.04em] text-navy-900">{g.count ?? "XX"}</span>
-                    <span className="text-[12.5px] text-navy-700">{prestasi.countLabel}</span>
-                  </p>
+                  <p className={`shrink-0 font-display text-[2.6rem] font-black leading-none tracking-[-0.04em] ${t.num}`}>{g.count ?? "XX"}</p>
                 </div>
-                <ul className="mt-6 space-y-3 border-t border-paper-line pt-5">
+                <ul className={`mt-6 grid gap-3 ${i === 2 ? "sm:grid-cols-3 sm:gap-4" : ""}`}>
                   {g.items.map(([rank, text]) => (
                     <li key={text} className="flex flex-col items-start gap-1.5 text-[14.5px] leading-snug text-navy-800">
                       <span className={`rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold ${t.chip}`}>{rank}</span>
@@ -57,10 +63,10 @@ export function Prestasi({ lang }: { lang: Lang }) {
                     </li>
                   ))}
                 </ul>
-              </li>
+              </article>
             );
           })}
-        </ul>
+        </div>
       </div>
     </section>
   );

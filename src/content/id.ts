@@ -35,12 +35,12 @@ export const id = {
   nav: [
     { label: "Tentang", href: "#tentang", children: [
       { label: "Profil Sekolah", href: "#tentang", desc: "Sejarah dan visi" },
-      { label: "Dalam Angka", href: "#angka", desc: "Akreditasi A dan data sekolah" },
+      { label: "Catatan Perjalanan", href: "#angka", desc: "Akreditasi A, kelas maks 20 murid, bimbel SSC" },
       { label: "Guru & Staf", href: "#guru", desc: "Manajemen, guru, dan staf" },
     ] },
     { label: "Program", href: "#program", children: [
       { label: "Pendampingan Inklusi", href: "#inklusi", desc: "Learning Support & Stimulation Center" },
-      { label: "Matematika Gakko Tosho & Surala", href: "#program", desc: "Buku matematika Jepang dan e-learning" },
+      { label: "Matematika Gakko Tosho & Surala Math", href: "#program", desc: "Buku matematika Jepang dan e-learning" },
       { label: "Tahfidz", href: "#program", desc: "Program hafalan Al-Qur'an" },
       { label: "Ekstrakurikuler", href: "#ekskul", desc: "11 pilihan kegiatan" },
     ] },
@@ -69,6 +69,7 @@ export const id = {
     explore: "Lihat program",
     pauseMotion: "Jeda animasi latar", playMotion: "Putar animasi latar",
     accredited: "Terakreditasi A oleh BAN-S/M",
+    accreditedShort: "Terakreditasi A",
   },
   cert: {
     open: "Lihat sertifikat", title: "Sertifikat Akreditasi A", aria: "Sertifikat akreditasi", close: "Tutup",
@@ -91,20 +92,22 @@ export const id = {
     unmute: "Nyalakan suara", mute: "Matikan suara", soon: "Video profil menyusul",
   },
 
-  // Pengganti "Mengapa memilih": hanya angka. `n: null` = belum ada data (tampil "XX+"). TODO(data real): siswa, guru, alumni, prestasi.
+  // Pengganti "Mengapa memilih": hanya angka, sebagai "lencana misi". `n: null` = belum ada data (tampil "XX+").
+  // Pasti (dari brosur SPMB 2027-2028): akreditasi A, maks 20 murid per kelas, gratis bimbel SSC.
+  // TODO(data real): siswa aktif, guru & tendik, alumni.
   angka: {
-    title: "Alfa Centauri dalam angka",
+    title: "Catatan perjalanan kami",
     aria: "Data sekolah",
     yearsLabel: "tahun berdiri",
     yearsNote: "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami.",
     items: [
-      { id: "akreditasi", value: "A", label: "Akreditasi BAN-S/M, nilai 95", cert: true },
-      { id: "siswa", n: null, label: "siswa aktif" },
-      { id: "guru", n: null, label: "guru dan tenaga kependidikan" },
-      { id: "ekskul", n: 11, label: "pilihan ekstrakurikuler" },
-      { id: "prestasi", n: null, label: "prestasi siswa" },
-      { id: "alumni", n: null, label: "alumni" },
-    ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean }[],
+      { id: "akreditasi", value: "A", label: "Akreditasi BAN-S/M, nilai 95", cert: true, tone: "gold" },
+      { id: "kelas", n: 20, label: "murid maksimal per kelas", tone: "coral" },
+      { id: "ssc", value: "SSC", label: "Gratis bimbel bersama Sony Sugema College", tone: "mint" },
+      { id: "siswa", n: null, label: "siswa aktif", tone: "blue" },
+      { id: "guru", n: null, label: "guru dan tenaga kependidikan", tone: "lilac" },
+      { id: "alumni", n: null, label: "alumni", tone: "peach" },
+    ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean; tone: string }[],
   },
 
   program: {
@@ -116,17 +119,20 @@ export const id = {
           { icon: "quran", title: "Tahfidz & Munaqosyah", desc: "Menghafal Al-Qur'an, diuji lewat munaqosyah" },
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
           { icon: "masjid", title: "Shalat wajib berjamaah", desc: "Dilaksanakan berjamaah di sekolah" },
-        ] },
+        ],
+        // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
+        chips: { title: "7 karakter yang dibiasakan setiap hari", items: ["Jujur", "Bersih & rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & santun", "Bermanfaat"] } as { title: string; items: string[] } | undefined },
       { key: "Cerdas", photo: "/images/kelas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
           // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
-          // Surala = e-learning matematika dari Jepang (Surala Ninja!). TODO(konfirmasi): rumusan resmi dari sekolah.
-          { icon: "calc", title: "Matematika Gakko Tosho & Surala", desc: "Buku matematika dari Jepang, diperkuat latihan e-learning Surala" },
-          // Dipindah dari kartu "Mengapa memilih" (yang dilebur jadi section angka). Tanpa logo SSC.
-          { icon: "ssc", title: "Kemitraan bimbel SSC", desc: `Jam belajar tambahan bersama ${ssc.name}` },
+          // Surala Math = e-learning matematika (istilah di brosur SPMB 2027-2028).
+          { icon: "calc", title: "Matematika Gakko Tosho & Surala Math", desc: "Buku matematika dari Jepang, diperkuat latihan e-learning Surala Math" },
+          // Brosur: "Gratis bimbel SSC". Tanpa logo SSC.
+          { icon: "ssc", title: "Gratis bimbel SSC", desc: `Jam belajar tambahan bersama ${ssc.name}` },
           { icon: "project", title: "Project Based Learning", desc: "Belajar lewat proyek nyata" },
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
-        ] },
+        ],
+        chips: undefined },
       { key: "Kreatif", photo: "/images/pentas-siswa.jpg" as string | undefined, photoLabel: "Pekan Kreativitas atau Expo", tagline: "Ruang untuk berkarya dan tampil.",
         items: [
           { icon: "reflect", title: "Pekan Refleksi", desc: "Waktu merefleksikan perjalanan belajar" },
@@ -134,23 +140,26 @@ export const id = {
           { icon: "palette", title: "Pekan Kreativitas", desc: "Pekan untuk berkarya dan berekspresi" },
           { icon: "expo", title: "Expo", desc: "Memamerkan hasil belajar siswa" },
           { icon: "trip", title: "Fieldtrip Edukatif", desc: "Belajar langsung di luar kelas" },
-        ] },
+        ],
+        chips: undefined },
     ],
-    // 11 ekskul (Des 2026). `photo` opsional untuk nanti; tampilan sekarang kisi ikon.
+    // 11 ekskul (Des 2026). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
+    // Foto 6 ekskul baru masih foto stok Pexels SEMENTARA (TODO: ganti foto asli kegiatan sekolah).
     ekskul: {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "Pilihan kegiatan sesuai minat ananda.", countLabel: "pilihan kegiatan",
+      view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
         { icon: "tent", label: "Pramuka", photo: px(9302795) },
-        { icon: "tahsin", label: "Tahsin" },
+        { icon: "tahsin", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", label: "Robotik", photo: px(7868892) },
-        { icon: "komik", label: "Komik" },
+        { icon: "komik", label: "Komik", photo: px(33568904) },
         { icon: "dance", label: "Menari", photo: "/images/tari-fls2n.jpg" },
         { icon: "swim", label: "Renang", photo: px(12615996) },
         { icon: "goal", label: "Futsal", photo: px(8813564) },
-        { icon: "shuttle", label: "Badminton" },
-        { icon: "target", label: "Panahan" },
-        { icon: "fist", label: "Karate" },
-        { icon: "silat", label: "Pencak Silat" },
+        { icon: "shuttle", label: "Badminton", photo: px(14605729) },
+        { icon: "target", label: "Panahan", photo: px(6655617) },
+        { icon: "fist", label: "Karate", photo: px(4044373) },
+        { icon: "silat", label: "Pencak Silat", photo: px(1394759) },
       ] as { icon: string; label: string; photo?: string }[],
     },
   },
@@ -200,7 +209,8 @@ export const id = {
   prestasi: {
     title: "Prestasi siswa",
     sub: "Dikelompokkan menurut tiga ranah sekolah.",
-    totalLabel: "prestasi sejak {y}", total: null as number | null, since: 2009,
+    totalTitle: "Total prestasi",
+    totalLabel: "prestasi sejak {y}, di tingkat kota hingga nasional", total: null as number | null, since: 2009,
     countLabel: "prestasi",
     aria: "Prestasi per ranah",
     groups: [
@@ -295,7 +305,7 @@ export const id = {
     text: "Tanyakan jadwal, syarat, dan cara mendaftar. Admin kami siap membantu lewat WhatsApp.",
     register: "Daftar SPMB", registerWa: wa(`saya ingin mendaftar SPMB ${spmb.academicYear}.`),
     ask: "Tanya admin", askWa: wa("saya ingin bertanya."),
-    brosur: "Unduh brosur",
+    brosur: "Unduh brosur SPMB 2027-2028 (PDF)",
     about: "Sekolah dasar inklusif di Bandung, terakreditasi A.",
     explore: "Jelajahi", visit: "Kunjungi kami", network: "Jaringan pendidikan",
     explorer: [["Tentang", "#tentang"], ["Program", "#program"], ["Fasilitas", "#fasilitas"], ["Guru & Staf", "#guru"], ["Prestasi", "#prestasi"], ["Berita", "#berita"], ["FAQ", "#faq"], ["Lokasi", "#lokasi"]] as string[][],
@@ -339,7 +349,7 @@ export const id = {
       { keys: ["telepon", "telpon", "kontak", "hubungi", "nomor", "email", "whatsapp", "nomer"], text: `Telepon sekolah ${site.phone}, WhatsApp ${site.whatsappDisplay}, email ${site.email}.`, links: [{ label: "Chat WhatsApp", href: waLink() }, { label: "Telepon", href: site.phoneHref }] },
       { keys: ["instagram", "sosmed", "media sosial", "sosial media"], text: `Ikuti kami di Instagram ${site.instagramHandle}.`, links: [{ label: "Buka Instagram", href: site.instagram }] },
       { keys: ["smp", "sma", "tk ", "taman kanak", "lanjut", "jenjang", "yayasan", "english now", "lcdu"], text: "Alfa Centauri juga memiliki TK, SMP, dan SMA. Daftar lengkapnya ada di bagian bawah halaman ini.", links: _j("").slice(1, 4).map((j) => ({ label: j.label, href: j.href })) },
-      { chip: "Brosur", keys: ["brosur", "brochure", "unduh", "download", "profil sekolah"], text: "Brosur sekolah bisa diunduh di sini.", links: [{ label: "Unduh brosur", href: site.brosur.id }] },
+      { chip: "Brosur", keys: ["brosur", "brochure", "unduh", "download", "profil sekolah"], text: "Brosur SPMB TP 2027-2028 berisi rincian biaya, jadwal pendaftaran & psikotes, serta persyaratan.", links: [{ label: "Unduh brosur (PDF)", href: site.brosur.id }] },
     ] as { chip?: string; keys: string[]; text: string; links?: { label: string; href: string }[] }[],
   },
 };

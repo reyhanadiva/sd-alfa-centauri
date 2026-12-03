@@ -11,8 +11,9 @@ export const site = {
   address: "Jl. Terate No. 10, Kota Bandung",
   instagram: "https://www.instagram.com/sdalfacentauri_official/",
   instagramHandle: "@sdalfacentauri_official",
-  // Brosur PDF (placeholder; ganti file di /public dengan brosur asli, nama file boleh tetap sama).
-  brosur: { id: "/brosur-sd-alfa-centauri.pdf", en: "/brosur-sd-alfa-centauri-en.pdf" },
+  // Brosur SPMB TP 2027-2028 (6 halaman dari Canva, digabung jadi satu PDF). Belum ada versi bahasa Inggris,
+  // jadi halaman EN menautkan brosur yang sama (labelnya menyebut "Indonesian").
+  brosur: { id: "/brosur-spmb-sd-alfa-centauri-2027-2028.pdf", en: "/brosur-spmb-sd-alfa-centauri-2027-2028.pdf" },
 };
 
 // Foto stok Pexels (lisensi bebas pakai), dimuat langsung dari CDN. HANYA penampung sementara agar tampilan terbayang:

@@ -20,7 +20,7 @@ function Curve({ edge }: { edge: "top" | "bottom" }) {
   );
 }
 
-// Program Pendidikan Inklusif (LSU): gelap dan ringkas. Judul jelas ini program, tiga poin layanan,
+// Program Pendidikan Inklusif (LSSC): gelap dan ringkas. Judul jelas ini program, tiga poin layanan,
 // lalu aktivitas pendampingan sebagai rasi bintang interaktif. Tanpa tombol, tanpa foto anak.
 export function Inklusi({ lang }: { lang: Lang }) {
   const { inklusi: k } = getT(lang);
@@ -28,7 +28,7 @@ export function Inklusi({ lang }: { lang: Lang }) {
     <section
       id="inklusi"
       aria-labelledby="inklusi-title"
-      className="relative isolate mt-10 overflow-x-clip bg-navy-900 text-white lg:mt-16"
+      className="relative isolate overflow-x-clip bg-navy-900 text-white"
     >
       <Curve edge="top" />
       <Curve edge="bottom" />

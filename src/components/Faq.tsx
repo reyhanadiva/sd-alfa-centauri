@@ -5,6 +5,7 @@ import { MessageCircle, Minus, Plus } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Words } from "./Words";
+import { RingPlanet, Sparkle, UfoAlien } from "./space/Art";
 
 // FAQ: foto + tombol "tanya admin" di kiri (membuka WhatsApp dengan pesan template; tanpa backend),
 // daftar pertanyaan di kanan (satu terbuka, transisi tinggi halus).
@@ -17,8 +18,12 @@ export function Faq({ lang }: { lang: Lang }) {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="bg-paper px-5 py-16 sm:px-8 lg:py-20"
+      className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff1f1_0%,#f3f8ff_45%,#eef4ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <RingPlanet uid="faq-planet" colors={["#ffd0c2", "#ff7b5c", "#a8361d"]} ring="#ffb59e" className="bob absolute -right-16 top-8 w-40 opacity-85 lg:right-[2%] lg:w-44" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#7d5fe0" />
+      </div>
       <div className="mx-auto w-full max-w-[78rem]">
         <h2 id="faq-title" className="h-section">
           <Words text={faq.title[0] + faq.title[1]} />
@@ -26,7 +31,12 @@ export function Faq({ lang }: { lang: Lang }) {
 
         <div className="mt-8 grid items-start gap-4 lg:mt-10 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Kiri: foto + tanya admin */}
-          <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:sticky lg:top-24 lg:min-h-[30rem]">
+          <div className="relative lg:sticky lg:top-24">
+          {/* UFO dengan alien ramah "mengawasi" kartu tanya admin */}
+          <div aria-hidden className="pointer-events-none absolute -right-4 -top-12 z-10 w-32 sm:w-36">
+            <UfoAlien uid="faq-ufo" beam className="bob" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
+          </div>
+          <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-lift">
               <p className="text-[17px] font-semibold leading-snug text-navy-900">{faq.noAnswer}</p>
@@ -40,6 +50,8 @@ export function Faq({ lang }: { lang: Lang }) {
                 <MessageCircle size={18} aria-hidden /> {faq.ask}
               </a>
             </div>
+          </div>
+
           </div>
 
           {/* Kanan: daftar pertanyaan */}

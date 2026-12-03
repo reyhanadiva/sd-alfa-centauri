@@ -130,7 +130,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 ## Putaran 12 (Des 2026: tema space + perbaikan tampilan laptop)
 
-- [ ] **Tema space**: nama planet hanya dekorasi di hero (orrery). Nama kelas tidak ditulis di situs (keputusan: "hanya tema visual").
+- [x] ~~**Tema space**: nama planet hanya dekorasi di hero (orrery).~~ Orrery diganti di putaran 13. Nama kelas tidak ditulis di situs (keputusan: "hanya tema visual").
 - [x] **Bug laptop** (bento terpotong, fasilitas, berita menabrak FAQ, lokasi terpotong): penyebabnya tinggi tetap berbasis layar (`lg:h-[min(..., calc(100svh-..))]`) + `overflow-hidden`. Semua diganti tinggi mengikuti isi. Dicek di 1280×650, 1366×657, 1440×780, 1536×730, 1920×960, 1024×700, 390×844.
 - [ ] **Section "Mengapa memilih" dilebur jadi "Alfa Centauri dalam angka"** (`angka` di content). Pasti: 17 tahun (dihitung otomatis dari 2009), Akreditasi A nilai 95, 11 ekskul. Masih `XX+`: siswa aktif, guru & tendik, prestasi, alumni. Kartu "Bisa kami bantu?" dihapus (disetujui). **Kemitraan bimbel SSC** dipindah ke daftar program tab Cerdas (tanpa logo; isi `ssc.href` bila ada tautan).
 - [ ] Kalimat "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami." adalah tulisan saya.
@@ -143,4 +143,22 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [ ] **Section Guru & staf (baru)**: semua kartu placeholder (`guru` di content). Manajemen tanpa pills; Guru: Guru Kelas / Guru Mapel / Guru LSSC; Staf: Caraka / Security / Staf IT, Kepegawaian & Perpustakaan / Staf TU & Keuangan. Isi nama, jabatan, foto potret 4:5 di `public/images/guru/`. Pastikan izin foto. Label "Guru Mapel" (permintaan: "guru MP") bisa diganti.
 - [x] **Testimoni**: gaya baru gabungan dua referensi. Lima bintang hanya hiasan (disetujui), tanpa angka "5,0".
 - [ ] Judul testimoni "Cerita mereka, tentang sekolah." diambil dari referensi.
-- [ ] Font: Bricolage Grotesque (judul) + Poppins (teks). Font brand "Funtastic" tidak dipakai (berbayar/tidak tersedia di npm); bisa dipasang bila sekolah punya berkas lisensinya.
+- [x] ~~Font: Bricolage Grotesque (judul) + Poppins (teks).~~ Diganti di putaran 13. Font brand "Funtastic" tidak dipakai (berbayar/tidak tersedia di npm); bisa dipasang bila sekolah punya berkas lisensinya.
+
+## Putaran 13 (Des 2026: hero foto besar, font, seksi angka, aksen space berwarna)
+
+- [x] **Brosur**: `public/brosur-spmb-sd-alfa-centauri-2027-2028.pdf` (6 halaman dari zip SPMB 2027-2028, 2,5 MB). Brosur lama dihapus. Belum ada versi English: tombol di `/en` memberi tahu bahwa brosurnya berbahasa Indonesia. Bila ada brosur EN, isi `site.brosur.en` di `src/lib/site.ts`.
+- [ ] **Font judul: Rubik Black (900)**, dipilih paling mirip "Funtastic" Canva dari tangkapan layar (bulat, tebal, rapat). Teks tetap Poppins. Untuk mengganti: ubah `--font-display` di `src/app/globals.css` (bila sekolah punya berkas lisensi Funtastic untuk web, taruh di `public/fonts/` dan daftarkan dengan `@font-face`).
+- [ ] **Hero**: foto siswa besar (potongan tanpa latar dari `siswa-olahraga.jpg`) + langit animasi (bintang berkelip, bintang jatuh, roket lepas landas tiap 14 detik, bulan, satelit, UFO, astronot). Foto **sementara**: ganti dengan foto baru. Cara: foto potret siswa resolusi tinggi → hapus latar (remove.bg / Canva) → simpan PNG/WebP transparan ±1000 px lebar sebagai `public/images/hero-siswa-cutout.webp` (+ versi kecil `-sm.webp` ±560 px). Jika rasio foto beda, ubah `aspect-[954/868]` di `src/components/Hero.tsx`.
+- [x] Parallax mouse di hero dihapus; parallax di CTA dikurangi ±3×.
+- [x] Chip "Terakreditasi A" kecil di kanan bawah hero (desktop), di bawah tombol (HP).
+- [ ] **Seksi angka** berganti judul **"Catatan perjalanan kami"** (tulisan saya). Isi: Akreditasi A (95), **20 murid maksimal per kelas** dan **gratis bimbel SSC** (keduanya dari brosur 2027-2028), lalu siswa aktif, guru & tendik, alumni masih `XX+`. Ekskul dikeluarkan dari seksi ini. Kalimat "17 kali mengelilingi Matahari" kini di bawah grafik orbit.
+- [ ] **Program Taqwa**: ditambah kotak "7 karakter yang dibiasakan setiap hari": Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat (dari brosur). Pastikan urutan/rumusan sesuai sekolah.
+- [ ] **Cerdas**: "Matematika Gakko Tosho & Surala Math" dan "Gratis bimbel SSC" (rumusan brosur). Konfirmasi.
+- [ ] **Ekskul**: konsep lama kembali (grid bisa diklik + tampilan foto). **6 foto stok sementara** dari Pexels: Tahsin, Komik, Badminton, Panahan, Karate, Pencak Silat (`px(...)` di `src/content/id.ts`). Ganti dengan foto kegiatan sekolah.
+- [ ] **Prestasi**: tata letak lama kembali (angka besar kiri). Angka total `XX+` menunggu data (jawaban: "belum pasti"; 120+ tidak dipakai).
+- [ ] **Guru & staf**: kartu "awak misi" (helm berwarna per tab). Foto potret masih menyusul.
+- [x] **Testimoni** ala TK: potret kapsul di tengah, kartu teks di kiri/kanan sesuai posisi foto, muat satu layar laptop. Bug oval→kotak diperbaiki (potret selalu kapsul). Kutipan panjang dipotong 2 baris + "Baca selengkapnya"; rotasi otomatis berhenti saat kutipan dibuka.
+- [x] Transisi warna antar-seksi menyambung (warna bawah satu seksi = warna atas seksi berikutnya). Galeri: senja → malam nebula → pagi.
+- [x] Aksen space berwarna: roket merah-putih, astronot, alien di UFO, planet bercincin (oranye, koral, hijau), satelit, komet. Semua dekorasi `aria-hidden` dan berhenti bergerak bila "kurangi gerakan" aktif.
+

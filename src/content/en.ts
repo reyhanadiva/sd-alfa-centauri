@@ -35,7 +35,7 @@ export const en: Content = {
   nav: [
     { label: "About", href: "#tentang", children: [
       { label: "School Profile", href: "#tentang", desc: "History and vision" },
-      { label: "In Numbers", href: "#angka", desc: "Accredited A and school facts" },
+      { label: "Journey Log", href: "#angka", desc: "Accredited A, max 20 per class, SSC tutoring" },
       { label: "Teachers & Staff", href: "#guru", desc: "Leadership, teachers, and staff" },
     ] },
     { label: "Programs", href: "#program", children: [
@@ -69,6 +69,7 @@ export const en: Content = {
     explore: "See programs",
     pauseMotion: "Pause background animation", playMotion: "Play background animation",
     accredited: "Accredited A by BAN-S/M",
+    accreditedShort: "Accredited A",
   },
   cert: {
     open: "View certificate", title: "Accreditation Certificate A", aria: "Accreditation certificate", close: "Close",
@@ -92,16 +93,16 @@ export const en: Content = {
   },
 
   angka: {
-    title: "Alfa Centauri in numbers",
+    title: "Our journey log",
     aria: "School facts",
     yearsLabel: "years since founding",
     yearsNote: "Since 12 July 2009, the Earth has circled the Sun {n} times with us.",
     items: mix(id.angka.items, [
       { label: "BAN-S/M accreditation, score 95" },
+      { label: "students per class, at most" },
+      { label: "Free tutoring with Sony Sugema College" },
       { label: "active students" },
       { label: "teachers and education staff" },
-      { label: "extracurricular options" },
-      { label: "student achievements" },
       { label: "alumni" },
     ]),
   },
@@ -115,11 +116,12 @@ export const en: Content = {
           { title: "Tahfidz & Munaqosyah", desc: "Memorizing the Qur'an, assessed through munaqosyah" },
           { title: "Dhuha Prayer", desc: "Practiced together at school" },
           { title: "Congregational prayers", desc: "Obligatory prayers performed together at school" },
-        ]) },
+        ]),
+        chips: { title: "7 character values practiced every day", items: ["Honest", "Clean & tidy", "Independent", "Disciplined", "Resilient", "Polite & courteous", "Helpful"] } },
       { key: "Cerdas", photoLabel: "Students in the computer lab", tagline: "Reasoning, counting, and creating with technology.",
         items: mix(id.program.ranah[1].items, [
-          { title: "Gakko Tosho & Surala Math", desc: "Math textbooks from Japan, reinforced with Surala e-learning practice" },
-          { title: "SSC tutoring partnership", desc: `Extra learning hours with ${ssc.name}` },
+          { title: "Gakko Tosho & Surala Math", desc: "Math textbooks from Japan, reinforced with Surala Math e-learning practice" },
+          { title: "Free SSC tutoring", desc: `Extra learning hours with ${ssc.name}` },
           { title: "Project Based Learning", desc: "Learning through real projects" },
           { title: "FLS2N & Olympiad Coaching", desc: "Guidance toward contests and olympiads" },
         ]) },
@@ -134,6 +136,7 @@ export const en: Content = {
     ]),
     ekskul: {
       title: "Extracurriculars", short: "Clubs", sub: "Activities to match your child's interests.", countLabel: "activities to choose from",
+      view: "View", viewLabel: "{x} view", grid: "Grid", photo: "Photos", see: "See photo of {x}", prev: "Previous", next: "Next", seeAll: "See all photos",
       items: mix(id.program.ekskul.items, [
         { label: "Scouts" }, { label: "Tahsin" }, { label: "Robotics" }, { label: "Comics" }, { label: "Dance" }, { label: "Swimming" },
         { label: "Futsal" }, { label: "Badminton" }, { label: "Archery" }, { label: "Karate" }, { label: "Pencak Silat" },
@@ -173,7 +176,8 @@ export const en: Content = {
   prestasi: {
     title: "Student achievements",
     sub: "Grouped by the school's three domains.",
-    totalLabel: "achievements since {y}", total: id.prestasi.total, since: id.prestasi.since,
+    totalTitle: "Total achievements",
+    totalLabel: "achievements since {y}, from city to national level", total: id.prestasi.total, since: id.prestasi.since,
     countLabel: "achievements",
     aria: "Achievements by domain",
     groups: mix(id.prestasi.groups, [
@@ -260,7 +264,7 @@ export const en: Content = {
     text: "Ask about the schedule, requirements, and how to apply. Our admin team is happy to help via WhatsApp.",
     register: "Apply Now", registerWa: wa(`I would like to apply for SPMB ${spmb.academicYear}.`),
     ask: "Ask admin", askWa: wa("I would like to ask a question."),
-    brosur: "Download brochure",
+    brosur: "Download admissions brochure (Indonesian, PDF)",
     about: "An inclusive elementary school in Bandung, accredited A.",
     explore: "Explore", visit: "Visit us", network: "Education network",
     explorer: [["About", "#tentang"], ["Programs", "#program"], ["Facilities", "#fasilitas"], ["Teachers & Staff", "#guru"], ["Achievements", "#prestasi"], ["News", "#berita"], ["FAQ", "#faq"], ["Location", "#lokasi"]],
@@ -302,7 +306,7 @@ export const en: Content = {
       { keys: ["phone", "call", "contact", "number", "email", "whatsapp"], text: `School phone ${site.phone}, WhatsApp ${site.whatsappDisplay}, email ${site.email}.`, links: [{ label: "Chat on WhatsApp", href: waLink("Hello SD Alfa Centauri, I would like to ask a question.") }, { label: "Call", href: site.phoneHref }] },
       { keys: ["instagram", "social media", "socials"], text: `Follow us on Instagram ${site.instagramHandle}.`, links: [{ label: "Open Instagram", href: site.instagram }] },
       { keys: ["junior high", "high school", "kindergarten", "smp", "sma", "tk ", "foundation", "yayasan", "english now", "lcdu", "other schools"], text: "Alfa Centauri also runs a kindergarten, junior high, and senior high school. The full list is at the bottom of this page.", links: net.slice(1, 4).map((j) => ({ label: j.label, href: j.href })) },
-      { chip: "Brochure", keys: ["brochure", "brosur", "download", "school profile", "pdf"], text: "The school brochure can be downloaded here.", links: [{ label: "Download brochure", href: site.brosur.en }] },
+      { chip: "Brochure", keys: ["brochure", "brosur", "download", "school profile", "pdf"], text: "The 2027-2028 admissions brochure (in Indonesian) covers fees, schedule, and requirements.", links: [{ label: "Download brochure (PDF)", href: site.brosur.en }] },
     ],
   },
 };

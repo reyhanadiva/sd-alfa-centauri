@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getT, type Lang } from "@/lib/i18n";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Photo } from "./Photo";
+import { Comet, Moon, RingPlanet } from "./space/Art";
 
 // Galeri kegiatan: mosaik foto di atas latar navy. Kolom foto bergeser dengan kecepatan berbeda saat halaman di-scroll
 // (parallax ringan, scroll tetap normal). Hover: foto lain meredup, chip "Lihat" menyusul kursor. Klik = perbesar.
@@ -102,9 +103,29 @@ export function Galeri({ lang }: { lang: Lang }) {
   const speed = [-70, 50, -25]; // px pergeseran maksimum tiap kolom (desktop)
 
   return (
-    <section ref={sec} id="galeri" aria-labelledby="galeri-title" className="relative overflow-clip bg-navy-900 px-5 py-20 text-white sm:px-8 lg:py-28">
-      <div aria-hidden className="star-field pointer-events-none absolute inset-0 opacity-60" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_35rem_30rem_at_10rem_calc(33%_+_15rem),rgb(47_107_234/0.2)_0%,rgb(47_107_234/0.16)_40%,rgb(47_107_234/0.05)_75%,transparent_100%)]" />
+    <section
+      ref={sec}
+      id="galeri"
+      aria-labelledby="galeri-title"
+      className="relative isolate overflow-clip px-5 pb-48 pt-44 text-white sm:px-8 lg:pb-56 lg:pt-52"
+      style={{
+        // senja emas (ujung Prestasi) -> malam berkabut nebula -> pagi biru muda (awal Testimoni)
+        background:
+          "linear-gradient(180deg,#fff6e2 0,#ffc9a8 3.5rem,#b06fb8 7rem,#3f2f8f 10.5rem,#151a5a 14rem,#0e1442 18rem,#0e1442 calc(100% - 18rem),#2a2c86 calc(100% - 12rem),#8f86d8 calc(100% - 6rem),#eef4ff 100%)",
+      }}
+    >
+      {/* Langit galeri: nebula ungu-merah muda, planet & komet; bintang hanya di bagian malam */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent_9rem,black_16rem,black_calc(100%-16rem),transparent_calc(100%-8rem))]">
+        <div className="star-field absolute inset-0 opacity-70" />
+        <div className="absolute -left-40 top-[28%] size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(125_95_224/0.4),transparent_65%)]" />
+        <div className="absolute -right-52 top-[52%] size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(255_110_190/0.22),transparent_65%)]" />
+        <div className="absolute left-[30%] top-[70%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgb(64_170_255/0.18),transparent_65%)]" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <RingPlanet uid="gal-planet" colors={["#d9c8ff", "#7d5fe0", "#241b5e"]} ring="#c3a8ff" className="bob absolute -left-20 top-[48%] hidden w-64 opacity-80 lg:block" style={{ "--dur": "13s", "--r": "14deg" } as React.CSSProperties} />
+        <Comet uid="gal-comet" className="absolute right-[8%] top-[22%] w-60 rotate-[14deg] opacity-90" />
+        <Moon uid="gal-moon" className="bob absolute right-[8%] top-[15rem] w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14" style={{ "--dur": "8s" } as React.CSSProperties} />
+      </div>
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>
           <h2 id="galeri-title" className="text-[clamp(3rem,10vw,5.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em] !text-white lg:sticky lg:top-[calc(50svh-5rem)] lg:text-[5rem]">

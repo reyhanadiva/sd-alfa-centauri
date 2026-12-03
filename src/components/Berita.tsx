@@ -3,6 +3,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { SnapRail } from "./SnapRail";
 import { Words } from "./Words";
+import { RingPlanet, Satellite, Sparkle } from "./space/Art";
 
 
 // Berita: judul + pengantar + tautan "Semua berita" di satu baris; kartu pertama jadi sorotan
@@ -14,8 +15,18 @@ export function Berita({ lang }: { lang: Lang }) {
     <section
       id="berita"
       aria-labelledby="berita-title"
-      className="px-5 py-16 sm:px-8 lg:py-20"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fff6f0_55%,#fff1f1_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute right-[4%] top-10 hidden lg:block">
+          <Satellite uid="berita-sat" className="bob w-32 rotate-[-10deg]" style={{ "--dur": "8s", "--r": "-10deg" } as React.CSSProperties} />
+        </div>
+        <RingPlanet uid="berita-planet" colors={["#c9f5e7", "#2fb894", "#0f5c48"]} ring="#a5f3d9" className="bob absolute -left-16 bottom-6 w-40 opacity-80" style={{ "--dur": "10s", "--r": "-12deg" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[44%] top-12 w-4" color="#ff8a6b" />
+        <svg className="absolute -right-40 top-16 hidden h-[30rem] w-[60rem] lg:block" viewBox="0 0 960 480" fill="none">
+          <ellipse cx="480" cy="240" rx="470" ry="150" stroke="#ffb59e" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" transform="rotate(-8 480 240)" />
+        </svg>
+      </div>
       <div className="mx-auto w-full max-w-[78rem]">
         <div className="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>
