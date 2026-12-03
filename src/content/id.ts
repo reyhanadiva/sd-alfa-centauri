@@ -2,7 +2,7 @@
 // Ini juga bentuk data yang kelak diisi dari panel admin. Isi non-teks (foto, ikon, tautan) ikut di sini
 // supaya satu entri = satu objek utuh. TODO(data real) / TODO(foto) menandai isian yang masih contoh.
 import { jaringan as _j } from "./shared";
-import { lokasi, px, site, spmb, waLink } from "@/lib/site";
+import { lokasi, px, site, spmb, waLink, ssc } from "@/lib/site";
 
 const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
 const waLabel = "Lanjut ke admin (WhatsApp)";
@@ -122,6 +122,8 @@ export const id = {
           // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
           // Surala = e-learning matematika dari Jepang (Surala Ninja!). TODO(konfirmasi): rumusan resmi dari sekolah.
           { icon: "calc", title: "Matematika Gakko Tosho & Surala", desc: "Buku matematika dari Jepang, diperkuat latihan e-learning Surala" },
+          // Dipindah dari kartu "Mengapa memilih" (yang dilebur jadi section angka). Tanpa logo SSC.
+          { icon: "ssc", title: "Kemitraan bimbel SSC", desc: `Jam belajar tambahan bersama ${ssc.name}` },
           { icon: "project", title: "Project Based Learning", desc: "Belajar lewat proyek nyata" },
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ] },

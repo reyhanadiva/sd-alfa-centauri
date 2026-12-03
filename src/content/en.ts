@@ -1,5 +1,5 @@
 // English version. Same shape as id.ts (typed as Content). Non-text fields (photo, icon, href) are inherited from id.
-import { lokasi, site, spmb, waLink } from "@/lib/site";
+import { lokasi, site, spmb, waLink, ssc } from "@/lib/site";
 import { id, type Content } from "./id";
 import { jaringan as _j } from "./shared";
 
@@ -119,6 +119,7 @@ export const en: Content = {
       { key: "Cerdas", photoLabel: "Students in the computer lab", tagline: "Reasoning, counting, and creating with technology.",
         items: mix(id.program.ranah[1].items, [
           { title: "Gakko Tosho & Surala Math", desc: "Math textbooks from Japan, reinforced with Surala e-learning practice" },
+          { title: "SSC tutoring partnership", desc: `Extra learning hours with ${ssc.name}` },
           { title: "Project Based Learning", desc: "Learning through real projects" },
           { title: "FLS2N & Olympiad Coaching", desc: "Guidance toward contests and olympiads" },
         ]) },

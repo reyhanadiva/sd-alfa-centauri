@@ -1,5 +1,5 @@
 import {
-  BookHeart, BookImage, BookMarked, BookOpenText, CarFront, Cctv, ShieldCheck, ShieldHalf, Stethoscope, Bot, Brain, Calculator, Compass, Gem, Goal,
+  BookHeart, BookImage, BookMarked, GraduationCap, BookOpenText, CarFront, Cctv, ShieldCheck, ShieldHalf, Stethoscope, Bot, Brain, Calculator, Compass, Gem, Goal,
   HandFist, HeartPulse, Lightbulb, Medal, MoonStar, Palette, PartyPopper, PersonStanding, Presentation,
   Puzzle, Rocket, Scale, Shirt, Sparkles, Sun, Target, Tent, Trophy, UserRound, Users, Waves,
 } from "lucide-react";
@@ -26,7 +26,7 @@ const map: Record<string, (p: IconProps) => React.ReactNode> = {
   book: BookMarked, calc: Calculator, read: BookOpenText, project: Lightbulb, trophy: Trophy,
   reflect: Compass, parents: Users, palette: Palette, expo: Presentation, trip: Rocket,
   tent: Tent, swim: Waves, goal: Goal, bot: Bot, dance: PartyPopper, medal: Medal,
-  tahsin: BookHeart, komik: BookImage, shuttle: Shuttle, target: Target, fist: HandFist, silat: ShieldHalf,
+  ssc: GraduationCap, tahsin: BookHeart, komik: BookImage, shuttle: Shuttle, target: Target, fist: HandFist, silat: ShieldHalf,
   cctv: Cctv, uks: Stethoscope, jemput: CarFront, shield: ShieldCheck,
 };
 
