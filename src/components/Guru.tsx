@@ -157,7 +157,7 @@ export function Guru({ lang }: { lang: Lang }) {
                     pickTab(to);
                     document.getElementById(`guru-tab-${guru.tabs[to].key}`)?.focus();
                   }}
-                  className={`relative z-10 h-10 rounded-full px-3 font-display text-[15.5px] font-bold transition-colors duration-300 ${tab === i && !results ? "text-white" : "text-navy-700 hover:text-navy-900"}`}
+                  className={`relative z-10 h-10 rounded-full px-1 font-display text-[14px] font-bold transition-colors duration-300 min-[360px]:px-3 min-[360px]:text-[15.5px] ${tab === i && !results ? "text-white" : "text-navy-700 hover:text-navy-900"}`}
                 >
                   {x.label}
                 </button>

@@ -202,3 +202,37 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **Ikon ekskul 3D (Tahap 3 ChatGPT)** menggantikan ikon garis: 11 kegiatan + kamera untuk "Lihat semua foto" (`public/ekskul/`, dipotong `scripts/slice_grid.py`).
 - [x] Aksesibilitas mode foto ekskul: rel foto bisa difokus keyboard; teks alt tidak lagi dobel dengan label.
 - [ ] Prompt ChatGPT berikutnya (t4 Program, t5 LSSC, t6 fasilitas kelas, t7 sprite bintang) sudah diberikan; pasang begitu file dikirim.
+
+## Putaran 18 (Des 2026, kerja malam: aset ChatGPT t4-t7, cari guru, SEO, kecepatan, bug)
+
+**Aset & fitur**
+- [x] Ikon mainan 3D: 12 Program (t4), 9 LSSC (t5), 4 fasilitas kelas (t6) lewat komponen `ToyIcon` (cadangan otomatis ke ikon garis).
+- [x] Sprite bintang berkedip (t7) di Prestasi dan langit malam CTA.
+- [x] **Cari guru**: kotak pencarian di seksi Guru (nama, kelas "4A", atau mapel), lintas tab, satu kartu per orang dengan semua jabatannya; pesan bila tidak ada hasil.
+- [x] Ganti bahasa membawa bagian yang sedang dibaca (mis. dari #guru langsung ke /en#guru).
+
+**SEO & berbagi tautan**
+- [x] Gambar pratinjau WhatsApp/Facebook/X (1200×630) ID & EN bertema mainan, dengan teks alt (`scripts/og_image.py`).
+- [x] sitemap.xml (versi ID/EN saling tertaut), robots.txt, manifest + ikon aplikasi (192/512/maskable), apple-touch-icon.
+- [x] Data terstruktur schema.org `ElementarySchool`: nama, alamat, telepon, email, Instagram, tanggal berdiri.
+- [x] Halaman 404 bertema (dua bahasa). Warna bilah browser HP = biru langit hero.
+- [ ] **Domain**: alamat situs otomatis mengikuti domain produksi Vercel. Bila `sdalfacentauri.sch.id` sudah diarahkan ke Vercel, pasang sebagai domain produksi di Vercel; metadata ikut berpindah saat build berikutnya.
+
+**Kecepatan** (Lighthouse HP: 74 → 85; desktop 98; Aksesibilitas 100, SEO 100)
+- [x] Foto siswa hero langsung terlihat (animasi naik tanpa memudar).
+- [x] Kanvas langit hero dinyalakan saat browser senggang.
+- [x] Sprite diunduh saat mendekati layar; ukuran sprite ±400 KB → ±250 KB. Logo navbar diunduh sesuai ukuran tampil.
+
+**Bug yang diperbaiki**
+- [x] Tahun SPMB di pesan WhatsApp "Daftar SPMB" masih 2026/2027, padahal brosur 2027-2028. Sekarang 2027/2028 (juga judul berita pengumuman).
+- [x] Menu HP: fokus keyboard bisa keluar ke halaman di belakang laci. Sekarang laci = dialog modal (fokus masuk, Tab terkunci, Escape kembali ke tombol).
+- [x] Label tab "Manajemen" terpotong di HP 320 px.
+- [x] Header keamanan dasar (nosniff, referrer, anti-pembingkaian, izin kamera/mikrofon/lokasi dimatikan).
+- [x] Dicek bersih: tidak ada error JS/hidrasi, ID ganda, tautan anchor mati, tombol tanpa nama; 0 animasi berjalan saat "kurangi gerakan"; tidak ada sisa bahasa Indonesia di halaman EN.
+
+**Masih isian contoh (perlu data asli dari sekolah)**
+- [ ] Prestasi: daftar lomba "[Lomba tahfidz], tingkat kota, 20XX" dan total "XX+".
+- [ ] Angka: siswa aktif dan alumni masih "XX+".
+- [ ] Berita: 4 berita contoh (tautan "#").
+- [ ] Foto fasilitas & 6 ekskul masih foto stok Pexels.
+- [ ] Foto 50 guru/staf: siapkan folder `Downloads/foto-guru` lalu Add folder di aplikasi Claude; `scripts/guru_batch.py` memproses semuanya sekaligus.
