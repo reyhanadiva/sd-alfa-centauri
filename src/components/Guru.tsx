@@ -4,6 +4,7 @@ import { useState } from "react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Sparkle } from "./space/Art";
+import { Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
@@ -36,7 +37,7 @@ export function Guru({ lang }: { lang: Lang }) {
     <section id="guru" aria-labelledby="guru-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f2fbf3_0%,#fffdf6_50%,#fff9ec_100%)] px-5 pb-16 pt-24 sm:px-8 lg:pb-20 lg:pt-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[5%] top-24 hidden lg:block">
-          <Toy name="astronaut" className="bob w-28 h-auto" style={{ "--dur": "7s", "--b": "-12px", "--r": "-8deg" } as React.CSSProperties} />
+          <div className="bob w-24" style={{ "--dur": "7s", "--b": "-12px", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
         </div>
         <div className="absolute bottom-10 left-[3%] hidden w-9 rotate-[30deg] md:block">
           <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "5s" } as React.CSSProperties} />
@@ -111,10 +112,10 @@ export function Guru({ lang }: { lang: Lang }) {
             {g.people.map((p, i) => (
               <li
                 key={i}
-                className="animate-fade-up w-[calc(50%-0.5rem)] sm:w-[12rem] lg:w-[12.5rem]"
+                className="animate-fade-up flex w-[calc(50%-0.5rem)] sm:w-[12rem] lg:w-[12.5rem]"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <div className="group relative flex flex-col items-center rounded-[1.6rem] bg-white px-4 pb-5 pt-7 text-center shadow-[0_18px_40px_-26px_rgb(42_52_126/0.55)] ring-1 ring-[#ece6fd] transition-[translate,rotate] duration-500 ease-brand hover:-translate-y-1 hover:rotate-[-1.5deg]">
+                <div className="group relative flex w-full flex-col items-center rounded-[1.6rem] bg-white px-4 pb-5 pt-7 text-center shadow-[0_18px_40px_-26px_rgb(42_52_126/0.55)] ring-1 ring-paper-line transition-[translate,rotate] duration-500 ease-brand hover:-translate-y-1 hover:rotate-[-1.5deg]">
                   {/* lubang tali kartu */}
                   <span aria-hidden className="absolute left-1/2 top-2.5 h-2 w-10 -translate-x-1/2 rounded-full bg-paper-line" />
                   {/* bingkai helm */}

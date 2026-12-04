@@ -194,7 +194,11 @@ export const en: Content = {
     photoSoon: "Photo coming soon",
     tabs: mix(id.guru.tabs, [
       { label: "Leadership", groups: mix(id.guru.tabs[0].groups, [
-        { label: "", people: [{ name: "[Name]", role: "Principal" }, { name: "[Name]", role: "Vice Principal" }, { name: "[Name]", role: "[Position]" }] },
+        { label: "", people: id.guru.tabs[0].groups[0].people.map((p, i) => ({ ...p, role: [
+          "Quality Assurance (QA)", "Principal", "Psychologist", "Curriculum Supervisor", "Vice Principal for Curriculum", "Curriculum Staff",
+          "Vice Principal for Student Affairs", "Student Affairs Staff", "Vice Principal for Public Relations", "Public Relations Staff",
+          "Facilities & Infrastructure",
+        ][i] ?? p.role })) },
       ]) },
       { label: "Teachers", groups: mix(id.guru.tabs[1].groups, [
         { label: "Class Teachers", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Name]", role: `Grade ${k} Teacher` })) },

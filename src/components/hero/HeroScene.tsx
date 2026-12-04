@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { RocketFlame } from "../space/Art";
+import { Sprite } from "../space/Sprite";
 import { Toy } from "../space/Toy";
 
 /*
@@ -330,8 +330,8 @@ export function HeroScene() {
       <canvas ref={cvs} className="absolute inset-0 size-full" />
       {/* roket: z di bawah foto siswa (foto ada di lapisan di atas komponen ini) */}
       <div ref={rocket} className="absolute left-0 top-0 opacity-0 will-change-transform" style={{ width: 40 }}>
-        {/* roket mainan glossy (ChatGPT) + api SVG berkedip tepat di bawah nosel */}
-        <RocketFlame uid="hero" className="absolute left-1/2 top-[94%] w-[40%] -translate-x-1/2" />
+        {/* roket mainan glossy (ChatGPT) + api sprite 6 frame (ChatGPT) tepat di bawah nosel */}
+        <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="absolute left-1/2 top-[93%] w-[46%] -translate-x-1/2" />
         <Toy name="rocket-hero" priority sizes="120px" className="relative h-auto w-full drop-shadow-[0_10px_14px_rgba(20,70,140,0.3)]" />
       </div>
     </div>

@@ -7,7 +7,9 @@ dan latarnya kadang tidak benar-benar transparan. Skrip ini:
   1. memotong grid menjadi sel-sel,
   2. menghapus latar magenta (#FF00FF) atau latar polos lain bila diminta (--key),
   3. memangkas tiap frame ke isinya, lalu MERATAKAN posisinya pada titik jangkar yang sama
-     (--anchor bottom = kaki/dasar sejajar, center = titik tengah sejajar, top = ujung atas sejajar),
+     (--anchor bottom = kaki/dasar sejajar, center = titik tengah sejajar, top = ujung atas sejajar,
+      cell = pertahankan posisi asli di dalam sel; paling cocok bila ChatGPT sudah menaruh objek di tempat yang sama
+      tiap sel dan hanya sebagian kecil yang bergerak, mis. tangan melambai),
   4. menyusun ulang menjadi satu baris frame berukuran sama, menyimpan WebP + ringkasan ukuran.
 
 Pakai:
@@ -52,7 +54,7 @@ def main() -> int:
     ap.add_argument("--frames", type=int, default=0, help="pakai N frame pertama saja (default: semua sel)")
     ap.add_argument("--key", default="", help="warna latar yang dihapus, mis. ff00ff (kosongkan bila sudah transparan)")
     ap.add_argument("--tol", type=int, default=60, help="toleransi warna kunci")
-    ap.add_argument("--anchor", choices=["bottom", "center", "top"], default="bottom")
+    ap.add_argument("--anchor", choices=["bottom", "center", "top", "cell"], default="bottom")
     ap.add_argument("--pad", type=int, default=8, help="ruang kosong di sekeliling isi frame (px)")
     ap.add_argument("--height", type=int, default=0, help="tinggi frame akhir (px); 0 = ukuran asli")
     ap.add_argument("--out", required=True)
@@ -71,6 +73,17 @@ def main() -> int:
             cells.append(sheet.crop(box))
     if args.frames:
         cells = cells[: args.frames]
+
+    if args.anchor == "cell":
+        # satu kotak gabungan untuk semua sel: posisi relatif tiap frame tetap seperti aslinya
+        cw0 = min(c.width for c in cells); ch0 = min(c.height for c in cells)
+        cells = [c.crop((0, 0, cw0, ch0)) for c in cells]
+        stack = np.max([np.asarray(c)[..., 3] for c in cells], axis=0)
+        ys, xs = np.where(stack > 24)
+        box = (max(0, xs.min() - args.pad), max(0, ys.min() - args.pad), min(cw0, xs.max() + 1 + args.pad), min(ch0, ys.max() + 1 + args.pad))
+        frames = [c.crop(box) for c in cells]
+        fw, fh = frames[0].size
+        return finish(args, frames, fw, fh)
 
     # pangkas tiap sel ke isinya (abaikan piksel hampir transparan)
     trimmed = []
@@ -93,6 +106,10 @@ def main() -> int:
         f.alpha_composite(t, (x, y))
         frames.append(f)
 
+    return finish(args, frames, fw, fh)
+
+
+def finish(args, frames, fw, fh) -> int:
     if args.height and args.height != fh:
         s = args.height / fh
         fw, fh = round(fw * s), args.height

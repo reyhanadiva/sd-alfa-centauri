@@ -182,3 +182,11 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Karakter/logo film tidak dipakai (hak cipta Disney/Pixar); semua aset orisinal.
 - [ ] **Sprite sheet (Tahap 2)**: komponen `Sprite` + `scripts/sprite_sheet.py` sudah siap untuk animasi frame-per-frame (api roket, alien berkedip, astronot melambai) begitu file dari ChatGPT dikirim.
 - [ ] **Data guru & foto**: folder foto (latar hijau, siap dipotong) sudah terbaca dari OneDrive. Spreadsheet daftar guru (OneDrive Bu Risa) belum bisa dibuka dari akun ini.
+
+## Putaran 16 (Des 2026: sprite ChatGPT + data Manajemen)
+
+- [x] **Sprite sheet Tahap 2** terpasang (`public/sprites/`): alien berkedip & melambai (hero, Testimoni, FAQ), astronot melambai (hero, Angka, Guru, Lokasi), api roket berkedip (roket hero). Komponen `Sprite` mendukung urutan `seq` (diam lama, berkedip cepat, melambai dua kali) tanpa menggandakan frame.
+- [x] **Manajemen (11 orang)** dari CSV "Data Guru dan Karyawan SD Alfa Centauri": nama + jabatan, urutan sesuai CSV (QA paling atas). Singkatan "Wakasek" ditulis lengkap di kartu ("Wakil Kepala Sekolah Bidang ..."); "Staff Wk." menjadi "Staf Wakasek". Mohon dicek.
+- [x] Foto 3 orang sudah tampil (latar hijau dihapus, wajah di helm biru): Eka Fransisca Yulianie, Devi Febriyani, Nita Puspitasari. Skrip: `scripts/guru_portrait.py`.
+- [ ] **Foto 8 orang lainnya belum bisa diambil**: file aslinya 7–8 MB, sedangkan koneksi OneDrive hanya bisa membuka gambar ≤ 5 MB. Perlu versi lebih kecil (≤ 5 MB, mis. diekspor 2000 px) atau file dikirim langsung.
+- [ ] **Tab Guru & Staf** masih placeholder: CSV hanya berisi Manajemen. Perlu daftar guru (Guru Kelas / Guru Mapel / Guru LSSC) dan staf (Caraka / Security / IT-Kepegawaian-Perpustakaan / TU-Keuangan).

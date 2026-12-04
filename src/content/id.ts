@@ -223,7 +223,10 @@ export const id = {
     ] as { key: string; tone: "taqwa" | "cerdas" | "kreatif"; scope: string; count: number | null; items: string[][] }[],
   },
 
-  // Guru & staf. SEMUA masih placeholder (TODO(data real)): isi `name`, `role`, `photo` ("/images/guru/nama.jpg", potret 4:5).
+  // Guru & staf. Manajemen: data asli (CSV "Data Guru dan Karyawan SD Alfa Centauri", Des 2026), urutan sesuai CSV.
+  // Foto: potret kepala-bahu berlatar transparan di public/images/guru/ (dipotong dari foto layar hijau OneDrive,
+  // lihat scripts di DATA-CHECKLIST). Tanpa `photo` = tampil "Foto menyusul".
+  // Guru & Staf: masih placeholder (TODO(data real)) sampai daftarnya dikirim.
   guru: {
     title: "Guru dan staf",
     sub: "Orang-orang yang menemani ananda belajar dan tumbuh setiap hari.",
@@ -231,7 +234,19 @@ export const id = {
     photoSoon: "Foto menyusul",
     tabs: [
       { key: "manajemen", label: "Manajemen", groups: [
-        { label: "", people: [{ name: "[Nama]", role: "Kepala Sekolah" }, { name: "[Nama]", role: "Wakil Kepala Sekolah" }, { name: "[Nama]", role: "[Jabatan]" }] },
+        { label: "", people: [
+          { name: "Eka Fransisca Yulianie, S.TP., M.Pd.", role: "Quality Assurance (QA)", photo: "/images/guru/eka-fransisca-yulianie.webp" },
+          { name: "Eka Dewi Sulistiawati, S.Pd.I.", role: "Kepala Sekolah" },
+          { name: "Devi Febriyani, M.Psi., Psikolog", role: "Psikolog", photo: "/images/guru/devi-febriyani.webp" },
+          { name: "Nita Puspitasari, S.Psi.", role: "Pengawas Kurikulum", photo: "/images/guru/nita-puspitasari.webp" },
+          { name: "Amelina Janani, S.Pd.", role: "Wakil Kepala Sekolah Bidang Kurikulum" },
+          { name: "Mia Rahmawati, S.Pd.", role: "Staf Wakasek Kurikulum" },
+          { name: "Muhamad Arifin, M.Pd.", role: "Wakil Kepala Sekolah Bidang Kesiswaan" },
+          { name: "Nabilah Azhar, S.Psi.", role: "Staf Wakasek Kesiswaan" },
+          { name: "Widi Astuti, S.Sos.", role: "Wakil Kepala Sekolah Bidang Humas" },
+          { name: "Risa Assyifa, S.Psi.", role: "Staf Wakasek Humas" },
+          { name: "Firman Sukma Ginanjar", role: "Sarana & Prasarana" },
+        ] },
       ] },
       { key: "guru", label: "Guru", groups: [
         { label: "Guru Kelas", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Nama]", role: `Guru Kelas ${k}` })) },

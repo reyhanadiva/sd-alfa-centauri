@@ -1,12 +1,14 @@
 /*
-  Pemutar sprite sheet untuk animasi frame-per-frame hasil ChatGPT (mis. api roket, alien berkedip, astronot melambai).
+  Pemutar sprite sheet untuk animasi frame-per-frame hasil ChatGPT (alien berkedip, astronot melambai, api roket).
 
-  Siapkan gambarnya dulu dengan `python3 scripts/sprite_sheet.py` (memotong grid, menghapus latar magenta,
-  meratakan posisi tiap frame, lalu menyusunnya jadi SATU BARIS frame berukuran sama dalam WebP).
-  Komponen ini lalu menggeser gambar satu frame demi satu frame dengan CSS `steps()`: ringan, tanpa JavaScript.
+  Siapkan gambarnya dulu dengan `python3 scripts/sprite_sheet.py` (memotong grid, meratakan posisi tiap frame,
+  lalu menyusunnya jadi SATU BARIS frame berukuran sama dalam WebP). Komponen ini menggeser gambar per frame
+  dengan CSS: ringan, tanpa JavaScript.
 
-  - Dekoratif: aria-hidden (sprite tidak membawa informasi).
-  - "Kurangi gerakan": berhenti di frame `still` (default frame pertama).
+  - `fps`: semua frame sama lama (cocok untuk api yang berkedip).
+  - `seq`: urutan [frame, detik] untuk gerak yang lebih hidup, mis. diam lama lalu berkedip cepat,
+    atau melambai dua kali lalu istirahat. Gambar tidak perlu menggandakan frame.
+  - Dekoratif: aria-hidden. "Kurangi gerakan": berhenti di frame `still`.
   - Ikut berhenti bila induknya diberi data-paused / data-hold (aturan global di globals.css).
 */
 type Props = {
@@ -14,26 +16,57 @@ type Props = {
   frames: number; // jumlah frame dalam baris
   w: number; // lebar satu frame (px asli), untuk rasio
   h: number; // tinggi satu frame (px asli)
-  fps?: number; // kecepatan, default 10 frame per detik
+  fps?: number;
+  seq?: [number, number][];
   still?: number; // frame yang ditampilkan saat animasi dimatikan
   className?: string;
   style?: React.CSSProperties;
 };
 
-export function Sprite({ src, frames, w, h, fps = 10, still = 0, className = "", style }: Props) {
+const pos = (k: number, n: number) => `${n > 1 ? (k / (n - 1)) * 100 : 0}% 0`;
+
+export function Sprite({ src, frames, w, h, fps = 10, seq, still = 0, className = "", style }: Props) {
+  let css = "";
+  let anim: string | undefined;
+  if (seq?.length) {
+    const total = seq.reduce((t, [, d]) => t + d, 0);
+    const name = `spr-${src.replace(/[^a-z0-9]/gi, "")}`;
+    let t = 0;
+    const steps = seq.map(([f, d]) => {
+      const at = (t / total) * 100;
+      t += d;
+      return `${at.toFixed(3)}%{background-position:${pos(f, frames)}}`;
+    });
+    css = `@keyframes ${name}{${steps.join("")}100%{background-position:${pos(seq[0][0], frames)}}}`;
+    anim = `${name} ${total}s step-end infinite`;
+  }
   return (
-    <div
-      aria-hidden
-      className={`sprite bg-no-repeat ${className}`}
-      style={{
-        aspectRatio: `${w} / ${h}`,
-        backgroundImage: `url(${src})`,
-        backgroundSize: `${frames * 100}% 100%`,
-        "--frames": frames,
-        "--dur": `${frames / fps}s`,
-        "--still": `${frames > 1 ? (still / (frames - 1)) * 100 : 0}%`,
-        ...style,
-      } as React.CSSProperties}
-    />
+    <>
+      {css && <style>{css}</style>}
+      <div
+        aria-hidden
+        className={`sprite bg-no-repeat ${className}`}
+        style={{
+          aspectRatio: `${w} / ${h}`,
+          backgroundImage: `url(${src})`,
+          backgroundSize: `${frames * 100}% 100%`,
+          "--frames": frames,
+          "--dur": `${frames / fps}s`,
+          "--still": pos(still, frames).split(" ")[0],
+          ...(anim ? { animation: anim } : null),
+          ...style,
+        } as React.CSSProperties}
+      />
+    </>
   );
 }
+
+/* Urutan gerak yang dipakai di beberapa tempat */
+// Alien: diam, berkedip cepat, diam, melambai dua kali, diam.
+export const ALIEN_SEQ: [number, number][] = [
+  [0, 2.2], [2, 0.08], [3, 0.12], [4, 0.08], [0, 1.6], [5, 0.14], [6, 0.32], [5, 0.14], [6, 0.32], [7, 0.2], [0, 1.2],
+];
+// Astronot: istirahat, melambai dua kali, istirahat.
+export const WAVE_SEQ: [number, number][] = [
+  [0, 1.1], [1, 0.12], [2, 0.12], [3, 0.2], [4, 0.12], [5, 0.12], [3, 0.2], [4, 0.12], [5, 0.12], [2, 0.12], [1, 0.12], [0, 1.4],
+];

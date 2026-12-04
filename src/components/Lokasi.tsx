@@ -2,6 +2,7 @@ import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { lokasi, site } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { Sparkle } from "./space/Art";
+import { Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 // Lokasi: alamat besar (baris pertama biru) di kiri, peta di kanan.
@@ -17,7 +18,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
         <Toy name="moon" className="bob absolute left-[3%] top-6 w-14 h-auto" style={{ "--dur": "9s" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute right-[10%] top-8 w-5" color="#ffc93c" />
         <Sparkle className="twinkle absolute left-[40%] bottom-10 w-3 [animation-delay:1s]" color="#48b9f2" />
-        <Toy name="astronaut" className="bob absolute -right-2 bottom-2 hidden w-24 lg:block xl:right-[2%] xl:w-28 h-auto" style={{ "--dur": "7s", "--r": "-8deg" } as React.CSSProperties} />
+        <div className="bob absolute -right-2 bottom-2 hidden w-20 lg:block xl:right-[2%] xl:w-24" style={{ "--dur": "7s", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
       </div>
       <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-brand-100 lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative flex flex-col justify-between gap-8 p-7 sm:p-10">

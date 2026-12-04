@@ -3,6 +3,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { CertificateDialog } from "./CertificateDialog";
 import { CountUp } from "./CountUp";
 import { Sparkle, ToyStar } from "./space/Art";
+import { Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
@@ -100,7 +101,7 @@ export function Angka({ lang }: { lang: Lang }) {
 
       {/* Astronot melambai di fajar, kanan bawah */}
       <div aria-hidden className="pointer-events-none absolute bottom-[3rem] right-[6%] hidden sm:block">
-        <Toy name="astronaut" className="bob w-24 lg:w-28 h-auto" style={{ "--dur": "6s", "--b": "-10px", "--r": "12deg" } as React.CSSProperties} />
+        <div className="bob w-20 lg:w-24" style={{ "--dur": "6s", "--b": "-10px", "--r": "8deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
       </div>
       <Sparkle className="twinkle pointer-events-none absolute bottom-[8rem] left-[12%] w-5" color="#ffc83a" />
 

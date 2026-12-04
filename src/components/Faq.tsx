@@ -6,6 +6,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Words } from "./Words";
 import { Sparkle } from "./space/Art";
+import { ALIEN_SEQ, Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 // FAQ: foto + tombol "tanya admin" di kiri (membuka WhatsApp dengan pesan template; tanpa backend),
@@ -35,7 +36,7 @@ export function Faq({ lang }: { lang: Lang }) {
           <div className="relative lg:sticky lg:top-24">
           {/* UFO dengan alien ramah "mengawasi" kartu tanya admin */}
           <div aria-hidden className="pointer-events-none absolute -right-4 -top-12 z-10 w-32 sm:w-36">
-            <Toy name="ufo" className="bob w-full h-auto" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
+            <div className="bob" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties}><Sprite src="/sprites/alien.webp" frames={8} w={298} h={260} seq={ALIEN_SEQ} className="w-full" /></div>
           </div>
           <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />

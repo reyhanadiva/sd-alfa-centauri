@@ -7,6 +7,7 @@ import { HeroScene } from "./hero/HeroScene";
 import { Magnetic } from "./Magnetic";
 import { MotionToggle } from "./MotionToggle";
 import { CloudBank, Sparkle, ToyStar } from "./space/Art";
+import { ALIEN_SEQ, Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
@@ -78,12 +79,14 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="ufo-visit absolute left-[37%] top-[8%] hidden lg:block">
           <div className="relative w-32 xl:w-40">
             <div className="ufo-beam absolute left-1/2 top-[80%] h-24 w-[70%] -translate-x-1/2 bg-[linear-gradient(180deg,rgb(255_243_196/0.85),rgb(255_243_196/0))] [clip-path:polygon(28%_0,72%_0,100%_100%,0_100%)]" />
-            <Toy name="ufo" sizes="160px" className="relative h-auto w-full drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)]" />
+            <Sprite src="/sprites/alien.webp" frames={8} w={298} h={260} seq={ALIEN_SEQ} className="relative w-full drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)]" />
           </div>
         </div>
         {/* Astronot melayang di sisi kiri atas */}
         <div className="absolute left-[4%] top-[15%] hidden lg:[@media(min-height:800px)]:block">
-          <Toy name="astronaut" sizes="128px" className="bob w-24 drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)] xl:w-28" style={{ "--dur": "7s", "--b": "-14px", "--r": "-10deg" } as React.CSSProperties} />
+          <div className="bob w-20 xl:w-24" style={{ "--dur": "7s", "--b": "-14px", "--r": "-6deg" } as React.CSSProperties}>
+            <Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)]" />
+          </div>
         </div>
       </div>
 
