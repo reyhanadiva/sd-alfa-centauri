@@ -161,10 +161,10 @@ export function Constellation({ items, label }: { items: readonly Item[]; label:
               </span>
               <span
                 className={`flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 text-[14px] font-semibold ring-1 transition duration-500 ${
-                  active ? "bg-white text-navy-900 ring-white" : "bg-navy-900/60 text-white ring-white/20 backdrop-blur"
+                  active ? "bg-white text-navy-900 ring-white" : "bg-[#16602d]/70 text-white ring-white/25 backdrop-blur"
                 }`}
               >
-                <span className={`grid size-7 place-items-center rounded-full transition ${active ? "bg-gold-300 text-navy-900" : "bg-white/10 text-brand-200"}`}>
+                <span className={`grid size-7 place-items-center rounded-full transition ${active ? "bg-gold-300 text-navy-900" : "bg-white/15 text-white"}`}>
                   <Icon name={a.icon} size={16} />
                 </span>
                 {a.label}

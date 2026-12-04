@@ -18,40 +18,51 @@
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Rubik Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
 
+  /* Palet "Langit siang mainan": biru langit + awan putih, aksen merah ceri, kuning cerah, hijau rumput, jingga.
+     Navy tetap dipakai untuk teks dan untuk bagian malam (Galeri, CTA, footer). */
   --color-gold-300: #ffd96b;
-  --color-gold-400: #ffc93c;
+  --color-gold-400: #ffc83a;
   --color-gold-500: #f2b200;
-  --color-paper: #f2f4fb;
-  --color-paper-line: #e0e4f2;
-  --color-brand-50: #f3f7ff;
-  --color-brand-100: #e4edff;
-  --color-brand-200: #cddcff;
-  --color-brand-300: #a4c0ff;
-  --color-brand-400: #6f9dff;
-  --color-brand-500: #4884fe;
-  --color-brand-600: #2f6bea;
-  --color-brand-700: #2456c4;
+  --color-paper: #f1f8ff;
+  --color-paper-line: #d9e9f7;
+  --color-brand-50: #eef8ff;
+  --color-brand-100: #d9efff;
+  --color-brand-200: #b3e0ff;
+  --color-brand-300: #7ccbff;
+  --color-brand-400: #48b9f2;
+  --color-brand-500: #2a9be0;
+  --color-brand-600: #1a6fd1;
+  --color-brand-700: #1666b8;
 
   --color-navy-600: #3a45a0;
   --color-navy-700: #2a347e;
-  --color-navy-800: #1a2160;
+  --color-navy-800: #1c2671;
   --color-navy-900: #0e1442;
   --color-navy-950: #090d30;
 
-  /* Warna ranah: versi terang untuk bidang/ikon, versi -ink untuk teks di latar terang (kontras >= 4.5:1) */
-  --color-taqwa: #2fb894;
-  --color-taqwa-soft: #ddf5ee;
-  --color-taqwa-ink: #12735a;
-  --color-cerdas: #4884fe;
-  --color-cerdas-soft: #e4edff;
-  --color-cerdas-ink: #2456c4;
-  --color-kreatif: #ff8a6b;
-  --color-kreatif-soft: #ffe7e0;
-  --color-kreatif-ink: #b64529;
+  --color-toy-sky: #48b9f2;
+  --color-toy-red: #ef3b36;
+  --color-toy-red-ink: #c4231f;
+  --color-toy-yellow: #ffc83a;
+  --color-toy-green: #43b85c;
+  --color-toy-green-ink: #1f7a3a;
+  --color-toy-orange: #ff8a3d;
+  --color-ink: #1c2671;
 
-  --color-sky: #0394ff;
-  --color-coral: #ff8a6b;
-  --color-sun: #ffc83d;
+  /* Warna ranah: versi terang untuk bidang/ikon, versi -ink untuk teks di latar terang (kontras >= 4.5:1) */
+  --color-taqwa: #43b85c;
+  --color-taqwa-soft: #e2f6e6;
+  --color-taqwa-ink: #1f7a3a;
+  --color-cerdas: #48b9f2;
+  --color-cerdas-soft: #ddf1ff;
+  --color-cerdas-ink: #1666b8;
+  --color-kreatif: #ff8a3d;
+  --color-kreatif-soft: #ffecdc;
+  --color-kreatif-ink: #a34616;
+
+  --color-sky: #48b9f2;
+  --color-coral: #ff8a3d;
+  --color-sun: #ffc83a;
 
   --radius-card: 1.5rem;
 
@@ -554,6 +565,12 @@ html {
 /* menyeberang layar pelan (satelit, komet, awan) */
 @keyframes drift-x { from { translate: -20vw 0; } to { translate: 120vw 0; } }
 .drift-x { animation: drift-x var(--dur, 60s) linear var(--delay, 0s) infinite; }
+/* sprite sheet (komponen Sprite): satu baris frame, digeser per frame */
+@keyframes sprite { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.sprite { background-position: var(--still, 0%) 0; animation: sprite var(--dur, 1s) steps(var(--frames, 8), jump-none) infinite; }
+/* awan dekorasi: bergeser pelan bolak-balik */
+@keyframes drift-slow { from { translate: -18px 0; } to { translate: 26px 0; } }
+.drift-slow { animation: drift-slow 16s ease-in-out infinite alternate; }
 
 /* elemen kecil di dalam SVG: skala/putar dari tengah bentuknya sendiri */
 svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: center; }
@@ -572,7 +589,7 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 @keyframes rk-spark { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .rk-flame, .astro-wave, .ufo-light, .ufo-beam, .bob, .drift-x,
+  .rk-flame, .astro-wave, .ufo-light, .ufo-beam, .bob, .drift-x, .drift-slow, .sprite,
   .antenna, .blink, .pl-spin, .rk-glint, .rk-spark { animation: none !important; }
   .rk-glint, .rk-spark { opacity: 0; }
   .drift-x { translate: 26vw 0; }

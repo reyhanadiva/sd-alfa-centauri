@@ -5,7 +5,8 @@ import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Rich } from "./Rich";
-import { RingPlanet, Sparkle, UfoAlien } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 /*
@@ -130,7 +131,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
       ref={sec}
       id="testimoni"
       aria-labelledby="testimoni-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef4ff_0%,#f6f9ff_60%,#ffffff_100%)] px-5 pb-14 pt-12 sm:px-8 lg:pb-16 lg:pt-14"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef8ff_0%,#f7fbff_60%,#ffffff_100%)] px-5 pb-14 pt-12 sm:px-8 lg:pb-16 lg:pt-14"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -138,11 +139,11 @@ export function Testimoni({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="dot-field absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_55%,black,transparent_80%)]" />
-        <RingPlanet uid="testi-planet" colors={["#ffe9b8", "#ffc93c", "#9a6a00"]} ring="#ffe08a" className="bob absolute -left-16 top-40 hidden w-44 opacity-90 sm:block lg:bottom-4 lg:left-[2%] lg:top-auto lg:w-48" style={{ "--dur": "11s", "--r": "10deg" } as React.CSSProperties} />
+        <Toy name="star" className="bob absolute left-2 top-40 hidden w-16 sm:block lg:bottom-8 lg:left-[3%] lg:top-auto lg:w-20 h-auto" style={{ "--dur": "11s", "--r": "10deg" } as React.CSSProperties} />
         <div className="absolute -right-6 bottom-10 hidden w-40 rotate-[-8deg] lg:block xl:right-[3%]">
-          <UfoAlien uid="testi-ufo" className="bob" style={{ "--dur": "6s", "--b": "-10px" } as React.CSSProperties} />
+          <Toy name="ufo" className="bob w-full h-auto" style={{ "--dur": "6s", "--b": "-10px" } as React.CSSProperties} />
         </div>
-        <Sparkle className="twinkle absolute left-[30%] top-10 w-4" color="#4884fe" />
+        <Sparkle className="twinkle absolute left-[30%] top-10 w-4" color="#ffc83a" />
         <Sparkle className="twinkle absolute right-[26%] top-24 w-5 [animation-delay:.9s]" color="#ffc93c" />
       </div>
 

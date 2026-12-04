@@ -91,7 +91,7 @@ export function Navbar({ lang }: { lang: Lang }) {
   return (
     <>
       <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[55] h-[3px] origin-left bg-gold-400" style={{ scale: "0 1" }} />
-      {/* Transparan di atas hero (teks putih), solid setelah melewati hero. Sembunyi saat scroll turun. */}
+      {/* Transparan di atas hero (langit siang, teks navy), solid setelah melewati hero. Sembunyi saat scroll turun. */}
       <header
         ref={head}
         className={`fixed inset-x-0 top-0 z-50 will-change-transform ${
@@ -103,7 +103,7 @@ export function Navbar({ lang }: { lang: Lang }) {
         <div className="mx-auto flex h-[4.5rem] max-w-[88rem] items-center justify-between gap-3 px-5 sm:px-8">
           <a href="#" aria-label={ui.home} className="shrink-0">
             <Image
-              src={solid ? "/images/logo-star.png" : "/images/logo-star-white.png"}
+              src="/images/logo-star.png"
               alt="SD Alfa Centauri"
               width={208}
               height={232}
@@ -118,7 +118,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                 <a
                   href={item.href}
                   className={`inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition ${
-                    solid ? "text-navy-800 hover:bg-brand-50 hover:text-brand-700" : "text-white hover:bg-white/15"
+                    solid ? "text-navy-800 hover:bg-brand-50 hover:text-brand-700" : "text-navy-800 hover:bg-white/50"
                   }`}
                 >
                   {item.label}
@@ -154,7 +154,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               <button
                 type="button"
                 className={`inline-flex h-10 items-center gap-1 rounded-full px-3 text-[15px] font-semibold transition ${
-                  solid ? "text-navy-700 hover:bg-brand-50" : "text-white hover:bg-white/15"
+                  solid ? "text-navy-700 hover:bg-brand-50" : "text-navy-800 hover:bg-white/50"
                 }`}
               >
                 {ui.portal}
@@ -173,7 +173,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               </div>
             </div>
 
-            <LangToggle lang={lang} label={ui.language} className="hidden sm:flex" onDark={!solid} />
+            <LangToggle lang={lang} label={ui.language} className="hidden sm:flex" onDark={false} />
 
             <a
               href={spmb.href}
@@ -187,7 +187,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               aria-label={ui.openMenu}
               aria-expanded={open}
               className={`grid size-10 place-items-center rounded-full transition xl:hidden ${
-                solid ? "bg-brand-50 text-navy-800" : "bg-white/15 text-white"
+                solid ? "bg-brand-50 text-navy-800" : "bg-white/70 text-navy-800"
               }`}
             >
               <Menu size={20} aria-hidden />

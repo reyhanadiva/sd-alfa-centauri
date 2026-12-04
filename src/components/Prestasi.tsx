@@ -1,15 +1,16 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { CountUp } from "./CountUp";
-import { Rocket, Sparkle, Trophy } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 // Prestasi (tata letak versi lama yang disukai): angka total besar di panel kiri, kelompok di kanan.
 // Kelompok kini per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN),
 // dengan warna ranah yang sama seperti tab Program. Angka `null` tampil "XX"/"XX+" (belum ada data). Isian masih contoh.
 const TONE = {
-  taqwa: { card: "bg-[linear-gradient(160deg,#e8faf3,#ffffff_70%)] ring-[#c9eedf]", planet: "radial-gradient(circle at 32% 28%, #c9f5e7, #2fb894 55%, #0f5c48)", chip: "bg-taqwa-soft text-taqwa-ink", num: "text-taqwa-ink" },
-  cerdas: { card: "bg-[linear-gradient(160deg,#eaf1ff,#ffffff_70%)] ring-[#d3e1ff]", planet: "radial-gradient(circle at 32% 28%, #d6e3ff, #4884fe 55%, #1a2160)", chip: "bg-cerdas-soft text-cerdas-ink", num: "text-cerdas-ink" },
-  kreatif: { card: "bg-[linear-gradient(160deg,#fff0eb,#ffffff_70%)] ring-[#ffd9cc]", planet: "radial-gradient(circle at 32% 28%, #ffe1d8, #ff8a6b 55%, #7a2f3c)", chip: "bg-kreatif-soft text-kreatif-ink", num: "text-kreatif-ink" },
+  taqwa: { card: "bg-[linear-gradient(160deg,#e8f8eb,#ffffff_70%)] ring-[#c8ecd0] shadow-[0_6px_0_0_#c8ecd0]", planet: "radial-gradient(circle at 32% 28%, #e2f8e6, #43b85c 55%, #1f7a3a)", chip: "bg-taqwa-soft text-taqwa-ink", num: "text-taqwa-ink" },
+  cerdas: { card: "bg-[linear-gradient(160deg,#e6f5ff,#ffffff_70%)] ring-[#c7e7fb] shadow-[0_6px_0_0_#c7e7fb]", planet: "radial-gradient(circle at 32% 28%, #d9f1ff, #48b9f2 55%, #1666b8)", chip: "bg-cerdas-soft text-cerdas-ink", num: "text-cerdas-ink" },
+  kreatif: { card: "bg-[linear-gradient(160deg,#fff1e3,#ffffff_70%)] ring-[#ffdcbf] shadow-[0_6px_0_0_#ffdcbf]", planet: "radial-gradient(circle at 32% 28%, #ffd9b0, #ff8a3d 55%, #b5501a)", chip: "bg-kreatif-soft text-kreatif-ink", num: "text-kreatif-ink" },
 } as const;
 
 export function Prestasi({ lang }: { lang: Lang }) {
@@ -24,18 +25,18 @@ export function Prestasi({ lang }: { lang: Lang }) {
 
         <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto]">
           {/* Panel total: angka besar */}
-          <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-navy-900 p-7 text-white lg:row-span-2 lg:min-h-0 lg:p-8">
-            <div aria-hidden className="star-field absolute inset-0 -z-10 opacity-70" />
-            <div aria-hidden className="absolute -right-10 -top-10 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.3),transparent_65%)]" />
-            <Trophy uid="pres-trophy" className="bob absolute right-6 top-6 w-24 lg:w-28" style={{ "--dur": "6s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
-            <div aria-hidden className="absolute right-[38%] top-10 w-6 rotate-[25deg]"><Rocket uid="pres-rk" /></div>
-            <Sparkle className="twinkle absolute left-[48%] top-[42%] w-4" color="#ffd96b" />
-            <p className="text-[16px] font-semibold text-white/85">{prestasi.totalTitle}</p>
+          <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#ffd75e,#ffc83a_50%,#ffb81f)] p-7 text-navy-900 shadow-[0_8px_0_0_#d99a00,0_30px_50px_-30px_rgb(217_154_0/0.9)] lg:row-span-2 lg:min-h-0 lg:p-8">
+            <div aria-hidden className="dot-field absolute inset-0 -z-10 opacity-30" />
+            <div aria-hidden className="absolute -right-10 -top-10 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.55),transparent_65%)]" />
+            <Toy name="trophy" className="bob absolute right-6 top-6 w-24 lg:w-28 h-auto" style={{ "--dur": "6s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
+            <div aria-hidden className="absolute right-[40%] top-8 w-9 rotate-[25deg]"><Toy name="rocket" className="w-full h-auto" /></div>
+            <Sparkle className="twinkle absolute left-[48%] top-[42%] w-4" color="#ffffff" />
+            <p className="text-[16px] font-semibold text-navy-900">{prestasi.totalTitle}</p>
             <div className="mt-16">
-              <p className="font-display text-[clamp(5rem,13vw,8.5rem)] font-black leading-[0.9] tracking-[-0.05em] text-gold-300">
+              <p className="font-display text-[clamp(5rem,13vw,8.5rem)] font-black leading-[0.9] tracking-[-0.05em] text-ink [text-shadow:0_5px_0_rgb(255_255_255/0.45)]">
                 {typeof prestasi.total === "number" ? <CountUp to={prestasi.total} suffix="+" /> : "XX+"}
               </p>
-              <p className="mt-3 max-w-xs text-[16px] leading-snug text-white/80">{prestasi.totalLabel.replace("{y}", String(prestasi.since))}</p>
+              <p className="mt-3 max-w-xs text-[16px] font-medium leading-snug text-navy-900">{prestasi.totalLabel.replace("{y}", String(prestasi.since))}</p>
             </div>
           </div>
 

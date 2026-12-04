@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
-import { Moon, Satellite, Sparkle } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 // Fasilitas: satu foto besar + daftar pilihan. Berganti otomatis tiap 5 detik, ada tombol jeda; berhenti sendiri setelah pengunjung memilih.
@@ -78,18 +79,18 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
   }, [i]);
 
   return (
-    <section id="fasilitas" aria-labelledby="fasilitas-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f2fbf8_40%,#e6f6f0_100%)] px-5 pb-24 pt-14 sm:px-8 lg:pb-28 lg:pt-16">
+    <section id="fasilitas" aria-labelledby="fasilitas-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3fbf4_40%,#e2f6e6_100%)] px-5 pb-24 pt-14 sm:px-8 lg:pb-28 lg:pt-16">
       {/* "Stasiun": orbit putus-putus, satelit melintas pelan, bintang kecil mint */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="absolute inset-x-0 top-10 h-[34rem] w-full" fill="none">
-          <ellipse cx="1180" cy="120" rx="420" ry="120" stroke="#2fb894" strokeOpacity=".22" strokeWidth="1.5" strokeDasharray="3 9" />
-          <ellipse cx="1180" cy="120" rx="300" ry="80" stroke="#4884fe" strokeOpacity=".16" strokeWidth="1.5" strokeDasharray="3 9" />
+          <ellipse cx="1180" cy="120" rx="420" ry="120" stroke="#43b85c" strokeOpacity=".3" strokeWidth="1.5" strokeDasharray="3 9" />
+          <ellipse cx="1180" cy="120" rx="300" ry="80" stroke="#48b9f2" strokeOpacity=".28" strokeWidth="1.5" strokeDasharray="3 9" />
         </svg>
         <div className="drift-x absolute left-0 top-16" style={{ "--dur": "55s", "--delay": "-30s" } as React.CSSProperties}>
-          <Satellite uid="fas-sat" className="w-24 rotate-[8deg] lg:w-32" />
+          <Toy name="satellite" className="w-24 rotate-[8deg] lg:w-32 h-auto" />
         </div>
-        <Moon uid="fas-moon" className="bob absolute right-[4%] top-10 hidden w-16 lg:block" style={{ "--dur": "9s" } as React.CSSProperties} />
-        <Sparkle className="twinkle absolute left-[3%] bottom-24 w-4" color="#2fb894" />
+        <Toy name="moon" className="bob absolute right-[4%] top-10 hidden w-16 lg:block h-auto" style={{ "--dur": "9s" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[3%] bottom-24 w-4" color="#43b85c" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">
         <H2 f={fas} />

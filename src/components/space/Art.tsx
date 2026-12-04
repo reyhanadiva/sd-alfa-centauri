@@ -354,9 +354,9 @@ export function UfoAlien({ uid, className = "", style, beam = false }: P & { bea
           <stop offset="1" stopColor="#7fc8ff" stopOpacity=".3" />
         </radialGradient>
         <radialGradient id={g("head")} cx=".35" cy=".3" r=".9">
-          <stop offset="0" stopColor="#c9f7e4" />
-          <stop offset=".55" stopColor="#5fd9a8" />
-          <stop offset="1" stopColor="#1f8f6c" />
+          <stop offset="0" stopColor="#ffe3c2" />
+          <stop offset=".5" stopColor="#ffa25a" />
+          <stop offset="1" stopColor="#d9601c" />
         </radialGradient>
         <radialGradient id={g("eye")} cx=".4" cy=".35" r=".8">
           <stop offset="0" stopColor="#3a4bb8" />
@@ -364,8 +364,8 @@ export function UfoAlien({ uid, className = "", style, beam = false }: P & { bea
           <stop offset="1" stopColor="#0a0f3a" />
         </radialGradient>
         <linearGradient id={g("suit")} x1="0" x2="1">
-          <stop offset="0" stopColor="#9d8cff" />
-          <stop offset="1" stopColor="#5b49c9" />
+          <stop offset="0" stopColor="#7cc9ff" />
+          <stop offset="1" stopColor="#1a6fd1" />
         </linearGradient>
         <linearGradient id={g("beam")} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="#fff3c4" stopOpacity=".85" />
@@ -383,17 +383,17 @@ export function UfoAlien({ uid, className = "", style, beam = false }: P & { bea
 
       {/* alien */}
       <g className="antenna">
-        <path d="M80.5 31 Q76 22 72 16" stroke="#2fb894" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+        <path d="M80.5 31 Q76 22 72 16" stroke="#e8742a" strokeWidth="2.6" strokeLinecap="round" fill="none" />
         <circle className="ufo-light" cx="71.5" cy="14.5" r="4.2" fill="#ffd96b" />
         <circle cx="70.2" cy="13.2" r="1.3" fill="#fff" opacity=".85" />
       </g>
       <g className="antenna" style={{ animationDelay: "-1.2s" }}>
-        <path d="M99.5 31 Q104 22 108 16" stroke="#2fb894" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+        <path d="M99.5 31 Q104 22 108 16" stroke="#e8742a" strokeWidth="2.6" strokeLinecap="round" fill="none" />
         <circle className="ufo-light" cx="108.5" cy="14.5" r="4.2" fill="#ffd96b" style={{ animationDelay: ".6s" }} />
         <circle cx="107.2" cy="13.2" r="1.3" fill="#fff" opacity=".85" />
       </g>
       <path d="M70 79 C72 69 80 65 90 65 C100 65 108 69 110 79 Z" fill={u("suit")} />
-      <path d="M80 67.5 Q90 72 100 67.5" stroke="#d8d0ff" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M80 67.5 Q90 72 100 67.5" stroke="#d9efff" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       <path d={starPath(90, 74.5, 3)} fill="#ffc93c" />
       <ellipse cx="90" cy="48" rx="22" ry="22.5" fill={u("head")} />
       <ellipse cx="81.5" cy="37.5" rx="7" ry="4.2" fill="#fff" opacity=".35" transform="rotate(-22 81.5 37.5)" />
@@ -406,8 +406,8 @@ export function UfoAlien({ uid, className = "", style, beam = false }: P & { bea
         <circle cx="96.7" cy="51.2" r="1" fill="#fff" opacity=".7" />
       </g>
       <path d="M85 59 Q90 63.5 95 59" stroke="#14206b" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-      <ellipse cx="75.5" cy="56.5" rx="3.8" ry="2.1" fill="#ff9ec4" opacity=".75" />
-      <ellipse cx="104.5" cy="56.5" rx="3.8" ry="2.1" fill="#ff9ec4" opacity=".75" />
+      <ellipse cx="75.5" cy="56.5" rx="3.8" ry="2.1" fill="#ff6b6b" opacity=".55" />
+      <ellipse cx="104.5" cy="56.5" rx="3.8" ry="2.1" fill="#ff6b6b" opacity=".55" />
 
       {/* kubah kaca */}
       <path d="M52 78 C52 40 68 20 90 20 C112 20 128 40 128 78 Z" fill={u("dome")} stroke="#ffffff" strokeOpacity=".6" strokeWidth="1.4" />
@@ -435,7 +435,7 @@ export function UfoAlien({ uid, className = "", style, beam = false }: P & { bea
 /* ------------------------------------------------------------------ PLANET BERCINCIN */
 export function RingPlanet({
   uid, className = "", style,
-  colors = ["#ffe1d8", "#ff8a6b", "#7a2f3c"], ring = "#ffd2a8",
+  colors = ["#ffd9b0", "#ff8a3d", "#a8461a"], ring = "#ffc83a",
 }: P & { colors?: [string, string, string]; ring?: string }) {
   const g = (n: string) => `rp-${n}-${uid}`;
   const u = (n: string) => `url(#${g(n)})`;
@@ -727,6 +727,130 @@ export function Trophy({ uid, className = "", style }: P) {
       <path d="M36 18 C36 40 40 56 50 66" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity=".65" />
       <path d="M104 6 l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" className="twinkle" fill="#fff6d6" />
       <path d="M14 70 l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z" className="twinkle" fill="#fff6d6" style={{ animationDelay: "1.1s" }} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ BINTANG MAINAN (lambang sekolah, 3D mengkilap) */
+export function ToyStar({ uid, className = "", style, color = "yellow" }: P & { color?: "yellow" | "red" | "blue" }) {
+  const g = (n: string) => `ts-${n}-${uid}`;
+  const u = (n: string) => `url(#${g(n)})`;
+  const C = {
+    yellow: ["#fff1b8", "#ffc83a", "#e09a00", "#b87400"],
+    red: ["#ffb3ad", "#ef3b36", "#c4231f", "#8f1b1b"],
+    blue: ["#cdeeff", "#48b9f2", "#1a6fd1", "#124f96"],
+  }[color];
+  const front = starPath(50, 50, 44, 21);
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden className={className} style={style}>
+      <defs>
+        <linearGradient id={g("f")} x1=".2" y1="0" x2=".8" y2="1">
+          <stop offset="0" stopColor={C[0]} />
+          <stop offset=".45" stopColor={C[1]} />
+          <stop offset="1" stopColor={C[2]} />
+        </linearGradient>
+        <radialGradient id={g("hl")} cx=".5" cy=".5" r=".5">
+          <stop offset="0" stopColor="#fff" stopOpacity=".9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* sisi tebal (seperti mainan plastik) */}
+      <path d={front} fill={C[3]} transform="translate(2.4 4)" />
+      <path d={front} fill={u("f")} />
+      <path d={starPath(50, 50, 30, 14)} fill="#fff" opacity=".16" />
+      <ellipse cx="38" cy="30" rx="11" ry="6" fill={u("hl")} transform="rotate(-30 38 30)" />
+      <path d="M50 10 L44.5 30" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ DERET AWAN (tepi bawah hero, penghubung ke seksi berikutnya) */
+function bank(seed: number, base: number, minW: number, maxW: number) {
+  let x = -40, d = `M-40 220 L-40 ${base}`;
+  let s = seed;
+  const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  while (x < 1480) {
+    const bw = minW + r() * (maxW - minW);
+    const lift = (r() - 0.5) * 18;
+    d += ` A${(bw * 0.56).toFixed(1)} ${(bw * 0.5).toFixed(1)} 0 0 1 ${(x + bw).toFixed(1)} ${(base + lift).toFixed(1)}`;
+    x += bw;
+  }
+  return d + " L1480 220 Z";
+}
+export function CloudBank({ className = "", tone = ["#cfe8fb", "#e9f5ff", "#ffffff"] }: { className?: string; tone?: [string, string, string] }) {
+  return (
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden className={className}>
+      <path d={bank(7, 92, 110, 190)} fill={tone[0]} />
+      <path d={bank(19, 128, 120, 220)} fill={tone[1]} />
+      <path d={bank(31, 168, 140, 260)} fill={tone[2]} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ AWAN MAINAN (lepas, untuk dekorasi seksi) */
+export function Cloud({ uid, className = "", style, variant = 0 }: P & { variant?: 0 | 1 | 2 }) {
+  const g = (n: string) => `cl-${n}-${uid}`;
+  const u = (n: string) => `url(#${g(n)})`;
+  const shapes = [
+    "M30 86 C10 86 6 64 22 58 C20 40 42 30 56 42 C62 20 96 16 106 40 C120 30 144 40 140 60 C158 62 160 86 140 86 Z",
+    "M24 84 C6 84 6 62 24 60 C26 44 46 40 56 50 C66 30 96 32 100 52 C112 44 132 52 128 68 C146 68 148 84 132 84 Z",
+    "M36 88 C14 88 12 66 30 62 C28 46 48 38 60 48 C70 26 104 26 112 48 C130 40 150 56 142 72 C158 76 154 88 140 88 Z",
+  ];
+  const d = shapes[variant];
+  return (
+    <svg viewBox="0 0 166 100" aria-hidden className={className} style={style}>
+      <defs>
+        <linearGradient id={g("f")} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#fffdf6" />
+          <stop offset=".55" stopColor="#ffffff" />
+          <stop offset=".82" stopColor="#e3f0fb" />
+          <stop offset="1" stopColor="#bcd8ef" />
+        </linearGradient>
+        <radialGradient id={g("hl")} cx=".5" cy=".5" r=".5">
+          <stop offset="0" stopColor="#fff8e2" stopOpacity=".9" />
+          <stop offset="1" stopColor="#fff8e2" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path d={d} fill={u("f")} />
+      <ellipse cx="84" cy="38" rx="22" ry="14" fill={u("hl")} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ API ROKET (lepas, dipasang di bawah gambar roket mainan) */
+export function RocketFlame({ uid, className = "", style }: P) {
+  const g = (n: string) => `rf-${n}-${uid}`;
+  const u = (n: string) => `url(#${g(n)})`;
+  return (
+    <svg viewBox="22 146 56 66" aria-hidden className={className} style={style}>
+      <defs>
+        <linearGradient id={g("fo")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff3c4" />
+          <stop offset=".22" stopColor="#ffb347" />
+          <stop offset=".6" stopColor="#ff6a3d" stopOpacity=".85" />
+          <stop offset="1" stopColor="#ff3d3d" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={g("fm")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".4" stopColor="#ffe58a" />
+          <stop offset="1" stopColor="#ff9a3d" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id={g("glow")} cx=".5" cy=".35" r=".6">
+          <stop offset="0" stopColor="#ffd27a" stopOpacity=".6" />
+          <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="50" cy="170" rx="26" ry="30" fill={u("glow")} />
+      <g className="rk-flame" style={{ transformOrigin: "50px 148px" }}>
+        <path d="M34 146 C34 168 44 190 50 210 C56 190 66 168 66 146 Z" fill={u("fo")} />
+        <path d="M40 146 C40 162 46 180 50 194 C54 180 60 162 60 146 Z" fill={u("fm")} />
+        <path d="M45 146 C45 156 48 166 50 174 C52 166 55 156 55 146 Z" fill="#fff" opacity=".9" />
+      </g>
+      <g fill="#ffd96b">
+        <circle className="rk-spark" cx="43" cy="178" r="1.3" />
+        <circle className="rk-spark" cx="57" cy="184" r="1" style={{ animationDelay: ".3s" }} />
+        <circle className="rk-spark" cx="50" cy="194" r="1.1" style={{ animationDelay: ".6s" }} />
+      </g>
     </svg>
   );
 }

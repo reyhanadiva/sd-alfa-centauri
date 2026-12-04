@@ -5,7 +5,8 @@ import { getT, type Lang } from "@/lib/i18n";
 import { EkskulPanel } from "./EkskulPanel";
 import { Icon } from "./icons";
 import { Photo } from "./Photo";
-import { Comet, RingPlanet, Sparkle } from "./space/Art";
+import { Comet, Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 // Warna tiap ranah (sama dengan subjudul hero dan kelompok Prestasi)
@@ -31,9 +32,9 @@ export function Program({ lang }: { lang: Lang }) {
   return (
     <section id="program" aria-labelledby="program-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#fff3ea_0%,#fff8f2_35%,#ffffff_100%)] px-5 pb-16 pt-10 sm:px-8 lg:pb-20 lg:pt-12">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="prog-planet" colors={["#ffe1d8", "#ff8a6b", "#7a2f3c"]} ring="#ffd2a8" className="bob absolute -right-20 -top-6 w-36 opacity-90 sm:-right-14 sm:top-4 sm:w-44 lg:right-[3%] lg:w-56" style={{ "--dur": "12s", "--r": "-10deg" } as React.CSSProperties} />
+        <Toy name="book-rocket" className="bob absolute -right-3 -top-2 w-24 sm:right-2 sm:top-4 sm:w-32 lg:right-[3%] lg:w-40 h-auto" style={{ "--dur": "12s", "--r": "-10deg" } as React.CSSProperties} />
         <Comet uid="prog-comet" className="absolute left-[38%] top-10 w-40 -rotate-[8deg] opacity-80 lg:w-56" />
-        <Sparkle className="twinkle absolute left-[4%] top-[45%] w-4" color="#ff8a6b" />
+        <Sparkle className="twinkle absolute left-[4%] top-[45%] w-4" color="#ef3b36" />
       </div>
 
       <div className="mx-auto w-full max-w-[78rem]">

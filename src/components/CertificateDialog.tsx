@@ -23,7 +23,7 @@ export function CertificateDialog({ variant = "solid", lang }: { variant?: "soli
         onClick={openDialog}
         className={`${press ? "pressing " : ""}${
           variant === "link"
-            ? "relative z-10 -my-3 inline-flex min-h-11 items-center gap-2 whitespace-nowrap py-3 text-[14px] font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
+            ? "relative z-10 -my-3 inline-flex min-h-11 items-center gap-2 whitespace-nowrap py-3 text-[14px] font-semibold text-navy-900 underline decoration-navy-900/30 underline-offset-4 transition hover:decoration-navy-900"
             : variant === "dark"
               ? "btn-md inline-flex items-center gap-2 rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700"
               : "btn-md inline-flex items-center gap-2 rounded-full bg-white font-semibold text-brand-700 transition hover:bg-brand-50"

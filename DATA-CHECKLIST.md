@@ -173,3 +173,12 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **Ilustrasi digambar ulang** (roket, astronot, UFO-alien, planet, bulan, satelit, komet, piala): bayangan, pantulan, tekstur titik halus, plus gerak kecil (mata alien berkedip, antena bergoyang, permukaan planet berputar, kilau kaca roket).
 - [x] **Langit hero**: pita Bima Sakti, rasi Crux dengan bintang ganda **Alfa Centauri** berpendar keemasan (simbol nama sekolah; tampil di layar ≥ 640 px), bintang bergeser pelan, butir cahaya hangat naik di belakang siswa.
 - [x] Aksesibilitas: label foto galeri tidak lagi dobel saat foto gagal dimuat; tombol WhatsApp di FAQ tidak lagi terpotong saat teks dua baris.
+
+## Putaran 15 (Des 2026: palet "Langit siang mainan" + aset 3D dari ChatGPT)
+
+- [x] **Palet baru** (dipilih sekolah): biru langit + awan putih, aksen merah ceri `#EF3B36`, kuning cerah `#FFC83A`, hijau rumput `#43B85C`, jingga `#FF8A3D`, teks navy `#1C2671`. Token di `src/app/globals.css` (`--color-toy-*`, `--color-brand-*`, warna ranah).
+- [x] **Malam hanya tersisa** di Galeri dan CTA/footer (sesuai keputusan). Hero = langit siang dengan awan bergerak, sinar matahari, deret awan ke seksi Tentang. Angka = langit siang + lencana mainan. LSSC = hijau rumput dengan tepi bukit. Ekskul = panel biru mainan. Prestasi = panel kuning.
+- [x] **Aset 3D ChatGPT** (lembar gaya Tahap 1A + roket 1B) dipotong ke `public/toys/*.webp` dan dipakai di hero dan seksi lain lewat komponen `Toy` (`src/components/space/Toy.tsx`). Alien sengaja jingga (bukan hijau).
+- [x] Karakter/logo film tidak dipakai (hak cipta Disney/Pixar); semua aset orisinal.
+- [ ] **Sprite sheet (Tahap 2)**: komponen `Sprite` + `scripts/sprite_sheet.py` sudah siap untuk animasi frame-per-frame (api roket, alien berkedip, astronot melambai) begitu file dari ChatGPT dikirim.
+- [ ] **Data guru & foto**: folder foto (latar hijau, siap dipotong) sudah terbaca dari OneDrive. Spreadsheet daftar guru (OneDrive Bu Risa) belum bisa dibuka dari akun ini.

@@ -1,7 +1,8 @@
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { lokasi, site } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
-import { Astronaut, Moon, Rocket, Sparkle } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 
 // Lokasi: alamat besar (baris pertama biru) di kiri, peta di kanan.
 export function Lokasi({ lang }: { lang: Lang }) {
@@ -10,19 +11,19 @@ export function Lokasi({ lang }: { lang: Lang }) {
     <section
       id="lokasi"
       aria-labelledby="lokasi-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef4ff_0%,#f1efff_100%)] px-5 pb-24 pt-10 sm:px-8 lg:pb-28 lg:pt-12"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#e6f5ff_0%,#d9efff_100%)] px-5 pb-24 pt-10 sm:px-8 lg:pb-28 lg:pt-12"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Moon uid="lok-moon" className="bob absolute left-[3%] top-6 w-14" style={{ "--dur": "9s" } as React.CSSProperties} />
+        <Toy name="moon" className="bob absolute left-[3%] top-6 w-14 h-auto" style={{ "--dur": "9s" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute right-[10%] top-8 w-5" color="#ffc93c" />
-        <Sparkle className="twinkle absolute left-[40%] bottom-10 w-3 [animation-delay:1s]" color="#7d5fe0" />
-        <Astronaut uid="lok-astro" className="bob absolute -right-2 bottom-2 hidden w-24 lg:block xl:right-[2%] xl:w-28" style={{ "--dur": "7s", "--r": "-8deg" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[40%] bottom-10 w-3 [animation-delay:1s]" color="#48b9f2" />
+        <Toy name="astronaut" className="bob absolute -right-2 bottom-2 hidden w-24 lg:block xl:right-[2%] xl:w-28 h-auto" style={{ "--dur": "7s", "--r": "-8deg" } as React.CSSProperties} />
       </div>
       <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-brand-100 lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative flex flex-col justify-between gap-8 p-7 sm:p-10">
           {/* roket "mendarat" di alamat sekolah */}
           <div aria-hidden className="pointer-events-none absolute right-8 top-6 w-9 sm:right-12 sm:w-11">
-            <Rocket uid="lok-rk" className="bob" style={{ "--dur": "4.5s", "--b": "-6px" } as React.CSSProperties} />
+            <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "4.5s", "--b": "-6px" } as React.CSSProperties} />
           </div>
           <p className="text-[14px] font-semibold text-navy-700">{t.label}</p>
           <div>

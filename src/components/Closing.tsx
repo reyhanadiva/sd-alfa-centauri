@@ -5,7 +5,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { BinaryStar, DriftingClouds, StarDust, Twinkles } from "./Sky";
 import { Magnetic } from "./Magnetic";
 import { PointerSky } from "./PointerSky";
-import { RingPlanet, Rocket } from "./space/Art";
+import { Toy } from "./space/Toy";
 
 function InstagramIcon() {
   return (
@@ -30,9 +30,9 @@ export function Closing({ lang }: { lang: Lang }) {
           <div className="depth absolute -inset-8" style={{ "--depth": "-6px" } as React.CSSProperties}><Twinkles color="text-white" /></div>
           {/* roket merah-putih lepas landas & planet bercincin: aksen hangat di langit malam */}
           <div className="absolute bottom-16 left-[6%] hidden w-20 rotate-[18deg] md:block lg:left-[10%] lg:w-24">
-            <Rocket uid="cta-rk" className="bob" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties} />
+            <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties} />
           </div>
-          <RingPlanet uid="cta-planet" colors={["#ffe2a8", "#ffb347", "#b4561c"]} ring="#ffd27a" className="bob absolute -right-14 top-24 hidden w-48 opacity-90 md:block lg:right-[4%] lg:w-56" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
+          <Toy name="planet-orange" className="bob absolute -right-6 top-24 hidden w-36 md:block lg:right-[5%] lg:w-44 h-auto" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">

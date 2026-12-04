@@ -42,9 +42,9 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div id="ekskul" className="reveal relative isolate flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] bg-navy-900 p-5 text-white sm:p-6">
-      <div aria-hidden className="star-field absolute inset-0 -z-10 opacity-70" />
-      <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-[radial-gradient(circle,rgb(255_138_107/0.35),transparent_65%)]" />
+    <div id="ekskul" className="reveal relative isolate flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(165deg,#1a74d6_0%,#1a6fd1_45%,#1560b0_100%)] p-5 text-white shadow-[0_8px_0_0_#124f96,0_30px_50px_-30px_rgb(18_79_150/0.8)] sm:p-6">
+      <div aria-hidden className="dot-field absolute inset-0 -z-10 opacity-25" />
+      <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-[radial-gradient(circle,rgb(255_226_140/0.45),transparent_65%)]" />
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-[1.6rem] font-black !text-white">
@@ -86,7 +86,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={() => open(i)}
                 aria-label={ui.see.replace("{x}", e.label)}
-                className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.07] p-2 py-3.5 text-center ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95"
+                className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.12] p-2 py-3.5 text-center shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.12)] ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
               >
                 <span className="relative grid size-10 place-items-center rounded-full bg-white text-brand-600">
                   <span aria-hidden className="orbit-dot text-gold-300" />
@@ -120,7 +120,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
             {ekskul.map((e) => (
               <li key={e.label} className="relative isolate size-full shrink-0 snap-center">
                 <Photo src={e.photo} alt={e.label} label={e.label} sizes="(min-width:1024px) 460px, 90vw" className="-z-20" />
-                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent" />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0f3f78]/80 via-transparent to-transparent" />
                 <p className="absolute bottom-4 left-4 rounded-full bg-navy-900/65 px-4 py-1 text-lg font-semibold backdrop-blur">{e.label}</p>
               </li>
             ))}

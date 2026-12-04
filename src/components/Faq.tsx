@@ -5,7 +5,8 @@ import { MessageCircle, Minus, Plus } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Words } from "./Words";
-import { RingPlanet, Sparkle, UfoAlien } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 
 // FAQ: foto + tombol "tanya admin" di kiri (membuka WhatsApp dengan pesan template; tanpa backend),
 // daftar pertanyaan di kanan (satu terbuka, transisi tinggi halus).
@@ -18,11 +19,11 @@ export function Faq({ lang }: { lang: Lang }) {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff1f1_0%,#f3f8ff_45%,#eef4ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
+      className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff4dc_0%,#f4faff_45%,#e6f5ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="faq-planet" colors={["#ffd0c2", "#ff7b5c", "#a8361d"]} ring="#ffb59e" className="bob absolute -right-20 -top-4 w-32 opacity-85 sm:-right-16 sm:top-8 sm:w-40 lg:right-[2%] lg:w-44" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
-        <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#7d5fe0" />
+        <Toy name="moon" className="bob absolute -right-4 -top-2 hidden w-16 sm:block sm:right-2 sm:top-8 sm:w-20 lg:right-[3%] lg:w-24 h-auto" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
+        <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#48b9f2" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">
         <h2 id="faq-title" className="h-section">
@@ -34,7 +35,7 @@ export function Faq({ lang }: { lang: Lang }) {
           <div className="relative lg:sticky lg:top-24">
           {/* UFO dengan alien ramah "mengawasi" kartu tanya admin */}
           <div aria-hidden className="pointer-events-none absolute -right-4 -top-12 z-10 w-32 sm:w-36">
-            <UfoAlien uid="faq-ufo" beam className="bob" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
+            <Toy name="ufo" className="bob w-full h-auto" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
           </div>
           <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />

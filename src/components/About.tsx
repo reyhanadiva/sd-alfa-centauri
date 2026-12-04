@@ -3,7 +3,8 @@ import { links } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { Rich } from "./Rich";
 import { Star } from "./Doodles";
-import { RingPlanet, Sparkle } from "./space/Art";
+import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { VideoProfile } from "./VideoProfile";
 import { BlurIn, Rise } from "./Words";
 import { split } from "./split";
@@ -23,14 +24,14 @@ export function About({ lang }: { lang: Lang }) {
     <section
       id="tentang"
       aria-labelledby="tentang-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef3ff_0%,#f1f1ff_55%,#f3efff_100%)] px-5 pb-6 pt-14 sm:px-8 lg:pb-8 lg:pt-16"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f6fbff_50%,#eaf6ff_100%)] px-5 pb-6 pt-14 sm:px-8 lg:pb-8 lg:pt-16"
     >
       {/* Aksen tipis: planet biru mengintip di kanan, bintang kecil. Section ini lanjut mulus ke "Catatan perjalanan". */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="about-planet" colors={["#d6e3ff", "#6f9dff", "#2a347e"]} ring="#cddcff" className="bob absolute -right-16 top-[24rem] hidden w-48 opacity-80 sm:block lg:-right-10 lg:w-64" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
+        <Toy name="telescope" className="bob absolute right-2 top-[23rem] hidden w-28 sm:block lg:right-[1%] lg:w-36 h-auto" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[6%] top-28 w-5" color="#ffc93c" />
-        <Sparkle className="twinkle absolute left-[14%] top-48 w-3 [animation-delay:1.1s]" color="#a4c0ff" />
-        <Sparkle className="twinkle absolute right-[20%] bottom-16 w-4 [animation-delay:.6s]" color="#ff8a6b" />
+        <Sparkle className="twinkle absolute left-[14%] top-48 w-3 [animation-delay:1.1s]" color="#48b9f2" />
+        <Sparkle className="twinkle absolute right-[20%] bottom-16 w-4 [animation-delay:.6s]" color="#ef3b36" />
       </div>
       <div className="mx-auto flex w-full max-w-[78rem] flex-col gap-8 lg:gap-6">
         <h2
@@ -88,17 +89,17 @@ export function About({ lang }: { lang: Lang }) {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-[1.25rem] bg-navy-900 p-6 text-white">
+            <div className="flex flex-col justify-between gap-3 rounded-[1.25rem] bg-toy-yellow p-6 text-navy-900 shadow-[0_6px_0_0_#e0a400,0_20px_40px_-24px_rgb(224_164_0/0.8)]">
               <div aria-hidden className="relative h-12 w-20">
-                <Star className="star-a absolute left-0 top-3 size-8 -rotate-12 text-brand-300" />
+                <Star className="star-a absolute left-0 top-3 size-8 -rotate-12 text-toy-red" />
                 <Star className="star-b absolute left-9 top-0 size-10 rotate-6 text-white" />
               </div>
               <div>
-                <p className="text-[17px] font-semibold leading-snug text-white">
+                <p className="text-[17px] font-semibold leading-snug text-navy-900">
                   {about.twinTitle}
                 </p>
-                <p className="mt-1 text-[15px] leading-snug text-white/80">
-                  <Rich text={about.twinText} strong="font-semibold text-white" />
+                <p className="mt-1 text-[15px] leading-snug text-navy-800">
+                  <Rich text={about.twinText} strong="font-semibold text-navy-900" />
                 </p>
               </div>
             </div>

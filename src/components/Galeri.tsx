@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { getT, type Lang } from "@/lib/i18n";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Photo } from "./Photo";
-import { Comet, Moon, RingPlanet } from "./space/Art";
+import { Comet } from "./space/Art";
+import { Toy } from "./space/Toy";
 
 // Galeri kegiatan: mosaik foto di atas latar navy. Kolom foto bergeser dengan kecepatan berbeda saat halaman di-scroll
 // (parallax ringan, scroll tetap normal). Hover: foto lain meredup, chip "Lihat" menyusul kursor. Klik = perbesar.
@@ -111,7 +112,7 @@ export function Galeri({ lang }: { lang: Lang }) {
       style={{
         // senja emas (ujung Prestasi) -> malam berkabut nebula -> pagi biru muda (awal Testimoni)
         background:
-          "linear-gradient(180deg,#fff6e2 0,#ffc9a8 3.5rem,#b06fb8 7rem,#3f2f8f 10.5rem,#151a5a 14rem,#0e1442 18rem,#0e1442 calc(100% - 18rem),#2a2c86 calc(100% - 12rem),#8f86d8 calc(100% - 6rem),#eef4ff 100%)",
+          "linear-gradient(180deg,#fff6e2 0,#ffc9a8 3.5rem,#b06fb8 7rem,#3f2f8f 10.5rem,#151a5a 14rem,#0e1442 18rem,#0e1442 calc(100% - 18rem),#1d3f9a calc(100% - 12rem),#6cc4f5 calc(100% - 6rem),#eef8ff 100%)",
       }}
     >
       {/* Langit galeri: nebula ungu-merah muda, planet & komet; bintang hanya di bagian malam */}
@@ -122,9 +123,9 @@ export function Galeri({ lang }: { lang: Lang }) {
         <div className="absolute left-[30%] top-[70%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgb(64_170_255/0.18),transparent_65%)]" />
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="gal-planet" colors={["#d9c8ff", "#7d5fe0", "#241b5e"]} ring="#c3a8ff" className="bob absolute -left-20 top-[48%] hidden w-64 opacity-80 lg:block" style={{ "--dur": "13s", "--r": "14deg" } as React.CSSProperties} />
+        <Toy name="planet-blue" sizes="200px" className="bob absolute -left-8 top-[48%] hidden w-40 lg:block h-auto" style={{ "--dur": "13s", "--r": "14deg" } as React.CSSProperties} />
         <Comet uid="gal-comet" className="absolute right-[8%] top-[22%] w-60 rotate-[14deg] opacity-90" />
-        <Moon uid="gal-moon" className="bob absolute right-[8%] top-[15rem] w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14" style={{ "--dur": "8s" } as React.CSSProperties} />
+        <Toy name="moon" className="bob absolute right-[8%] top-[15rem] w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14 h-auto" style={{ "--dur": "8s" } as React.CSSProperties} />
       </div>
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>

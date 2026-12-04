@@ -2,25 +2,26 @@ import { yearsActive } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { CertificateDialog } from "./CertificateDialog";
 import { CountUp } from "./CountUp";
-import { Astronaut, Rocket, Sparkle } from "./space/Art";
-import { Twinkles } from "./Sky";
+import { Sparkle, ToyStar } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 /*
   "Catatan perjalanan kami" (pengganti "Mengapa memilih", hanya angka). Bukan kotak di tengah halaman:
-  section penuh selebar layar yang bercerita lewat warna latar. Dari lila muda (ujung section Tentang) langit makin
-  gelap seperti roket naik ke orbit, lalu di bawah berubah jadi fajar jingga yang menyambung ke section Program.
+  section penuh selebar layar yang bercerita lewat warna latar: dari biru muda (ujung section Tentang) langit siang
+  makin biru seperti roket menembus awan, lalu di bawah menghangat jadi krem cerah yang menyambung ke section Program.
   Kiri: satu cincin orbit untuk setiap tahun sejak 2009, Bumi mengitari cincin terluar, keterangan di bawahnya.
-  Kanan: angka sebagai lencana misi (patch bordir) berwarna-warni, bukan kotak polos.
+  Kanan: angka sebagai lencana mainan (seperti pin/badge plastik) berwarna-warni, bukan kotak polos.
 */
 
-const TONES: Record<string, { ring: string; num: string }> = {
-  gold: { ring: "linear-gradient(145deg,#ffe08a,#f2b200)", num: "text-gold-300" },
-  coral: { ring: "linear-gradient(145deg,#ffb19c,#f2463d)", num: "text-[#ffb19c]" },
-  mint: { ring: "linear-gradient(145deg,#a5f3d9,#2fb894)", num: "text-[#a5f3d9]" },
-  blue: { ring: "linear-gradient(145deg,#a4c0ff,#2f6bea)", num: "text-[#b4ccff]" },
-  lilac: { ring: "linear-gradient(145deg,#d9c8ff,#7d5fe0)", num: "text-[#d9c8ff]" },
-  peach: { ring: "linear-gradient(145deg,#ffe1d2,#ff9f7a)", num: "text-[#ffd2bd]" },
+// cincin = warna mainan; ledge = sisi bawah "tebal" seperti pin plastik; num = warna angka (versi gelap, kontras besar)
+const TONES: Record<string, { ring: string; ledge: string; num: string }> = {
+  gold: { ring: "linear-gradient(145deg,#ffe08a,#ffc83a 55%,#f2a900)", ledge: "#c98a00", num: "text-[#9a6200]" },
+  coral: { ring: "linear-gradient(145deg,#ffb3ad,#ef3b36 55%,#d02c27)", ledge: "#a81f1b", num: "text-toy-red-ink" },
+  mint: { ring: "linear-gradient(145deg,#a8e6b5,#43b85c 55%,#2f9a48)", ledge: "#237a38", num: "text-toy-green-ink" },
+  blue: { ring: "linear-gradient(145deg,#a8e0ff,#2a9be0 55%,#1a6fd1)", ledge: "#14549e", num: "text-brand-700" },
+  lilac: { ring: "linear-gradient(145deg,#ffd0a8,#ff8a3d 55%,#ec6a1c)", ledge: "#b5501a", num: "text-kreatif-ink" },
+  peach: { ring: "linear-gradient(145deg,#ffffff,#a8e0ff 55%,#48b9f2)", ledge: "#2a8fd0", num: "text-brand-600" },
 };
 const TILT = ["-4deg", "3deg", "-2deg", "4deg", "-3deg", "2deg"];
 
@@ -31,7 +32,7 @@ function YearOrbits({ years, label, note }: { years: number; label: string; note
   return (
     <figure className="mx-auto w-full max-w-[26rem]">
       <div className="relative aspect-square">
-        <div aria-hidden className="breathe absolute inset-[30%] rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.6),rgb(255_140_90/0.18)_55%,transparent_72%)] blur-md" />
+        <div aria-hidden className="breathe absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.95),rgb(255_236_170/0.5)_50%,transparent_72%)] blur-md" />
         <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 size-full">
           {rings.map((i) => (
             <circle
@@ -40,8 +41,8 @@ function YearOrbits({ years, label, note }: { years: number; label: string; note
               fill="none"
               pathLength={1}
               strokeWidth={i === years - 1 ? 0.34 : 0.2}
-              className="ring-draw stroke-[#b4ccff]"
-              style={{ opacity: 0.14 + (i / years) * 0.55, "--delay": `${0.04 * i}s` } as React.CSSProperties}
+              className="ring-draw stroke-white"
+              style={{ opacity: 0.3 + (i / years) * 0.6, "--delay": `${0.04 * i}s` } as React.CSSProperties}
             />
           ))}
         </svg>
@@ -51,14 +52,14 @@ function YearOrbits({ years, label, note }: { years: number; label: string; note
         </div>
         <div className="absolute inset-0 grid place-items-center text-center">
           <div>
-            <p className="font-display text-[clamp(3.8rem,11vw,5.6rem)] font-black leading-none tracking-[-0.04em] text-gold-300 [text-shadow:0_0_30px_rgb(255_201_60/0.45)]">
+            <p className="font-display text-[clamp(3.8rem,11vw,5.6rem)] font-black leading-none tracking-[-0.04em] text-ink [text-shadow:0_4px_0_rgb(255_255_255/0.7)]">
               <CountUp to={years} />
             </p>
-            <p className="mt-1 text-[14px] font-medium text-white/85">{label}</p>
+            <p className="mt-1 text-[14px] font-semibold text-navy-800">{label}</p>
           </div>
         </div>
       </div>
-      <figcaption className="mx-auto mt-5 max-w-xs text-center text-[16px] leading-relaxed text-white/85">
+      <figcaption className="mx-auto mt-5 max-w-xs rounded-2xl bg-white/70 px-4 py-3 text-center text-[16px] leading-relaxed text-navy-800 backdrop-blur">
         {note.replace("{n}", String(years))}
       </figcaption>
     </figure>
@@ -71,41 +72,43 @@ export function Angka({ lang }: { lang: Lang }) {
     <section
       id="angka"
       aria-labelledby="angka-title"
-      className="relative isolate overflow-hidden px-5 pb-[15rem] pt-[14rem] text-white sm:px-8 lg:pb-[16rem] lg:pt-[15rem]"
+      className="relative isolate overflow-hidden px-5 pb-[12rem] pt-[11rem] text-navy-900 sm:px-8 lg:pb-[13rem] lg:pt-[12rem]"
       style={{
         background:
-          "linear-gradient(180deg,#f3efff 0,#cfc8f4 4rem,#6d63c9 9rem,#2a2c86 13rem,#121852 18rem,#0e1442 22rem,#0e1442 calc(100% - 20rem),#262a7e calc(100% - 15rem),#8a5fb8 calc(100% - 10rem),#ff9fa0 calc(100% - 5.5rem),#ffd6bf calc(100% - 2.5rem),#fff3ea 100%)",
+          "linear-gradient(180deg,#eaf6ff 0,#c4e8ff 5rem,#8fd3fb 11rem,#6cc4f5 18rem,#6cc4f5 calc(100% - 18rem),#a6dcfb calc(100% - 11rem),#ffe7c4 calc(100% - 4.5rem),#fff3ea 100%)",
       }}
     >
-      {/* Bintang muncul pelan saat langit menggelap, hilang lagi saat fajar */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent_9rem,black_19rem,black_calc(100%-19rem),transparent_calc(100%-9rem))]">
-        <div className="star-field absolute inset-0 opacity-90" />
-        <Twinkles color="text-white/80" />
-        <div className="absolute -left-40 top-1/3 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(125_95_224/0.35),transparent_65%)]" />
-        <div className="absolute -right-48 bottom-1/3 size-[34rem] rounded-full bg-[radial-gradient(circle,rgb(255_110_190/0.18),transparent_65%)]" />
+      {/* Awan mainan hanyut pelan di langit siang + sinar matahari lembut */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-40 top-1/4 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(255_247_214/0.7),transparent_65%)]" />
+        <Toy name="cloud" className="drift-slow absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
+        <Toy name="cloud" className="drift-slow absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
+        <Toy name="cloud" className="drift-slow absolute left-[38%] bottom-[16rem] w-40 opacity-90 [animation-delay:-14s] lg:w-52 h-auto" />
+        <Toy name="cloud" className="drift-slow absolute right-[22%] bottom-[22%] hidden w-28 opacity-80 [animation-delay:-4s] lg:block h-auto" />
+        <ToyStar uid="ang-star" color="red" className="bob absolute left-[46%] top-[13rem] hidden w-9 lg:block" style={{ "--dur": "6s", "--r": "12deg" } as React.CSSProperties} />
       </div>
 
       {/* Roket naik menembus langit di zona transisi atas, dengan jejak putus-putus */}
       <div aria-hidden className="pointer-events-none absolute left-[6%] top-[1.5rem] h-[13rem] w-[13rem] sm:left-[10%] lg:left-[14%]">
         <svg viewBox="0 0 220 240" className="absolute inset-0 size-full" fill="none">
-          <path d="M10 236 C40 190 80 150 120 110 S180 50 196 20" stroke="#7d5fe0" strokeOpacity=".55" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" />
+          <path d="M10 236 C40 190 80 150 120 110 S180 50 196 20" stroke="#ffffff" strokeOpacity=".9" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" />
         </svg>
         <div className="bob absolute -right-2 -top-4 w-10 sm:w-12" style={{ "--dur": "5s", "--b": "-8px", "--r": "40deg" } as React.CSSProperties}>
-          <Rocket uid="angka-rk" />
+          <Toy name="rocket" className="w-full h-auto" />
         </div>
       </div>
 
       {/* Astronot melambai di fajar, kanan bawah */}
       <div aria-hidden className="pointer-events-none absolute bottom-[3rem] right-[6%] hidden sm:block">
-        <Astronaut uid="angka-astro" className="bob w-24 lg:w-28" style={{ "--dur": "6s", "--b": "-10px", "--r": "12deg" } as React.CSSProperties} />
+        <Toy name="astronaut" className="bob w-24 lg:w-28 h-auto" style={{ "--dur": "6s", "--b": "-10px", "--r": "12deg" } as React.CSSProperties} />
       </div>
-      <Sparkle className="twinkle pointer-events-none absolute bottom-[8rem] left-[12%] w-5" color="#fff" />
+      <Sparkle className="twinkle pointer-events-none absolute bottom-[8rem] left-[12%] w-5" color="#ffc83a" />
 
       <div className="mx-auto grid w-full max-w-[78rem] items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <YearOrbits years={yearsActive} label={angka.yearsLabel} note={angka.yearsNote} />
 
         <div>
-          <h2 id="angka-title" className="h-section !text-white">
+          <h2 id="angka-title" className="h-section !text-ink">
             <Words text={angka.title} />
           </h2>
 
@@ -116,17 +119,18 @@ export function Angka({ lang }: { lang: Lang }) {
                 <li key={it.id} id={it.id === "akreditasi" ? "akreditasi" : undefined} className="flex scroll-mt-28 flex-col items-center text-center">
                   {/* Lencana misi: cincin warna + jahitan putus-putus + lingkaran malam berisi angka */}
                   <div
-                    className="relative aspect-square w-full max-w-[11.5rem] rounded-full p-[7%] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.6)] transition-[rotate,scale] duration-500 ease-brand hover:scale-[1.04]"
-                    style={{ background: t.ring, rotate: TILT[i % TILT.length] }}
+                    className="relative aspect-square w-full max-w-[11.5rem] rounded-full p-[7%] transition-[rotate,scale] duration-500 ease-brand hover:scale-[1.04]"
+                    style={{ background: t.ring, rotate: TILT[i % TILT.length], boxShadow: `0 7px 0 0 ${t.ledge}, 0 22px 36px -18px rgb(28 38 113 / 0.55)` }}
                   >
-                    <span aria-hidden className="absolute inset-[3.5%] rounded-full border-[2px] border-dashed border-white/55" />
+                    <span aria-hidden className="absolute inset-[3.5%] rounded-full border-[2px] border-dashed border-white/70" />
+                    <span aria-hidden className="absolute left-[16%] top-[9%] h-[14%] w-[30%] -rotate-[28deg] rounded-full bg-white/50 blur-[2px]" />
                     <Sparkle className="absolute left-1/2 top-[1.5%] w-[9%] -translate-x-1/2" color="#fff" />
-                    <div className="relative grid size-full place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#2a347e,#0e1442_70%)] px-[12%] text-center">
+                    <div className="relative grid size-full place-items-center rounded-full bg-[radial-gradient(circle_at_35%_28%,#ffffff,#f3f9ff_60%,#dcecfa)] px-[12%] text-center shadow-[inset_0_3px_6px_rgb(28_38_113/0.18)]">
                       <div>
                         <p className={`font-display font-black leading-none tracking-[-0.04em] ${t.num} ${it.value && it.value.length > 2 ? "text-[clamp(1.7rem,6vw,2.4rem)]" : "text-[clamp(2.4rem,8vw,3.3rem)]"}`}>
                           {it.value ?? (typeof it.n === "number" ? <CountUp to={it.n} /> : "XX+")}
                         </p>
-                        <p className="mt-1.5 text-[12px] leading-snug text-white/85 sm:text-[13px]">{it.label}</p>
+                        <p className="mt-1.5 text-[12px] font-medium leading-snug text-navy-800 sm:text-[13px]">{it.label}</p>
                       </div>
                     </div>
                   </div>
