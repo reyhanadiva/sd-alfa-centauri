@@ -7,6 +7,28 @@ const wa = (text: string) => waLink(`Hello SD Alfa Centauri, ${text}`);
 const waLabel = "Continue with admin (WhatsApp)";
 const mix = <A extends object, B extends object>(a: readonly A[], b: readonly B[]) => a.map((x, i) => ({ ...x, ...b[i] }));
 
+// Jabatan guru/staf (guru-data.ts) ke bahasa Inggris. Yang tidak ada di peta tetap tampil apa adanya.
+const ROLE_EN: Record<string, string> = {
+  "Quality Assurance (QA)": "Quality Assurance (QA)", "Kepala Sekolah": "Principal", "Psikolog": "Psychologist",
+  "Pengawas Kurikulum": "Curriculum Supervisor", "Wakil Kepala Sekolah Bidang Kurikulum": "Vice Principal for Curriculum",
+  "Staf Wakasek Kurikulum": "Curriculum Staff", "Wakil Kepala Sekolah Bidang Kesiswaan": "Vice Principal for Student Affairs",
+  "Staf Wakasek Kesiswaan": "Student Affairs Staff", "Wakil Kepala Sekolah Bidang Humas": "Vice Principal for Public Relations",
+  "Staf Wakasek Humas": "Public Relations Staff", "Sarana & Prasarana": "Facilities & Infrastructure",
+  "Guru PAI": "Islamic Education Teacher", "Guru PAI, Tahsin & Tahfidz": "Islamic Education, Tahsin & Tahfidz Teacher",
+  "Guru PPKn & IPAS (IPA)": "Civics & Science Teacher", "Guru IPAS (IPS)": "Social Studies Teacher",
+  "Guru Bahasa Indonesia": "Indonesian Teacher", "Guru Matematika": "Mathematics Teacher", "Guru Bahasa Inggris": "English Teacher",
+  "Guru Seni & Budaya": "Arts & Culture Teacher", "Guru PJOK": "Physical Education Teacher", "Guru Bahasa Sunda": "Sundanese Teacher",
+  "Guru Tahsin & Tahfidz": "Tahsin & Tahfidz Teacher", "Guru Drilling": "Drilling Teacher",
+  "Staf Keuangan": "Finance Staff", "Staf Tata Usaha": "Administration Staff", "Pustakawan": "Librarian", "Tim Media": "Media Team",
+  "Staf IT": "IT Staff", "Caraka": "Caretaker", "Security": "Security",
+};
+const roleEn = (r: string) =>
+  ROLE_EN[r] ??
+  r
+    .replace(/^Guru Kelas (\w+)$/, "Class $1 Teacher")
+    .replace(/^Co-Teacher Kelas (\d)$/, "Grade $1 Co-Teacher")
+    .replace(/^Guru LSU Kelas (\d)$/, "LSU Teacher, Grade $1");
+
 const faqItems = [
   { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a Learning Support & Stimulation Center (LSSC) supervised by psychologists, with individual support for academics and behavior, plus integrated therapy services." },
   { q: "Which curriculum do you use?", a: "The national curriculum (Kemendikbud), adapted to students' needs so every child can grow according to their talents and uniqueness." },
@@ -192,26 +214,13 @@ export const en: Content = {
     sub: "The people who walk alongside your child every day.",
     tabsAria: "Teacher and staff groups", pillsAria: "Choose a team",
     photoSoon: "Photo coming soon",
+    showAll: "Show all {n}", showLess: "Show fewer",
+    // Names and photos come from id (guru-data.ts); only labels and roles are translated here.
     tabs: mix(id.guru.tabs, [
-      { label: "Leadership", groups: mix(id.guru.tabs[0].groups, [
-        { label: "", people: id.guru.tabs[0].groups[0].people.map((p, i) => ({ ...p, role: [
-          "Quality Assurance (QA)", "Principal", "Psychologist", "Curriculum Supervisor", "Vice Principal for Curriculum", "Curriculum Staff",
-          "Vice Principal for Student Affairs", "Student Affairs Staff", "Vice Principal for Public Relations", "Public Relations Staff",
-          "Facilities & Infrastructure",
-        ][i] ?? p.role })) },
-      ]) },
-      { label: "Teachers", groups: mix(id.guru.tabs[1].groups, [
-        { label: "Class Teachers", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Name]", role: `Grade ${k} Teacher` })) },
-        { label: "Subject Teachers", people: [1, 2, 3, 4].map(() => ({ name: "[Name]", role: "[Subject] Teacher" })) },
-        { label: "LSSC Team", people: [{ name: "[Name]", role: "Psychologist" }, { name: "[Name]", role: "Support Teacher" }, { name: "[Name]", role: "Support Teacher" }] },
-      ]) },
-      { label: "Staff", groups: mix(id.guru.tabs[2].groups, [
-        { label: "Caretakers", people: [{ name: "[Name]", role: "Caretaker" }, { name: "[Name]", role: "Caretaker" }] },
-        { label: "Security", people: [{ name: "[Name]", role: "Security" }, { name: "[Name]", role: "Security" }] },
-        { label: "IT, HR & Library", people: [{ name: "[Name]", role: "IT Staff" }, { name: "[Name]", role: "HR Staff" }, { name: "[Name]", role: "Library Staff" }] },
-        { label: "Administration & Finance", people: [{ name: "[Name]", role: "Administration Staff" }, { name: "[Name]", role: "Finance Staff" }] },
-      ]) },
-    ]),
+      { label: "Leadership", groups: mix(id.guru.tabs[0].groups, [{ label: "" }]) },
+      { label: "Teachers", groups: mix(id.guru.tabs[1].groups, [{ label: "Class Teachers" }, { label: "Subject Teachers" }, { label: "LSSC Team" }]) },
+      { label: "Staff", groups: mix(id.guru.tabs[2].groups, [{ label: "Administration & Finance" }, { label: "Library, Media & IT" }, { label: "Caretakers" }, { label: "Security" }]) },
+    ]).map((t) => ({ ...t, groups: t.groups.map((g) => ({ ...g, people: g.people.map((p) => ({ ...p, role: roleEn(p.role) })) })) })),
   },
 
   galeri: {

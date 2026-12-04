@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Image as ImageIcon, LayoutGrid } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
-import { Icon } from "./icons";
 import { Photo } from "./Photo";
 
-// Ekstrakurikuler (konsep versi lama yang disukai): panel malam dengan dua tampilan, kisi ikon atau satu foto besar
+// Ekstrakurikuler (konsep versi lama yang disukai): panel biru dengan dua tampilan, kisi ikon mainan 3D atau satu foto besar
 // per kegiatan yang bisa digeser. Klik kegiatan di kisi = langsung ke fotonya. 11 kegiatan + 1 sel "Lihat semua foto"
 // supaya kisi 3 kolom selalu penuh (3 x 4). Foto: `photo` per kegiatan di content/*.ts.
 export function EkskulPanel({ lang }: { lang: Lang }) {
@@ -88,9 +88,17 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
                 aria-label={ui.see.replace("{x}", e.label)}
                 className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.12] p-2 py-3.5 text-center shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.12)] ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
               >
-                <span className="relative grid size-10 place-items-center rounded-full bg-white text-brand-600">
-                  <span aria-hidden className="orbit-dot text-gold-300" />
-                  <Icon name={e.icon} size={18} />
+                <span className="relative grid size-14 place-items-center">
+                  <span aria-hidden className="absolute inset-1.5 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.38),transparent_70%)]" />
+                  <Image
+                    src={e.art}
+                    alt=""
+                    width={192}
+                    height={192}
+                    sizes="56px"
+                    draggable={false}
+                    className="relative size-14 select-none drop-shadow-[0_5px_6px_rgb(8_40_92/0.38)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:-rotate-6"
+                  />
                 </span>
                 <span className="text-[13.5px] font-semibold leading-tight">{e.label}</span>
               </button>
@@ -100,11 +108,17 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
             <button
               type="button"
               onClick={() => open(0)}
-              className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-gold-400 p-2 py-3.5 text-center text-navy-900 transition hover:bg-gold-300 active:scale-95"
+              className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-gold-400 p-2 py-3.5 text-center text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-95"
             >
-              <span className="grid size-10 place-items-center rounded-full bg-navy-900 text-gold-300">
-                <ImageIcon size={18} aria-hidden />
-              </span>
+              <Image
+                src="/ekskul/galeri.webp"
+                alt=""
+                width={192}
+                height={192}
+                sizes="56px"
+                draggable={false}
+                className="size-14 select-none drop-shadow-[0_5px_6px_rgb(120_70_0/0.3)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:rotate-6"
+              />
               <span className="text-[13.5px] font-bold leading-tight">{ui.seeAll}</span>
             </button>
           </li>
@@ -115,13 +129,17 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
             ref={rail}
             onScroll={onScroll}
             aria-label={ui.title}
-            className="flex size-full snap-x snap-mandatory overflow-x-auto rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            tabIndex={0}
+            className="flex size-full snap-x snap-mandatory overflow-x-auto rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-gold-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {ekskul.map((e) => (
               <li key={e.label} className="relative isolate size-full shrink-0 snap-center">
-                <Photo src={e.photo} alt={e.label} label={e.label} sizes="(min-width:1024px) 460px, 90vw" className="-z-20" />
+                <Photo src={e.photo} alt="" decorative label={e.label} sizes="(min-width:1024px) 460px, 90vw" className="-z-20" />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0f3f78]/80 via-transparent to-transparent" />
-                <p className="absolute bottom-4 left-4 rounded-full bg-navy-900/65 px-4 py-1 text-lg font-semibold backdrop-blur">{e.label}</p>
+                <p className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-navy-900/65 py-1 pl-1.5 pr-4 text-lg font-semibold backdrop-blur">
+                  <Image src={e.art} alt="" width={192} height={192} sizes="32px" className="size-8" />
+                  {e.label}
+                </p>
               </li>
             ))}
           </ul>

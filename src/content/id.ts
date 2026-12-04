@@ -2,6 +2,7 @@
 // Ini juga bentuk data yang kelak diisi dari panel admin. Isi non-teks (foto, ikon, tautan) ikut di sini
 // supaya satu entri = satu objek utuh. TODO(data real) / TODO(foto) menandai isian yang masih contoh.
 import { jaringan as _j } from "./shared";
+import * as G from "./guru-data";
 import { lokasi, px, site, spmb, waLink, ssc } from "@/lib/site";
 
 const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
@@ -94,7 +95,7 @@ export const id = {
 
   // Pengganti "Mengapa memilih": hanya angka, sebagai "lencana misi". `n: null` = belum ada data (tampil "XX+").
   // Pasti (dari brosur SPMB 2027-2028): akreditasi A, maks 20 murid per kelas, gratis bimbel SSC.
-  // TODO(data real): siswa aktif, guru & tendik, alumni.
+  // Guru & tendik: jumlah orang unik di spreadsheet TP 2026/2027 (guru-data.ts). TODO(data real): siswa aktif, alumni.
   angka: {
     title: "Catatan perjalanan kami",
     aria: "Data sekolah",
@@ -105,7 +106,7 @@ export const id = {
       { id: "kelas", n: 20, label: "murid maksimal per kelas", tone: "coral" },
       { id: "ssc", value: "SSC", label: "Gratis bimbel bersama Sony Sugema College", tone: "mint" },
       { id: "siswa", n: null, label: "siswa aktif", tone: "blue" },
-      { id: "guru", n: null, label: "guru dan tenaga kependidikan", tone: "lilac" },
+      { id: "guru", n: G.totalOrang, label: "guru dan tenaga kependidikan", tone: "lilac" },
       { id: "alumni", n: null, label: "alumni", tone: "peach" },
     ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean; tone: string }[],
   },
@@ -144,23 +145,24 @@ export const id = {
         chips: undefined },
     ],
     // 11 ekskul (Des 2026). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
+    // Ikon `art`: mainan 3D dari ChatGPT (Tahap 3, public/ekskul/*.webp, dipotong scripts/slice_grid.py).
     // Foto 6 ekskul baru masih foto stok Pexels SEMENTARA (TODO: ganti foto asli kegiatan sekolah).
     ekskul: {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "Pilihan kegiatan sesuai minat ananda.", countLabel: "pilihan kegiatan",
       view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
-        { icon: "tent", label: "Pramuka", photo: px(9302795) },
-        { icon: "tahsin", label: "Tahsin", photo: px(8164742) },
-        { icon: "bot", label: "Robotik", photo: px(7868892) },
-        { icon: "komik", label: "Komik", photo: px(33568904) },
-        { icon: "dance", label: "Menari", photo: "/images/tari-fls2n.jpg" },
-        { icon: "swim", label: "Renang", photo: px(12615996) },
-        { icon: "goal", label: "Futsal", photo: px(8813564) },
-        { icon: "shuttle", label: "Badminton", photo: px(14605729) },
-        { icon: "target", label: "Panahan", photo: px(6655617) },
-        { icon: "fist", label: "Karate", photo: px(4044373) },
-        { icon: "silat", label: "Pencak Silat", photo: px(1394759) },
-      ] as { icon: string; label: string; photo?: string }[],
+        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: px(9302795) },
+        { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
+        { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
+        { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
+        { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/tari-fls2n.jpg" },
+        { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: px(12615996) },
+        { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
+        { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton", photo: px(14605729) },
+        { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: px(6655617) },
+        { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: px(4044373) },
+        { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: px(1394759) },
+      ] as { icon: string; art: string; label: string; photo?: string }[],
     },
   },
 
@@ -223,43 +225,30 @@ export const id = {
     ] as { key: string; tone: "taqwa" | "cerdas" | "kreatif"; scope: string; count: number | null; items: string[][] }[],
   },
 
-  // Guru & staf. Manajemen: data asli (CSV "Data Guru dan Karyawan SD Alfa Centauri", Des 2026), urutan sesuai CSV.
-  // Foto: potret kepala-bahu berlatar transparan di public/images/guru/ (dipotong dari foto layar hijau OneDrive,
-  // lihat scripts di DATA-CHECKLIST). Tanpa `photo` = tampil "Foto menyusul".
-  // Guru & Staf: masih placeholder (TODO(data real)) sampai daftarnya dikirim.
+  // Guru & staf: data asli dari spreadsheet "Data Guru dan Karyawan SD Alfa Centauri TP 2026/2027" lewat
+  // scripts/guru_data.py -> guru-data.ts (jangan edit nama/jabatan di sini). Satu orang bisa muncul di beberapa
+  // kelompok (mis. wakasek yang juga guru kelas). Foto: potret berlatar transparan di public/images/guru/
+  // (scripts/guru_portrait.py dari foto layar hijau OneDrive). Tanpa `photo` = tampil "Foto menyusul".
   guru: {
     title: "Guru dan staf",
     sub: "Orang-orang yang menemani ananda belajar dan tumbuh setiap hari.",
     tabsAria: "Kelompok guru dan staf", pillsAria: "Pilih bagian",
     photoSoon: "Foto menyusul",
+    showAll: "Lihat semua {n}", showLess: "Tampilkan lebih sedikit",
     tabs: [
-      { key: "manajemen", label: "Manajemen", groups: [
-        { label: "", people: [
-          { name: "Eka Fransisca Yulianie, S.TP., M.Pd.", role: "Quality Assurance (QA)", photo: "/images/guru/eka-fransisca-yulianie.webp" },
-          { name: "Eka Dewi Sulistiawati, S.Pd.I.", role: "Kepala Sekolah" },
-          { name: "Devi Febriyani, M.Psi., Psikolog", role: "Psikolog", photo: "/images/guru/devi-febriyani.webp" },
-          { name: "Nita Puspitasari, S.Psi.", role: "Pengawas Kurikulum", photo: "/images/guru/nita-puspitasari.webp" },
-          { name: "Amelina Janani, S.Pd.", role: "Wakil Kepala Sekolah Bidang Kurikulum" },
-          { name: "Mia Rahmawati, S.Pd.", role: "Staf Wakasek Kurikulum" },
-          { name: "Muhamad Arifin, M.Pd.", role: "Wakil Kepala Sekolah Bidang Kesiswaan" },
-          { name: "Nabilah Azhar, S.Psi.", role: "Staf Wakasek Kesiswaan" },
-          { name: "Widi Astuti, S.Sos.", role: "Wakil Kepala Sekolah Bidang Humas" },
-          { name: "Risa Assyifa, S.Psi.", role: "Staf Wakasek Humas" },
-          { name: "Firman Sukma Ginanjar", role: "Sarana & Prasarana" },
-        ] },
-      ] },
+      { key: "manajemen", label: "Manajemen", groups: [{ label: "", people: G.manajemen }] },
       { key: "guru", label: "Guru", groups: [
-        { label: "Guru Kelas", people: [1, 2, 3, 4, 5, 6].map((k) => ({ name: "[Nama]", role: `Guru Kelas ${k}` })) },
-        { label: "Guru Mapel", people: [{ name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }, { name: "[Nama]", role: "Guru [mata pelajaran]" }] },
-        { label: "Guru LSSC", people: [{ name: "[Nama]", role: "Psikolog" }, { name: "[Nama]", role: "Guru Pendamping" }, { name: "[Nama]", role: "Guru Pendamping" }] },
+        { label: "Guru Kelas", people: G.guruKelas },
+        { label: "Guru Mapel", people: G.guruMapel },
+        { label: "Guru LSSC", people: G.guruLssc },
       ] },
       { key: "staf", label: "Staf", groups: [
-        { label: "Caraka", people: [{ name: "[Nama]", role: "Caraka" }, { name: "[Nama]", role: "Caraka" }] },
-        { label: "Security", people: [{ name: "[Nama]", role: "Security" }, { name: "[Nama]", role: "Security" }] },
-        { label: "Staf IT, Kepegawaian & Perpustakaan", people: [{ name: "[Nama]", role: "Staf IT" }, { name: "[Nama]", role: "Staf Kepegawaian" }, { name: "[Nama]", role: "Staf Perpustakaan" }] },
-        { label: "Staf TU & Keuangan", people: [{ name: "[Nama]", role: "Staf Tata Usaha" }, { name: "[Nama]", role: "Staf Keuangan" }] },
+        { label: "Tata Usaha & Keuangan", people: G.stafTu },
+        { label: "Perpustakaan, Media & IT", people: G.stafIt },
+        { label: "Caraka", people: G.stafCaraka },
+        { label: "Security", people: G.stafSecurity },
       ] },
-    ] as { key: string; label: string; groups: { label: string; people: { name: string; role: string; photo?: string }[] }[] }[],
+    ] as { key: string; label: string; groups: { label: string; people: G.Person[] }[] }[],
   },
 
   galeri: {

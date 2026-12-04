@@ -535,9 +535,6 @@ html {
 .breathe { animation: breathe 7s ease-in-out infinite; }
 
 /* Titik yang mengitari ikon (kartu ekskul, tab): muncul saat disorot/aktif */
-.orbit-dot { position: absolute; inset: -5px; border-radius: 9999px; border: 1px dashed currentColor; opacity: 0; transition: opacity 300ms var(--ease-brand); }
-.orbit-dot::after { content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 9999px; background: currentColor; }
-.group:hover .orbit-dot, .group:focus-visible .orbit-dot, [data-active] .orbit-dot { opacity: 0.6; animation: spin 4s linear infinite; }
 
 /* Jejak bintang di panel angka: titik berjalan di cincin terluar */
 @keyframes trail { to { stroke-dashoffset: -1; } }

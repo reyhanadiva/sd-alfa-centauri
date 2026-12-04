@@ -190,3 +190,15 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Foto 3 orang sudah tampil (latar hijau dihapus, wajah di helm biru): Eka Fransisca Yulianie, Devi Febriyani, Nita Puspitasari. Skrip: `scripts/guru_portrait.py`.
 - [ ] **Foto 8 orang lainnya belum bisa diambil**: file aslinya 7–8 MB, sedangkan koneksi OneDrive hanya bisa membuka gambar ≤ 5 MB. Perlu versi lebih kecil (≤ 5 MB, mis. diekspor 2000 px) atau file dikirim langsung.
 - [ ] **Tab Guru & Staf** masih placeholder: CSV hanya berisi Manajemen. Perlu daftar guru (Guru Kelas / Guru Mapel / Guru LSSC) dan staf (Caraka / Security / IT-Kepegawaian-Perpustakaan / TU-Keuangan).
+
+## Putaran 17 (Des 2026: Guru & Staf lengkap, ikon ekskul 3D)
+
+- [x] **Guru & Staf lengkap (61 orang)** dari spreadsheet "Data Guru dan Karyawan SD Alfa Centauri TP 2026/2027": Manajemen 11, Guru Kelas 17, Guru Mapel 20, Guru LSSC 14, Staf 12 (Tata Usaha & Keuangan, Perpustakaan/Media/IT, Caraka, Security). Data dibuat otomatis oleh `scripts/guru_data.py` ke `src/content/guru-data.ts`; spreadsheet-nya tidak disimpan di repo.
+- [x] Penulisan yang disesuaikan, **mohon dicek**: "B.Indonesia" → "Bahasa Indonesia"; "PPKn dan IPA(S)" → "PPKn & IPAS (IPA)"; "IP(A)S" → "IPAS (IPS)"; Pak Syahrul (PAI + Tahsin & Tahfidz) digabung jadi satu kartu di Guru Mapel. Orang yang punya beberapa tugas (mis. wakasek yang juga guru kelas) muncul di tiap kelompoknya.
+- [x] Kelompok besar dibuka bertahap: 6 kartu di HP, 10 di layar lebar, lalu tombol "Lihat semua".
+- [x] Angka "guru dan tenaga kependidikan" kini **61** (orang unik di spreadsheet), bukan "XX+".
+- [x] **Foto 11 orang** tampil di helm biru. Foto berlatar dinding putih (subfolder Pak Ihza/Bu Tria, Pak Syahrul/Bu Huri) dipotong otomatis dengan model rembg di `scripts/guru_portrait.py`.
+- [ ] **Foto 50 orang lainnya** menunggu: file asli 6–9 MB (batas koneksi OneDrive 5 MB). Jalur: unduh folder dari SharePoint ke Mac (Downloads/foto-guru), lalu diproses lewat koneksi Mac. Tidak dipakai: 5 foto orang yang tidak ada di daftar TP 2026/2027 (Andri, Hasanah, Nida Trihartini, Renitha, Ulfie).
+- [x] **Ikon ekskul 3D (Tahap 3 ChatGPT)** menggantikan ikon garis: 11 kegiatan + kamera untuk "Lihat semua foto" (`public/ekskul/`, dipotong `scripts/slice_grid.py`).
+- [x] Aksesibilitas mode foto ekskul: rel foto bisa difokus keyboard; teks alt tidak lagi dobel dengan label.
+- [ ] Prompt ChatGPT berikutnya (t4 Program, t5 LSSC, t6 fasilitas kelas, t7 sprite bintang) sudah diberikan; pasang begitu file dikirim.
