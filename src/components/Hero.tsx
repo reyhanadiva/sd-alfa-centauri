@@ -55,9 +55,9 @@ export function Hero({ lang }: { lang: Lang }) {
 
       {/* Benda langit (di belakang foto) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Moon uid="hero-moon" className="bob absolute right-[8%] top-[13%] w-10 opacity-90 sm:w-14 lg:left-[37%] lg:right-auto lg:top-[12%]" style={{ "--dur": "9s", "--b": "-6px" } as React.CSSProperties} />
-        <RingPlanet uid="hero-planet" className="bob absolute -right-[14%] top-[36%] w-[44vw] max-w-[34rem] opacity-95 sm:-right-[6%] sm:top-[30%] lg:top-[6%] lg:w-[30vw]" style={{ "--dur": "11s", "--b": "-10px", "--r": "-6deg" } as React.CSSProperties} />
-        <div className="drift-x absolute left-0 top-[19%] hidden sm:block lg:top-[15%]" style={{ "--dur": "70s", "--delay": "-20s" } as React.CSSProperties}>
+        <Moon uid="hero-moon" className="bob absolute right-[8%] top-[13%] hidden w-10 opacity-90 sm:block sm:w-14 lg:hidden" style={{ "--dur": "9s", "--b": "-6px" } as React.CSSProperties} />
+        <RingPlanet uid="hero-planet" className="bob absolute -right-[14%] top-[47%] w-[44vw] max-w-[34rem] opacity-95 sm:-right-[6%] sm:top-[30%] lg:top-[6%] lg:w-[30vw]" style={{ "--dur": "11s", "--b": "-10px", "--r": "-6deg" } as React.CSSProperties} />
+        <div className="drift-x absolute left-0 top-[15%] hidden lg:block" style={{ "--dur": "70s", "--delay": "-20s" } as React.CSSProperties}>
           <Satellite uid="hero-sat" className="w-20 -rotate-12 opacity-90 lg:w-28" />
         </div>
         <Sparkle className="twinkle absolute left-[22%] top-[30%] w-4" color="#ffd96b" />
@@ -74,7 +74,7 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
 
       {/* Foto siswa: besar, menempel di bawah, ditutup tepi planet */}
-      <div className="rise-in pointer-events-none absolute bottom-0 left-1/2 z-0 aspect-[954/868] h-[min(50svh,86vw)] -translate-x-1/2 sm:h-[56svh] lg:left-auto lg:right-[1vw] lg:h-[min(76svh,40rem)] lg:translate-x-0 xl:right-0 xl:h-[min(86svh,52rem)] 2xl:right-[3vw]">
+      <div className="rise-in pointer-events-none absolute bottom-0 left-1/2 z-0 aspect-[954/868] h-[min(50svh,86vw)] -translate-x-1/2 sm:h-[56svh] lg:left-auto lg:right-[1vw] lg:h-[min(76svh,40rem)] lg:translate-x-0 xl:-right-[1vw] xl:h-[min(82svh,50rem)] 2xl:right-[2vw]">
         <div aria-hidden className="absolute inset-x-[8%] bottom-0 top-[20%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_190_160/0.55),rgb(255_140_190/0.18)_60%,transparent)] blur-2xl" />
         <Image
           src="/images/hero-siswa-cutout.webp"
@@ -92,7 +92,7 @@ export function Hero({ lang }: { lang: Lang }) {
       {/* Teks */}
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[88rem] flex-col px-5 pb-20 pt-28 sm:px-8 lg:justify-end lg:pb-28 lg:pt-32">
         <div className="max-w-[34rem] lg:max-w-[25rem] xl:max-w-[36rem]">
-          <h1 id="hero-title" className="text-[clamp(2.5rem,1.4rem+4.4vw,5.2rem)] font-black leading-[0.98] tracking-[-0.025em] !text-white [text-shadow:0_4px_30px_rgb(14_20_66/0.45)]">
+          <h1 id="hero-title" className="text-[clamp(2.5rem,1.4rem+4.2vw,4.9rem)] font-black leading-[0.98] tracking-[-0.025em] !text-white [text-shadow:0_4px_30px_rgb(14_20_66/0.45)]">
             <W i={0}>To</W> <W i={1}>Be</W> <W i={2}>The</W> <W i={3}>Finest</W>{" "}
             <W i={4}>School</W> <W i={5}>In</W> <W i={6}>The</W> <W i={7}>World</W>
           </h1>
@@ -117,9 +117,12 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      {/* Akreditasi: chip kaca kecil di kanan bawah (seperti hero lama) + tombol jeda animasi (WCAG 2.2.2) */}
+      {/* Akreditasi: chip kaca kecil di kanan bawah. Tombol jeda animasi (WCAG 2.2.2) disembunyikan secara visual
+          dan baru muncul saat difokus lewat keyboard (Tab); "kurangi gerakan" di sistem tetap menghentikan semua animasi. */}
       <div className="animate-fade-up absolute bottom-[4.4rem] right-4 z-10 flex items-center gap-2 sm:bottom-[5.4rem] sm:right-8 lg:right-10" style={{ animationDelay: "1100ms" }}>
-        <MotionToggle target="hero" pauseLabel={hero.pauseMotion} playLabel={hero.playMotion} />
+        <div className="sr-only focus-within:not-sr-only">
+          <MotionToggle target="hero" pauseLabel={hero.pauseMotion} playLabel={hero.playMotion} />
+        </div>
         <div className="hidden lg:block">
           <Accredited lang={lang} short={hero.accreditedShort} />
         </div>

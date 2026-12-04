@@ -28,17 +28,26 @@ export function Inklusi({ lang }: { lang: Lang }) {
     <section
       id="inklusi"
       aria-labelledby="inklusi-title"
-      className="relative isolate overflow-x-clip bg-navy-900 text-white"
+      className="relative isolate z-10 overflow-x-clip text-white"
+      style={{
+        // malam LSSC memudar jadi fajar lila: menyambung mulus ke latar Guru & staf (#f4f0ff)
+        background:
+          "linear-gradient(180deg,#0e1442 0,#0e1442 calc(100% - 17rem),#1d2268 calc(100% - 13rem),#4b3f9e calc(100% - 9rem),#9d8fdc calc(100% - 5rem),#ddd4f7 calc(100% - 2rem),#f4f0ff 100%)",
+      }}
     >
       <Curve edge="top" />
-      <Curve edge="bottom" />
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Star className="absolute -right-10 top-10 size-64 rotate-12 text-white/[0.04]" />
-        <div className="star-field absolute inset-0 opacity-60" />
+        <div className="star-field absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black_calc(100%-18rem),transparent_calc(100%-6rem))]" />
+        {/* jejak orbit tipis di zona fajar */}
+        <svg className="absolute inset-x-0 bottom-0 h-56 w-full" viewBox="0 0 1440 224" preserveAspectRatio="none" fill="none">
+          <path d="M-40 180 C 360 60, 1080 60, 1480 180" stroke="white" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d="M-40 214 C 420 120, 1020 120, 1480 214" stroke="white" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
         <div className="absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_44rem_24rem_at_50%_10rem,rgb(47_107_234/0.22)_0%,rgb(47_107_234/0.18)_45%,rgb(47_107_234/0.06)_75%,transparent_100%)]" />
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-8 py-16 text-center lg:gap-10 lg:py-16">
+      <div className="flex flex-col items-center justify-center gap-8 pb-60 pt-16 text-center lg:gap-10 lg:pb-64 lg:pt-16">
         <div className="px-5 sm:px-8">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[14px] font-semibold text-brand-200 ring-1 ring-white/15">
             {k.badge}

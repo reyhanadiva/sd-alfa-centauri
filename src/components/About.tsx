@@ -27,7 +27,7 @@ export function About({ lang }: { lang: Lang }) {
     >
       {/* Aksen tipis: planet biru mengintip di kanan, bintang kecil. Section ini lanjut mulus ke "Catatan perjalanan". */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="about-planet" colors={["#d6e3ff", "#6f9dff", "#2a347e"]} ring="#cddcff" className="bob absolute -right-16 top-24 hidden w-48 opacity-80 sm:block lg:-right-10 lg:w-64" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
+        <RingPlanet uid="about-planet" colors={["#d6e3ff", "#6f9dff", "#2a347e"]} ring="#cddcff" className="bob absolute -right-16 top-[24rem] hidden w-48 opacity-80 sm:block lg:-right-10 lg:w-64" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[6%] top-28 w-5" color="#ffc93c" />
         <Sparkle className="twinkle absolute left-[14%] top-48 w-3 [animation-delay:1.1s]" color="#a4c0ff" />
         <Sparkle className="twinkle absolute right-[20%] bottom-16 w-4 [animation-delay:.6s]" color="#ff8a6b" />

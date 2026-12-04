@@ -8,8 +8,10 @@ import { Rocket } from "../space/Art";
   tapi bertema angkasa senja: nila di atas, ungu di bawah, cahaya jingga-merah muda di belakang foto siswa.
 
   Yang digambar di canvas:
-   - langit + 3 awan nebula (digambar sekali ke kanvas statis)
-   - 220 bintang: sebagian berkedip
+   - langit + awan nebula + pita Bima Sakti (digambar sekali ke kanvas statis)
+   - 220 bintang: sebagian berkedip, semua bergeser sangat pelan (tiga lapis kecepatan)
+   - rasi Crux + bintang ganda Alfa Centauri yang berpendar (simbol nama sekolah), layar >= 640 px
+   - butir cahaya hangat yang naik pelan di belakang foto siswa
    - bintang jatuh tiap 4-8 detik
    - asap roket: kepulan yang membesar dan memudar di jejak roket
   Roket sendiri elemen SVG (api berkedip lewat CSS) yang posisinya dihitung tiap frame di lengkung Bezier:
@@ -23,7 +25,8 @@ const CYCLE = 14; // detik per peluncuran
 const FLIGHT = 6.2; // detik roket terlihat terbang
 const FIRST = 1.4; // peluncuran pertama setelah halaman dibuka
 
-type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number };
+type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; v: number };
+type Mote = { x: number; y: number; r: number; v: number; ph: number; age: number; life: number };
 type Puff = { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number };
 type Shoot = { x: number; y: number; vx: number; vy: number; age: number; life: number };
 
@@ -100,6 +103,33 @@ export function HeroScene() {
       glow(w * 0.18, h * 0.22, Math.max(w, h) * 0.32, "rgba(120,90,230,0.28)", "rgba(120,90,230,0)");
       glow(w * 0.48, h * 0.08, Math.max(w, h) * 0.25, "rgba(64,170,255,0.18)", "rgba(64,170,255,0)");
       glow(w * 0.92, h * 0.18, Math.max(w, h) * 0.28, "rgba(255,110,190,0.16)", "rgba(255,110,190,0)");
+      // pita Bima Sakti: diagonal dari atas-tengah ke kanan, redup supaya teks kiri tetap terbaca
+      g.save();
+      g.translate(w * 0.62, h * 0.28);
+      g.rotate(0.62);
+      const L = Math.hypot(w, h);
+      const band = g.createLinearGradient(0, -h * 0.16, 0, h * 0.16);
+      band.addColorStop(0, "rgba(170,150,255,0)");
+      band.addColorStop(0.5, "rgba(190,175,255,0.13)");
+      band.addColorStop(1, "rgba(170,150,255,0)");
+      g.fillStyle = band;
+      g.fillRect(-L, -h * 0.16, L * 2, h * 0.32);
+      for (let i = 0; i < 6; i++) {
+        const bx = (rand() - 0.5) * L * 0.9, by = (rand() - 0.5) * h * 0.08, br = h * (0.08 + rand() * 0.1);
+        const rg = g.createRadialGradient(bx, by, 0, bx, by, br);
+        const c = ["255,170,220", "150,190,255", "200,170,255"][i % 3];
+        rg.addColorStop(0, `rgba(${c},0.12)`);
+        rg.addColorStop(1, `rgba(${c},0)`);
+        g.fillStyle = rg;
+        g.fillRect(bx - br, by - br, br * 2, br * 2);
+      }
+      for (let i = 0; i < 900; i++) {
+        const gx = (rand() - 0.5) * L * 1.2;
+        const gy = (rand() + rand() + rand() - 1.5) * h * 0.07;
+        g.fillStyle = `rgba(255,255,255,${0.06 + rand() * 0.3})`;
+        g.fillRect(gx, gy, rand() < 0.15 ? 1.2 : 0.7, rand() < 0.15 ? 1.2 : 0.7);
+      }
+      g.restore();
       // debu bintang halus
       for (let i = 0; i < 260; i++) {
         g.fillStyle = `rgba(255,255,255,${0.08 + rand() * 0.22})`;
@@ -118,7 +148,79 @@ export function HeroScene() {
         a: 0.4 + rand() * 0.6,
         tw: 0.6 + rand() * 2.2,
         ph: rand() * Math.PI * 2,
+        v: 0,
       }));
+      // tiga lapis kecepatan: bintang besar (dekat) bergeser lebih cepat
+      for (const st of stars) st.v = st.r > 1.5 ? 4.5 : st.r > 1 ? 2.4 : 1.1;
+      motes = Array.from({ length: Math.round(Math.min(30, w / 40)) }, () => newMote(true));
+    };
+
+    // butir cahaya hangat dari balik foto siswa
+    let motes: Mote[] = [];
+    const newMote = (anywhere = false): Mote => {
+      const narrow = w < 1024;
+      const cx = narrow ? w * 0.5 : w * 0.72;
+      return {
+        x: cx + (rand() - 0.5) * w * (narrow ? 0.9 : 0.5),
+        y: anywhere ? h * (0.35 + rand() * 0.65) : h + 10,
+        r: 0.8 + rand() * 1.6,
+        v: 10 + rand() * 22,
+        ph: rand() * Math.PI * 2,
+        age: anywhere ? rand() * 6 : 0,
+        life: 6 + rand() * 6,
+      };
+    };
+
+    // rasi Crux + Alfa & Beta Centauri (posisi relatif, satuan s)
+    const CRUX: [number, number, number][] = [[0, -1, 1.5], [0.12, 1, 1.9], [-0.72, 0.05, 1.4], [0.62, -0.18, 1.3], [0.28, 0.4, 0.9]];
+    const POINTERS: [number, number][] = [[-1.9, 1.75], [-2.85, 2.15]]; // Beta, Alfa Centauri
+    const drawConstellation = (time: number) => {
+      if (w < 640) return;
+      const narrow = w < 1024;
+      const s = Math.min(w, h) * (narrow ? 0.05 : 0.055);
+      const ox = w * (narrow ? 0.8 : 0.42), oy = Math.max(110, h * (narrow ? 0.12 : 0.14));
+      const P = (q: [number, number] | [number, number, number]) => [ox + q[0] * s, oy + q[1] * s] as const;
+      ctx.globalAlpha = 0.22;
+      ctx.strokeStyle = "#cfd8ff";
+      ctx.lineWidth = 0.8;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      const [a, b, c, d] = CRUX.map(P);
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
+      ctx.stroke();
+      ctx.setLineDash([2, 5]);
+      ctx.beginPath();
+      const [be, al] = POINTERS.map(P);
+      ctx.moveTo(al[0], al[1]); ctx.lineTo(be[0], be[1]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const q of CRUX) {
+        const [x, y] = P(q);
+        sparkle(x, y, q[2], 0.85);
+      }
+      sparkle(be[0], be[1], 1.6, 0.9);
+      // Alfa Centauri: bintang ganda keemasan, berdenyut pelan
+      const pulse = reduce ? 1 : 0.85 + 0.15 * Math.sin(time * 1.3);
+      const R = s * 0.9 * pulse;
+      const rg = ctx.createRadialGradient(al[0], al[1], 0, al[0], al[1], R);
+      rg.addColorStop(0, "rgba(255,236,180,0.75)");
+      rg.addColorStop(0.35, "rgba(255,214,140,0.25)");
+      rg.addColorStop(1, "rgba(255,214,140,0)");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(al[0], al[1], R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 0.7 * pulse;
+      ctx.fillStyle = "#fff4d6";
+      ctx.fillRect(al[0] - s * 0.7, al[1] - 0.5, s * 1.4, 1);
+      ctx.fillRect(al[0] - 0.5, al[1] - s * 0.7, 1, s * 1.4);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#fffaf0";
+      ctx.beginPath(); ctx.arc(al[0] - 1.6, al[1], 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffe2a0";
+      ctx.beginPath(); ctx.arc(al[0] + 2.2, al[1] + 0.6, 1.5, 0, Math.PI * 2); ctx.fill();
     };
 
     const resize = () => {
@@ -156,8 +258,35 @@ export function HeroScene() {
 
       for (const s of stars) {
         const tw = reduce ? 1 : 0.55 + 0.45 * Math.sin(time * s.tw + s.ph);
+        if (!reduce) {
+          s.x -= s.v * dt;
+          if (s.x < -4) s.x += w + 8;
+        }
         sparkle(s.x, s.y, s.r, s.a * tw);
       }
+      drawConstellation(time);
+
+      // butir cahaya hangat naik pelan, bergoyang, memudar di atas
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        if (!reduce) {
+          m.age += dt;
+          m.y -= m.v * dt;
+          if (m.age > m.life || m.y < h * 0.25) { motes[i] = newMote(); continue; }
+        }
+        const k = m.age / m.life;
+        const x = m.x + Math.sin(time * 0.8 + m.ph) * 8;
+        const a = Math.sin(Math.PI * Math.min(1, k)) * 0.75;
+        const rg = ctx.createRadialGradient(x, m.y, 0, x, m.y, m.r * 4);
+        rg.addColorStop(0, "rgba(255,226,180,0.9)");
+        rg.addColorStop(1, "rgba(255,190,150,0)");
+        ctx.globalAlpha = a;
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(x, m.y, m.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
 
       // bintang jatuh
       if (!reduce) {

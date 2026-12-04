@@ -86,12 +86,12 @@ export function Galeri({ lang }: { lang: Lang }) {
           className={`group/t relative isolate block w-full overflow-hidden rounded-xl bg-navy-800 text-left transition-opacity duration-500 group-has-[[data-card]:hover]/m:opacity-55 hover:!opacity-100 ${ratio[k % ratio.length]}`}
         >
           <span className="absolute inset-0 -z-20 transition-transform duration-[900ms] ease-brand group-hover/t:scale-[1.06]">
-            <Photo src={x.photo} alt="" label={x.title} sizes="(min-width: 1024px) 300px, 48vw" />
+            <Photo src={x.photo} alt="" label={x.title} decorative sizes="(min-width: 1024px) 300px, 48vw" />
           </span>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/85 via-navy-900/5 to-transparent" />
           <span className="absolute inset-x-4 bottom-4 block">
             <span className="block font-display text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[1.35rem]">{x.title}</span>
-            <span className="hidden max-h-0 overflow-hidden text-[14px] leading-snug text-white/85 opacity-0 transition-all duration-500 group-hover/t:mt-1 group-hover/t:max-h-12 group-hover/t:opacity-100 lg:block">
+            <span className="hidden max-h-0 overflow-hidden text-[14px] leading-snug text-white/85 opacity-0 transition-[max-height,opacity,margin] duration-500 group-hover/t:mt-1 group-hover/t:max-h-12 group-hover/t:opacity-100 lg:block">
               {x.caption}
             </span>
           </span>
@@ -207,7 +207,7 @@ export function Galeri({ lang }: { lang: Lang }) {
               <p className="mt-2 text-[16px] text-white/85">{z.caption}</p>
               {album.length > 1 && (
                 <div aria-hidden className="mt-3 flex gap-2">
-                  {album.map((_, k) => <span key={k} className={`h-1.5 rounded-full transition-all duration-300 ${k === slide ? "w-5 bg-white" : "w-1.5 bg-white/50"}`} />)}
+                  {album.map((_, k) => <span key={k} className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${k === slide ? "w-5 bg-white" : "w-1.5 bg-white/50"}`} />)}
                 </div>
               )}
             </div>

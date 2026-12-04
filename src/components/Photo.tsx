@@ -14,6 +14,8 @@ type Props = {
   alt: string;
   /** Deskripsi foto yang dibutuhkan, tampil di placeholder. */
   label: string;
+  /** Induk (mis. tombol) sudah punya label sendiri: placeholder disembunyikan dari pembaca layar. */
+  decorative?: boolean;
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -28,7 +30,7 @@ const tones = [
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 // Induk harus `relative` dengan ukuran/aspect-ratio sendiri.
-export function Photo({ src, alt, label, sizes, priority, className = "" }: Props) {
+export function Photo({ src, alt, label, sizes, priority, decorative = false, className = "" }: Props) {
   // stage: urutan sumber yang dicoba untuk `src` ini (0 = pertama). Berganti src → mulai dari awal.
   const [st, setSt] = useState({ src, stage: 0 });
   const stage = st.src === src ? st.stage : 0;
@@ -44,17 +46,20 @@ export function Photo({ src, alt, label, sizes, priority, className = "" }: Prop
       {/* Placeholder selalu di bawah: kalau foto belum/tidak termuat, tidak ada lubang kosong */}
       {(failed || remote) && (
         <div
-          role={failed ? "img" : undefined}
-          aria-label={failed ? label : undefined}
-          aria-hidden={failed ? undefined : true}
+          role={failed && !decorative ? "img" : undefined}
+          aria-label={failed && !decorative ? label : undefined}
+          aria-hidden={failed && !decorative ? undefined : true}
           className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${tones[hash(label) % tones.length]}`}
         >
           <Camera aria-hidden strokeWidth={1.25} className="absolute -right-6 -top-6 size-40 rotate-12 text-white/40" />
-          <div className="absolute inset-0 grid place-items-center p-4">
-            <span className="max-w-[85%] rounded-full bg-white/80 px-3.5 py-1.5 text-center text-[14px] font-semibold leading-tight text-navy-800 shadow-sm backdrop-blur">
-              {label}
-            </span>
-          </div>
+          {/* label tidak diulang bila induknya sudah menampilkan judul (mis. kartu galeri) */}
+          {!decorative && (
+            <div className="absolute inset-0 grid place-items-center p-4">
+              <span className="max-w-[85%] rounded-full bg-white/80 px-3.5 py-1.5 text-center text-[14px] font-semibold leading-tight text-navy-800 shadow-sm backdrop-blur">
+                {label}
+              </span>
+            </div>
+          )}
         </div>
       )}
 

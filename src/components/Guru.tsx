@@ -32,7 +32,7 @@ export function Guru({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="guru" aria-labelledby="guru-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f4f0ff_0%,#f6f2ff_55%,#fff9ec_100%)] px-5 pb-16 pt-24 sm:px-8 lg:pb-20 lg:pt-28">
+    <section id="guru" aria-labelledby="guru-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f4f0ff_0%,#f6f2ff_55%,#fff9ec_100%)] px-5 pb-16 pt-6 sm:px-8 lg:pb-20 lg:pt-8">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[5%] top-24 hidden lg:block">
           <Astronaut uid="guru-astro" className="bob w-28" style={{ "--dur": "7s", "--b": "-12px", "--r": "-8deg" } as React.CSSProperties} />

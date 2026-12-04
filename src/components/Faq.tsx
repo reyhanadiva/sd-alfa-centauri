@@ -21,7 +21,7 @@ export function Faq({ lang }: { lang: Lang }) {
       className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff1f1_0%,#f3f8ff_45%,#eef4ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <RingPlanet uid="faq-planet" colors={["#ffd0c2", "#ff7b5c", "#a8361d"]} ring="#ffb59e" className="bob absolute -right-16 top-8 w-40 opacity-85 lg:right-[2%] lg:w-44" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
+        <RingPlanet uid="faq-planet" colors={["#ffd0c2", "#ff7b5c", "#a8361d"]} ring="#ffb59e" className="bob absolute -right-20 -top-4 w-32 opacity-85 sm:-right-16 sm:top-8 sm:w-40 lg:right-[2%] lg:w-44" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#7d5fe0" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">
@@ -45,7 +45,7 @@ export function Faq({ lang }: { lang: Lang }) {
                 href={faq.askWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-md mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 font-semibold text-white transition hover:bg-brand-700"
+                className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-center text-[15px] font-semibold leading-tight text-white transition hover:bg-brand-700"
               >
                 <MessageCircle size={18} aria-hidden /> {faq.ask}
               </a>

@@ -52,7 +52,7 @@ export function SnapRail({
       </div>
       <div aria-hidden className="mt-3 flex justify-center gap-2 sm:hidden">
         {items.map((_, i) => (
-          <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === idx ? "w-5 bg-brand-600" : "w-1.5 bg-brand-200"}`} />
+          <span key={i} className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${i === idx ? "w-5 bg-brand-600" : "w-1.5 bg-brand-200"}`} />
         ))}
       </div>
     </div>

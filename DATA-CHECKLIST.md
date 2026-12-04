@@ -162,3 +162,14 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Transisi warna antar-seksi menyambung (warna bawah satu seksi = warna atas seksi berikutnya). Galeri: senja → malam nebula → pagi.
 - [x] Aksen space berwarna: roket merah-putih, astronot, alien di UFO, planet bercincin (oranye, koral, hijau), satelit, komet. Semua dekorasi `aria-hidden` dan berhenti bergerak bila "kurangi gerakan" aktif.
 
+
+## Putaran 14 (Des 2026: audit bug, foto lebih mulus, ilustrasi baru)
+
+- [x] **Bug HP/tablet**: foto siswa di hero bergeser ke kanan (anak laki-laki terpotong) karena animasi masuk menimpa posisi tengah. Diperbaiki. Dekorasi yang menutupi judul di HP (bulan, satelit, planet di About/Program/FAQ/Testimoni) dipindah atau disembunyikan.
+- [x] **Potongan foto hero diperhalus**: tepi mengikuti foto (guided filter), sisa warna latar di tepi dibersihkan, isi raket yang buram diganti senar rapi. Foto tetap **sementara**; brief foto pengganti ada di dokumen project "Panduan aset space & foto hero".
+- [x] **Testimoni**: kartu kutipan kini ikut baris dan melebar di samping potret aktif, jadi tidak lagi menutupi potret lain.
+- [x] **LSSC → Guru & staf**: tepi kotak diganti peralihan malam ke fajar lila yang menyambung ke latar Guru.
+- [x] **Tombol jeda animasi hero** disembunyikan; tetap muncul bila pengunjung menekan Tab (keyboard). Pengaturan "kurangi gerakan" di perangkat tetap menghentikan semua animasi.
+- [x] **Ilustrasi digambar ulang** (roket, astronot, UFO-alien, planet, bulan, satelit, komet, piala): bayangan, pantulan, tekstur titik halus, plus gerak kecil (mata alien berkedip, antena bergoyang, permukaan planet berputar, kilau kaca roket).
+- [x] **Langit hero**: pita Bima Sakti, rasi Crux dengan bintang ganda **Alfa Centauri** berpendar keemasan (simbol nama sekolah; tampil di layar ≥ 640 px), bintang bergeser pelan, butir cahaya hangat naik di belakang siswa.
+- [x] Aksesibilitas: label foto galeri tidak lagi dobel saat foto gagal dimuat; tombol WhatsApp di FAQ tidak lagi terpotong saat teks dua baris.

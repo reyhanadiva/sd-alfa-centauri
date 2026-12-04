@@ -10,7 +10,8 @@ import { Words } from "./Words";
 
 /*
   Testimoni gaya TK: deretan potret di TENGAH; potret aktif mengembang (berwarna), lainnya kapsul kecil hitam-putih.
-  Kartu kutipan melayang di samping potret aktif: di kanan bila potret aktif di paruh kiri, di kiri bila di paruh kanan.
+  Kartu kutipan ikut BARIS (tidak melayang): slotnya melebar di samping potret aktif sehingga potret lain bergeser,
+  tidak pernah tertutup. Di kanan bila potret aktif di paruh kiri, di kiri bila di paruh kanan.
   Bentuk potret selalu kapsul/oval (aktif maupun tidak), jadi tidak berubah jadi kotak saat dipilih.
   Ukuran dibuat muat satu layar laptop. Ganti otomatis tiap 7 dtk saat terlihat; berhenti saat disorot/difokus
   dan berhenti seterusnya setelah pengunjung memilih. Bintang lima = hiasan.
@@ -20,7 +21,7 @@ const IW = 72; // lebar potret tidak aktif
 const AW = 270; // lebar potret aktif
 const AH = 350; // tinggi potret aktif
 const GAP = 18;
-const TW = 390; // lebar kartu teks (kartu dibuat pendek supaya potret kecil di bawahnya tetap terlihat)
+const TW = 380; // lebar kartu teks
 const IDLE_H = [118, 104, 126, 110];
 
 export function Testimoni({ lang }: { lang: Lang }) {
@@ -73,19 +74,15 @@ export function Testimoni({ lang }: { lang: Lang }) {
   };
 
   const a = items[i];
-  const rowW = (n - 1) * (IW + GAP) + AW;
-  const left = i * (IW + GAP);
-  const right = i <= split;
-  const textX = right ? left + AW + GAP + 10 : left - GAP - 10 - TW;
-  const textY = 6;
-  // busur kubah: potret aktif paling tinggi, makin jauh makin turun dan miring keluar
+  const rowW = (n - 1) * (IW + GAP) + AW + GAP + TW + GAP;
+  // busur kubah: makin jauh dari potret aktif makin turun dan miring keluar
   const arc = (k: number) => {
     const o = Math.max(-3, Math.min(3, k - i));
-    return `translateY(${o * o * 3}px) rotate(${o * 1.8}deg)`;
+    return `translateY(${o * o * 4}px) rotate(${o * 2}deg)`;
   };
 
-  const card = ({ className = "", clamp = false, compact = false }: { className?: string; clamp?: boolean; compact?: boolean } = {}) => (
-    <figure key={i} className={`fade-in relative m-0 rounded-[2rem] bg-white text-left shadow-[0_6px_0_0_#e3eafb,0_30px_50px_-30px_rgb(27_37_89/0.4)] ${compact ? "p-5" : "p-6 sm:p-7"} ${className}`}>
+  const card = (t: (typeof items)[number], k: number, { className = "", clamp = false, compact = false }: { className?: string; clamp?: boolean; compact?: boolean } = {}) => (
+    <figure key={k} className={`fade-in relative m-0 rounded-[2rem] bg-white text-left shadow-[0_6px_0_0_#e3eafb,0_30px_50px_-30px_rgb(27_37_89/0.4)] ${compact ? "p-5" : "p-6 sm:p-7"} ${className}`}>
       <div className="flex items-center justify-between">
         <span aria-hidden className="font-display text-6xl font-black leading-[0.6] text-brand-200">&ldquo;</span>
         <div aria-hidden className="flex gap-0.5 text-gold-400">
@@ -94,19 +91,19 @@ export function Testimoni({ lang }: { lang: Lang }) {
       </div>
       <blockquote className="mt-3">
         <p className={`font-display font-bold leading-snug text-navy-900 ${compact ? "text-[1.2rem]" : "text-[1.3rem] sm:text-[1.45rem]"}`}>
-          <Rich text={a.highlight} strong="text-brand-600" />
+          <Rich text={t.highlight} strong="text-brand-600" />
         </p>
-        <p id={compact ? "testi-full-d" : "testi-full"} className={`mt-2 text-[14px] leading-relaxed text-navy-700 ${(compact || clamp) && !open ? (compact ? "line-clamp-2" : "line-clamp-3") : ""}`}>{a.quote}</p>
+        <p id={`testi-full-${compact ? "d" : "m"}-${k}`} className={`mt-2 text-[14px] leading-relaxed text-navy-700 ${(compact || clamp) && !open ? (compact ? "line-clamp-3" : "line-clamp-3") : ""}`}>{t.quote}</p>
         {(clamp || compact) && (
-          <button type="button" aria-expanded={open} aria-controls={compact ? "testi-full-d" : "testi-full"} onClick={() => setOpen((o) => !o)} className={`inline-flex items-center font-semibold text-brand-700 ${compact ? "min-h-8 text-[14px]" : "mt-1 min-h-10 text-[14.5px]"}`}>
+          <button type="button" aria-expanded={open} aria-controls={`testi-full-${compact ? "d" : "m"}-${k}`} onClick={() => setOpen((o) => !o)} className={`inline-flex items-center font-semibold text-brand-700 ${compact ? "min-h-8 text-[14px]" : "mt-1 min-h-10 text-[14.5px]"}`}>
             {open ? ui.close : ui.readMore}
           </button>
         )}
       </blockquote>
       <figcaption className={`border-t border-paper-line ${compact ? "mt-3 pt-3" : "mt-4 pt-4"}`}>
-        <p className="font-display text-[16.5px] font-bold leading-snug text-navy-900">{a.name}</p>
-        <p className="mt-0.5 text-[13.5px] leading-snug text-brand-700">{a.persona}</p>
-        <p className="text-[13px] text-navy-700">{a.note}</p>
+        <p className="font-display text-[16.5px] font-bold leading-snug text-navy-900">{t.name}</p>
+        <p className="mt-0.5 text-[13.5px] leading-snug text-brand-700">{t.persona}</p>
+        <p className="text-[13px] text-navy-700">{t.note}</p>
       </figcaption>
     </figure>
   );
@@ -141,7 +138,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="dot-field absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_55%,black,transparent_80%)]" />
-        <RingPlanet uid="testi-planet" colors={["#ffe9b8", "#ffc93c", "#9a6a00"]} ring="#ffe08a" className="bob absolute -left-16 top-40 w-44 opacity-90 lg:left-[1%] lg:top-44 lg:w-52" style={{ "--dur": "11s", "--r": "10deg" } as React.CSSProperties} />
+        <RingPlanet uid="testi-planet" colors={["#ffe9b8", "#ffc93c", "#9a6a00"]} ring="#ffe08a" className="bob absolute -left-16 top-40 hidden w-44 opacity-90 sm:block lg:bottom-4 lg:left-[2%] lg:top-auto lg:w-48" style={{ "--dur": "11s", "--r": "10deg" } as React.CSSProperties} />
         <div className="absolute -right-6 bottom-10 hidden w-40 rotate-[-8deg] lg:block xl:right-[3%]">
           <UfoAlien uid="testi-ufo" className="bob" style={{ "--dur": "6s", "--b": "-10px" } as React.CSSProperties} />
         </div>
@@ -154,48 +151,56 @@ export function Testimoni({ lang }: { lang: Lang }) {
           <Words text={ui.title} />
         </h2>
 
-        {/* Desktop lebar: deretan potret di tengah + kartu melayang */}
-        <div className="relative mx-auto mt-8 hidden h-[27rem] xl:block" style={{ width: rowW }}>
-          <div role="tablist" aria-label={ui.pick} className="flex h-full items-end gap-[18px]">
-            {items.map((t, k) => {
-              const on = k === i;
-              return (
-                <button
-                  key={t.name}
-                  ref={(el) => { tabs.current[k] = el; }}
-                  type="button"
-                  role="tab"
-                  id={`testi-tab-${k}`}
-                  aria-selected={on}
-                  aria-controls="testi-panel"
-                  aria-label={ui.item.replace("{n}", String(k + 1)).replace("{p}", t.name)}
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => choose(k)}
-                  onKeyDown={(e) => onKey(e, k, false)}
-                  style={{ transform: arc(k) }}
-                  className="group relative isolate block shrink-0 origin-bottom rounded-full transition-transform duration-500 ease-out"
+        {/* Desktop lebar: deretan potret di tengah; kartu kutipan menempati slot yang melebar di samping potret aktif */}
+        <div className="mx-auto mt-8 hidden min-h-[24rem] items-center xl:flex" style={{ width: rowW }}>
+          {items.map((t, k) => {
+            const on = k === i;
+            const side = k <= split ? "right" : "left"; // posisi kartu terhadap potret
+            const portrait = (
+              <button
+                key="p"
+                ref={(el) => { tabs.current[k] = el; }}
+                type="button"
+                aria-pressed={on}
+                aria-controls={on ? "testi-panel" : undefined}
+                aria-label={ui.item.replace("{n}", String(k + 1)).replace("{p}", t.name)}
+                onClick={() => choose(k)}
+                onKeyDown={(e) => onKey(e, k, false)}
+                style={{ transform: arc(k), marginInline: GAP / 2 }}
+                className="group relative isolate block shrink-0 rounded-full transition-transform duration-500 ease-out"
+              >
+                <span aria-hidden className={`absolute -inset-2 -z-10 rounded-full bg-gradient-to-br from-brand-200 to-[#ffd2bd] blur-xl transition-opacity duration-500 ${on ? "opacity-70" : "opacity-0"}`} />
+                <span
+                  className={`relative block overflow-hidden rounded-full shadow-md transition-[width,height,filter,opacity] duration-500 ease-out ${on ? "border-4 border-white" : "grayscale opacity-70 group-hover:opacity-100 group-hover:grayscale-0"}`}
+                  style={{ width: on ? AW : IW, height: on ? AH : IDLE_H[k % IDLE_H.length] }}
                 >
-                  <span aria-hidden className={`absolute -inset-2 -z-10 rounded-full bg-gradient-to-br from-brand-200 to-[#ffd2bd] blur-xl transition-opacity duration-500 ${on ? "opacity-70" : "opacity-0"}`} />
-                  <span
-                    className={`relative block overflow-hidden rounded-full shadow-md transition-[width,height,filter,opacity] duration-500 ease-out ${on ? "border-4 border-white" : "grayscale opacity-70 group-hover:opacity-100 group-hover:grayscale-0"}`}
-                    style={{ width: on ? AW : IW, height: on ? AH : IDLE_H[k % IDLE_H.length] }}
-                  >
-                    <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="300px" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div
-            id="testi-panel"
-            role="tabpanel"
-            aria-labelledby={`testi-tab-${i}`}
-            className="absolute left-0 top-0 z-20 transition-transform duration-700 ease-out"
-            style={{ width: TW, transform: `translate(${textX}px, ${textY}px)` }}
-          >
-            <span aria-hidden className={`absolute top-14 z-10 size-6 rotate-45 rounded-[4px] bg-white ${right ? "-left-2.5" : "-right-2.5"}`} />
-            {card({ compact: true })}
-          </div>
+                  <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="300px" />
+                </span>
+              </button>
+            );
+            const slot = (
+              <div
+                key="s"
+                id={on ? "testi-panel" : undefined}
+                role={on ? "region" : undefined}
+                aria-label={on ? t.name : undefined}
+                aria-hidden={!on}
+                inert={!on}
+                className={`flex shrink-0 overflow-hidden py-6 transition-[width,opacity] duration-[650ms] ease-[cubic-bezier(.2,.8,.2,1)] ${side === "right" ? "justify-start" : "justify-end"} ${on ? "opacity-100" : "opacity-0"}`}
+                style={{ width: on ? TW + GAP : 0 }}
+              >
+                <div className="relative shrink-0" style={{ width: TW, marginInline: side === "right" ? `${GAP}px 0` : `0 ${GAP}px` }}>
+                  <span aria-hidden className={`absolute top-16 z-10 size-6 rotate-45 rounded-[4px] bg-white ${side === "right" ? "-left-2.5" : "-right-2.5"}`} />
+                  {card(t, k, { compact: true })}
+                </div>
+              </div>
+            );
+            return (
+              <div key={t.name} className="flex items-center">
+                {side === "right" ? <>{portrait}{slot}</> : <>{slot}{portrait}</>}
+              </div>
+            );
+          })}
         </div>
         <div className="mt-6 hidden xl:block">{controls()}</div>
 
@@ -213,7 +218,9 @@ export function Testimoni({ lang }: { lang: Lang }) {
                   ref={(el) => { mtabs.current[k] = el; }}
                   type="button"
                   role="tab"
+                  id={`testi-mtab-${k}`}
                   aria-selected={on}
+                  aria-controls="testi-panel-m"
                   aria-label={ui.item.replace("{n}", String(k + 1)).replace("{p}", t.name)}
                   tabIndex={on ? 0 : -1}
                   onClick={() => choose(k)}
@@ -225,7 +232,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
               );
             })}
           </div>
-          <div className="mx-auto mt-6 max-w-xl">{card({ clamp: true })}</div>
+          <div id="testi-panel-m" role="tabpanel" aria-labelledby={`testi-mtab-${i}`} className="mx-auto mt-6 max-w-xl">{card(a, i, { clamp: true })}</div>
           <div className="mt-5">{controls()}</div>
         </div>
       </div>
