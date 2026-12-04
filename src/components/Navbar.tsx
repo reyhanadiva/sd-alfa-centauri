@@ -210,7 +210,7 @@ export function Navbar({ lang }: { lang: Lang }) {
           }`}
         >
           <div className="flex h-20 items-center justify-between px-5">
-            <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} className="h-9 w-auto" />
+            <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="190px" className="h-9 w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}

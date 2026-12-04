@@ -603,7 +603,8 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 }
 .ufo-visit { animation: ufo-visit 26s cubic-bezier(.45,0,.25,1) 3s infinite both; }
 /* pakai transform (bukan translate) supaya tidak menimpa -translate-x-1/2 yang memusatkan foto di HP */
-@keyframes rise-in { from { opacity: 0; transform: translateY(6%); } to { opacity: 1; transform: none; } }
+/* Foto siswa hero naik pelan TANPA memudar: foto langsung terlihat sejak awal (penting untuk LCP/kecepatan). */
+@keyframes rise-in { from { transform: translateY(5%); } to { transform: none; } }
 .rise-in { animation: rise-in 1.2s var(--ease-brand) .15s both; }
 @media (prefers-reduced-motion: reduce) {
   .ufo-visit { animation: none !important; opacity: 1; }

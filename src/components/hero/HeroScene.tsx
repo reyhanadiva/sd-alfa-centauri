@@ -298,35 +298,46 @@ export function HeroScene() {
       cancelAnimationFrame(raf);
     };
 
-    resize();
-    const ro = new ResizeObserver(() => resize());
-    ro.observe(el);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !document.hidden && !el.closest("[data-hold]")) start();
-      else stop();
-    });
-    io.observe(el);
+    // Awan dibuat (cukup berat) saat browser senggang, bukan saat halaman pertama tampil: menjaga kecepatan
+    // tampil di HP. Sebelum itu latar CSS (gradasi yang sama) sudah menampilkan langitnya.
+    const ro = new ResizeObserver(() => booted && resize());
+    let booted = false;
+    let io: IntersectionObserver | undefined;
     const onVis = () => (document.hidden ? stop() : visible && start());
-    document.addEventListener("visibilitychange", onVis);
-    // tombol jeda di hero menyetel data-hold pada section
     const section = el.closest("section");
     const mo = section ? new MutationObserver(() => (section.hasAttribute("data-hold") ? stop() : visible && start())) : null;
-    if (section && mo) mo.observe(section, { attributes: true, attributeFilter: ["data-hold"] });
-    if (reduce) draw(0, 0);
-    else start();
+    const boot = () => {
+      booted = true;
+      resize();
+      ro.observe(el);
+      io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !document.hidden && !el.closest("[data-hold]")) start();
+        else stop();
+      });
+      io.observe(el);
+      document.addEventListener("visibilitychange", onVis);
+      // tombol jeda di hero menyetel data-hold pada section
+      if (section && mo) mo.observe(section, { attributes: true, attributeFilter: ["data-hold"] });
+      if (reduce) draw(0, 0);
+      else start();
+    };
+    const ric = typeof window.requestIdleCallback === "function";
+    const idle = ric ? window.requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 300);
 
     return () => {
+      if (ric) window.cancelIdleCallback(idle as number);
+      else clearTimeout(idle);
       stop();
       ro.disconnect();
-      io.disconnect();
+      io?.disconnect();
       mo?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
 
   return (
-    <div ref={wrap} aria-hidden className="absolute inset-0 -z-20 overflow-hidden bg-[#48b9f2]">
+    <div ref={wrap} aria-hidden className="absolute inset-0 -z-20 overflow-hidden bg-[linear-gradient(180deg,#3ba7ee_0%,#48b9f2_38%,#8fd3fb_72%,#cdeeff_100%)]">
       <canvas ref={cvs} className="absolute inset-0 size-full" />
       {/* roket: z di bawah foto siswa (foto ada di lapisan di atas komponen ini) */}
       <div ref={rocket} className="absolute left-0 top-0 opacity-0 will-change-transform" style={{ width: 40 }}>

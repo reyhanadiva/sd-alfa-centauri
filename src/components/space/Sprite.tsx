@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 /*
   Pemutar sprite sheet untuk animasi frame-per-frame hasil ChatGPT (alien berkedip, astronot melambai, api roket).
 
@@ -10,6 +14,8 @@
     atau melambai dua kali lalu istirahat. Gambar tidak perlu menggandakan frame.
   - Dekoratif: aria-hidden. "Kurangi gerakan": berhenti di frame `still`.
   - Ikut berhenti bila induknya diberi data-paused / data-hold (aturan global di globals.css).
+  - Gambar baru diunduh saat sprite mendekati layar (hemat kuota & mempercepat tampil pertama di HP).
+    Sprite di layar pertama (hero) diberi `eager` supaya langsung tampil.
 */
 type Props = {
   src: string; // WebP satu baris frame, mis. /sprites/rocket-flame.webp
@@ -21,11 +27,29 @@ type Props = {
   still?: number; // frame yang ditampilkan saat animasi dimatikan
   className?: string;
   style?: React.CSSProperties;
+  eager?: boolean; // langsung unduh (untuk sprite di layar pertama)
 };
 
 const pos = (k: number, n: number) => `${n > 1 ? (k / (n - 1)) * 100 : 0}% 0`;
 
-export function Sprite({ src, frames, w, h, fps = 10, seq, still = 0, className = "", style }: Props) {
+export function Sprite({ src, frames, w, h, fps = 10, seq, still = 0, className = "", style, eager = false }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(eager);
+  useEffect(() => {
+    const el = ref.current;
+    if (show || !el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [show]);
   let css = "";
   let anim: string | undefined;
   if (seq?.length) {
@@ -44,11 +68,12 @@ export function Sprite({ src, frames, w, h, fps = 10, seq, still = 0, className 
     <>
       {css && <style>{css}</style>}
       <div
+        ref={ref}
         aria-hidden
-        className={`sprite bg-no-repeat ${className}`}
+        className={`sprite bg-no-repeat transition-opacity duration-500 ${show ? "" : "opacity-0"} ${className}`}
         style={{
           aspectRatio: `${w} / ${h}`,
-          backgroundImage: `url(${src})`,
+          backgroundImage: show ? `url(${src})` : undefined,
           backgroundSize: `${frames * 100}% 100%`,
           "--frames": frames,
           "--dur": `${frames / fps}s`,
