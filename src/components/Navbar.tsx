@@ -74,9 +74,34 @@ export function Navbar({ lang }: { lang: Lang }) {
     };
   }, []);
 
+  // Laci menu ponsel = dialog modal: fokus masuk ke laci saat dibuka, Tab berputar di dalamnya,
+  // Escape menutup, lalu fokus kembali ke tombol menu.
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      panel.current?.querySelector<HTMLElement>("button")?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      if (!document.activeElement || document.activeElement === document.body || panel.current?.contains(document.activeElement)) menuBtn.current?.focus();
+    }
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab" || !panel.current) return;
+      const f = [...panel.current.querySelectorAll<HTMLElement>("a[href], button, summary, input")].filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !panel.current.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.current.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -182,10 +207,12 @@ export function Navbar({ lang }: { lang: Lang }) {
               <Send size={16} aria-hidden /> {ui.register}
             </a>
             <button
+              ref={menuBtn}
               type="button"
               onClick={() => setOpen(true)}
               aria-label={ui.openMenu}
               aria-expanded={open}
+              aria-controls="menu-ponsel"
               className={`grid size-10 place-items-center rounded-full transition xl:hidden ${
                 solid ? "bg-brand-50 text-navy-800" : "bg-white/70 text-navy-800"
               }`}
@@ -205,6 +232,11 @@ export function Navbar({ lang }: { lang: Lang }) {
           }`}
         />
         <div
+          ref={panel}
+          id="menu-ponsel"
+          role="dialog"
+          aria-modal="true"
+          aria-label={ui.mobileMenu}
           className={`absolute right-0 top-0 flex h-full w-[88%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ${
             open ? "translate-x-0" : "translate-x-full"
           }`}

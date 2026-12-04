@@ -258,7 +258,7 @@ export const en: Content = {
       { cat: "Character", date: "Sep 2026", title: "Character Ambassadors for Cleanliness and Tidiness: This Simple Habit Matters at School", excerpt: "Keeping things clean and tidy may look simple in daily life, but the school practices and appreciates it." },
       { cat: "Character", date: "Sep 2026", title: "Discipline Character Ambassadors: Growing from Small Habits", excerpt: "Recognition for students who show disciplined character habits in their daily school life." },
       { cat: "Activities", date: "Sep 2026", title: "SD Alfa Centauri Benchmarking Visit to SD Muhammadiyah Sapen", excerpt: "Part of our continuing effort to improve the quality of our educational programs." },
-      { cat: "Announcement", date: "Oct 2026", title: "SPMB 2026/2027 Admissions Open, Enroll Your Child Now", excerpt: "Schedule, requirements, and how to apply can now be asked directly to our admin team." },
+      { cat: "Announcement", date: "Oct 2026", title: `SPMB ${spmb.academicYear} Admissions Open, Enroll Your Child Now`, excerpt: "Schedule, requirements, and how to apply can now be asked directly to our admin team." },
     ]),
   },
 

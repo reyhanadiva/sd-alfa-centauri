@@ -23,9 +23,10 @@ export const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels
 export const waLink = (text = "Halo SD Alfa Centauri, saya ingin bertanya tentang SPMB.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
-// TODO(data real): ganti tahun ajaran, gelombang, dan tanggal penutupan dari sekolah.
+// Tahun ajaran SPMB yang sedang dibuka: mengikuti brosur yang dipasang (SPMB TP 2027-2028).
+// Dipakai di pesan WhatsApp "Daftar SPMB" dan berita pengumuman. Ganti bersamaan dengan brosur tahun berikutnya.
 export const spmb = {
-  academicYear: "2026/2027",
+  academicYear: "2027/2028",
   href: "#spmb",
 };
 

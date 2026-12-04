@@ -290,7 +290,7 @@ export const id = {
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-karakter-bersih.jpg" },
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-karakter-disiplin.jpg" },
       { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru.jpg" },
-      { cat: "Pengumuman", date: "Okt 2026", title: "SPMB 2026/2027 Resmi Dibuka, Daftarkan Ananda Kini", excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-papan.jpg" },
+      { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-papan.jpg" },
     ],
   },
 
