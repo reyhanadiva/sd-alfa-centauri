@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { getT, type Lang } from "@/lib/i18n";
 import { EkskulPanel } from "./EkskulPanel";
-import { Icon } from "./icons";
+import { ToyIcon } from "./space/ToyIcon";
 import { Photo } from "./Photo";
 import { Comet, Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
@@ -96,8 +96,8 @@ export function Program({ lang }: { lang: Lang }) {
                         <ul className="mt-4 grid gap-2">
                           {r.items.map((it) => (
                             <li key={it.title} className="flex items-center gap-3.5 rounded-2xl bg-white px-4 py-3 ring-1 ring-paper-line">
-                              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${t.soft}`}>
-                                <Icon name={it.icon} size={19} />
+                              <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${t.soft}`}>
+                                <ToyIcon name={it.icon} size={42} />
                               </span>
                               <span className="leading-snug">
                                 <span className="block text-[15.5px] font-semibold text-navy-900">{it.title}</span>

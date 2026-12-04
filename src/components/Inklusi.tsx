@@ -1,7 +1,7 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { Star } from "./Doodles";
 import { Constellation } from "./Constellation";
-import { Icon } from "./icons";
+import { ToyIcon } from "./space/ToyIcon";
 import { Words } from "./Words";
 
 // Tepi atas melengkung (bukan kotak) supaya peralihan antar section terasa mengalir.
@@ -66,8 +66,8 @@ export function Inklusi({ lang }: { lang: Lang }) {
               key={p.title}
               className={`flex items-start gap-3 sm:px-6 ${i > 0 ? "sm:border-l sm:border-white/15" : ""}`}
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-gold-300 ring-1 ring-white/25">
-                <Icon name={p.icon} size={20} />
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                <ToyIcon name={p.icon} size={46} />
               </span>
               <div>
                 <p className="text-[17px] font-semibold leading-snug text-white">{p.title}</p>

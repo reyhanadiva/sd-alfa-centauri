@@ -1,6 +1,7 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { CountUp } from "./CountUp";
 import { Sparkle } from "./space/Art";
+import { Sprite, STAR_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
@@ -17,7 +18,13 @@ export function Prestasi({ lang }: { lang: Lang }) {
   const { prestasi } = getT(lang);
   return (
     <section id="prestasi" aria-labelledby="prestasi-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#fff9ec_0%,#fff6e2_100%)] px-5 pb-20 pt-10 sm:px-8 lg:pb-24 lg:pt-12">
-      <div className="mx-auto w-full max-w-[78rem]">
+      <div className="relative mx-auto w-full max-w-[78rem]">
+        {/* bintang mainan berkedip (sprite ChatGPT Tahap 7) */}
+        <div aria-hidden className="pointer-events-none absolute -top-2 right-[4%] hidden w-20 sm:block lg:w-24">
+          <div className="bob" style={{ "--dur": "6s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties}>
+            <Sprite src="/sprites/star.webp" frames={6} w={248} h={240} seq={STAR_SEQ} className="w-full" />
+          </div>
+        </div>
         <h2 id="prestasi-title" className="h-section">
           <Words text={prestasi.title} />
         </h2>

@@ -170,6 +170,7 @@ export const id = {
     title: ["Ruang belajar ", "sehari-hari"],
     perKelasLabel: "Di setiap kelas",
     perKelas: ["Proyektor", "AC", "CCTV", "Internet 24 jam"],
+    perKelasIcon: ["proyektor", "ac", "cctv", "internet"], // ikon mainan 3D (ToyIcon), urutan sama dengan perKelas
     listAria: "Daftar fasilitas",
     // Sumber: website lama. Hanya yang tertulis di sana. TODO(foto): ganti dengan foto asli tiap fasilitas.
     items: [
@@ -235,6 +236,9 @@ export const id = {
     tabsAria: "Kelompok guru dan staf", pillsAria: "Pilih bagian",
     photoSoon: "Foto menyusul",
     showAll: "Lihat semua {n}", showLess: "Tampilkan lebih sedikit",
+    searchLabel: "Cari guru atau staf", searchPlaceholder: "Cari nama atau kelas, mis. 4A…", searchClear: "Hapus pencarian",
+    searchCount: "{n} orang ditemukan", searchEmpty: "Tidak ada yang cocok dengan “{q}”.",
+    searchHint: "Coba nama depan saja, kelas (mis. 3B), atau mata pelajaran.",
     tabs: [
       { key: "manajemen", label: "Manajemen", groups: [{ label: "", people: G.manajemen }] },
       { key: "guru", label: "Guru", groups: [

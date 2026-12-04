@@ -170,6 +170,7 @@ export const en: Content = {
     title: ["Where the school day ", "happens"],
     perKelasLabel: "In every classroom",
     perKelas: ["Projector", "Air conditioning", "CCTV", "24-hour internet"],
+    perKelasIcon: id.fasilitas.perKelasIcon,
     listAria: "Facilities list",
     items: mix(id.fasilitas.items, [
       { title: "24-hour internet" }, { title: "Projector" }, { title: "Interactive TV" }, { title: "Air conditioning" },
@@ -215,6 +216,9 @@ export const en: Content = {
     tabsAria: "Teacher and staff groups", pillsAria: "Choose a team",
     photoSoon: "Photo coming soon",
     showAll: "Show all {n}", showLess: "Show fewer",
+    searchLabel: "Search teachers and staff", searchPlaceholder: "Search a name or class, e.g. 4A…", searchClear: "Clear search",
+    searchCount: "{n} people found", searchEmpty: "Nothing matches “{q}”.",
+    searchHint: "Try a first name, a class (e.g. 3B), or a subject.",
     // Names and photos come from id (guru-data.ts); only labels and roles are translated here.
     tabs: mix(id.guru.tabs, [
       { label: "Leadership", groups: mix(id.guru.tabs[0].groups, [{ label: "" }]) },

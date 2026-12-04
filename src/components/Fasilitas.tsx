@@ -6,6 +6,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
+import { ToyIcon } from "./space/ToyIcon";
 import { Words } from "./Words";
 
 // Fasilitas: satu foto besar + daftar pilihan. Berganti otomatis tiap 5 detik, ada tombol jeda; berhenti sendiri setelah pengunjung memilih.
@@ -23,9 +24,16 @@ const H2 = ({ f, className = "", light = false, id = "fasilitas-title" }: { f: F
 /* Baris ringkas: hanya yang tertulis "tiap kelas" di website lama */
 function PerKelas({ f, dark = false, className = "" }: { f: F; dark?: boolean; className?: string }) {
   return (
-    <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t pt-4 ${dark ? "border-white/25" : "border-navy-900/10"} ${className}`}>
+    <div className={`border-t pt-4 ${dark ? "border-white/25" : "border-navy-900/10"} ${className}`}>
       <p className={`text-[14px] font-semibold ${dark ? "text-white/80" : "text-navy-700"}`}>{f.perKelasLabel}</p>
-      <p className={`text-[16px] font-semibold ${dark ? "text-white" : "text-navy-900"}`}>{f.perKelas.join("  ·  ")}</p>
+      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {f.perKelas.map((x, i) => (
+          <li key={x} className={`flex items-center gap-2 rounded-2xl py-1.5 pl-1.5 pr-3 text-[15px] font-semibold leading-tight ${dark ? "bg-white/10 text-white" : "bg-white text-navy-900 ring-1 ring-paper-line"}`}>
+            <ToyIcon name={f.perKelasIcon[i]} size={34} />
+            {x}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

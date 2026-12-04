@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "./icons";
+import { ToyIcon } from "./space/ToyIcon";
 import { Star } from "./Doodles";
 
 // Kegiatan pendampingan sebagai rasi bintang: tiap kegiatan satu bintang, tersambung garis.
@@ -164,8 +164,8 @@ export function Constellation({ items, label }: { items: readonly Item[]; label:
                   active ? "bg-white text-navy-900 ring-white" : "bg-[#16602d]/70 text-white ring-white/25 backdrop-blur"
                 }`}
               >
-                <span className={`grid size-7 place-items-center rounded-full transition ${active ? "bg-gold-300 text-navy-900" : "bg-white/15 text-white"}`}>
-                  <Icon name={a.icon} size={16} />
+                <span className={`grid size-9 place-items-center rounded-full transition duration-500 ${active ? "scale-110 bg-gold-300/60" : "bg-white/15"}`}>
+                  <ToyIcon name={a.icon} size={30} />
                 </span>
                 {a.label}
               </span>

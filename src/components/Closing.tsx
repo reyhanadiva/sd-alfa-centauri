@@ -5,6 +5,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { BinaryStar, DriftingClouds, StarDust, Twinkles } from "./Sky";
 import { Magnetic } from "./Magnetic";
 import { PointerSky } from "./PointerSky";
+import { Sprite, STAR_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 function InstagramIcon() {
@@ -33,6 +34,11 @@ export function Closing({ lang }: { lang: Lang }) {
             <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties} />
           </div>
           <Toy name="planet-orange" className="bob absolute -right-6 top-24 hidden w-36 md:block lg:right-[5%] lg:w-44 h-auto" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
+          <div className="absolute left-[8%] top-24 hidden w-16 md:block lg:left-[14%] lg:w-20">
+            <div className="bob" style={{ "--dur": "7s", "--b": "-10px", "--r": "6deg" } as React.CSSProperties}>
+              <Sprite src="/sprites/star.webp" frames={6} w={248} h={240} seq={STAR_SEQ} className="w-full" />
+            </div>
+          </div>
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">

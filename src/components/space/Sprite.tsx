@@ -70,3 +70,7 @@ export const ALIEN_SEQ: [number, number][] = [
 export const WAVE_SEQ: [number, number][] = [
   [0, 1.1], [1, 0.12], [2, 0.12], [3, 0.2], [4, 0.12], [5, 0.12], [3, 0.2], [4, 0.12], [5, 0.12], [2, 0.12], [1, 0.12], [0, 1.4],
 ];
+// Bintang: diam, mengempis-melompat dengan kilau, diam, mengedip.
+export const STAR_SEQ: [number, number][] = [
+  [0, 1.8], [1, 0.12], [2, 0.16], [3, 0.24], [4, 0.14], [0, 1.4], [5, 0.55], [0, 0.6],
+];
