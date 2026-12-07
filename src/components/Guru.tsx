@@ -116,7 +116,7 @@ const SMALL = 5; // kelompok sekecil ini tampil sebagai satu baris diam, tidak b
 const CARD_W = "w-[calc(50%-0.5rem)] sm:w-[12.25rem] lg:w-[13rem]";
 
 /** Deret kartu berjalan tanpa henti, bisa ditarik; daftar ditulis dua kali agar putarannya tanpa putus. */
-function Marquee({ people, photoSoon }: { people: Card[]; photoSoon: string }) {
+function Marquee({ people, photoSoon, label }: { people: Card[]; photoSoon: string; label: string }) {
   const track = useRef<HTMLUListElement>(null);
   const x = useRef(0);
   const half = useRef(0);
@@ -175,7 +175,8 @@ function Marquee({ people, photoSoon }: { people: Card[]; photoSoon: string }) {
 
   if (reduce) {
     return (
-      <ul className="flex snap-x gap-4 overflow-x-auto px-5 pb-6 pt-4 sm:px-8">
+      // bisa digulir ke samping dengan keyboard juga (fokus pada daftar, lalu panah kiri/kanan)
+      <ul tabIndex={0} aria-label={label} className="flex snap-x gap-4 overflow-x-auto rounded-2xl px-5 pb-6 pt-4 outline-none focus-visible:ring-2 focus-visible:ring-logo-ink sm:px-8">
         {people.map((p) => (
           <PersonCard key={p.name} p={p} photoSoon={photoSoon} className="w-[11.5rem] shrink-0 snap-start sm:w-[12.5rem]" />
         ))}
@@ -424,7 +425,7 @@ export function Guru({ lang }: { lang: Lang }) {
 
           {view === "slide" && people.length > SMALL ? (
             <>
-              <Marquee key={`${t.key}-${group}`} people={people} photoSoon={guru.photoSoon} />
+              <Marquee key={`${t.key}-${group}`} people={people} photoSoon={guru.photoSoon} label={g.label || t.label} />
               <p className="-mt-2 text-center text-[13.5px] text-navy-700 max-sm:hidden">{guru.slideHint}</p>
             </>
           ) : (

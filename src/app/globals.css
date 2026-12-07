@@ -528,6 +528,15 @@ html {
   animation-play-state: paused !important;
 }
 
+/* Animasi berulang di bagian yang jauh dari layar dijeda (atribut dari OffscreenPause.tsx). Kelas animasi masuk
+   satu kali sengaja tidak ada di daftar ini, jadi isi tidak pernah tertahan tak terlihat. */
+[data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
+  .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
+  .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
+  .ufo-visit, .animate-float, .animate-pulse-dot) {
+  animation-play-state: paused !important;
+}
+
 /* Orbit: pembungkus berputar, planet di dalamnya diputar balik supaya bayangannya tetap ke arah bintang */
 @keyframes spin { from { rotate: var(--a, 0deg); } to { rotate: calc(var(--a, 0deg) + 360deg); } }
 @keyframes spin-rev { from { rotate: calc(var(--a, 0deg) * -1); } to { rotate: calc(var(--a, 0deg) * -1 - 360deg); } }

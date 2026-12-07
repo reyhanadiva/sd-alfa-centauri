@@ -179,7 +179,7 @@ export function HeroScene() {
 
     const resize = () => {
       const r = el.getBoundingClientRect();
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1); // langit & awan lembut: 1.5x sudah tajam, kerja gambar jauh lebih ringan
       w = r.width;
       h = r.height;
       canvas.width = Math.round(w * dpr);
@@ -280,12 +280,20 @@ export function HeroScene() {
       rk.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%) rotate(${pos.ang + Math.PI / 2}rad)`;
     };
 
+    // Hemat kerja (baterai HP): di luar penerbangan roket, awan & kilau digambar ±30 fps (geraknya pelan, tetap mulus);
+    // saat roket terbang dan asapnya masih ada, setiap frame.
+    const busy = (time: number) => {
+      const c = time - FIRST;
+      return puffs.length > 0 || (c >= 0 && (c % CYCLE) / FLIGHT <= 1);
+    };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (!t0) t0 = now;
+      const time = (now - t0) / 1000;
+      if (last && now - last < 31 && !busy(time)) return;
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
       last = now;
-      draw((now - t0) / 1000, dt);
+      draw(time, dt);
     };
     const start = () => {
       if (running || reduce) return;

@@ -16,6 +16,7 @@ import { Lokasi } from "./Lokasi";
 import { Prestasi } from "./Prestasi";
 import { Program } from "./Program";
 import { Inklusi } from "./Inklusi";
+import { OffscreenPause } from "./OffscreenPause";
 
 // Tinggi tiap section mengikuti isinya (tidak ada tinggi tetap berbasis layar), supaya tidak terpotong di laptop pendek.
 export function Home({ lang }: { lang: Lang }) {
@@ -42,6 +43,7 @@ export function Home({ lang }: { lang: Lang }) {
       </main>
       <Closing lang={lang} />
       <AskWidget lang={lang} />
+      <OffscreenPause />
     </>
   );
 }
