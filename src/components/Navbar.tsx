@@ -126,11 +126,12 @@ export function Navbar({ lang }: { lang: Lang }) {
         }`}
       >
         <div className="mx-auto flex h-[4.5rem] max-w-[88rem] items-center justify-between gap-3 px-5 sm:px-8">
-          {/* Logo lengkap (bintang + "SD ALFA CENTAURI" + tagline) di atas pil putih: tetap jelas di atas langit biru */}
+          {/* Di atas hero: logo lengkap di pil putih (jelas di atas langit biru). Setelah hero: bintangnya saja.
+              Keduanya di sel grid yang sama, jadi lebar tautan tidak berubah dan menu tidak bergeser. */}
           <a
             href="#"
             aria-label={ui.home}
-            className={`shrink-0 rounded-full py-1.5 pl-2 pr-3.5 transition-[background-color,box-shadow] duration-300 ${
+            className={`grid shrink-0 items-center rounded-full py-1.5 pl-2 pr-3.5 transition-[background-color,box-shadow] duration-300 [&>*]:col-start-1 [&>*]:row-start-1 ${
               solid ? "bg-transparent" : "bg-white/95 shadow-[0_5px_0_0_rgb(20_80_150/0.12),0_12px_24px_-14px_rgb(20_60_120/0.45)]"
             }`}
           >
@@ -141,7 +142,15 @@ export function Navbar({ lang }: { lang: Lang }) {
               height={232}
               priority
               sizes="210px"
-              className="h-8 w-auto sm:h-9"
+              className={`h-8 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-9 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src="/images/logo-star.png"
+              alt=""
+              width={208}
+              height={232}
+              sizes="40px"
+              className={`h-9 w-auto origin-left transition-[opacity,scale] duration-500 ease-brand sm:h-10 ${solid ? "opacity-100" : "scale-75 opacity-0"}`}
             />
           </a>
 

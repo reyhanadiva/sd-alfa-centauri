@@ -7,6 +7,7 @@ import Image from "next/image";
   Mengganti/menambah gambar: simpan WebP transparan di public/toys/, lalu tambahkan nama + ukurannya di TOYS.
 */
 export const TOYS = {
+  // lembar gaya pertama (Des 2026)
   astronaut: [276, 330],
   "book-rocket": [365, 340],
   cloud: [326, 227],
@@ -20,6 +21,34 @@ export const TOYS = {
   telescope: [334, 343],
   trophy: [344, 326],
   ufo: [344, 282],
+  // t8: detail langit siang
+  balloon: [265, 360],
+  "paper-plane": [332, 255],
+  kite: [277, 360],
+  blimp: [360, 290],
+  birds: [306, 285],
+  rainbow: [360, 239],
+  plane: [360, 241],
+  "cloud-sparkle": [342, 268],
+  // t9: variasi awan
+  "cloud-wide": [485, 254],
+  "cloud-tall": [458, 351],
+  "cloud-small": [317, 237],
+  "cloud-long": [519, 231],
+  "cloud-mid": [417, 274],
+  "cloud-tiny": [283, 201],
+  // t10: kota mainan (sekolah, bus, rumah, bukit)
+  "toy-town": [2172, 541],
+  // t11: benda sekolah untuk Guru & staf
+  chalkboard: [314, 360],
+  globe: [271, 360],
+  books: [326, 360],
+  pencils: [248, 360],
+  "ruler-set": [360, 336],
+  bell: [266, 360],
+  // t12: bintang kembar Alfa Centauri (CTA)
+  "star-smile": [420, 397],
+  "star-red": [420, 389],
 } as const;
 
 export type ToyName = keyof typeof TOYS;

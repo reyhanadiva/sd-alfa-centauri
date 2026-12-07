@@ -3,8 +3,7 @@ import { ArrowUpRight, Download, Mail, MapPin, MessageCircle, Phone } from "luci
 import { lokasi, site, thisYear } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { Magnetic } from "./Magnetic";
-import { CloudBank, Sparkle, ToyStar } from "./space/Art";
-import { Sprite, STAR_SEQ } from "./space/Sprite";
+import { Sparkle, ToyStar } from "./space/Art";
 import { Toy } from "./space/Toy";
 
 function InstagramIcon() {
@@ -40,7 +39,7 @@ export function Closing({ lang }: { lang: Lang }) {
       <section
         id="spmb"
         aria-labelledby="cta-title"
-        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-40 pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-48 sm:pt-24"
+        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-48 pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-56 sm:pt-24 lg:pb-[20rem]"
         style={{
           background:
             "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3a6fe0 68%,#3168d8 100%)",
@@ -51,10 +50,10 @@ export function Closing({ lang }: { lang: Lang }) {
           <div className="absolute left-1/2 top-24 size-[70rem] -translate-x-1/2 -translate-y-1/2">
             <div className="spin size-full rounded-full opacity-50 [background:repeating-conic-gradient(from_0deg,rgb(255_255_255/0.16)_0deg_6deg,transparent_6deg_18deg)] [mask-image:radial-gradient(closest-side,black_10%,transparent_68%)]" style={{ "--dur": "220s" } as React.CSSProperties} />
           </div>
-          <Toy name="cloud" className="drift-slow absolute left-[3%] top-28 hidden w-36 opacity-95 md:block lg:w-44 h-auto" />
-          <Toy name="cloud" className="drift-slow absolute right-[4%] top-[55%] hidden w-28 opacity-90 [animation-delay:-9s] md:block lg:w-36 h-auto" />
-          <div className="absolute bottom-40 left-[7%] hidden w-16 rotate-[18deg] md:block lg:left-[11%] lg:w-20">
-            <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties} />
+          <Toy name="cloud-wide" className="drift-slow absolute left-[3%] top-28 hidden w-40 opacity-95 md:block lg:w-48 h-auto" />
+          <Toy name="cloud-small" className="drift-slow absolute right-[5%] top-[50%] hidden w-24 opacity-90 [animation-delay:-9s] md:block lg:w-28 h-auto" />
+          <div className="absolute left-[7%] top-[44%] hidden w-16 md:block lg:left-[11%] lg:w-20">
+            <Toy name="balloon" className="bob w-full h-auto" style={{ "--dur": "9s", "--b": "-14px", "--r": "3deg" } as React.CSSProperties} />
           </div>
           <Toy name="planet-orange" className="bob absolute -right-6 top-16 hidden w-32 md:block lg:right-[6%] lg:w-40 h-auto" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
           <Sparkle className="twinkle absolute left-[24%] top-20 w-4" color="#ffffff" />
@@ -63,12 +62,19 @@ export function Closing({ lang }: { lang: Lang }) {
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          {/* pusat: bintang mainan tersenyum (sprite) dengan bintang kecil merah, "bintang kembar" Alfa Centauri */}
-          <div aria-hidden className="relative w-24 sm:w-28">
-            <div className="bob" style={{ "--dur": "6s", "--b": "-8px" } as React.CSSProperties}>
-              <Sprite src="/sprites/star.webp" frames={6} w={208} h={201} seq={STAR_SEQ} eager className="w-full drop-shadow-[0_12px_16px_rgb(20_50_140/0.35)]" />
+          {/* pusat: "bintang kembar" Alfa Centauri. Bintang kuning tersenyum dan bintang merah kecil saling
+              mengorbit pelan (satu putaran 22 detik), keduanya tetap tegak. Gerak CSS saja, tanpa bingkai sprite. */}
+          <div aria-hidden className="bob relative size-36 sm:size-44" style={{ "--dur": "7s", "--b": "-6px" } as React.CSSProperties}>
+            <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(255_236_170/0.55),transparent_62%)]" />
+            <div className="absolute inset-[12%] rounded-full border-2 border-dashed border-white/35" />
+            <div className="spin absolute inset-0" style={{ "--dur": "22s" } as React.CSSProperties}>
+              <div className="spin-rev absolute left-[41%] top-1/2 w-[56%] -translate-x-1/2 -translate-y-1/2" style={{ "--dur": "22s" } as React.CSSProperties}>
+                <Toy name="star-smile" sizes="(min-width: 640px) 100px, 82px" className="h-auto w-full drop-shadow-[0_10px_14px_rgb(20_50_140/0.35)]" />
+              </div>
+              <div className="spin-rev absolute left-[88%] top-1/2 w-[24%] -translate-x-1/2 -translate-y-1/2" style={{ "--dur": "22s" } as React.CSSProperties}>
+                <Toy name="star-red" sizes="48px" className="h-auto w-full drop-shadow-[0_6px_10px_rgb(20_50_140/0.35)]" />
+              </div>
             </div>
-            <ToyStar uid="cta-twin" color="red" className="bob absolute -right-6 top-1 w-8 sm:-right-7 sm:w-9" style={{ "--dur": "4.5s", "--b": "-6px", "--r": "16deg" } as React.CSSProperties} />
           </div>
           <h2 id="cta-title" className="mt-7 text-balance text-[2.6rem] font-black leading-[1.02] tracking-[-0.025em] !text-white [text-shadow:0_4px_0_rgb(20_50_140/0.35)] sm:text-6xl lg:text-[4.4rem]">
             {c.title[0]}
@@ -106,8 +112,17 @@ export function Closing({ lang }: { lang: Lang }) {
           </a>
         </div>
 
-        {/* deret awan: CTA biru turun ke footer terang (warna depan = latar footer) */}
-        <CloudBank tone={["#a9cbff", "#dbe9ff", "#f4f9ff"]} className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-24 w-full sm:h-32 lg:h-36" />
+        {/* kota mainan di kaki langit: sekolah, bus kuning, rumah, bukit. Berdiri di "tanah" hijau selebar layar,
+            lalu footer terang di bawahnya. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0">
+          <div className="relative">
+            {/* bukit samping (layar lebar): menyambung kota sampai tepi layar */}
+            <span className="absolute -left-[6%] bottom-0 hidden h-[34%] w-[36%] rounded-t-[100%] bg-[linear-gradient(180deg,#a6d23a,#6fa618)] shadow-[inset_0_8px_0_rgb(255_255_255/0.22)] lg:block" />
+            <span className="absolute -right-[6%] bottom-0 hidden h-[40%] w-[38%] rounded-t-[100%] bg-[linear-gradient(180deg,#9fcd32,#6aa016)] shadow-[inset_0_8px_0_rgb(255_255_255/0.22)] lg:block" />
+            <Toy name="toy-town" sizes="(min-width: 1024px) 68rem, 140vw" className="relative left-1/2 h-auto w-[140%] max-w-none -translate-x-1/2 sm:w-[110%] lg:w-[min(100%,68rem)]" />
+          </div>
+          <div className="h-3 bg-[linear-gradient(180deg,#64991a,#578a14)] sm:h-4" />
+        </div>
       </section>
 
       {/* ---------- Footer terang ---------- */}
@@ -152,9 +167,9 @@ export function Closing({ lang }: { lang: Lang }) {
               <ul className="mt-3 space-y-2 text-[15px] lg:mt-4 lg:space-y-2.5">
                 {c.jaringan.map((j) => (
                   <li key={j.href}>
-                    <a href={j.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-navy-700 transition hover:text-logo-ink">
+                    <a href={j.href} target="_blank" rel="noopener noreferrer" className="group text-navy-700 transition hover:text-logo-ink">
                       {j.label}
-                      <ArrowUpRight size={14} aria-hidden className="text-navy-700/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-logo-ink" />
+                      <ArrowUpRight size={14} aria-hidden className="ml-1 inline-block align-[-1px] text-navy-700/50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-logo-ink" />
                     </a>
                   </li>
                 ))}

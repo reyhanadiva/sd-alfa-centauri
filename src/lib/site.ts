@@ -21,7 +21,7 @@ export const site = {
 export const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
 
 export const waLink = (text = "Halo SD Alfa Centauri, saya ingin bertanya tentang SPMB.") =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text.replace(/\u00a0/g, " "))}`; // spasi tak-putus (nama sekolah) jadi spasi biasa di pesan
 
 // Tahun ajaran SPMB yang sedang dibuka: mengikuti brosur yang dipasang (SPMB TP 2027-2028).
 // Dipakai di pesan WhatsApp "Daftar SPMB" dan berita pengumuman. Ganti bersamaan dengan brosur tahun berikutnya.

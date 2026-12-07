@@ -23,7 +23,7 @@ export function Faq({ lang }: { lang: Lang }) {
       className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff4dc_0%,#f4faff_45%,#e6f5ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Toy name="moon" className="bob absolute -right-4 -top-2 hidden w-16 sm:block sm:right-2 sm:top-8 sm:w-20 lg:right-[3%] lg:w-24 h-auto" style={{ "--dur": "11s", "--r": "12deg" } as React.CSSProperties} />
+        <Toy name="kite" className="bob absolute -right-4 -top-2 hidden w-14 sm:block sm:right-2 sm:top-8 sm:w-16 lg:right-[3%] lg:w-20 h-auto" style={{ "--dur": "9s", "--b": "-12px", "--r": "8deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#48b9f2" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">

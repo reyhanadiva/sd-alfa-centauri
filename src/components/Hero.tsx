@@ -43,7 +43,8 @@ function SubRanah({ text }: { text: string }) {
     Ganti foto: buat WebP/PNG siswa berlatar transparan, pangkas rapat di sekitar siswa, simpan dengan nama yang sama
     lalu sesuaikan aspect-[954/868] dengan ukuran barunya.
   - Di belakangnya SATU dunia langit siang (HeroScene: awan empuk hanyut, kilau, satu roket meluncur dengan asap
-    putih dari balik bahu siswa), sinar matahari berputar pelan, satu planet jauh, kilau kecil. Sengaja tidak ramai
+    putih dari balik bahu siswa), sinar matahari berputar pelan, satu planet jauh, kilau kecil, dan (desktop)
+    balon udara jauh + sekawanan burung di ruang kosong kiri atas. Sengaja tidak ramai
     (masukan Des 2026: detail boleh banyak tapi kecil dan menyatu, seperti hero English Now).
   - Bawah: deret awan putih yang menyambung ke section Tentang (tanpa garis potong).
   - Akreditasi: chip kaca kecil di kanan bawah (seperti hero lama). Tanpa parallax kursor.
@@ -74,6 +75,13 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
         {/* Satu planet jauh, setengah tertutup awan: bagian dari langit, bukan tempelan */}
         <Toy name="planet-orange" sizes="(min-width:1024px) 220px, 30vw" className="bob absolute -right-[6%] top-[44%] w-[30vw] max-w-[12rem] opacity-95 sm:-right-[2%] sm:top-[28%] lg:right-[6%] lg:top-[11%] lg:w-[13vw] lg:max-w-[14rem]" style={{ "--dur": "13s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties} />
+        {/* Detail langit kecil di ruang kosong kiri atas (desktop saja): balon udara jauh dan sekawanan burung */}
+        <div className="absolute left-[27%] top-[17%] hidden w-[3.4rem] lg:block xl:left-[30%]">
+          <Toy name="balloon" sizes="56px" className="bob h-auto w-full opacity-95" style={{ "--dur": "11s", "--b": "-12px", "--r": "2deg" } as React.CSSProperties} />
+        </div>
+        <div className="absolute left-[39%] top-[30%] hidden w-11 lg:block">
+          <Toy name="birds" sizes="44px" className="bob h-auto w-full" style={{ "--dur": "8s", "--b": "-6px", "--delay": "-3s" } as React.CSSProperties} />
+        </div>
         {/* Kilau kecil: detail halus, tidak bersaing dengan judul */}
         <Sparkle className="twinkle absolute left-[22%] top-[24%] w-3.5" color="#ffffff" />
         <Sparkle className="twinkle absolute left-[48%] top-[16%] hidden w-3 [animation-delay:1.3s] lg:block" color="#fff6c8" />

@@ -11,23 +11,25 @@ import { Words } from "./Words";
 
 /*
   Guru & staf (Des 2026, mengikuti pola situs TK & English Now):
-  - Tiga tab (Manajemen, Guru, Staf) + pilihan tampilan: GESER (kartu berjalan pelan tanpa henti, bisa ditarik
-    kanan-kiri dengan mouse/jari, berhenti saat disorot, hanya bergerak saat terlihat) atau GRID (semua orang,
-    dikelompokkan: Guru Kelas / Guru Mapel / Guru LSSC, dst.).
-  - Kartu = kartu identitas "kru misi": foto dalam helm astronot, cincin helm berwarna per kelompok.
+  - Tiga tab (Manajemen, Guru, Staf). Tab yang punya beberapa kelompok memakai PIL KELOMPOK (Guru Kelas /
+    Guru Mapel / Guru LSSC; TU, IT, Caraka, Security), di kedua tampilan, supaya daftar tidak memanjang ke bawah.
+  - Tampilan GESER (kartu berjalan pelan, bisa ditarik, berhenti saat disorot, hanya bergerak saat terlihat) atau
+    GRID. Kelompok kecil (≤ 5 orang) ditampilkan sebagai satu baris diam di tengah, tidak berjalan.
+  - Kartu = "kartu kru": jendela foto 4:5 yang besar (potret setengah badan, wajah ±2x lebih besar dari versi
+    helm bundar) dengan bingkai warna kelompok, langit biru di belakang, nama dan jabatan di bawah.
   - Cari: nama, kelas ("4A"), atau mapel; hasil dari semua tab sekaligus (satu kartu per orang, jabatan digabung).
   - "Kurangi gerakan": tampilan geser menjadi daftar biasa yang bisa digulir ke samping (tidak berjalan sendiri).
   Data: content/guru-data.ts (dibuat dari spreadsheet oleh scripts/guru_data.py). Foto: scripts/guru_portrait.py.
 */
 
-// Cincin helm & pita kartu per kelompok
+// Bingkai jendela, pita kartu, dan pil per kelompok
 const TONE = {
-  yellow: { ring: "linear-gradient(145deg,#ffe08a,#ffc83a 55%,#f2a900)", bar: "bg-toy-yellow" },
-  red: { ring: "linear-gradient(145deg,#ffb3ad,#ef3b36 55%,#c4231f)", bar: "bg-toy-red" },
-  logo: { ring: "linear-gradient(145deg,#bcd3ff,#4a84f8 55%,#2f63d6)", bar: "bg-logo" },
-  green: { ring: "linear-gradient(145deg,#b9ecc3,#43b85c 55%,#1f7a3a)", bar: "bg-toy-green" },
-  orange: { ring: "linear-gradient(145deg,#ffd0ad,#ff8a3d 55%,#d4621a)", bar: "bg-toy-orange" },
-  sky: { ring: "linear-gradient(145deg,#c4e8ff,#48b9f2 55%,#1a6fd1)", bar: "bg-toy-sky" },
+  yellow: { ring: "linear-gradient(145deg,#ffe08a,#ffc83a 55%,#f2a900)", bar: "bg-toy-yellow", pill: "ring-toy-yellow" },
+  red: { ring: "linear-gradient(145deg,#ffb3ad,#ef3b36 55%,#c4231f)", bar: "bg-toy-red", pill: "ring-toy-red" },
+  logo: { ring: "linear-gradient(145deg,#bcd3ff,#4a84f8 55%,#2f63d6)", bar: "bg-logo", pill: "ring-logo" },
+  green: { ring: "linear-gradient(145deg,#b9ecc3,#43b85c 55%,#1f7a3a)", bar: "bg-toy-green", pill: "ring-toy-green" },
+  orange: { ring: "linear-gradient(145deg,#ffd0ad,#ff8a3d 55%,#d4621a)", bar: "bg-toy-orange", pill: "ring-toy-orange" },
+  sky: { ring: "linear-gradient(145deg,#c4e8ff,#48b9f2 55%,#1a6fd1)", bar: "bg-toy-sky", pill: "ring-toy-sky" },
 };
 type ToneKey = keyof typeof TONE;
 // [tab][kelompok]
@@ -39,19 +41,6 @@ const norm = (s: string) =>
 
 type Person = { name: string; role: string; photo?: string };
 type Card = Person & { tone: ToneKey };
-
-// Satu orang bisa ada di beberapa kelompok: digabung jadi satu kartu (jabatan disambung), warna = kelompok pertama.
-function merge(groups: { people: Person[] }[], tab: number): Card[] {
-  const m = new Map<string, Card>();
-  groups.forEach((g, gi) =>
-    g.people.forEach((p) => {
-      const e = m.get(p.name);
-      if (!e) m.set(p.name, { ...p, tone: toneOf(tab, gi) });
-      else if (!e.role.split(", ").includes(p.role)) m.set(p.name, { ...e, role: `${e.role}, ${p.role}` });
-    }),
-  );
-  return [...m.values()];
-}
 
 // Indeks pencarian per bahasa (dihitung sekali)
 type Entry = { card: Card; hay: string };
@@ -75,30 +64,40 @@ function searchIndex(lang: Lang): Entry[] {
   return out;
 }
 
+// Bintang kecil di langit jendela (CSS saja, tanpa gambar)
+const WINDOW_SKY =
+  "radial-gradient(circle at 14% 12%,#fff 0 1.6px,transparent 2.2px),radial-gradient(circle at 84% 20%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 70% 7%,#ffe08a 0 1.4px,transparent 2px),radial-gradient(circle at 26% 30%,#fff 0 1px,transparent 1.6px),linear-gradient(172deg,#2f63d6 0%,#48b9f2 55%,#cdeeff 100%)";
+
 function PersonCard({ p, photoSoon, tilt = 0, hidden = false, className = "" }: { p: Card; photoSoon: string; tilt?: number; hidden?: boolean; className?: string }) {
   const tone = TONE[p.tone];
   return (
     <li className={className} aria-hidden={hidden || undefined}>
       <div
-        className="group relative flex h-full w-full flex-col items-center rounded-[1.6rem] bg-white px-4 pb-5 pt-7 text-center shadow-[0_6px_0_0_#e3ecf7,0_18px_36px_-24px_rgb(42_52_126/0.5)] ring-1 ring-paper-line transition-[translate,rotate] duration-500 ease-brand hover:-translate-y-1.5 hover:!rotate-0"
+        className="group relative flex h-full w-full flex-col rounded-[1.75rem] bg-white p-2 pb-5 text-center shadow-[0_6px_0_0_#e3ecf7,0_18px_36px_-24px_rgb(42_52_126/0.5)] ring-1 ring-paper-line transition-[translate,rotate] duration-500 ease-brand hover:-translate-y-1.5 hover:!rotate-0"
         style={{ rotate: `${tilt}deg` }}
       >
-        {/* lubang tali kartu */}
-        <span aria-hidden className="absolute left-1/2 top-2.5 h-2 w-10 -translate-x-1/2 rounded-full bg-paper-line" />
-        {/* bingkai helm */}
-        <div className="relative aspect-square w-[86%] rounded-full p-[6%]" style={{ background: tone.ring }}>
-          <Sparkle className="absolute -right-1 top-1 w-5" color="#fff" />
-          <div className="relative size-full overflow-hidden rounded-full bg-[linear-gradient(160deg,#1a6fd1_0%,#48b9f2_55%,#bfe8ff_100%)] ring-2 ring-white/70">
+        {/* jendela kru: bingkai warna kelompok, langit di belakang, potret setengah badan */}
+        <div className="relative rounded-[1.4rem] p-[5px] shadow-[inset_0_-3px_0_rgb(0_0_0/0.12)]" style={{ background: tone.ring }}>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem]" style={{ background: WINDOW_SKY }}>
+            <span aria-hidden className="absolute -bottom-[62%] left-1/2 aspect-square w-[150%] -translate-x-1/2 rounded-full bg-white/25" />
             {p.photo ? (
-              <Photo src={p.photo} alt={hidden ? "" : p.name} label={p.role} sizes="12rem" decorative={hidden} />
+              <Photo
+                src={p.photo}
+                alt={hidden ? "" : p.name}
+                label={p.role}
+                sizes="(min-width: 640px) 13rem, 45vw"
+                decorative={hidden}
+                className="origin-bottom transition-transform duration-500 ease-brand group-hover:scale-[1.04]"
+              />
             ) : (
-              <span className="absolute inset-x-0 bottom-[22%] text-[11.5px] font-semibold text-navy-900">{photoSoon}</span>
+              <span className="absolute inset-x-3 bottom-[40%] rounded-full bg-white/85 py-1 text-[12px] font-semibold text-navy-900">{photoSoon}</span>
             )}
           </div>
+          <Sparkle className="absolute -right-2 -top-2 w-6 drop-shadow-sm" color="#fff" />
         </div>
-        <p className="mt-4 font-display text-[16px] font-bold leading-snug text-navy-900">{p.name}</p>
-        <p className="mt-0.5 text-[13.5px] leading-snug text-navy-700">{p.role}</p>
-        <span aria-hidden className={`absolute inset-x-8 bottom-0 h-1 rounded-t-full ${tone.bar}`} />
+        <p className="mt-3 px-2 font-display text-[16px] font-bold leading-snug text-navy-900">{p.name}</p>
+        <p className="mt-0.5 px-2 text-[13.5px] leading-snug text-navy-700">{p.role}</p>
+        <span aria-hidden className={`absolute inset-x-10 bottom-0 h-1 rounded-t-full ${tone.bar}`} />
       </div>
     </li>
   );
@@ -112,6 +111,9 @@ const subReduce = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 const TILTS = [-1.5, 1.2, -1, 1.5, -1.2, 1];
+const SMALL = 5; // kelompok sekecil ini tampil sebagai satu baris diam, tidak berjalan
+// lebar kartu di grid/baris: 2 kolom di ponsel, lalu lebar tetap supaya baris terakhir tetap di tengah
+const CARD_W = "w-[calc(50%-0.5rem)] sm:w-[12.25rem] lg:w-[13rem]";
 
 /** Deret kartu berjalan tanpa henti, bisa ditarik; daftar ditulis dua kali agar putarannya tanpa putus. */
 function Marquee({ people, photoSoon }: { people: Card[]; photoSoon: string }) {
@@ -231,12 +233,16 @@ function Marquee({ people, photoSoon }: { people: Card[]; photoSoon: string }) {
 export function Guru({ lang }: { lang: Lang }) {
   const { guru } = getT(lang);
   const [tab, setTab] = useState(0);
+  const [group, setGroup] = useState(0);
   const [view, setView] = useState<"slide" | "grid">("slide");
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const t = guru.tabs[tab];
+  const g = t.groups[group] ?? t.groups[0];
+  const people: Card[] = g.people.map((p) => ({ ...p, tone: toneOf(tab, group) }));
   const pickTab = (i: number) => {
     setTab(i);
+    setGroup(0);
     setQ("");
   };
   const index = searchIndex(lang);
@@ -253,8 +259,15 @@ export function Guru({ lang }: { lang: Lang }) {
         <div className="absolute right-[5%] top-24 hidden lg:block">
           <div className="bob w-24" style={{ "--dur": "7s", "--b": "-12px", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
         </div>
-        <div className="absolute left-[4%] top-32 hidden w-9 rotate-[30deg] md:block">
-          <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "5s" } as React.CSSProperties} />
+        {/* benda sekolah mainan (t11): papan tulis di kiri atas, tumpukan buku + apel di kanan bawah */}
+        <div className="absolute left-[4%] top-28 hidden w-20 -rotate-6 md:block lg:left-[7%] lg:w-24">
+          <Toy name="chalkboard" sizes="96px" className="bob h-auto w-full" style={{ "--dur": "7s", "--b": "-6px", "--r": "-2deg" } as React.CSSProperties} />
+        </div>
+        <div className="absolute bottom-10 right-[4%] hidden w-20 rotate-3 lg:block xl:right-[6%]">
+          <Toy name="books" sizes="80px" className="h-auto w-full" />
+        </div>
+        <div className="absolute bottom-14 left-[5%] hidden w-14 -rotate-12 xl:block">
+          <Toy name="pencils" sizes="56px" className="h-auto w-full" />
         </div>
         <Sparkle className="twinkle absolute left-[36%] top-20 w-4" color="#48b9f2" />
         <Sparkle className="twinkle absolute right-[22%] bottom-24 w-5 [animation-delay:.8s]" color="#ffc93c" />
@@ -368,9 +381,9 @@ export function Guru({ lang }: { lang: Lang }) {
           {results.length ? (
             <>
               <p className="text-center text-[15px] font-semibold text-navy-700">{guru.searchCount.replace("{n}", String(results.length))}</p>
-              <ul key={terms.join(" ")} className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+              <ul key={terms.join(" ")} className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-5">
                 {results.map((e) => (
-                  <PersonCard key={e.card.name} p={e.card} photoSoon={guru.photoSoon} className="animate-fade-up" />
+                  <PersonCard key={e.card.name} p={e.card} photoSoon={guru.photoSoon} className={`animate-fade-up ${CARD_W}`} />
                 ))}
               </ul>
             </>
@@ -387,30 +400,45 @@ export function Guru({ lang }: { lang: Lang }) {
         </div>
       ) : (
         <div id="guru-panel" role="tabpanel" aria-labelledby={`guru-tab-${t.key}`} className="mt-6 scroll-mt-28">
-          {view === "slide" ? (
+          {/* Pil kelompok: di kedua tampilan, supaya satu kelompok tampil sekaligus (tidak memanjang ke bawah) */}
+          {t.groups.length > 1 && (
+            <div role="group" aria-label={guru.groupsAria} className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2 px-5">
+              {t.groups.map((x, gi) => {
+                const on = gi === group;
+                return (
+                  <button
+                    key={x.label || gi}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setGroup(gi)}
+                    className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 font-display text-[14.5px] font-bold transition-[background-color,color,box-shadow] duration-300 ${on ? `bg-white text-navy-900 shadow-[0_8px_20px_-12px_rgb(42_52_126/0.6)] ring-[2.5px] ${TONE[toneOf(tab, gi)].pill}` : "bg-white/60 text-navy-700 ring-1 ring-paper-line hover:bg-white hover:text-navy-900"}`}
+                  >
+                    <span aria-hidden className={`size-2.5 rounded-full ${TONE[toneOf(tab, gi)].bar}`} />
+                    {x.label}
+                    <span className="rounded-full bg-paper px-1.5 text-[12px] tabular-nums text-navy-700">{x.people.length}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {view === "slide" && people.length > SMALL ? (
             <>
-              <Marquee key={t.key} people={merge(t.groups, tab)} photoSoon={guru.photoSoon} />
+              <Marquee key={`${t.key}-${group}`} people={people} photoSoon={guru.photoSoon} />
               <p className="-mt-2 text-center text-[13.5px] text-navy-700 max-sm:hidden">{guru.slideHint}</p>
             </>
           ) : (
-            <div key={`grid-${t.key}`} className="mx-auto w-full max-w-[78rem] space-y-10 px-5 pt-2 sm:px-8">
-              {t.groups.map((g, gi) => (
-                <div key={g.label || gi}>
-                  {t.groups.length > 1 && (
-                    <h3 className="flex items-center justify-center gap-2 text-center text-[1.15rem] font-black">
-                      <span aria-hidden className={`size-3 rounded-full ${TONE[toneOf(tab, gi)].bar}`} />
-                      {g.label}
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[12.5px] font-bold tabular-nums text-navy-700 ring-1 ring-paper-line">{g.people.length}</span>
-                    </h3>
-                  )}
-                  <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                    {g.people.map((p) => (
-                      <PersonCard key={p.name} p={{ ...p, tone: toneOf(tab, gi) }} photoSoon={guru.photoSoon} className="animate-fade-up" />
-                    ))}
-                  </ul>
-                </div>
+            <ul key={`${view}-${t.key}-${group}`} className={`mx-auto flex w-full max-w-[78rem] flex-wrap justify-center gap-4 px-5 sm:gap-5 sm:px-8 ${view === "slide" ? "pb-8 pt-4" : "pt-6"}`}>
+              {people.map((p, i) => (
+                <PersonCard
+                  key={p.name}
+                  p={p}
+                  photoSoon={guru.photoSoon}
+                  tilt={view === "slide" ? TILTS[i % TILTS.length] : 0}
+                  className={`animate-fade-up ${CARD_W}`}
+                />
               ))}
-            </div>
+            </ul>
           )}
         </div>
       )}

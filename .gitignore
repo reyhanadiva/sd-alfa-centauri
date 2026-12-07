@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 scripts/.haar_face.xml
 scripts/.yunet.onnx
+__pycache__/

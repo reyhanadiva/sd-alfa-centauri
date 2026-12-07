@@ -97,7 +97,7 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
         <div className="drift-x absolute left-0 top-16" style={{ "--dur": "55s", "--delay": "-30s" } as React.CSSProperties}>
           <Toy name="satellite" className="w-24 rotate-[8deg] lg:w-32 h-auto" />
         </div>
-        <Toy name="moon" className="bob absolute right-[4%] top-10 hidden w-16 lg:block h-auto" style={{ "--dur": "9s" } as React.CSSProperties} />
+        <Toy name="globe" className="bob absolute right-[4%] top-10 hidden w-16 lg:block h-auto" style={{ "--dur": "9s", "--r": "4deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[3%] bottom-24 w-4" color="#43b85c" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">

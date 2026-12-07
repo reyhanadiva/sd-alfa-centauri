@@ -3,6 +3,7 @@
 Pemakaian:
   python3 scripts/slice_grid.py lembar.png --cols 4 --rows 3 --out public/ekskul \
       --names pramuka tahsin robotik ... --size 192
+  --tight: simpan sesuai kotak objek (untuk public/toys/, ukurannya dicatat di TOYS pada Toy.tsx)
 
 Tiap sel dipotong ke kotak objeknya (alpha > ambang), lalu diletakkan di kanvas persegi
 transparan dengan sedikit ruang, supaya semua ikon tampil seukuran di situs.
@@ -26,6 +27,7 @@ def main():
     ap.add_argument("--size", type=int, default=192)
     ap.add_argument("--pad", type=float, default=0.04)
     ap.add_argument("--quality", type=int, default=90)
+    ap.add_argument("--tight", action="store_true", help="simpan sesuai kotak objek (tidak persegi); sisi terpanjang = --size")
     a = ap.parse_args()
 
     im = Image.open(a.src).convert("RGBA")
@@ -59,6 +61,13 @@ def main():
         crop = arr[y0:y1, x0:x1].copy()
         crop[..., 3] = np.where(keep[y0:y1, x0:x1], crop[..., 3], 0)
         h, w = crop.shape[:2]
+        if a.tight:
+            sc = min(1.0, a.size / max(h, w))
+            img = Image.fromarray(crop).resize((max(1, round(w * sc)), max(1, round(h * sc))), Image.LANCZOS)
+            p = out / f"{name}.webp"
+            img.save(p, "WEBP", quality=a.quality, method=6)
+            print(f"{name}: {img.width}x{img.height} -> {p} ({p.stat().st_size // 1024} KB)")
+            continue
         side = int(max(h, w) * (1 + a.pad * 2))
         canvas = np.zeros((side, side, 4), np.uint8)
         oy, ox = (side - h) // 2, (side - w) // 2
