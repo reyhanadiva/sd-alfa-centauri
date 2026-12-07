@@ -268,3 +268,35 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Footer terang dengan logo berwarna asli, judul kolom biru logo, ikon kontak dalam keping warna mainan; peralihan dari CTA lewat deret awan.
 - [x] Aksen biru logo (#4A84F8 / #2F63D6) juga di Lokasi (alamat, ikon, tombol "Petunjuk arah").
 - [x] Global: paragraf tanpa satu kata menggantung di baris terakhir; "Alfa Centauri" dikunci satu baris di semua teks.
+
+## Putaran 20 (7 Des 2026 malam: Guru & staf, aset t8–t12, CTA, navbar)
+
+**Foto guru & staf (potret versi 3, 61 orang diproses ulang)**
+- [x] **Tidak bolong lagi** pada foto yang memegang barang (buku, dadu, sempoa, jam, bola, papan, dll.). Kunci hijau kini menjadi penentu utama dan hanya membuang warna kain hijau itu sendiri, jadi buku bersampul hijau-kekuningan tetap utuh. Dinding putih hanya dibuang bila pucat dan menyentuh tepi atas/samping.
+- [x] **Foto menyamping (Caraka, Security, dll.) ditengahkan** dari campuran tengah wajah, siluet kepala, dan siluet badan, jadi tidak tampak bergeser.
+- [x] **Wajah ±2x lebih besar**: potret setengah badan 4:5 (480×600 px), garis mata 36% dari atas, lebar = 5× ukuran wajah.
+
+**Kartu & tata letak Guru & staf**
+- [x] Kartu "kru": jendela foto 4:5 yang besar (bukan lagi helm bundar kecil), bingkai warna kelompok, langit biru berbintang di belakang, nama & jabatan di bawah.
+- [x] **Pil kelompok** di tampilan geser dan grid: Guru Kelas / Guru Mapel / Guru LSSC; Tata Usaha & Keuangan / Perpustakaan, Media & IT / Caraka / Security. Satu kelompok tampil sekaligus, tidak lagi memanjang ke bawah.
+- [x] Kelompok kecil (≤ 5 orang) tampil sebagai satu baris diam di tengah (tidak berjalan dan tidak berulang).
+- [x] Hiasan bagian: papan tulis, tumpukan buku + apel, gelas pensil (t11).
+
+**CTA, footer, navbar**
+- [x] CTA: bintang kembar baru (t12) saling mengorbit pelan, satu putaran 22 detik, tetap tegak. Gerak CSS halus, menggantikan sprite yang patah-patah.
+- [x] Kota mainan (t10: sekolah, bus kuning, rumah, bukit) di kaki langit CTA, menggantikan deret awan menuju footer. Balon udara menggantikan roket, awan baru (t9).
+- [x] Balon sapaan asisten tidak muncul saat pengunjung berada di CTA/footer (tidak menutupi tombol Daftar/Tanya di HP).
+- [x] Navbar: logo lengkap hanya di atas hero; setelah hero tinggal bintangnya (tanpa geser tata letak).
+- [x] Footer: ikon tautan "Jaringan pendidikan" tidak lagi terpisah ke ujung baris (LCDU).
+
+**Aset baru lain**
+- [x] Hero (desktop): balon udara jauh + sekawanan burung kecil di ruang kosong kiri atas.
+- [x] Bulan di bagian bertema siang diganti: layang-layang (FAQ), balon zeppelin (Lokasi), globe (Fasilitas), pesawat kertas (Berita). Bulan tinggal di Galeri (malam).
+- [x] Pelangi di judul Pendidikan Inklusif (desktop); variasi awan di Catatan perjalanan.
+- [x] Aset yang sudah dipotong tapi belum dipakai (siap untuk nanti): lonceng, set penggaris, pesawat baling-baling, awan berkilau, 2 awan lain.
+
+**Teknis**
+- [x] Pesan WhatsApp memakai spasi biasa (bukan spasi tak-putus) di nama sekolah.
+- [x] `priority` gambar (usang di Next.js 16) diganti `preload` / `loading="eager"`.
+- [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, semua keadaan tab), tidak ada luapan horizontal di 9 ukuran layar, tidak ada error konsol.
+- [ ] Kecepatan HP (Lighthouse simulasi) ±78–88, berubah-ubah antar-pengukuran; LCP terukur nyata ±0,3 dtk. Belum ada perubahan besar di sisi ini.

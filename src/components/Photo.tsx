@@ -64,7 +64,7 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
       )}
 
       {current && !remote && (
-        <Image src={current} alt={alt} fill sizes={sizes} priority={priority} onError={next} className={`object-cover ${className}`} />
+        <Image src={current} alt={alt} fill sizes={sizes} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} />
       )}
       {current && remote && (
         // eslint-disable-next-line @next/next/no-img-element

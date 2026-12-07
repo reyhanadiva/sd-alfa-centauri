@@ -65,7 +65,7 @@ export function Toy({
       width={w}
       height={h}
       sizes={sizes}
-      priority={priority}
+      loading={priority ? "eager" : undefined}
       draggable={false}
       className={`select-none ${className}`}
       style={style}

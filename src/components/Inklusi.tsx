@@ -1,6 +1,7 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { Star } from "./Doodles";
 import { Constellation } from "./Constellation";
+import { Toy } from "./space/Toy";
 import { ToyIcon } from "./space/ToyIcon";
 import { Words } from "./Words";
 
@@ -41,6 +42,8 @@ export function Inklusi({ lang }: { lang: Lang }) {
       <Hills />
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Star className="absolute -right-10 top-10 size-64 rotate-12 text-white/[0.04]" />
+        {/* pelangi: setiap anak punya warnanya sendiri (desktop saja) */}
+        <Toy name="rainbow" sizes="128px" className="bob absolute left-[6%] top-16 hidden h-auto w-28 lg:block xl:left-[9%] xl:w-32" style={{ "--dur": "9s", "--b": "-8px", "--r": "-4deg" } as React.CSSProperties} />
         <div className="dot-field absolute inset-0 opacity-20" />
         <div className="absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_44rem_24rem_at_50%_10rem,rgb(255_226_140/0.28)_0%,rgb(255_226_140/0.12)_50%,transparent_100%)]" />
       </div>

@@ -96,7 +96,7 @@ export function Hero({ lang }: { lang: Lang }) {
           src="/images/hero-siswa-cutout.webp"
           alt={hero.alt}
           fill
-          priority
+          preload
           sizes="(min-width:1280px) 60vw, (min-width:1024px) 50vw, 94vw"
           className="object-contain object-bottom"
         />

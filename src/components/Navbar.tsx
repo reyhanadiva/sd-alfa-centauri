@@ -140,7 +140,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               alt="SD Alfa Centauri"
               width={1200}
               height={232}
-              priority
+              loading="eager"
               sizes="210px"
               className={`h-8 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-9 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
             />

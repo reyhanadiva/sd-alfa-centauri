@@ -48,8 +48,19 @@ export function AskWidget({ lang }: { lang: Lang }) {
     const every = wide ? 25000 : 40000;
     let n = 0;
     let hide: ReturnType<typeof setTimeout> | undefined;
+    // Di bagian penutup (CTA + footer) tombol daftar/tanya sudah ada di layar: sapaan tidak muncul agar tidak
+    // menutupi tombol-tombol itu (terutama di HP).
+    let atCta = false;
+    const cta = document.getElementById("spmb")?.parentElement; // CTA + footer
+    const io = cta
+      ? new IntersectionObserver(([e]) => {
+          atCta = e.isIntersecting;
+          if (atCta) setBubble(false);
+        }, { rootMargin: "0px 0px -20% 0px" })
+      : null;
+    if (cta && io) io.observe(cta);
     const show = () => {
-      if (quiet.current || document.hidden) return;
+      if (quiet.current || document.hidden || atCta) return;
       setBi(n++);
       setBubble(true);
       hide = setTimeout(() => setBubble(false), 7000);
@@ -60,6 +71,7 @@ export function AskWidget({ lang }: { lang: Lang }) {
       clearTimeout(first);
       clearInterval(loop);
       if (hide) clearTimeout(hide);
+      io?.disconnect();
     };
   }, []);
 
