@@ -236,3 +236,35 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [ ] Berita: 4 berita contoh (tautan "#").
 - [ ] Foto fasilitas & 6 ekskul masih foto stok Pexels.
 - [ ] Foto 50 guru/staf: siapkan folder `Downloads/foto-guru` lalu Add folder di aplikasi Claude; `scripts/guru_batch.py` memproses semuanya sekaligus.
+
+## Putaran 19 (7 Des 2026: masukan hero, guru ala TK, CTA & footer, 61 foto)
+
+**Foto guru & staf: 61 dari 61 orang**
+- [x] Semua foto dari 2 zip (OneDrive) diproses ulang dengan `scripts/guru_portrait.py` versi 2:
+  - posisi & zoom diukur dari titik mata (YuNet): garis mata sama tinggi (42% dari atas), wajah di tengah, ukuran wajah seragam, ada ruang di atas kepala/kerudung;
+  - latar dibuang dengan kunci hijau + segmentasi manusia (dinding putih di luar kain hijau ikut hilang); foto berlatar dinding dipotong dengan alpha matting; warna tepi dibersihkan (tanpa garis putih/hijau).
+- [x] `scripts/guru_batch.py` memproses semua foto dalam satu proses. 5 foto orang yang tidak ada di daftar TP 2026/2027 dilewati.
+
+**Hero & navbar**
+- [x] Hero lebih tenang: UFO, astronot, satelit, planet biru, dan dua bintang dihapus; tersisa satu dunia langit (awan, matahari, roket, satu planet jauh, kilau kecil).
+- [x] "Taqwa, Cerdas, dan Kreatif" selalu satu baris (layar lebar: satu kalimat penuh).
+- [x] Logo navbar lengkap (bintang + SD ALFA CENTAURI + tagline) di atas pil putih.
+
+**Tombol asisten (chat)**
+- [x] Tombol bulat biru logo bergaya mainan + denyut halus; balon sapaan muncul berkala & bergiliran (desktop ±25 dtk, HP ±40 dtk), berhenti bila ditutup.
+
+**Catatan perjalanan & Program**
+- [x] Bintang merah jadi stiker di lencana A (tidak menimpa judul). Bagian dipadatkan: pas satu layar di desktop.
+- [x] SSC: tautan "Situs SSC" di lencana SSC dan nama Sony Sugema College di tab Cerdas → https://sonysugemacollege.com/ (situs resmi menurut Tokopedia & direktori cabang; **mohon cek sekali** karena situsnya menolak dibuka alat otomatis).
+- [x] Ekstrakurikuler: angka 11 jadi keping "11 pilihan" di subjudul; panel memakai biru logo.
+
+**Guru & staf (pola TK & English Now)**
+- [x] Tampilan GESER: kartu berjalan pelan tanpa henti, bisa ditarik (mouse/jari), berhenti saat disorot, hanya bergerak saat terlihat; "kurangi gerakan" = daftar biasa.
+- [x] Tampilan GRID: semua orang per kelompok (Guru Kelas / Guru Mapel / Guru LSSC, dst.) dengan warna helm per kelompok.
+- [x] Kotak cari di baris sendiri, petunjuk terbaca utuh di HP; subjudul tanpa kata menggantung.
+
+**CTA & footer**
+- [x] CTA: langit biru logo, bintang mainan tersenyum (pengganti bintang berputar), "Alfa Centauri" tidak pernah terpisah baris.
+- [x] Footer terang dengan logo berwarna asli, judul kolom biru logo, ikon kontak dalam keping warna mainan; peralihan dari CTA lewat deret awan.
+- [x] Aksen biru logo (#4A84F8 / #2F63D6) juga di Lokasi (alamat, ikon, tombol "Petunjuk arah").
+- [x] Global: paragraf tanpa satu kata menggantung di baris terakhir; "Alfa Centauri" dikunci satu baris di semua teks.

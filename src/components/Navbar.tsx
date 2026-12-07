@@ -126,14 +126,22 @@ export function Navbar({ lang }: { lang: Lang }) {
         }`}
       >
         <div className="mx-auto flex h-[4.5rem] max-w-[88rem] items-center justify-between gap-3 px-5 sm:px-8">
-          <a href="#" aria-label={ui.home} className="shrink-0">
+          {/* Logo lengkap (bintang + "SD ALFA CENTAURI" + tagline) di atas pil putih: tetap jelas di atas langit biru */}
+          <a
+            href="#"
+            aria-label={ui.home}
+            className={`shrink-0 rounded-full py-1.5 pl-2 pr-3.5 transition-[background-color,box-shadow] duration-300 ${
+              solid ? "bg-transparent" : "bg-white/95 shadow-[0_5px_0_0_rgb(20_80_150/0.12),0_12px_24px_-14px_rgb(20_60_120/0.45)]"
+            }`}
+          >
             <Image
-              src="/images/logo-star.png"
+              src="/images/logo-horizontal.png"
               alt="SD Alfa Centauri"
-              width={208}
+              width={1200}
               height={232}
               priority
-              className="h-10 w-auto transition-transform duration-500 hover:rotate-[72deg]"
+              sizes="210px"
+              className="h-8 w-auto sm:h-9"
             />
           </a>
 

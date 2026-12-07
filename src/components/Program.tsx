@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { EkskulPanel } from "./EkskulPanel";
 import { ToyIcon } from "./space/ToyIcon";
@@ -101,7 +102,21 @@ export function Program({ lang }: { lang: Lang }) {
                               </span>
                               <span className="leading-snug">
                                 <span className="block text-[15.5px] font-semibold text-navy-900">{it.title}</span>
-                                {"desc" in it && it.desc && <span className="mt-0.5 block text-[14px] text-navy-700">{it.desc}</span>}
+                                {"desc" in it && it.desc && (
+                                  <span className="mt-0.5 block text-[14px] text-navy-700">
+                                    {it.desc}
+                                    {"link" in it && it.link?.href && (
+                                      <>
+                                        {" "}
+                                        <a href={it.link.href} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-0.5 font-semibold text-logo-ink underline decoration-logo-ink/40 underline-offset-2 transition hover:decoration-logo-ink">
+                                          {it.link.text}
+                                          <ArrowUpRight size={13} aria-hidden />
+                                          <span className="sr-only">{lang === "en" ? "(opens in a new tab)" : "(buka di tab baru)"}</span>
+                                        </a>
+                                      </>
+                                    )}
+                                  </span>
+                                )}
                               </span>
                             </li>
                           ))}

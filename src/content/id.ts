@@ -5,11 +5,11 @@ import { jaringan as _j } from "./shared";
 import * as G from "./guru-data";
 import { lokasi, px, site, spmb, waLink, ssc } from "@/lib/site";
 
-const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
+const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
 const waLabel = "Lanjut ke admin (WhatsApp)";
 
 const faqItems = [
-  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki Learning Support & Stimulation Center (LSSC) di bawah pengawasan psikolog, dengan pendampingan individual untuk akademik dan perilaku serta layanan terapi." },
+  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki Learning Support & Stimulation Center (LSSC) di bawah pengawasan psikolog, dengan pendampingan individual untuk akademik dan perilaku serta layanan terapi." },
   { q: "Kurikulum apa yang digunakan?", a: "Kurikulum nasional Kemendikbud yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang sesuai bakat dan keunikannya." },
   { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran berpusat pada siswa dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan 7 karakter siswa." },
   { q: "Apa saja ekstrakurikulernya?", a: "Ada 11 pilihan: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
@@ -25,11 +25,11 @@ export const id = {
   ogLocale: "id_ID",
   path: "/",
   meta: {
-    title: "SD Alfa Centauri Bandung | Sekolah Dasar Inklusif & Berkarakter",
+    title: "SD Alfa Centauri Bandung | Sekolah Dasar Inklusif & Berkarakter",
     // TODO(tanya): kalimat "integrasi nilai keislaman" dipertahankan dulu; sekolah menyatakan bukan "SD Islam".
     description:
-      "SD Alfa Centauri, Bandung. Terakreditasi A. Mencetak generasi Taqwa, Cerdas, dan Kreatif dengan pendampingan inklusi, pendidikan karakter, dan integrasi nilai keislaman dengan sains teknologi.",
-    ogTitle: "SD Alfa Centauri Bandung",
+      "SD Alfa Centauri, Bandung. Terakreditasi A. Mencetak generasi Taqwa, Cerdas, dan Kreatif dengan pendampingan inklusi, pendidikan karakter, dan integrasi nilai keislaman dengan sains teknologi.",
+    ogTitle: "SD Alfa Centauri Bandung",
     ogDescription: "To Be The Finest School In The World.",
   },
 
@@ -56,7 +56,7 @@ export const id = {
   ui: {
     mainMenu: "Menu utama", openMenu: "Buka menu", closeMenu: "Tutup menu", mobileMenu: "Menu seluler",
     portal: "Portal", register: "Daftar SPMB", registerOnline: "Daftar SPMB Online",
-    home: "SD Alfa Centauri, ke beranda", language: "Bahasa", skip: "Lewati ke konten utama",
+    home: "SD Alfa Centauri, ke beranda", language: "Bahasa", skip: "Lewati ke konten utama",
   },
   portals: [
     { label: "Portal Orang Tua", href: "#" }, // TODO: isi URL portal sebenarnya
@@ -64,7 +64,7 @@ export const id = {
   ],
 
   hero: {
-    alt: "Dua siswa SD Alfa Centauri berseragam olahraga tersenyum memegang raket dan bola basket",
+    alt: "Dua siswa SD Alfa Centauri berseragam olahraga tersenyum memegang raket dan bola basket",
     sub: "Menumbuhkan anak yang **Taqwa**, **Cerdas**, dan **Kreatif**.",
     register: "Daftar SPMB",
     explore: "Lihat program",
@@ -74,22 +74,22 @@ export const id = {
   },
   cert: {
     open: "Lihat sertifikat", title: "Sertifikat Akreditasi A", aria: "Sertifikat akreditasi", close: "Tutup",
-    alt: "Sertifikat akreditasi A dari BAN-S/M untuk SD Alfa Centauri", label: "Sertifikat akreditasi (BAN-S/M)",
+    alt: "Sertifikat akreditasi A dari BAN-S/M untuk SD Alfa Centauri", label: "Sertifikat akreditasi (BAN-S/M)",
     img: "/images/sertifikat-akreditasi.jpg", info: "Terakreditasi A (Unggul), nilai 95. Berlaku sampai 31 Desember 2028.",
   },
   about: {
-    lead: "SD Alfa Centauri berkomitmen mewujudkan visi",
+    lead: "SD Alfa Centauri berkomitmen mewujudkan visi",
     quote: "To Be The Finest School In The World",
     tail: "melalui misi membentuk generasi yang",
     link: "Taqwa, Cerdas, dan Kreatif",
     founded: "Berdiri 12 Juli 2009",
     under: "Di bawah naungan",
     foundation: "Yayasan Taqwa Cerdas Kreatif",
-    twinTitle: "Bintang kembar Alfa Centauri",
+    twinTitle: "Bintang kembar Alfa Centauri",
     twinText: "Dua bintang melambangkan keseimbangan tujuan kami: mengantar ananda sukses di **dunia & akhirat**.",
   },
   video: {
-    title: "Video profil SD Alfa Centauri", pause: "Jeda video", play: "Putar video",
+    title: "Video profil SD Alfa Centauri", pause: "Jeda video", play: "Putar video",
     unmute: "Nyalakan suara", mute: "Matikan suara", soon: "Video profil menyusul",
   },
 
@@ -104,11 +104,11 @@ export const id = {
     items: [
       { id: "akreditasi", value: "A", label: "Akreditasi BAN-S/M, nilai 95", cert: true, tone: "gold" },
       { id: "kelas", n: 20, label: "murid maksimal per kelas", tone: "coral" },
-      { id: "ssc", value: "SSC", label: "Gratis bimbel bersama Sony Sugema College", tone: "mint" },
+      { id: "ssc", value: "SSC", label: "Gratis bimbel bersama Sony Sugema College", tone: "mint", href: ssc.href, linkLabel: "Situs SSC" },
       { id: "siswa", n: null, label: "siswa aktif", tone: "blue" },
       { id: "guru", n: G.totalOrang, label: "guru dan tenaga kependidikan", tone: "lilac" },
       { id: "alumni", n: null, label: "alumni", tone: "peach" },
-    ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean; tone: string }[],
+    ] as { id: string; label: string; n?: number | null; value?: string; cert?: boolean; tone: string; href?: string; linkLabel?: string }[],
   },
 
   program: {
@@ -121,7 +121,7 @@ export const id = {
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
           { icon: "masjid", title: "Shalat wajib berjamaah", desc: "Dilaksanakan berjamaah di sekolah" },
         ],
-        // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
+        // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
         chips: { title: "7 karakter yang dibiasakan setiap hari", items: ["Jujur", "Bersih & rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & santun", "Bermanfaat"] } as { title: string; items: string[] } | undefined },
       { key: "Cerdas", photo: "/images/kelas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
@@ -129,7 +129,7 @@ export const id = {
           // Surala Math = e-learning matematika (istilah di brosur SPMB 2027-2028).
           { icon: "calc", title: "Matematika Gakko Tosho & Surala Math", desc: "Buku matematika dari Jepang, diperkuat latihan e-learning Surala Math" },
           // Brosur: "Gratis bimbel SSC". Tanpa logo SSC.
-          { icon: "ssc", title: "Gratis bimbel SSC", desc: `Jam belajar tambahan bersama ${ssc.name}` },
+          { icon: "ssc", title: "Gratis bimbel SSC", desc: "Jam belajar tambahan bersama", link: { text: ssc.name, href: ssc.href } },
           { icon: "project", title: "Project Based Learning", desc: "Belajar lewat proyek nyata" },
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ],
@@ -148,7 +148,7 @@ export const id = {
     // Ikon `art`: mainan 3D dari ChatGPT (Tahap 3, public/ekskul/*.webp, dipotong scripts/slice_grid.py).
     // Foto 6 ekskul baru masih foto stok Pexels SEMENTARA (TODO: ganti foto asli kegiatan sekolah).
     ekskul: {
-      title: "Ekstrakurikuler", short: "Ekskul", sub: "Pilihan kegiatan sesuai minat ananda.", countLabel: "pilihan kegiatan",
+      title: "Ekstrakurikuler", short: "Ekskul", sub: "kegiatan sesuai minat ananda.", countChip: "{n} pilihan", countLabel: "pilihan kegiatan",
       view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
         { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: px(9302795) },
@@ -226,17 +226,18 @@ export const id = {
     ] as { key: string; tone: "taqwa" | "cerdas" | "kreatif"; scope: string; count: number | null; items: string[][] }[],
   },
 
-  // Guru & staf: data asli dari spreadsheet "Data Guru dan Karyawan SD Alfa Centauri TP 2026/2027" lewat
+  // Guru & staf: data asli dari spreadsheet "Data Guru dan Karyawan SD Alfa Centauri TP 2026/2027" lewat
   // scripts/guru_data.py -> guru-data.ts (jangan edit nama/jabatan di sini). Satu orang bisa muncul di beberapa
   // kelompok (mis. wakasek yang juga guru kelas). Foto: potret berlatar transparan di public/images/guru/
   // (scripts/guru_portrait.py dari foto layar hijau OneDrive). Tanpa `photo` = tampil "Foto menyusul".
   guru: {
     title: "Guru dan staf",
     sub: "Orang-orang yang menemani ananda belajar dan tumbuh setiap hari.",
-    tabsAria: "Kelompok guru dan staf", pillsAria: "Pilih bagian",
+    tabsAria: "Kelompok guru dan staf",
     photoSoon: "Foto menyusul",
-    showAll: "Lihat semua {n}", showLess: "Tampilkan lebih sedikit",
-    searchLabel: "Cari guru atau staf", searchPlaceholder: "Cari nama atau kelas, mis. 4A…", searchClear: "Hapus pencarian",
+    viewAria: "Pilih tampilan", viewSlide: "Tampilan geser", viewGrid: "Tampilkan semua",
+    slideHint: "Geser kartu atau arahkan kursor untuk berhenti",
+    searchLabel: "Cari guru atau staf", searchPlaceholder: "Cari nama, kelas (4A)…", searchClear: "Hapus pencarian",
     searchCount: "{n} orang ditemukan", searchEmpty: "Tidak ada yang cocok dengan “{q}”.",
     searchHint: "Coba nama depan saja, kelas (mis. 3B), atau mata pelajaran.",
     tabs: [
@@ -275,9 +276,9 @@ export const id = {
   testimoni: {
     title: "Cerita mereka, tentang sekolah.", readMore: "Baca selengkapnya", close: "Tutup", prev: "Testimoni sebelumnya", next: "Testimoni berikutnya", pick: "Pilih testimoni", item: "Testimoni {n}: {p}", photoAlt: "Foto {x}", photoLabel: "orang tua", stars: "Lima bintang", pause: "Jeda pergantian otomatis", play: "Putar pergantian otomatis",
     items: [
-      { quote: "Kami dengan yakin memilih SD Alfa Centauri sebagai langkah awal putri kami untuk bertumbuh. SD Alfa Centauri memiliki banyak poin yang kami harapkan, di antaranya pembentukan & penanaman karakter, pendidikan agama yang menyeluruh, tenaga pengajar yang berkualitas, komunikasi antara guru & orang tua yang intens, penerapan adab dan kebiasaan baik yang diterapkan juga di rumah, dan selalu mendapatkan motivasi yang terarah. SD Alfa Centauri membuat kami merasakan telah menemukan partner yang tepat untuk pendidikan putri kami.", name: "Arzhusinta Kumala Dewi", highlight: "Menemukan **partner yang tepat** untuk pendidikan putri kami.", persona: "Ibu Rumah Tangga", note: "Orang tua siswa kelas 1", photo: "/images/testimoni/arzhusinta.jpg" },
-      { quote: "Hasil riset tentang sekolah, jatuh cinta sama Misi SD Alfa Centauri: “Menciptakan suasana lingkungan sekolah yang aman dan ramah untuk seluruh siswa dengan karakteristiknya masing-masing”. Tenaga ahli sekolah dalam hal ini Psikolog dan siapa saja gurunya, rupanya orang-orang yang saya kenal dan tahu persis etos kerja. Sehingga makin yakin untuk berkolaborasi dengan SD Alfa Centauri untuk mendidik anak saya di sekolah ini.", name: "Dr. M. Zein Permana, S.Psi., M.Si.", highlight: "Jatuh cinta sama **Misi SD Alfa Centauri.**", persona: "Akademisi Psikologi, dosen UNJANI, Founder & BOC sintesawellness.com", note: "Orang tua siswa kelas 3", photo: "/images/testimoni/zein-permana.jpg" },
-      { quote: "Menyekolahkan di Alfa Centauri merupakan keputusan yang tepat. Pengembangan karakter berbasis nilai keagamaan yang diterapkan di sekolah, serta atmosfer kekeluargaan, memberikan kenyamanan untuk tumbuh dan berkembang, baik secara akademis maupun kepribadian. Kami juga sangat menghargai pendekatan para guru dan staf yang suportif dalam mendidik serta mendampingi keseharian. Lingkungan inilah yang menjadikan sekolah sebagai rumah kedua bagi putri kami.", name: "dr. Fathy Fathini, SpJP, FIHA", highlight: "Sekolah sebagai **rumah kedua** bagi putri kami.", persona: "Dokter Spesialis Jantung", note: "Orang tua siswa kelas 2", photo: "/images/testimoni/fathy-fathini.jpg" },
+      { quote: "Kami dengan yakin memilih SD Alfa Centauri sebagai langkah awal putri kami untuk bertumbuh. SD Alfa Centauri memiliki banyak poin yang kami harapkan, di antaranya pembentukan & penanaman karakter, pendidikan agama yang menyeluruh, tenaga pengajar yang berkualitas, komunikasi antara guru & orang tua yang intens, penerapan adab dan kebiasaan baik yang diterapkan juga di rumah, dan selalu mendapatkan motivasi yang terarah. SD Alfa Centauri membuat kami merasakan telah menemukan partner yang tepat untuk pendidikan putri kami.", name: "Arzhusinta Kumala Dewi", highlight: "Menemukan **partner yang tepat** untuk pendidikan putri kami.", persona: "Ibu Rumah Tangga", note: "Orang tua siswa kelas 1", photo: "/images/testimoni/arzhusinta.jpg" },
+      { quote: "Hasil riset tentang sekolah, jatuh cinta sama Misi SD Alfa Centauri: “Menciptakan suasana lingkungan sekolah yang aman dan ramah untuk seluruh siswa dengan karakteristiknya masing-masing”. Tenaga ahli sekolah dalam hal ini Psikolog dan siapa saja gurunya, rupanya orang-orang yang saya kenal dan tahu persis etos kerja. Sehingga makin yakin untuk berkolaborasi dengan SD Alfa Centauri untuk mendidik anak saya di sekolah ini.", name: "Dr. M. Zein Permana, S.Psi., M.Si.", highlight: "Jatuh cinta sama **Misi SD Alfa Centauri.**", persona: "Akademisi Psikologi, dosen UNJANI, Founder & BOC sintesawellness.com", note: "Orang tua siswa kelas 3", photo: "/images/testimoni/zein-permana.jpg" },
+      { quote: "Menyekolahkan di Alfa Centauri merupakan keputusan yang tepat. Pengembangan karakter berbasis nilai keagamaan yang diterapkan di sekolah, serta atmosfer kekeluargaan, memberikan kenyamanan untuk tumbuh dan berkembang, baik secara akademis maupun kepribadian. Kami juga sangat menghargai pendekatan para guru dan staf yang suportif dalam mendidik serta mendampingi keseharian. Lingkungan inilah yang menjadikan sekolah sebagai rumah kedua bagi putri kami.", name: "dr. Fathy Fathini, SpJP, FIHA", highlight: "Sekolah sebagai **rumah kedua** bagi putri kami.", persona: "Dokter Spesialis Jantung", note: "Orang tua siswa kelas 2", photo: "/images/testimoni/fathy-fathini.jpg" },
       // TODO(konfirmasi): kalimat terakhir pada pesan asli terpotong ("beberapa potensi yang tidak ..."); di sini dipotong sampai kalimat yang utuh.
       { quote: "Kedua anak kami merupakan siswa pindahan. Penerimaan yang baik dari guru, teman, dan warga sekolah lainnya membuat anak kami berangkat ke sekolah setiap hari dengan penuh semangat. Selain menunjukkan motivasi belajar dan capaian akademik yang baik, mereka juga cenderung membawa kedamaian dan mau membantu teman yang kesulitan belajar.", name: "Muhamad Luthfi Imam Nurhakim, ST., M.T.", highlight: "Berangkat ke sekolah **dengan penuh semangat.**", persona: "Dosen FTMD ITB", note: "Orang tua siswa kelas 2, 5 & 6", photo: "/images/testimoni/luthfi-imam.jpg" },
     ] as { quote: string; highlight: string; name: string; persona: string; note: string; photo?: string }[],
@@ -289,14 +290,14 @@ export const id = {
     items: [
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-karakter-bersih.jpg" },
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-karakter-disiplin.jpg" },
-      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru.jpg" },
+      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru.jpg" },
       { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-papan.jpg" },
     ],
   },
 
   faq: {
     title: ["Pertanyaan ", "umum"],
-    photoAlt: "Siswa SD Alfa Centauri membaca bersama", photoLabel: "Suasana kelas",
+    photoAlt: "Siswa SD Alfa Centauri membaca bersama", photoLabel: "Suasana kelas",
     noAnswer: "Membutuhkan informasi lebih lanjut?", help: "Tim admin kami siap membantu menjawab pertanyaan Anda melalui WhatsApp.", ask: "Hubungi admin via WhatsApp",
     askWa: wa("saya ingin bertanya tentang: "),
     items: faqItems,
@@ -305,11 +306,11 @@ export const id = {
   lokasi: {
     label: "Lokasi", street: "Jl. Terate No. 10,", city: "Kota Bandung",
     phoneLabel: "Telepon sekolah", phoneCta: "Telepon", waLabel: "WhatsApp admin", waCta: "Chat",
-    waText: wa("saya ingin bertanya tentang SPMB."), directions: "Petunjuk arah", mapTitle: "Peta lokasi SD Alfa Centauri",
+    waText: wa("saya ingin bertanya tentang SPMB."), directions: "Petunjuk arah", mapTitle: "Peta lokasi SD Alfa Centauri",
   },
 
   closing: {
-    title: ["Siap bertumbuh bersama ", "Alfa Centauri?"],
+    title: ["Siap bertumbuh bersama ", "Alfa Centauri?"],
     text: "Tanyakan jadwal, syarat, dan cara mendaftar. Admin kami siap membantu lewat WhatsApp.",
     register: "Daftar SPMB", registerWa: wa(`saya ingin mendaftar SPMB ${spmb.academicYear}.`),
     ask: "Tanya admin", askWa: wa("saya ingin bertanya."),
@@ -322,13 +323,13 @@ export const id = {
   },
 
   assistant: {
-    name: "Asisten SD Alfa Centauri",
+    name: "Asisten SD Alfa Centauri",
     tagline: "Kami bantu jawab pertanyaanmu",
-    bubbles: ["Bingung soal pendaftaran?", "Kesulitan menemukan informasi?", "Ingin tahu biaya dan program?"],
+    bubbles: ["Bingung soal pendaftaran?", `Ada pertanyaan soal SPMB ${spmb.academicYear}?`, "Ingin tahu biaya dan program?", "Mau jadwalkan kunjungan ke sekolah?", "Kesulitan menemukan informasi?"],
     bubbleClose: "Tutup sapaan",
     fab: "Buka asisten, kami bisa bantu menjawab",
     fabClose: "Tutup asisten",
-    close: "Tutup", dialog: "Asisten SD Alfa Centauri",
+    close: "Tutup", dialog: "Asisten SD Alfa Centauri",
     greeting: "Halo! Kami siap membantu. Pilih topik di bawah atau tulis pertanyaanmu.",
     placeholder: "Tulis pertanyaan…", question: "Pertanyaan", send: "Kirim", typing: "Mengetik",
     fallback: "Maaf, kami belum punya jawaban untuk itu. Pilih topik di bawah, atau tanyakan langsung ke admin kami.",
@@ -341,8 +342,8 @@ export const id = {
       { chip: "Biaya pendidikan", keys: ["biaya", "spp", "uang", "bayar", "harga", "tarif", "gratis"], text: faqItems[5].a, links: [{ label: waLabel, href: wa("saya ingin bertanya: biaya pendidikan") }] },
       { chip: "Anak berkebutuhan khusus", keys: ["khusus", "abk", "inklusi", "inklusif", "lsu", "lssc", "stimulasi", "psikolog", "terapi", "autis", "adhd", "disleksia"], text: faqItems[0].a },
       { chip: "Ekstrakurikuler", keys: ["ekskul", "ekstra", "futsal", "renang", "pramuka", "robotik", "menari", "badminton", "bulu tangkis", "karate", "silat", "pencak", "panahan", "memanah", "tahsin", "komik"], text: faqItems[3].a },
-      { chip: "Tahun berdiri", keys: ["berdiri", "didirikan", "sejarah", "tahun berapa", "sejak kapan", "dibuka tahun", "usia sekolah", "umur sekolah"], text: "SD Alfa Centauri berdiri pada 12 Juli 2009." },
-      { keys: ["akreditasi", "terakreditasi", "sertifikat", "ban "], text: "SD Alfa Centauri terakreditasi A oleh BAN-S/M." },
+      { chip: "Tahun berdiri", keys: ["berdiri", "didirikan", "sejarah", "tahun berapa", "sejak kapan", "dibuka tahun", "usia sekolah", "umur sekolah"], text: "SD Alfa Centauri berdiri pada 12 Juli 2009." },
+      { keys: ["akreditasi", "terakreditasi", "sertifikat", "ban "], text: "SD Alfa Centauri terakreditasi A oleh BAN-S/M." },
       { keys: ["motto", "visi", "slogan", "tagline", "finest"], text: `Motto kami: "${site.tagline}".` },
       { keys: ["karakter", "pilar", "akhlak", "adab"], text: `Kami menanamkan 7 karakter siswa: ${pilar.join(", ")}.` },
       { keys: ["kurikulum", "mapel", "mata pelajaran"], text: faqItems[1].a },
@@ -356,7 +357,7 @@ export const id = {
       { chip: "Lokasi sekolah", keys: ["lokasi", "alamat", "dimana", "di mana", "maps", "peta", "arah", "letak"], text: `${site.name} berada di ${site.address}.`, links: [{ label: "Buka di Google Maps", href: lokasi.mapLink }] },
       { keys: ["telepon", "telpon", "kontak", "hubungi", "nomor", "email", "whatsapp", "nomer"], text: `Telepon sekolah ${site.phone}, WhatsApp ${site.whatsappDisplay}, email ${site.email}.`, links: [{ label: "Chat WhatsApp", href: waLink() }, { label: "Telepon", href: site.phoneHref }] },
       { keys: ["instagram", "sosmed", "media sosial", "sosial media"], text: `Ikuti kami di Instagram ${site.instagramHandle}.`, links: [{ label: "Buka Instagram", href: site.instagram }] },
-      { keys: ["smp", "sma", "tk ", "taman kanak", "lanjut", "jenjang", "yayasan", "english now", "lcdu"], text: "Alfa Centauri juga memiliki TK, SMP, dan SMA. Daftar lengkapnya ada di bagian bawah halaman ini.", links: _j("").slice(1, 4).map((j) => ({ label: j.label, href: j.href })) },
+      { keys: ["smp", "sma", "tk ", "taman kanak", "lanjut", "jenjang", "yayasan", "english now", "lcdu"], text: "Alfa Centauri juga memiliki TK, SMP, dan SMA. Daftar lengkapnya ada di bagian bawah halaman ini.", links: _j("").slice(1, 4).map((j) => ({ label: j.label, href: j.href })) },
       { chip: "Brosur", keys: ["brosur", "brochure", "unduh", "download", "profil sekolah"], text: "Brosur SPMB TP 2027-2028 berisi rincian biaya, jadwal pendaftaran & psikotes, serta persyaratan.", links: [{ label: "Unduh brosur (PDF)", href: site.brosur.id }] },
     ] as { chip?: string; keys: string[]; text: string; links?: { label: string; href: string }[] }[],
   },

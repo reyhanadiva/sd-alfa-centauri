@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { yearsActive } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { CertificateDialog } from "./CertificateDialog";
@@ -73,10 +74,10 @@ export function Angka({ lang }: { lang: Lang }) {
     <section
       id="angka"
       aria-labelledby="angka-title"
-      className="relative isolate overflow-hidden px-5 pb-[12rem] pt-[11rem] text-navy-900 sm:px-8 lg:pb-[13rem] lg:pt-[12rem]"
+      className="relative isolate overflow-hidden px-5 pb-28 pt-28 text-navy-900 sm:px-8 lg:flex lg:min-h-[100svh] lg:items-center lg:py-16"
       style={{
         background:
-          "linear-gradient(180deg,#eaf6ff 0,#c4e8ff 5rem,#8fd3fb 11rem,#6cc4f5 18rem,#6cc4f5 calc(100% - 18rem),#a6dcfb calc(100% - 11rem),#ffe7c4 calc(100% - 4.5rem),#fff3ea 100%)",
+          "linear-gradient(180deg,#eaf6ff 0,#c4e8ff 3rem,#8fd3fb 8rem,#6cc4f5 14rem,#6cc4f5 calc(100% - 12rem),#a6dcfb calc(100% - 7rem),#ffe7c4 calc(100% - 2.5rem),#fff3ea 100%)",
       }}
     >
       {/* Awan mainan hanyut pelan di langit siang + sinar matahari lembut */}
@@ -86,11 +87,10 @@ export function Angka({ lang }: { lang: Lang }) {
         <Toy name="cloud" className="drift-slow absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
         <Toy name="cloud" className="drift-slow absolute left-[38%] bottom-[16rem] w-40 opacity-90 [animation-delay:-14s] lg:w-52 h-auto" />
         <Toy name="cloud" className="drift-slow absolute right-[22%] bottom-[22%] hidden w-28 opacity-80 [animation-delay:-4s] lg:block h-auto" />
-        <ToyStar uid="ang-star" color="red" className="bob absolute left-[46%] top-[13rem] hidden w-9 lg:block" style={{ "--dur": "6s", "--r": "12deg" } as React.CSSProperties} />
       </div>
 
       {/* Roket naik menembus langit di zona transisi atas, dengan jejak putus-putus */}
-      <div aria-hidden className="pointer-events-none absolute left-[6%] top-[1.5rem] h-[13rem] w-[13rem] sm:left-[10%] lg:left-[14%]">
+      <div aria-hidden className="pointer-events-none absolute left-[4%] top-2 h-[7rem] w-[7rem] sm:left-[6%] lg:left-[3%] lg:top-6">
         <svg viewBox="0 0 220 240" className="absolute inset-0 size-full" fill="none">
           <path d="M10 236 C40 190 80 150 120 110 S180 50 196 20" stroke="#ffffff" strokeOpacity=".9" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" />
         </svg>
@@ -113,7 +113,7 @@ export function Angka({ lang }: { lang: Lang }) {
             <Words text={angka.title} />
           </h2>
 
-          <ul aria-label={angka.aria} className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6">
+          <ul aria-label={angka.aria} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
             {angka.items.map((it, i) => {
               const t = TONES[it.tone] ?? TONES.blue;
               return (
@@ -126,6 +126,8 @@ export function Angka({ lang }: { lang: Lang }) {
                     <span aria-hidden className="absolute inset-[3.5%] rounded-full border-[2px] border-dashed border-white/70" />
                     <span aria-hidden className="absolute left-[16%] top-[9%] h-[14%] w-[30%] -rotate-[28deg] rounded-full bg-white/50 blur-[2px]" />
                     <Sparkle className="absolute left-1/2 top-[1.5%] w-[9%] -translate-x-1/2" color="#fff" />
+                    {/* stiker bintang merah di lencana akreditasi (prestasi), bukan menimpa judul */}
+                    {it.cert && <ToyStar uid="ang-star" color="red" className="absolute -right-[4%] -top-[4%] z-10 w-[26%] rotate-[14deg] drop-shadow-[0_4px_4px_rgb(120_20_20/0.3)]" />}
                     <div className="relative grid size-full place-items-center rounded-full bg-[radial-gradient(circle_at_35%_28%,#ffffff,#f3f9ff_60%,#dcecfa)] px-[12%] text-center shadow-[inset_0_3px_6px_rgb(28_38_113/0.18)]">
                       <div>
                         <p className={`font-display font-black leading-none tracking-[-0.04em] ${t.num} ${it.value && it.value.length > 2 ? "text-[clamp(1.7rem,6vw,2.4rem)]" : "text-[clamp(2.4rem,8vw,3.3rem)]"}`}>
@@ -136,6 +138,18 @@ export function Angka({ lang }: { lang: Lang }) {
                     </div>
                   </div>
                   {it.cert && <div className="mt-2"><CertificateDialog variant="link" lang={lang} /></div>}
+                  {it.href && (
+                    <a
+                      href={it.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 -my-3 mt-[-0.25rem] inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap py-3 text-[14px] font-semibold text-navy-900 underline decoration-navy-900/30 underline-offset-4 transition hover:decoration-navy-900"
+                    >
+                      {it.linkLabel}
+                      <ArrowUpRight size={15} aria-hidden />
+                      <span className="sr-only">{lang === "en" ? "(opens in a new tab)" : "(buka di tab baru)"}</span>
+                    </a>
+                  )}
                 </li>
               );
             })}

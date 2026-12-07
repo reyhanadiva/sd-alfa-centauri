@@ -41,6 +41,10 @@
   --color-navy-950: #090d30;
 
   --color-toy-sky: #48b9f2;
+  /* Biru logo SD Alfa Centauri (bintang & tulisan logo #4A84F8). ink = versi gelap untuk teks/tombol (kontras AA). */
+  --color-logo: #4a84f8;
+  --color-logo-ink: #2f63d6;
+  --color-logo-soft: #e6efff;
   --color-toy-red: #ef3b36;
   --color-toy-red-ink: #c4231f;
   --color-toy-yellow: #ffc83a;
@@ -125,6 +129,14 @@ html {
   [role="button"],
   summary {
     cursor: pointer;
+  }
+
+  /* Paragraf tanpa satu kata menggantung di baris terakhir (mis. "hari", "kami.") */
+  p,
+  li,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
   }
 
   h1,
@@ -372,6 +384,10 @@ html {
 .pressing { animation: press .24s var(--ease-brand); }
 @keyframes bubble-in { 0% { opacity: 0; transform: translateY(8px) scale(.92); } 100% { opacity: 1; transform: none; } }
 .bubble-in { animation: bubble-in .45s cubic-bezier(.22,1,.36,1) both; }
+/* Tombol asisten: lingkaran mengembang lalu hilang, berulang pelan (mengundang klik tanpa berkedip) */
+@keyframes fab-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+.fab-ping { animation: fab-ping 2.6s cubic-bezier(.22,1,.36,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .fab-ping { animation: none; opacity: 0; } }
 
 /* Tombol utama (SPMB): emas seperti bintang, kilau tipis menyapu saat hover */
 .btn-gold {

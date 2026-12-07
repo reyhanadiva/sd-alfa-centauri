@@ -50,4 +50,5 @@ export const lokasi = {
 };
 
 // Tanpa logo SSC. Isi `href` kalau sudah ada tautan internal yang dimaksud.
-export const ssc = { name: "Sony Sugema College (SSC)", href: undefined as string | undefined };
+// Mitra bimbel. Situs resmi sesuai Tokopedia & direktori cabang (termasuk Bandung); dibuka di tab baru.
+export const ssc = { name: "Sony Sugema College (SSC)", href: "https://sonysugemacollege.com/" as string | undefined };

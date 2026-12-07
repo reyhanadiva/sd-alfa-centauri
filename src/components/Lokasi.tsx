@@ -20,7 +20,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
         <Sparkle className="twinkle absolute left-[40%] bottom-10 w-3 [animation-delay:1s]" color="#48b9f2" />
         <div className="bob absolute -right-2 bottom-2 hidden w-20 lg:block xl:right-[2%] xl:w-24" style={{ "--dur": "7s", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
       </div>
-      <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-brand-100 lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-logo-soft lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative flex flex-col justify-between gap-8 p-7 sm:p-10">
           {/* roket "mendarat" di alamat sekolah */}
           <div aria-hidden className="pointer-events-none absolute right-8 top-6 w-9 sm:right-12 sm:w-11">
@@ -29,7 +29,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
           <p className="text-[14px] font-semibold text-navy-700">{t.label}</p>
           <div>
             <h2 id="lokasi-title" className="text-[2.4rem] leading-[1.05] sm:text-5xl">
-              <span className="text-brand-600">{t.street}</span>
+              <span className="text-logo-ink">{t.street}</span>
               <br />
               {t.city}
             </h2>
@@ -47,14 +47,14 @@ export function Lokasi({ lang }: { lang: Lang }) {
                     {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group flex items-center gap-4 py-4"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-logo-soft text-logo-ink">
                       <c.icon size={18} aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] text-navy-700">{c.label}</span>
                       <span className="block text-[17px] font-semibold tabular-nums text-navy-900">{c.value}</span>
                     </span>
-                    <span className="btn-sm inline-flex items-center rounded-full bg-brand-50 font-semibold text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">{c.cta}</span>
+                    <span className="btn-sm inline-flex items-center rounded-full bg-logo-soft font-semibold text-logo-ink transition group-hover:bg-logo-ink group-hover:text-white">{c.cta}</span>
                   </a>
                 </li>
               ))}
@@ -63,7 +63,7 @@ export function Lokasi({ lang }: { lang: Lang }) {
               href={lokasi.mapLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-md mt-5 inline-flex items-center gap-2 rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700"
+              className="btn-md mt-5 inline-flex items-center gap-2 rounded-full bg-logo-ink font-semibold text-white shadow-[0_5px_0_0_#1f4fb8] transition-[translate,box-shadow] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_0_#1f4fb8]"
             >
               {t.directions} <ArrowUpRight size={16} aria-hidden />
             </a>

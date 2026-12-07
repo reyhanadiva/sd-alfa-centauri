@@ -42,15 +42,19 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
   };
 
   return (
-    <div id="ekskul" className="reveal relative isolate flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(165deg,#1a74d6_0%,#1a6fd1_45%,#1560b0_100%)] p-5 text-white shadow-[0_8px_0_0_#124f96,0_30px_50px_-30px_rgb(18_79_150/0.8)] sm:p-6">
+    <div id="ekskul" className="reveal relative isolate flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(165deg,#4a84f8_0%,#3a6fe0_45%,#2f5fcf_100%)] p-5 text-white shadow-[0_8px_0_0_#2450b3,0_30px_50px_-30px_rgb(36_80_179/0.8)] sm:p-6">
       <div aria-hidden className="dot-field absolute inset-0 -z-10 opacity-25" />
       <div aria-hidden className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-[radial-gradient(circle,rgb(255_226_140/0.45),transparent_65%)]" />
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-[1.6rem] font-black !text-white">
-            {ui.title} <span className="text-gold-300">{ekskul.length}</span>
-          </h3>
-          <p className="mt-0.5 text-[15px] text-white/80">{ui.sub}</p>
+          <h3 className="text-[1.6rem] font-black !text-white">{ui.title}</h3>
+          {/* Jumlah ekskul disorot sebagai keping kuning di kalimat, bukan angka yang menempel di judul */}
+          <p className="mt-1 text-[15px] text-white/90">
+            <span className="mr-1.5 inline-flex items-center rounded-full bg-toy-yellow px-2.5 py-0.5 font-display text-[14px] font-black text-navy-900 shadow-[0_3px_0_0_#d99a00]">
+              {ui.countChip.replace("{n}", String(ekskul.length))}
+            </span>
+            {ui.sub}
+          </p>
         </div>
         <div role="group" aria-label={ui.view} className="relative flex shrink-0 rounded-full bg-white/10 p-1">
           <span

@@ -22,7 +22,7 @@ export function Prestasi({ lang }: { lang: Lang }) {
         {/* bintang mainan berkedip (sprite ChatGPT Tahap 7) */}
         <div aria-hidden className="pointer-events-none absolute -top-2 right-[4%] hidden w-20 sm:block lg:w-24">
           <div className="bob" style={{ "--dur": "6s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties}>
-            <Sprite src="/sprites/star.webp" frames={6} w={248} h={240} seq={STAR_SEQ} className="w-full" />
+            <Sprite src="/sprites/star.webp" frames={6} w={208} h={201} seq={STAR_SEQ} className="w-full" />
           </div>
         </div>
         <h2 id="prestasi-title" className="h-section">

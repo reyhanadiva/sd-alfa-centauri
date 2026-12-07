@@ -90,20 +90,26 @@ def main():
         for p, s, sc in done:
             print(f"  OK    {p.name} -> {s}.webp ({sc:.2f})")
         return
-    fail = []
-    for i, (p, s, sc) in enumerate(done, 1):
+    pairs = []
+    for p, s, sc in done:
         dst = OUT / f"{s}.webp"
         if dst.exists() and not a.force:
-            print(f"[{i}/{len(done)}] ada   {s}")
+            print(f"ada   {s}")
             continue
-        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "guru_portrait.py"), str(p), str(dst)], capture_output=True, text=True)
-        line = (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:]])[-1]
-        print(f"[{i}/{len(done)}] {s}: {line}")
+        pairs += [str(p), str(dst)]
+    fail = []
+    if pairs:
+        # satu proses untuk semua foto (model segmentasi & wajah dimuat sekali)
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "guru_portrait.py"), *pairs], capture_output=True, text=True)
+        for line in r.stdout.splitlines():
+            print(line)
+            if line.startswith("GAGAL"):
+                fail.append(line)
         if r.returncode:
-            fail.append(p.name)
+            fail.append(r.stderr.strip()[-300:])
     subprocess.run([sys.executable, str(ROOT / "scripts" / "guru_data.py"), a.xlsx], check=True)
     if fail:
-        print("\nGAGAL:", ", ".join(fail))
+        print("\nGAGAL:\n" + "\n".join(fail))
     print("\nLangkah berikut: python3 /home/claude/tools/contact.py 'public/images/guru/*.webp' cek.png  (periksa semua potret)")
 
 

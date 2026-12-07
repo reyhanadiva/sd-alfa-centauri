@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Send, X } from "lucide-react";
+import { MessageCircleMore, Send, X } from "lucide-react";
+import { ToyStar } from "./space/Art";
 import Image from "next/image";
 import { getT, type Lang } from "@/lib/i18n";
 
@@ -32,7 +33,8 @@ export function AskWidget({ lang }: { lang: Lang }) {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: a.greeting }]);
   const [q, setQ] = useState("");
   const [typing, setTyping] = useState(false);
-  // Balon sapaan kecil di atas logo: muncul setelah 3 detik, hilang sendiri setelah 11 detik, bisa ditutup.
+  // Balon sapaan di atas tombol: muncul berkala & bergiliran (masukan Des 2026: boleh sedikit "mengganggu"),
+  // berhenti total setelah pengunjung menutupnya atau membuka asisten.
   const [bubble, setBubble] = useState(false);
   const [bi, setBi] = useState(0); // pertanyaan sapaan yang sedang tampil
   const quiet = useRef(false); // true setelah pengunjung menutup sapaan atau membuka asisten: tidak muncul lagi
@@ -41,13 +43,24 @@ export function AskWidget({ lang }: { lang: Lang }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Sapaan satu kali saja: muncul setelah 8 dtk, hilang sendiri 7 dtk kemudian. Tidak berulang agar tidak menutupi tombol daftar.
-    // Ponsel (< 640px): tidak muncul otomatis, karena balon menutupi chip akreditasi dan kartu. Asisten tetap bisa dibuka.
-    if (!window.matchMedia("(min-width: 640px)").matches) return;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    timers.push(setTimeout(() => { if (!quiet.current) { setBi(0); setBubble(true); } }, 8000));
-    timers.push(setTimeout(() => setBubble(false), 15000));
-    return () => timers.forEach(clearTimeout);
+    // Pertama setelah 6 dtk, tampil 7 dtk, lalu muncul lagi tiap 25 dtk (HP: 40 dtk) dengan pertanyaan berikutnya.
+    const wide = window.matchMedia("(min-width: 640px)").matches;
+    const every = wide ? 25000 : 40000;
+    let n = 0;
+    let hide: ReturnType<typeof setTimeout> | undefined;
+    const show = () => {
+      if (quiet.current || document.hidden) return;
+      setBi(n++);
+      setBubble(true);
+      hide = setTimeout(() => setBubble(false), 7000);
+    };
+    const first = setTimeout(show, 6000);
+    const loop = setInterval(show, every);
+    return () => {
+      clearTimeout(first);
+      clearInterval(loop);
+      if (hide) clearTimeout(hide);
+    };
   }, []);
 
   useEffect(() => {
@@ -139,30 +152,35 @@ export function AskWidget({ lang }: { lang: Lang }) {
         </div>
       )}
 
-      {/* Logo sebagai asisten: tombol bulat berlogo bintang + balon ucapan kecil di atasnya */}
+      {/* Asisten: tombol bulat + balon sapaan berkala di atasnya */}
       <div className="fixed bottom-4 right-4 z-[56] sm:right-6">
         {bubble && !open && (
           <div key={bi} className="bubble-in absolute bottom-[calc(100%+0.8rem)] right-0 w-max max-w-[min(16rem,calc(100vw-2rem))] origin-bottom-right">
-            <div className="relative flex items-center gap-1 rounded-2xl rounded-br-md bg-white py-2 pl-4 pr-2 text-[15px] font-semibold leading-snug text-navy-900 shadow-lift ring-2 ring-brand-500/30">
+            <div className="relative flex items-center gap-1 rounded-2xl rounded-br-md bg-white py-2.5 pl-4 pr-2 text-[15px] font-semibold leading-snug text-navy-900 shadow-[0_5px_0_0_#ffc83a,0_18px_40px_-14px_rgb(28_38_113/0.45)] ring-2 ring-toy-yellow">
               <button type="button" onClick={toggle} className="text-left">{a.bubbles[bi % a.bubbles.length]}</button>
               <button type="button" onClick={() => { quiet.current = true; setBubble(false); }} aria-label={a.bubbleClose} className="grid size-7 shrink-0 place-items-center rounded-full text-navy-700 transition hover:bg-brand-50 hover:text-navy-900">
                 <X size={16} aria-hidden />
               </button>
-              <span aria-hidden className="absolute -bottom-1.5 right-6 size-3 rotate-45 bg-white ring-1 ring-brand-100 [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
+              <span aria-hidden className="absolute -bottom-2 right-6 size-3.5 rotate-45 bg-white ring-2 ring-toy-yellow [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
             </div>
           </div>
         )}
+        {/* Tombol asisten: bulat biru logo bergaya mainan 3D + denyut lingkaran halus (diam saat "kurangi gerakan") */}
         <button
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-label={open ? a.fabClose : a.fab}
-          className="group relative grid size-14 place-items-center rounded-full bg-white shadow-lift ring-2 ring-brand-500 transition active:scale-95"
+          className="group relative grid size-16 place-items-center rounded-full bg-[linear-gradient(160deg,#6aa2ff_0%,#4a84f8_45%,#2f63d6_100%)] text-white shadow-[0_6px_0_0_#2450b3,0_16px_30px_-10px_rgb(36_80_179/0.7)] ring-4 ring-white transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_0_#2450b3]"
         >
+          {!open && <span aria-hidden className="fab-ping absolute inset-0 rounded-full ring-4 ring-[#4a84f8]" />}
           {open ? (
-            <X size={24} aria-hidden className="text-navy-900" />
+            <X size={26} aria-hidden />
           ) : (
-            <Image src="/images/logo-star.png" alt="" width={208} height={232} className="relative h-8 w-auto" />
+            <>
+              <MessageCircleMore size={30} aria-hidden strokeWidth={2.2} className="drop-shadow-[0_2px_0_rgb(20_50_140/0.35)]" />
+              <ToyStar uid="fab-star" color="yellow" className="absolute -right-1.5 -top-1.5 w-6 rotate-12 drop-shadow-[0_2px_2px_rgb(0_0_0/0.25)]" />
+            </>
           )}
         </button>
       </div>

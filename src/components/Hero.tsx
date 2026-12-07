@@ -6,8 +6,7 @@ import { CertificateDialog } from "./CertificateDialog";
 import { HeroScene } from "./hero/HeroScene";
 import { Magnetic } from "./Magnetic";
 import { MotionToggle } from "./MotionToggle";
-import { CloudBank, Sparkle, ToyStar } from "./space/Art";
-import { ALIEN_SEQ, Sprite, WAVE_SEQ } from "./space/Sprite";
+import { CloudBank, Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
 
 const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
@@ -16,17 +15,24 @@ const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
 
 // Tiga kata ranah di subjudul jadi "keping mainan" berwarna ranahnya (sama dengan tab Program dan kelompok Prestasi).
 const RANAH = ["text-taqwa-ink", "text-cerdas-ink", "text-kreatif-ink"];
+// Ketiga keping selalu satu baris (tidak pernah "Kreatif" sendirian di baris kedua).
 function SubRanah({ text }: { text: string }) {
   let k = 0;
+  const cut = text.indexOf("**");
+  const lead = cut < 0 ? text : text.slice(0, cut);
+  const chips = cut < 0 ? "" : text.slice(cut);
   return (
     <>
-      {text.split("**").map((part, i) =>
-        i % 2 ? (
-          <strong key={i} className={`ml-1 inline-block rounded-full bg-white/90 px-2.5 py-0.5 font-semibold shadow-[0_3px_0_0_rgb(28_38_113/0.12)] ${RANAH[k++ % 3]}`}>{part}</strong>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
-      )}
+      <span>{lead}</span>
+      <span className="inline-block whitespace-nowrap">
+        {chips.split("**").map((part, i) =>
+          i % 2 ? (
+            <strong key={i} className={`${k === 0 ? "" : "ml-1"} inline-block rounded-full bg-white/90 px-2.5 py-0.5 font-semibold shadow-[0_3px_0_0_rgb(28_38_113/0.12)] ${RANAH[k++ % 3]}`}>{part}</strong>
+          ) : (
+            <span key={i}>{part}</span>
+          ),
+        )}
+      </span>
     </>
   );
 }
@@ -36,8 +42,9 @@ function SubRanah({ text }: { text: string }) {
   - Foto siswa asli memenuhi tinggi layar (latarnya dihapus: public/images/hero-siswa-cutout*.webp).
     Ganti foto: buat WebP/PNG siswa berlatar transparan, pangkas rapat di sekitar siswa, simpan dengan nama yang sama
     lalu sesuaikan aspect-[954/868] dengan ukuran barunya.
-  - Di belakangnya langit biru cerah (HeroScene: awan empuk hanyut, kilau, roket meluncur dengan asap putih
-    dari balik bahu siswa), sinar matahari berputar pelan, planet mainan, bintang mainan, satelit, astronot, UFO.
+  - Di belakangnya SATU dunia langit siang (HeroScene: awan empuk hanyut, kilau, satu roket meluncur dengan asap
+    putih dari balik bahu siswa), sinar matahari berputar pelan, satu planet jauh, kilau kecil. Sengaja tidak ramai
+    (masukan Des 2026: detail boleh banyak tapi kecil dan menyatu, seperti hero English Now).
   - Bawah: deret awan putih yang menyambung ke section Tentang (tanpa garis potong).
   - Akreditasi: chip kaca kecil di kanan bawah (seperti hero lama). Tanpa parallax kursor.
 */
@@ -65,29 +72,13 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="absolute left-[58%] top-[62%] size-[150vmax] -translate-x-1/2 -translate-y-1/2 lg:left-[76%] lg:top-[48%]">
           <div className="spin size-full rounded-full opacity-60 [background:repeating-conic-gradient(from_0deg,rgb(255_255_255/0.28)_0deg_7deg,transparent_7deg_20deg)] [mask-image:radial-gradient(closest-side,black_8%,transparent_70%)]" style={{ "--dur": "200s" } as React.CSSProperties} />
         </div>
-        <Toy name="planet-orange" sizes="(min-width:1024px) 300px, 40vw" className="bob absolute -right-[8%] top-[47%] w-[38vw] max-w-[16rem] sm:-right-[3%] sm:top-[30%] lg:right-[3%] lg:top-[9%] lg:w-[19vw] lg:max-w-[19rem]" style={{ "--dur": "11s", "--b": "-10px", "--r": "-6deg" } as React.CSSProperties} />
-        <Toy name="planet-blue" sizes="112px" className="bob absolute left-[18%] top-[12%] hidden w-16 lg:block xl:w-20" style={{ "--dur": "9s", "--b": "-8px", "--r": "10deg", "--delay": "-3s" } as React.CSSProperties} />
-        <Toy name="star" sizes="80px" className="bob absolute right-[34%] top-[12%] hidden w-12 sm:block lg:right-auto lg:left-[30%] lg:top-[33%] lg:w-14" style={{ "--dur": "6s", "--b": "-10px", "--r": "14deg" } as React.CSSProperties} />
-        <ToyStar uid="hero-star2" color="red" className="bob absolute left-[3%] top-[36%] hidden w-8 lg:[@media(min-height:760px)]:block" style={{ "--dur": "7s", "--b": "-8px", "--r": "-12deg", "--delay": "-2s" } as React.CSSProperties} />
-        <div className="drift-x absolute left-0 top-[15%] hidden lg:block" style={{ "--dur": "70s", "--delay": "-20s" } as React.CSSProperties}>
-          <Toy name="satellite" sizes="140px" className="w-20 -rotate-12 lg:w-28" />
-        </div>
-        <Sparkle className="twinkle absolute left-[22%] top-[30%] w-4" color="#ffffff" />
-        <Sparkle className="twinkle absolute left-[56%] top-[44%] w-3 [animation-delay:1.3s]" color="#fff6c8" />
-        <Sparkle className="twinkle absolute right-[30%] top-[16%] w-5 [animation-delay:2.1s]" color="#ffffff" />
-        {/* UFO mampir sebentar, lalu pergi */}
-        <div className="ufo-visit absolute left-[37%] top-[8%] hidden lg:block">
-          <div className="relative w-32 xl:w-40">
-            <div className="ufo-beam absolute left-1/2 top-[80%] h-24 w-[70%] -translate-x-1/2 bg-[linear-gradient(180deg,rgb(255_243_196/0.85),rgb(255_243_196/0))] [clip-path:polygon(28%_0,72%_0,100%_100%,0_100%)]" />
-            <Sprite src="/sprites/alien.webp" frames={8} w={298} h={260} seq={ALIEN_SEQ} className="relative w-full drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)]" />
-          </div>
-        </div>
-        {/* Astronot melayang di sisi kiri atas */}
-        <div className="absolute left-[4%] top-[15%] hidden lg:[@media(min-height:800px)]:block">
-          <div className="bob w-20 xl:w-24" style={{ "--dur": "7s", "--b": "-14px", "--r": "-6deg" } as React.CSSProperties}>
-            <Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full drop-shadow-[0_14px_18px_rgba(20,70,140,0.25)]" />
-          </div>
-        </div>
+        {/* Satu planet jauh, setengah tertutup awan: bagian dari langit, bukan tempelan */}
+        <Toy name="planet-orange" sizes="(min-width:1024px) 220px, 30vw" className="bob absolute -right-[6%] top-[44%] w-[30vw] max-w-[12rem] opacity-95 sm:-right-[2%] sm:top-[28%] lg:right-[6%] lg:top-[11%] lg:w-[13vw] lg:max-w-[14rem]" style={{ "--dur": "13s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties} />
+        {/* Kilau kecil: detail halus, tidak bersaing dengan judul */}
+        <Sparkle className="twinkle absolute left-[22%] top-[24%] w-3.5" color="#ffffff" />
+        <Sparkle className="twinkle absolute left-[48%] top-[16%] hidden w-3 [animation-delay:1.3s] lg:block" color="#fff6c8" />
+        <Sparkle className="twinkle absolute right-[30%] top-[9%] w-4 [animation-delay:2.1s]" color="#ffffff" />
+        <Sparkle className="twinkle absolute left-[8%] top-[62%] hidden w-3 [animation-delay:0.6s] lg:block" color="#ffffff" />
       </div>
 
       {/* Foto siswa: besar, menempel di bawah, ditutup tepi planet */}
@@ -113,7 +104,7 @@ export function Hero({ lang }: { lang: Lang }) {
             <W i={0}>To</W> <W i={1}>Be</W> <W i={2}>The</W> <W i={3}>Finest</W>{" "}
             <W i={4}>School</W> <W i={5}>In</W> <W i={6}>The</W> <W i={7}>World</W>
           </h1>
-          <p className="animate-fade-up mt-4 max-w-md text-[17px] leading-relaxed text-navy-800 sm:text-lg" style={{ animationDelay: "750ms" }}>
+          <p className="animate-fade-up mt-4 max-w-xl text-[17px] leading-relaxed text-navy-800 sm:text-lg" style={{ animationDelay: "750ms" }}>
             <SubRanah text={hero.sub} />
           </p>
           <div className="animate-fade-up mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "900ms" }}>
