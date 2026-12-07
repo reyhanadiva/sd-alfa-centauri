@@ -299,4 +299,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Pesan WhatsApp memakai spasi biasa (bukan spasi tak-putus) di nama sekolah.
 - [x] `priority` gambar (usang di Next.js 16) diganti `preload` / `loading="eager"`.
 - [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, semua keadaan tab), tidak ada luapan horizontal di 9 ukuran layar, tidak ada error konsol.
-- [ ] Kecepatan HP (Lighthouse simulasi) ±78–88, berubah-ubah antar-pengukuran; LCP terukur nyata ±0,3 dtk. Belum ada perubahan besar di sisi ini.
+- [x] Hemat baterai: animasi berulang (melayang, berkedip, sprite) hanya berjalan di bagian yang terlihat; kanvas langit hero ±30 fps di luar penerbangan roket. Kerja "style & layout" di HP turun ±25%.
+- [x] "Kurangi gerakan": daftar guru yang digulir ke samping bisa difokus & digulir dengan keyboard.
+- [ ] Kecepatan HP (Lighthouse simulasi) ±86–91, masih berubah-ubah antar-pengukuran; LCP nyata (tanpa simulasi) ±0,3 dtk.
+- [ ] **Pilihan bingkai kartu guru**: terpasang A (kartu kru). Alternatif B (jendela lengkung) dan C (persegi penuh ala English Now) sudah dibuatkan contoh gambar; tinggal pilih bila ingin ganti.
