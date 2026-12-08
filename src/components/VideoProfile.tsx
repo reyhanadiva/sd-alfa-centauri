@@ -8,7 +8,9 @@ import { getT, type Lang } from "@/lib/i18n";
 
 // Video profil yang langsung berjalan (muted, loop) saat terlihat di layar, seperti website SMP.
 // - mp4: <video> autoplay, otomatis jeda saat keluar layar, ada tombol jeda dan suara.
-// - youtubeId: iframe dimuat hanya saat terlihat (hemat bandwidth), autoplay muted loop.
+// - youtubeId: iframe dimuat hanya saat terlihat (hemat bandwidth), autoplay muted loop. Saat discroll keluar layar,
+//   video DIJEDA (protokol IFrame API: jabat tangan "listening", perintah diulang sampai pemutar melapor berhenti)
+//   dan lanjut dari detik yang sama saat kembali. Bila pengunjung sendiri yang menjeda, tidak diputar ulang otomatis.
 // - keduanya kosong: tampil poster dengan tombol putar (belum ada video).
 // "Reduce motion": tidak autoplay, pengunjung menekan putar sendiri.
 export function VideoProfile({ lang, className = "" }: { lang: Lang; className?: string }) {
@@ -58,15 +60,59 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
     }
   }, [inView, reduced, mp4]);
 
-  // YouTube: jeda saat keluar layar, lanjut dari titik terakhir saat kembali.
+  // YouTube IFrame API tanpa skrip tambahan: dengar laporan pemutar (siap, status, detik) lewat postMessage.
+  const yt = useRef({ ready: false, state: -1, pausedByUs: false });
   useEffect(() => {
-    const w = frameRef.current?.contentWindow;
-    if (!w || !ytLoaded) return;
-    const cmd = (func: string) =>
-      w.postMessage(JSON.stringify({ event: "command", func, args: "" }), "*");
-    if (inView && !reduced) cmd("playVideo");
-    else if (!inView) cmd("pauseVideo");
-  }, [inView, reduced, ytLoaded]);
+    if (!youtubeId) return;
+    const onMsg = (e: MessageEvent) => {
+      if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || e.source !== frameRef.current?.contentWindow) return;
+      let d: { event?: string; info?: unknown } | null = null;
+      try {
+        d = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (!d || typeof d !== "object") return;
+      if (d.event === "onReady") yt.current.ready = true;
+      if (d.event === "onStateChange" && typeof d.info === "number") yt.current.state = d.info;
+      if (d.event === "infoDelivery" && d.info && typeof d.info === "object") {
+        yt.current.ready = true;
+        const st = (d.info as { playerState?: number }).playerState;
+        if (typeof st === "number") yt.current.state = st;
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [youtubeId]);
+
+  const ytSend = (msg: Record<string, unknown>) =>
+    frameRef.current?.contentWindow?.postMessage(JSON.stringify({ id: "profil", channel: "widget", ...msg }), "*");
+
+  // jabat tangan: pemutar baru mengirim laporan & menerima perintah setelah menerima "listening"
+  const onFrameLoad = () => {
+    let n = 0;
+    const t = setInterval(() => {
+      if (yt.current.ready || ++n > 20) return clearInterval(t);
+      ytSend({ event: "listening" });
+    }, 250);
+    ytSend({ event: "listening" });
+  };
+
+  // Jeda saat keluar layar (perintah diulang sampai pemutar melapor jeda), lanjut saat kembali bila kita yang menjeda.
+  useEffect(() => {
+    if (!ytLoaded || !youtubeId) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const cmd = (func: string) => ytSend({ event: "command", func, args: [] });
+    if (!inView) {
+      if (yt.current.state === 1 || yt.current.state === 3 || yt.current.state === -1) yt.current.pausedByUs = true;
+      cmd("pauseVideo");
+      for (const ms of [300, 900, 2000]) timers.push(setTimeout(() => yt.current.state !== 2 && cmd("pauseVideo"), ms));
+    } else if (!reduced && yt.current.pausedByUs) {
+      yt.current.pausedByUs = false;
+      cmd("playVideo");
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [inView, reduced, ytLoaded, youtubeId]);
 
   const toggle = () => {
     const v = videoRef.current;
@@ -75,8 +121,10 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
     else v.pause();
   };
 
+  // origin hanya dibaca di browser (iframe baru dirender setelah terlihat, jadi tidak ada di HTML server)
+  const origin = ytLoaded && typeof window !== "undefined" ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
   const ytSrc = youtubeId
-    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1&autoplay=${reduced ? 0 : 1}&mute=1&loop=1&playlist=${youtubeId}&controls=1&playsinline=1&rel=0&modestbranding=1`
+    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1${origin}&autoplay=${reduced ? 0 : 1}&mute=1&loop=1&playlist=${youtubeId}&controls=1&playsinline=1&rel=0&modestbranding=1`
     : null;
 
   return (
@@ -126,6 +174,7 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
           loading="lazy"
+          onLoad={onFrameLoad}
           className="absolute inset-0 size-full"
         />
       ) : (

@@ -533,7 +533,7 @@ html {
 [data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
   .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
   .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
-  .ufo-visit, .animate-float, .animate-pulse-dot) {
+  .ufo-visit, .animate-float, .animate-pulse-dot, .bus-run, .bus-bob, .wheel, .flag-wave, .bird-fly, .bird-flap) {
   animation-play-state: paused !important;
 }
 
@@ -615,6 +615,29 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
   .antenna, .blink, .pl-spin, .rk-glint, .rk-spark { animation: none !important; }
   .rk-glint, .rk-spark { opacity: 0; }
   .drift-x { translate: 26vw 0; }
+}
+
+/* Footer (FooterScene): bus sekolah melintas, roda berputar, bendera berkibar */
+@keyframes bus-run { from { translate: -12rem 0; } to { translate: calc(100vw + 2rem) 0; } }
+.bus-run { animation: bus-run 26s linear -9s infinite; }
+@keyframes bus-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.5px; } }
+.bus-bob { animation: bus-bob .42s ease-in-out infinite; }
+@keyframes wheel { to { rotate: 360deg; } }
+svg .wheel { transform-box: fill-box; transform-origin: center; animation: wheel .9s linear infinite; }
+@keyframes flag-wave { 0%, 100% { scale: 1 1; } 50% { scale: .82 1.06; } }
+svg .flag-wave { transform-box: fill-box; transform-origin: 0 50%; animation: flag-wave 1.6s ease-in-out infinite; }
+/* Burung di hero: terbang melintas pelan sambil mengepak halus */
+@keyframes bird-fly {
+  0% { translate: -14vw 2vh; opacity: 0; }
+  8%, 90% { opacity: 1; }
+  100% { translate: 46vw -6vh; opacity: 0; }
+}
+.bird-fly { animation: bird-fly 30s linear -6s infinite; }
+@keyframes bird-flap { from { scale: 1 1; } to { scale: 1 .84; } }
+.bird-flap { transform-origin: 50% 40%; animation: bird-flap .5s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .bus-run, .bus-bob, svg .wheel, svg .flag-wave, .bird-fly, .bird-flap { animation: none !important; }
+  .bus-run { translate: 30vw 0; }
 }
 
 /* UFO berkunjung sebentar tiap 26 detik: masuk dari kanan atas, melayang, pergi ke atas */

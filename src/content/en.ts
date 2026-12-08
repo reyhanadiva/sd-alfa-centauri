@@ -284,6 +284,7 @@ export const en: Content = {
     register: "Apply Now", registerWa: wa(`I would like to apply for SPMB ${spmb.academicYear}.`),
     ask: "Ask admin", askWa: wa("I would like to ask a question."),
     brosur: "Download admissions brochure (Indonesian, PDF)",
+    emblemA: "Alpha\u00a0Centauri", emblemB: "Southern Cross",
     about: "An inclusive elementary school in Bandung, accredited A.",
     explore: "Explore", visit: "Visit us", network: "Education network",
     explorer: [["About", "#tentang"], ["Programs", "#program"], ["Facilities", "#fasilitas"], ["Teachers & Staff", "#guru"], ["Achievements", "#prestasi"], ["News", "#berita"], ["FAQ", "#faq"], ["Location", "#lokasi"]],

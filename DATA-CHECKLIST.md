@@ -303,3 +303,24 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] "Kurangi gerakan": daftar guru yang digulir ke samping bisa difokus & digulir dengan keyboard.
 - [ ] Kecepatan HP (Lighthouse simulasi) ±86–91, masih berubah-ubah antar-pengukuran; LCP nyata (tanpa simulasi) ±0,3 dtk.
 - [ ] **Pilihan bingkai kartu guru**: terpasang A (kartu kru). Alternatif B (jendela lengkung) dan C (persegi penuh ala English Now) sudah dibuatkan contoh gambar; tinggal pilih bila ingin ganti.
+
+## Putaran 21 (8 Des 2026: foto, footer, CTA, video, burung)
+
+**Foto guru & staf (potret versi 3.1, 61 orang diproses ulang)**
+- [x] Tepi rambut foto berlatar dinding (Riksandi Ihza, Tria, Huri, Syahrul) tidak lagi tampak "dipotong": pita tepi rambut lebih lebar dan warna tepi dirambatkan dari dalam, jadi "tutup" putih di atas rambut hilang.
+- [x] **Pencahayaan disamakan**: kecerahan wajah digeser ke sasaran yang sama (rentang kecerahan wajah 45–72 menyempit jadi 55–69), rona putih sedikit diseragamkan. Perbedaan warna kulit asli tetap dipertahankan; yang disamakan hanya cahaya.
+
+**Footer baru (acuan footer TK & English Now)**
+- [x] Kota mainan (satu gambar) diganti adegan yang digambar kode: bukit berlapis, awan menyeberang di antara bukit, matahari mengintip dengan sinar berputar sangat pelan, pohon, sekolah kecil dengan bendera Merah Putih berkibar, dan bus sekolah kuning "SD ALFA CENTAURI" yang melintas (roda berputar). Hak cipta di atas rumput.
+- [x] CTA kini berupa kartu biru bersudut bulat di atas footer terang.
+
+**CTA**
+- [x] Bintang tersenyum diganti **rasi Alfa Centauri yang menunjuk ke Gubuk Penceng** (rasi penunjuk arah selatan). Alfa Centauri digambar sebagai bintang ganda yang intinya saling mengorbit pelan.
+- [ ] **Pilih lambang CTA**: A rasi (terpasang), B bintang logo putih, C bintang mainan tanpa wajah. Contoh gambar sudah dikirim; ganti cukup di satu baris `CTA_EMBLEM` (Closing.tsx).
+- [x] Awan CTA kini menyeberangi langit (±40–60 detik sekali lintas) di jalur yang tidak melewati teks.
+
+**Lainnya**
+- [x] Video profil YouTube dijeda otomatis saat discroll keluar layar (protokol IFrame API dengan jabat tangan, perintah diulang sampai pemutar melapor berhenti) dan lanjut dari detik yang sama saat kembali. Tidak diputar ulang bila pengunjung sendiri yang menjedanya. *Belum bisa diuji dengan YouTube asli di lingkungan kerja ini (YouTube diblokir); mohon dicek di situs live.*
+- [x] Burung di hero kini terbang melintas pelan (±30 detik) sambil naik-turun dan mengepak halus.
+- [x] Teks hak cipta di atas rumput memenuhi kontras WCAG (hijau digelapkan).
+- [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, kurangi gerakan), tidak ada luapan horizontal 320–1920 px.

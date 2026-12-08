@@ -3,8 +3,13 @@ import { ArrowUpRight, Download, Mail, MapPin, MessageCircle, Phone } from "luci
 import { lokasi, site, thisYear } from "@/lib/site";
 import { getT, type Lang } from "@/lib/i18n";
 import { Magnetic } from "./Magnetic";
-import { Sparkle, ToyStar } from "./space/Art";
+import { Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
+import { CtaEmblem, type EmblemVariant } from "./CtaEmblem";
+import { FooterScene } from "./FooterScene";
+
+// Lambang pusat CTA. Ganti ke "logo" atau "mainan" untuk pilihan lain (contoh gambar di DATA-CHECKLIST putaran 21).
+const CTA_EMBLEM: EmblemVariant = "rasi";
 
 function InstagramIcon() {
   return (
@@ -31,15 +36,22 @@ function Tile({ tone, children }: { tone: keyof typeof CONTACT_TILE; children: R
   );
 }
 
+// Awan CTA berjalan di "jalur" yang tidak melintasi teks: di atas lambang dan di bawah tautan brosur.
+const CTA_CLOUDS = [
+  { name: "cloud-wide", top: "1.25rem", w: "w-32 opacity-95 lg:w-44", dur: "46s", delay: "-6s", bob: "8s", rest: "4vw" },
+  { name: "cloud-tiny", top: "5rem", w: "hidden w-14 opacity-70 md:block lg:w-20", dur: "60s", delay: "-38s", bob: "9s", rest: "70vw" },
+  { name: "cloud-small", top: "calc(100% - 6.25rem)", w: "w-24 opacity-90 lg:w-28", dur: "40s", delay: "-25s", bob: "7s", rest: "82vw" },
+] as const;
+
 export function Closing({ lang }: { lang: Lang }) {
   const { closing: c, lokasi: loc } = getT(lang);
   return (
-    <div className="relative isolate">
-      {/* ---------- CTA: langit biru logo ---------- */}
+    <div className="relative isolate bg-[linear-gradient(180deg,transparent_50%,#f4f9ff_50%)]">
+      {/* ---------- CTA: langit biru logo, sudut bawah membulat di atas footer terang ---------- */}
       <section
         id="spmb"
         aria-labelledby="cta-title"
-        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-48 pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-56 sm:pt-24 lg:pb-[20rem]"
+        className="relative overflow-hidden rounded-[3rem] px-5 pb-28 pt-20 text-center text-white sm:rounded-[4.5rem] sm:px-8 sm:pb-32 sm:pt-24"
         style={{
           background:
             "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3a6fe0 68%,#3168d8 100%)",
@@ -50,8 +62,14 @@ export function Closing({ lang }: { lang: Lang }) {
           <div className="absolute left-1/2 top-24 size-[70rem] -translate-x-1/2 -translate-y-1/2">
             <div className="spin size-full rounded-full opacity-50 [background:repeating-conic-gradient(from_0deg,rgb(255_255_255/0.16)_0deg_6deg,transparent_6deg_18deg)] [mask-image:radial-gradient(closest-side,black_10%,transparent_68%)]" style={{ "--dur": "220s" } as React.CSSProperties} />
           </div>
-          <Toy name="cloud-wide" className="drift-slow absolute left-[3%] top-28 hidden w-40 opacity-95 md:block lg:w-48 h-auto" />
-          <Toy name="cloud-small" className="drift-slow absolute right-[5%] top-[50%] hidden w-24 opacity-90 [animation-delay:-9s] md:block lg:w-28 h-auto" />
+          {/* awan menyeberang langit (±45–60 dtk sekali lintas), naik-turun pelan */}
+          {CTA_CLOUDS.map((k) => (
+            <div key={k.name} className="cloud-cross absolute left-0" style={{ top: k.top, "--dur": k.dur, "--delay": k.delay, "--rest": k.rest } as React.CSSProperties}>
+              <div className="cloud-bob" style={{ "--bob": k.bob } as React.CSSProperties}>
+                <Toy name={k.name} sizes="200px" className={`h-auto ${k.w}`} />
+              </div>
+            </div>
+          ))}
           <div className="absolute left-[7%] top-[44%] hidden w-16 md:block lg:left-[11%] lg:w-20">
             <Toy name="balloon" className="bob w-full h-auto" style={{ "--dur": "9s", "--b": "-14px", "--r": "3deg" } as React.CSSProperties} />
           </div>
@@ -62,20 +80,8 @@ export function Closing({ lang }: { lang: Lang }) {
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          {/* pusat: "bintang kembar" Alfa Centauri. Bintang kuning tersenyum dan bintang merah kecil saling
-              mengorbit pelan (satu putaran 22 detik), keduanya tetap tegak. Gerak CSS saja, tanpa bingkai sprite. */}
-          <div aria-hidden className="bob relative size-36 sm:size-44" style={{ "--dur": "7s", "--b": "-6px" } as React.CSSProperties}>
-            <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(255_236_170/0.55),transparent_62%)]" />
-            <div className="absolute inset-[12%] rounded-full border-2 border-dashed border-white/35" />
-            <div className="spin absolute inset-0" style={{ "--dur": "22s" } as React.CSSProperties}>
-              <div className="spin-rev absolute left-[41%] top-1/2 w-[56%] -translate-x-1/2 -translate-y-1/2" style={{ "--dur": "22s" } as React.CSSProperties}>
-                <Toy name="star-smile" sizes="(min-width: 640px) 100px, 82px" className="h-auto w-full drop-shadow-[0_10px_14px_rgb(20_50_140/0.35)]" />
-              </div>
-              <div className="spin-rev absolute left-[88%] top-1/2 w-[24%] -translate-x-1/2 -translate-y-1/2" style={{ "--dur": "22s" } as React.CSSProperties}>
-                <Toy name="star-red" sizes="48px" className="h-auto w-full drop-shadow-[0_6px_10px_rgb(20_50_140/0.35)]" />
-              </div>
-            </div>
-          </div>
+          {/* pusat: lambang CTA (pilihan di CtaEmblem.tsx: "rasi", "logo", "mainan") */}
+          <CtaEmblem variant={CTA_EMBLEM} labelA={c.emblemA} labelB={c.emblemB} />
           <h2 id="cta-title" className="mt-7 text-balance text-[2.6rem] font-black leading-[1.02] tracking-[-0.025em] !text-white [text-shadow:0_4px_0_rgb(20_50_140/0.35)] sm:text-6xl lg:text-[4.4rem]">
             {c.title[0]}
             <span className="whitespace-nowrap">{c.title[1]}</span>
@@ -112,22 +118,11 @@ export function Closing({ lang }: { lang: Lang }) {
           </a>
         </div>
 
-        {/* kota mainan di kaki langit: sekolah, bus kuning, rumah, bukit. Berdiri di "tanah" hijau selebar layar,
-            lalu footer terang di bawahnya. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0">
-          <div className="relative">
-            {/* bukit samping (layar lebar): menyambung kota sampai tepi layar */}
-            <span className="absolute -left-[6%] bottom-0 hidden h-[34%] w-[36%] rounded-t-[100%] bg-[linear-gradient(180deg,#a6d23a,#6fa618)] shadow-[inset_0_8px_0_rgb(255_255_255/0.22)] lg:block" />
-            <span className="absolute -right-[6%] bottom-0 hidden h-[40%] w-[38%] rounded-t-[100%] bg-[linear-gradient(180deg,#9fcd32,#6aa016)] shadow-[inset_0_8px_0_rgb(255_255_255/0.22)] lg:block" />
-            <Toy name="toy-town" sizes="(min-width: 1024px) 68rem, 140vw" className="relative left-1/2 h-auto w-[140%] max-w-none -translate-x-1/2 sm:w-[110%] lg:w-[min(100%,68rem)]" />
-          </div>
-          <div className="h-3 bg-[linear-gradient(180deg,#64991a,#578a14)] sm:h-4" />
-        </div>
       </section>
 
       {/* ---------- Footer terang ---------- */}
-      <footer className="bg-[#f4f9ff] text-navy-800">
-        <div className="mx-auto w-full max-w-[78rem] px-5 pb-24 pt-6 sm:px-8 sm:pb-8">
+      <footer className="bg-[linear-gradient(180deg,#f4f9ff_0%,#e4f2ff_70%,#d6ecff_100%)] text-navy-800">
+        <div className="mx-auto w-full max-w-[78rem] px-5 pb-4 pt-14 sm:px-8 sm:pt-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_0.7fr_1.2fr_1fr] lg:gap-12">
             <div className="col-span-2 lg:col-span-1">
               <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="260px" className="h-12 w-auto" />
@@ -135,11 +130,6 @@ export function Closing({ lang }: { lang: Lang }) {
                 {c.about}
               </p>
               <p className="mt-3 max-w-xs text-[15px] font-bold leading-snug" style={{ color: LOGO_BLUE }}>{site.tagline}</p>
-              <div aria-hidden className="mt-5 flex items-end gap-3">
-                <Toy name="rocket" className="w-8 rotate-[18deg] h-auto" />
-                <Toy name="planet-orange" className="w-12 h-auto" />
-                <ToyStar uid="foot-star" color="yellow" className="w-7 -rotate-12" />
-              </div>
             </div>
 
             <nav aria-label={c.explore} className="order-3 lg:order-none">
@@ -177,11 +167,13 @@ export function Closing({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-navy-900/10 pt-5 text-[14px] text-navy-700">
-            <p>© {thisYear} {site.name}. {c.rights}</p>
-            <span aria-hidden className="flex gap-1.5">
-              <span className="size-2.5 rounded-full bg-toy-red" /><span className="size-2.5 rounded-full bg-toy-yellow" /><span className="size-2.5 rounded-full bg-logo" /><span className="size-2.5 rounded-full bg-toy-green" />
-            </span>
+        </div>
+        {/* kaki footer: bukit, awan, sekolah, bus sekolah melintas; hak cipta di atas rumput */}
+        <FooterScene busLabel="SD ALFA CENTAURI" />
+        <div className="bg-[#2f7d3b] pb-24 text-white sm:pb-5">
+          <div className="mx-auto flex w-full max-w-[78rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 text-[14px] sm:px-8">
+            <p>© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
+            <p className="font-display font-bold">{site.tagline}</p>
           </div>
         </div>
       </footer>

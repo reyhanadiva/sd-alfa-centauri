@@ -16,7 +16,11 @@ Versi 3 (7 Des 2026):
   (c) membuang pulau yang tidak menyentuh tubuh.
 - Foto berlatar dinding biasa: segmentasi, badan diisi utuh dari bahu ke bawah, lalu alpha matting di tepi.
 - Warna: sisa hijau dinetralkan hanya pada area pucat (kemeja/kerudung) dan tepi, jadi benda yang memang
-  berwarna tidak berubah. Warna tepi dihitung ulang (pymatting) supaya tidak ada garis putih/hijau.
+  berwarna tidak berubah. Warna tepi dihitung ulang (pymatting) lalu dirambatkan dari bagian dalam (defringe),
+  supaya tidak ada pinggiran putih/hijau di rambut.
+- Versi 3.1 (8 Des 2026): PENCAHAYAAN DISAMAKAN antar-foto. Kecerahan wajah digeser ke sasaran yang sama (kurva
+  gamma pada L), sebagian perbedaan tetap dipertahankan supaya warna kulit asli tidak diseragamkan; rona putih
+  digeser sedikit ke rata-rata. Foto berlatar dinding: pita tepi rambut lebih lebar, jadi tidak tampak "dipotong".
 
 Butuh: pip install pillow numpy opencv-python-headless opencv-contrib-python-headless rembg pymatting
 Model YuNet (~230 KB) diunduh otomatis dari opencv_zoo (GitHub) ke scripts/.yunet.onnx saat pertama dipakai.
@@ -76,6 +80,49 @@ def centroid(a: np.ndarray, x0: int, x1: int) -> float | None:
     if m < 1:
         return None
     return float((sub.sum(0) * np.arange(x0, x1)).sum() / m)
+
+
+def defringe(fg: np.ndarray, a: np.ndarray) -> np.ndarray:
+    """Tepi (alpha < 0.95) diberi warna yang dirambatkan dari bagian dalam yang padat, supaya tidak ada pinggiran
+    putih/abu dari dinding atau kain di sekitar rambut dan bahu."""
+    core = (a > 0.95).astype(np.float32)
+    col = np.zeros_like(fg)
+    for k in (5, 11, 23):
+        w = cv2.GaussianBlur(core, (0, 0), k)
+        c = cv2.GaussianBlur(fg * core[..., None], (0, 0), k) / np.maximum(w, 1e-4)[..., None]
+        fill = (col.sum(2) == 0) & (w > 0.02)
+        col[fill] = c[fill]
+    t = np.clip((0.95 - a) / 0.6, 0, 1)[..., None] * (col.sum(2) > 0)[..., None]
+    return fg * (1 - t) + col * t
+
+
+FACE_L = 62.0   # kecerahan wajah sasaran (L, 0-100)
+KEEP = 0.35     # sisa perbedaan yang dipertahankan (warna kulit asli tetap berbeda; hanya pencahayaan yang disamakan)
+FACE_AB = (19.0, 27.0)
+
+
+def even_light(fg: np.ndarray, a: np.ndarray, eye_row: int, cx: int, dpx: float) -> np.ndarray:
+    """Menyamakan pencahayaan antar-foto: kecerahan wajah digeser ke FACE_L (dengan kurva gamma pada L, jadi
+    bayangan & sorotan tetap alami) dan rona putih digeser 30% ke rata-rata."""
+    rgb8 = np.clip(fg, 0, 255).astype(np.uint8)
+    lab = cv2.cvtColor(rgb8, cv2.COLOR_RGB2LAB).astype(np.float32)
+    y0, y1 = max(0, eye_row - round(0.4 * dpx)), eye_row + round(1.15 * dpx)
+    x0, x1 = max(0, cx - round(0.62 * dpx)), cx + round(0.62 * dpx)
+    m = a[y0:y1, x0:x1] > 0.95
+    if m.sum() < 200:
+        return fg
+    L = lab[..., 0] * 100 / 255
+    face = L[y0:y1, x0:x1][m]
+    cur = float(np.median(face))
+    tgt = FACE_L + KEEP * (cur - FACE_L)
+    g = float(np.clip(np.log(tgt / 100) / np.log(max(cur, 1) / 100), 0.6, 1.4))
+    L2 = 100 * np.power(np.clip(L / 100, 0, 1), g)
+    lab[..., 0] = L2 * 255 / 100
+    for i, t in ((1, FACE_AB[0]), (2, FACE_AB[1])):
+        cur_c = float(np.median(lab[..., i][y0:y1, x0:x1][m])) - 128
+        lab[..., i] = lab[..., i] + 0.3 * (t - cur_c)
+    out = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+    return out
 
 
 def portrait(src: str, dst: str, session) -> str:
@@ -151,6 +198,14 @@ def portrait(src: str, dst: str, session) -> str:
                 m[y, xs[0] : xs[-1] + 1] = 1
         sure_fg = cv2.erode(m, np.ones((13, 13), np.uint8))
         sure_bg = cv2.erode(1 - m, np.ones((13, 13), np.uint8))
+        # rambut/kepala: pita "belum pasti" lebih lebar supaya helai rambut mendapat transparansi halus,
+        # bukan garis potong yang keras
+        head = np.zeros_like(m)
+        head[: eye_row + round(0.6 * dpx)] = 1
+        wide_fg = cv2.erode(m, np.ones((31, 31), np.uint8))
+        wide_bg = cv2.erode(1 - m, np.ones((25, 25), np.uint8))
+        sure_fg = np.where(head > 0, wide_fg, sure_fg)
+        sure_bg = np.where(head > 0, wide_bg, sure_bg)
         tri = np.full(m.shape, 0.5)
         tri[sure_fg > 0] = 1.0
         tri[sure_bg > 0] = 0.0
@@ -185,8 +240,11 @@ def portrait(src: str, dst: str, session) -> str:
     cx = min(max(cx, fxw - 0.12 * wp), fxw + 0.12 * wp)
     x0 = int(round(min(max(cx - wp / 2, 0), ww - wp)))
 
-    fg = estimate_foreground_ml(rgb[:, x0 : x0 + wp].astype(np.float64) / 255, alpha[:, x0 : x0 + wp].astype(np.float64)) * 255
-    out = np.dstack([np.clip(fg, 0, 255), alpha[:, x0 : x0 + wp] * 255]).astype(np.uint8)
+    a = alpha[:, x0 : x0 + wp]
+    fg = estimate_foreground_ml(rgb[:, x0 : x0 + wp].astype(np.float64) / 255, a.astype(np.float64)) * 255
+    fg = defringe(fg.astype(np.float32), a)
+    fg = even_light(fg, a, eye_row, round(fxw - x0), dpx)
+    out = np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
     Image.fromarray(out, "RGBA").resize((OUT_W, OUT_H), Image.LANCZOS).save(dst, "WEBP", quality=86, method=6)
     shift = (x0 + wp / 2 - fxw) / wp
     return f"ok {'hijau' if green else 'dinding'} d={d:.0f}px geser={shift:+.2f} -> {dst}"
