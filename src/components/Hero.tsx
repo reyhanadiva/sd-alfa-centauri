@@ -8,6 +8,7 @@ import { Magnetic } from "./Magnetic";
 import { MotionToggle } from "./MotionToggle";
 import { CloudBank, Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
+import { Sprite } from "./space/Sprite";
 
 const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
   <span className="word" style={{ "--i": i } as React.CSSProperties}>{children}</span>
@@ -79,10 +80,14 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="absolute left-[27%] top-[17%] hidden w-[3.4rem] lg:block xl:left-[30%]">
           <Toy name="balloon" sizes="56px" className="bob h-auto w-full opacity-95" style={{ "--dur": "11s", "--b": "-12px", "--r": "2deg" } as React.CSSProperties} />
         </div>
-        {/* burung terbang melintas pelan dari kiri ke tengah langit (30 dtk), naik-turun dan mengepak halus */}
-        <div className="bird-fly absolute left-[22%] top-[27%] hidden w-11 lg:block">
-          <div className="bob" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties}>
-            <Toy name="birds" sizes="44px" className="bird-flap h-auto w-full" />
+        {/* dua burung terbang melintas pelan dari kiri ke tengah langit (30 dtk), sayap mengepak (sprite 6 frame),
+            kecepatan kepak sedikit berbeda supaya tidak serempak */}
+        <div className="bird-fly absolute left-[22%] top-[26%] hidden h-14 w-24 lg:block">
+          <div className="bob absolute bottom-0 right-0 w-12" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties}>
+            <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={12} className="w-full" />
+          </div>
+          <div className="bob absolute left-0 top-0 w-9" style={{ "--dur": "6s", "--b": "-8px", "--delay": "-2s" } as React.CSSProperties}>
+            <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={10} className="w-full" style={{ animationDelay: "-0.2s" }} />
           </div>
         </div>
         {/* Kilau kecil: detail halus, tidak bersaing dengan judul */}

@@ -321,6 +321,6 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 **Lainnya**
 - [x] Video profil YouTube dijeda otomatis saat discroll keluar layar (protokol IFrame API dengan jabat tangan, perintah diulang sampai pemutar melapor berhenti) dan lanjut dari detik yang sama saat kembali. Tidak diputar ulang bila pengunjung sendiri yang menjedanya. *Belum bisa diuji dengan YouTube asli di lingkungan kerja ini (YouTube diblokir); mohon dicek di situs live.*
-- [x] Burung di hero kini terbang melintas pelan (±30 detik) sambil naik-turun dan mengepak halus.
+- [x] Burung di hero kini terbang melintas pelan (±30 detik) sambil naik-turun. Sayapnya benar-benar mengepak (sprite 6 frame dari ChatGPT, frame diratakan pada posisi mata supaya badan tidak goyang); dua burung dengan kecepatan kepak berbeda. Gambar burung tidak diunduh di HP (burung hanya tampil di desktop).
 - [x] Teks hak cipta di atas rumput memenuhi kontras WCAG (hijau digelapkan).
 - [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, kurangi gerakan), tidak ada luapan horizontal 320–1920 px.

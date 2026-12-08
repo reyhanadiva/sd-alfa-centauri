@@ -9,7 +9,9 @@ dan latarnya kadang tidak benar-benar transparan. Skrip ini:
   3. memangkas tiap frame ke isinya, lalu MERATAKAN posisinya pada titik jangkar yang sama
      (--anchor bottom = kaki/dasar sejajar, center = titik tengah sejajar, top = ujung atas sejajar,
       cell = pertahankan posisi asli di dalam sel; paling cocok bila ChatGPT sudah menaruh objek di tempat yang sama
-      tiap sel dan hanya sebagian kecil yang bergerak, mis. tangan melambai),
+      tiap sel dan hanya sebagian kecil yang bergerak, mis. tangan melambai;
+      dark = sejajarkan titik tengah bagian paling gelap, mis. MATA, supaya badan diam dan hanya sayap/tangan
+      yang bergerak; cocok untuk burung mengepak),
   4. menyusun ulang menjadi satu baris frame berukuran sama, menyimpan WebP + ringkasan ukuran.
 
 Pakai:
@@ -54,7 +56,7 @@ def main() -> int:
     ap.add_argument("--frames", type=int, default=0, help="pakai N frame pertama saja (default: semua sel)")
     ap.add_argument("--key", default="", help="warna latar yang dihapus, mis. ff00ff (kosongkan bila sudah transparan)")
     ap.add_argument("--tol", type=int, default=60, help="toleransi warna kunci")
-    ap.add_argument("--anchor", choices=["bottom", "center", "top", "cell"], default="bottom")
+    ap.add_argument("--anchor", choices=["bottom", "center", "top", "cell", "dark"], default="bottom")
     ap.add_argument("--pad", type=int, default=8, help="ruang kosong di sekeliling isi frame (px)")
     ap.add_argument("--height", type=int, default=0, help="tinggi frame akhir (px); 0 = ukuran asli")
     ap.add_argument("--out", required=True)
@@ -82,6 +84,31 @@ def main() -> int:
         ys, xs = np.where(stack > 24)
         box = (max(0, xs.min() - args.pad), max(0, ys.min() - args.pad), min(cw0, xs.max() + 1 + args.pad), min(ch0, ys.max() + 1 + args.pad))
         frames = [c.crop(box) for c in cells]
+        fw, fh = frames[0].size
+        return finish(args, frames, fw, fh)
+
+    if args.anchor == "dark":
+        # titik jangkar = pusat piksel gelap (mata) di tiap sel; semua frame digeser ke titik yang sama
+        pts = []
+        for i, cell in enumerate(cells):
+            a = np.asarray(cell).astype(np.float32)
+            lum = a[..., :3].mean(-1)
+            m = (a[..., 3] > 200) & (lum < 55)
+            ys, xs = np.where(m)
+            if len(xs) < 4:
+                print(f"peringatan: frame {i + 1} tanpa bagian gelap, pakai tengah isi", file=sys.stderr)
+                ys, xs = np.where(a[..., 3] > 24)
+            pts.append((xs.mean(), ys.mean()))
+        ax = min(p[0] for p in pts); ay = min(p[1] for p in pts)
+        shifted = []
+        for cell, (px, py) in zip(cells, pts):
+            f = Image.new("RGBA", (cell.width + 400, cell.height + 400))
+            f.alpha_composite(cell, (round(200 - (px - ax)), round(200 - (py - ay))))
+            shifted.append(f)
+        stack = np.max([np.asarray(f)[..., 3] for f in shifted], axis=0)
+        ys, xs = np.where(stack > 24)
+        box = (xs.min() - args.pad, ys.min() - args.pad, xs.max() + 1 + args.pad, ys.max() + 1 + args.pad)
+        frames = [f.crop(box) for f in shifted]
         fw, fh = frames[0].size
         return finish(args, frames, fw, fh)
 
