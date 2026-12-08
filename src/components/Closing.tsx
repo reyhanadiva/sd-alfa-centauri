@@ -8,8 +8,8 @@ import { Toy } from "./space/Toy";
 import { CtaEmblem, type EmblemVariant } from "./CtaEmblem";
 import { FooterScene } from "./FooterScene";
 
-// Lambang pusat CTA. Ganti ke "logo" atau "mainan" untuk pilihan lain (contoh gambar di DATA-CHECKLIST putaran 21).
-const CTA_EMBLEM: EmblemVariant = "rasi";
+// Lambang pusat CTA: "roket" (terpasang), "planet", atau "rasi" (contoh gambar dikirim 8 Des 2026).
+const CTA_EMBLEM: EmblemVariant = "roket";
 
 function InstagramIcon() {
   return (
@@ -80,8 +80,8 @@ export function Closing({ lang }: { lang: Lang }) {
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          {/* pusat: lambang CTA (pilihan di CtaEmblem.tsx: "rasi", "logo", "mainan") */}
-          <CtaEmblem variant={CTA_EMBLEM} labelA={c.emblemA} labelB={c.emblemB} />
+          {/* pusat: lambang CTA (pilihan di CtaEmblem.tsx: "roket", "planet", "rasi") */}
+          <CtaEmblem variant={CTA_EMBLEM} />
           <h2 id="cta-title" className="mt-7 text-balance text-[2.6rem] font-black leading-[1.02] tracking-[-0.025em] !text-white [text-shadow:0_4px_0_rgb(20_50_140/0.35)] sm:text-6xl lg:text-[4.4rem]">
             {c.title[0]}
             <span className="whitespace-nowrap">{c.title[1]}</span>
@@ -168,9 +168,9 @@ export function Closing({ lang }: { lang: Lang }) {
           </div>
 
         </div>
-        {/* kaki footer: bukit, awan, sekolah, bus sekolah melintas; hak cipta di atas rumput */}
-        <FooterScene busLabel="SD ALFA CENTAURI" />
-        <div className="bg-[#2f7d3b] pb-24 text-white sm:pb-5">
+        {/* kaki footer: pangkalan antariksa mainan di permukaan planet, penjelajah melintas */}
+        <FooterScene />
+        <div className="bg-navy-900 pb-24 text-white sm:pb-5">
           <div className="mx-auto flex w-full max-w-[78rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 text-[14px] sm:px-8">
             <p>© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
             <p className="font-display font-bold">{site.tagline}</p>

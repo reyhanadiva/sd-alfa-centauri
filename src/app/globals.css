@@ -533,7 +533,7 @@ html {
 [data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
   .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
   .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
-  .ufo-visit, .animate-float, .animate-pulse-dot, .bus-run, .bus-bob, .wheel, .flag-wave, .bird-fly, .bird-flap) {
+  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .rover-run, .rover-bob, .wheel, .flag-wave, .antenna-sway, .dish-sway, .beacon, .bird-fly, .bird-flap) {
   animation-play-state: paused !important;
 }
 
@@ -617,13 +617,26 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
   .drift-x { translate: 26vw 0; }
 }
 
-/* Footer (FooterScene): bus sekolah melintas, roda berputar, bendera berkibar */
-@keyframes bus-run { from { translate: -12rem 0; } to { translate: calc(100vw + 2rem) 0; } }
-.bus-run { animation: bus-run 26s linear -9s infinite; }
-@keyframes bus-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.5px; } }
-.bus-bob { animation: bus-bob .42s ease-in-out infinite; }
+/* CTA roket: kepulan asap keluar dari bawah roket ke kiri/kanan lalu memudar */
+@keyframes puff-l { 0% { translate: -50% 0; scale: .4; opacity: 0; } 15% { opacity: .95; } 100% { translate: -190% -6px; scale: 1.1; opacity: 0; } }
+@keyframes puff-r { 0% { translate: -50% 0; scale: .4; opacity: 0; } 15% { opacity: .95; } 100% { translate: 90% -6px; scale: 1.1; opacity: 0; } }
+.puff-l { animation: puff-l 2.8s ease-out infinite; }
+.puff-r { animation: puff-r 2.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .puff-l, .puff-r { animation: none !important; opacity: 0; } }
+
+/* Footer (FooterScene): penjelajah melintas, roda berputar, antena & piringan bergoyang, lampu menara, bendera */
+@keyframes rover-run { from { translate: -11rem 0; } to { translate: calc(100vw + 2rem) 0; } }
+.rover-run { animation: rover-run 34s linear -12s infinite; }
+@keyframes rover-bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 30% { translate: 0 -2px; rotate: -.6deg; } 60% { translate: 0 0; rotate: .4deg; } }
+.rover-bob { transform-origin: 50% 90%; animation: rover-bob 1.3s ease-in-out infinite; }
 @keyframes wheel { to { rotate: 360deg; } }
-svg .wheel { transform-box: fill-box; transform-origin: center; animation: wheel .9s linear infinite; }
+svg .wheel { transform-box: fill-box; transform-origin: center; animation: wheel 1.4s linear infinite; }
+@keyframes antenna-sway { 0%, 100% { rotate: -6deg; } 50% { rotate: 8deg; } }
+svg .antenna-sway { transform-box: fill-box; transform-origin: 0% 100%; animation: antenna-sway 1.6s ease-in-out infinite; }
+@keyframes dish-sway { 0%, 100% { rotate: -10deg; } 50% { rotate: 12deg; } }
+svg .dish-sway { transform-box: view-box; transform-origin: 35px 44px; animation: dish-sway 7s ease-in-out infinite; }
+@keyframes beacon { 0%, 70%, 100% { opacity: 1; } 80%, 90% { opacity: .25; } }
+svg .beacon { animation: beacon 2.2s steps(1, end) infinite; }
 @keyframes flag-wave { 0%, 100% { scale: 1 1; } 50% { scale: .82 1.06; } }
 svg .flag-wave { transform-box: fill-box; transform-origin: 0 50%; animation: flag-wave 1.6s ease-in-out infinite; }
 /* Burung di hero: terbang melintas pelan sambil mengepak halus */
@@ -636,8 +649,8 @@ svg .flag-wave { transform-box: fill-box; transform-origin: 0 50%; animation: fl
 @keyframes bird-flap { from { scale: 1 1; } to { scale: 1 .84; } }
 .bird-flap { transform-origin: 50% 40%; animation: bird-flap .5s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .bus-run, .bus-bob, svg .wheel, svg .flag-wave, .bird-fly, .bird-flap { animation: none !important; }
-  .bus-run { translate: 30vw 0; }
+  .rover-run, .rover-bob, svg .wheel, svg .flag-wave, svg .antenna-sway, svg .dish-sway, svg .beacon, .bird-fly, .bird-flap { animation: none !important; }
+  .rover-run { translate: 30vw 0; }
 }
 
 /* UFO berkunjung sebentar tiap 26 detik: masuk dari kanan atas, melayang, pergi ke atas */

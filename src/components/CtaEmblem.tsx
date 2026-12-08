@@ -1,17 +1,16 @@
-import Image from "next/image";
+import { Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 /*
-  Lambang di pusat CTA (8 Des 2026: "bintang tersenyum terasa terlalu kanak-kanak untuk SD"). Tiga pilihan:
-  - "rasi"  : rasi bintang asli. Alfa Centauri (bintang ganda, dua inti saling mengorbit pelan) dan Beta Centauri
-              menjadi "penunjuk" ke Gubuk Penceng (Rasi Pari / Salib Selatan), rasi penunjuk arah selatan yang
-              dipakai petani & pelaut Nusantara. Makna: sekolah sebagai penunjuk arah. Posisi bintang dihitung dari
-              koordinat langit (RA/Dek) yang disederhanakan.
-  - "logo"  : bintang logo sekolah (putih) bercahaya, satu bintang kecil kuning mengorbit pelan.
-  - "mainan": bintang mainan kuning TANPA wajah + bintang merah mengorbit (gaya mainan 3D, lebih kalem).
+  Lambang di pusat CTA. Riwayat: bintang tersenyum (8 Des: "terlalu kanak-kanak"), lalu rasi berlabel ("jelek,
+  tanpa tulisan saja"). Pilihan sekarang, semuanya TANPA TULISAN dan mengikuti tema mainan antariksa:
+  - "roket" : roket mainan melayang di atas api yang berkedip, kepulan asap kecil keluar ke samping. Makna CTA:
+              "siap meluncur". Gerak pelan, roket tidak terbang pergi.
+  - "planet": planet bercincin, satelit kecil mengorbit pada lintasan elips, tetap tegak.
+  - "rasi"  : rasi Alfa Centauri yang menunjuk ke Gubuk Penceng (tanpa label).
   Semua dekoratif (aria-hidden); gerak mati otomatis saat "kurangi gerakan".
 */
-export type EmblemVariant = "rasi" | "logo" | "mainan";
+export type EmblemVariant = "roket" | "planet" | "rasi";
 
 // x, y (px pada viewBox 300x124), jari-jari inti, warna, jeda kedip
 const RASI = {
@@ -26,7 +25,7 @@ const RASI = {
   ],
 };
 
-function Rasi({ labelA, labelB }: { labelA: string; labelB: string }) {
+function Rasi() {
   const { alpha: a, beta: b, cross } = RASI;
   const [mim, gac, acr, , del] = cross;
   return (
@@ -65,48 +64,72 @@ function Rasi({ labelA, labelB }: { labelA: string; labelB: string }) {
         <circle cx={a.x - 3.4} cy={a.y} r="5.4" fill="#fff8dc" />
         <circle cx={a.x + 4.6} cy={a.y} r="3.6" fill="#ffd27a" />
       </g>
-      <text x={a.x} y={a.y + 30} textAnchor="middle" className="fill-white/85 font-display text-[11px] font-bold tracking-wide">
-        {labelA}
-      </text>
-      <text x={gac.x + 6} y={acr.y + 22} textAnchor="middle" className="fill-white/65 font-display text-[10px] font-semibold tracking-wide">
-        {labelB}
-      </text>
     </svg>
   );
 }
 
-export function CtaEmblem({ variant, labelA, labelB }: { variant: EmblemVariant; labelA: string; labelB: string }) {
-  if (variant === "rasi") {
-    return (
-      <div aria-hidden className="bob relative" style={{ "--dur": "9s", "--b": "-5px" } as React.CSSProperties}>
-        <Rasi labelA={labelA} labelB={labelB} />
-      </div>
-    );
-  }
-  const dur = { "--dur": "22s" } as React.CSSProperties;
+const vars = (v: Record<string, string>) => v as React.CSSProperties;
+
+function Roket() {
   return (
-    <div aria-hidden className="bob relative size-36 sm:size-44" style={{ "--dur": "7s", "--b": "-6px" } as React.CSSProperties}>
-      <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(255_236_170/0.5),transparent_62%)]" />
-      <div className="absolute inset-[12%] rounded-full border-2 border-dashed border-white/30" />
-      {variant === "logo" ? (
-        <>
-          <div className="absolute left-1/2 top-1/2 w-[50%] -translate-x-1/2 -translate-y-1/2">
-            <Image src="/images/logo-star.png" alt="" width={208} height={232} sizes="96px" className="h-auto w-full brightness-0 invert drop-shadow-[0_0_18px_rgb(255_255_255/0.75)]" />
-          </div>
-          <div className="spin absolute inset-0" style={dur}>
-            <div className="spin-rev absolute left-[88%] top-1/2 w-[16%] -translate-x-1/2 -translate-y-1/2" style={dur}>
-              <Toy name="star" sizes="32px" className="h-auto w-full drop-shadow-[0_0_8px_rgb(255_224_138/0.9)]" />
+    <div className="relative h-56 w-48 sm:h-64 sm:w-56">
+      <div className="absolute inset-x-0 top-6 mx-auto size-44 rounded-full bg-[radial-gradient(circle,rgb(255_236_170/0.5),transparent_65%)] sm:size-52" />
+      {/* kepulan asap: keluar dari bawah roket ke kiri & kanan lalu memudar */}
+      {[
+        ["puff-l", "0s", "w-12"],
+        ["puff-r", "-1.4s", "w-11"],
+        ["puff-l", "-2.1s", "w-9"],
+        ["puff-r", "-0.7s", "w-10"],
+      ].map(([k, d, w], i) => (
+        <div key={i} className={`${k} absolute bottom-3 left-1/2 ${w}`} style={{ animationDelay: d }}>
+          <Toy name="cloud-tiny" sizes="48px" className="h-auto w-full" />
+        </div>
+      ))}
+      {/* posisi tengah di pembungkus luar: animasi "bob" memakai properti translate sendiri */}
+      <div className="absolute left-1/2 top-0 w-[48%] -translate-x-1/2">
+        <div className="bob relative" style={vars({ "--dur": "4.5s", "--b": "-10px", "--r": "2deg" })}>
+          <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="absolute left-1/2 top-[93%] w-[46%] -translate-x-1/2" />
+          <Toy name="rocket-hero" sizes="(min-width: 640px) 108px, 92px" className="relative h-auto w-full drop-shadow-[0_12px_16px_rgb(20_50_140/0.35)]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Planet() {
+  const dur = vars({ "--dur": "16s" });
+  return (
+    <div className="relative h-40 w-64 sm:h-48 sm:w-72">
+      <div className="absolute left-1/2 top-1/2 size-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_236_170/0.45),transparent_65%)]" />
+      <div className="absolute left-1/2 top-1/2 w-40 -translate-x-1/2 -translate-y-1/2 sm:w-44">
+        <div className="bob" style={vars({ "--dur": "8s", "--b": "-6px" })}>
+          <Toy name="planet-orange" sizes="176px" className="h-auto w-full drop-shadow-[0_12px_18px_rgb(20_50_140/0.35)]" />
+        </div>
+      </div>
+      {/* satelit mengorbit pada elips (skala-Y 0.4), tetap tegak: rotasi dibalik dan skala dikembalikan */}
+      <div className="absolute inset-0 scale-y-[0.4]">
+        <div className="spin absolute inset-0" style={dur}>
+          <div className="spin-rev absolute left-full top-1/2 w-11 -translate-x-1/2 -translate-y-1/2 sm:w-12" style={dur}>
+            <div className="scale-y-[2.5]">
+              <Toy name="satellite" sizes="48px" className="h-auto w-full" />
             </div>
           </div>
-        </>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CtaEmblem({ variant }: { variant: EmblemVariant }) {
+  return (
+    <div aria-hidden className="relative">
+      {variant === "roket" ? (
+        <Roket />
+      ) : variant === "planet" ? (
+        <Planet />
       ) : (
-        <div className="spin absolute inset-0" style={dur}>
-          <div className="spin-rev absolute left-[41%] top-1/2 w-[54%] -translate-x-1/2 -translate-y-1/2" style={dur}>
-            <Toy name="star" sizes="(min-width: 640px) 100px, 82px" className="h-auto w-full drop-shadow-[0_10px_14px_rgb(20_50_140/0.35)]" />
-          </div>
-          <div className="spin-rev absolute left-[88%] top-1/2 w-[24%] -translate-x-1/2 -translate-y-1/2" style={dur}>
-            <Toy name="star-red" sizes="48px" className="h-auto w-full drop-shadow-[0_6px_10px_rgb(20_50_140/0.35)]" />
-          </div>
+        <div className="bob" style={vars({ "--dur": "9s", "--b": "-5px" })}>
+          <Rasi />
         </div>
       )}
     </div>

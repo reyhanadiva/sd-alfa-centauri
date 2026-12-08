@@ -316,7 +316,6 @@ export const id = {
     register: "Daftar SPMB", registerWa: wa(`saya ingin mendaftar SPMB ${spmb.academicYear}.`),
     ask: "Tanya admin", askWa: wa("saya ingin bertanya."),
     brosur: "Unduh brosur SPMB 2027-2028 (PDF)",
-    emblemA: "Alfa\u00a0Centauri", emblemB: "Gubuk Penceng",
     about: "Sekolah dasar inklusif di Bandung, terakreditasi A.",
     explore: "Jelajahi", visit: "Kunjungi kami", network: "Jaringan pendidikan",
     explorer: [["Tentang", "#tentang"], ["Program", "#program"], ["Fasilitas", "#fasilitas"], ["Guru & Staf", "#guru"], ["Prestasi", "#prestasi"], ["Berita", "#berita"], ["FAQ", "#faq"], ["Lokasi", "#lokasi"]] as string[][],

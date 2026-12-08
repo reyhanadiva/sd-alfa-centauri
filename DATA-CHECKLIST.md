@@ -324,3 +324,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Burung di hero kini terbang melintas pelan (±30 detik) sambil naik-turun. Sayapnya benar-benar mengepak (sprite 6 frame dari ChatGPT, frame diratakan pada posisi mata supaya badan tidak goyang); dua burung dengan kecepatan kepak berbeda. Gambar burung tidak diunduh di HP (burung hanya tampil di desktop).
 - [x] Teks hak cipta di atas rumput memenuhi kontras WCAG (hijau digelapkan).
 - [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, kurangi gerakan), tidak ada luapan horizontal 320–1920 px.
+
+## Putaran 22 (8 Des 2026 sore: tema antariksa di footer, opsi CTA baru)
+
+- [x] **Footer** disesuaikan dengan tema antariksa mainan, ide adegan berlapis yang hidup tetap: permukaan planet jingga berkawah (3 lapis, kilap plastik di tepi), awan mainan menyeberang di antara lapisan, planet biru kecil & kilau, pangkalan (kubah kaca, menara antena dengan lampu berkedip, piringan satelit bergoyang, bendera bintang), dan penjelajah (rover) berkokpit kaca yang melintas pelan. Bukit, pohon, sekolah, dan bus dilepas. Hak cipta di atas pita navy (seperti "angkasa" di bawah planet).
+- [x] **CTA**: rasi berlabel diganti; semua opsi kini tanpa tulisan. Terpasang A: roket mainan melayang di atas api yang berkedip dengan kepulan asap kecil ("siap meluncur"). Opsi lain: B planet bercincin dengan satelit mengorbit, C rasi Alfa Centauri tanpa label. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
+- [x] Perbaikan: elemen yang memakai animasi "melayang" kini diposisikan di pembungkus terpisah (animasi menimpa posisi tengah, membuat roket/planet bergeser).
+- [ ] Opsional: prompt t13 (set pangkalan mainan 3D) bila ingin rover & kubah bergaya mainan mengkilap seperti aset lain.
