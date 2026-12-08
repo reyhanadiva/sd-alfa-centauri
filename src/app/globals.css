@@ -533,7 +533,7 @@ html {
 [data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
   .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
   .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
-  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .rover-run, .rover-bob, .wheel-spin, .beacon-glow, .bird-fly, .bird-flap) {
+  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .wisp, .glide, .wingbeat, .bird-fly, .bird-flap) {
   animation-play-state: paused !important;
 }
 
@@ -624,15 +624,19 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 .puff-r { animation: puff-r 2.8s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .puff-l, .puff-r { animation: none !important; opacity: 0; } }
 
-/* Footer (FooterScene): penjelajah melintas, roda berputar, lampu menara berkedip */
-@keyframes rover-run { from { translate: -11rem 0; } to { translate: calc(100vw + 2rem) 0; } }
-.rover-run { animation: rover-run 34s linear -12s infinite; }
-@keyframes rover-bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 30% { translate: 0 -2px; rotate: -.6deg; } 60% { translate: 0 0; rotate: .4deg; } }
-.rover-bob { transform-origin: 50% 90%; animation: rover-bob 1.3s ease-in-out infinite; }
-@keyframes wheel { to { rotate: 360deg; } }
-.wheel-spin { animation: wheel 1.5s linear infinite; }
-@keyframes beacon-glow { 0%, 60%, 100% { opacity: .15; scale: .7; } 75% { opacity: 1; scale: 1; } }
-.beacon-glow { animation: beacon-glow 2.4s ease-in-out infinite; }
+/* Footer "senja di padang" (FooterScene): butiran halus, matahari mengikuti kursor, awan tipis, burung jauh */
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .42; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@property --sx { syntax: "<percentage>"; inherits: true; initial-value: 62%; }
+.sun-scene { transition: --sx 1.4s cubic-bezier(.2,.7,.2,1); }
+@keyframes wisp { from { translate: -5vw 0; } to { translate: 9vw 0; } }
+.wisp { animation: wisp var(--dur, 80s) ease-in-out infinite alternate; }
+@keyframes glide { 0% { translate: -8vw 10px; } 50% { translate: 50vw -8px; } 100% { translate: 108vw 6px; } }
+.glide { animation: glide var(--dur, 46s) linear infinite; }
+@keyframes wingbeat { from { scale: 1 1; } to { scale: 1 .55; } }
+svg .wingbeat { transform-box: fill-box; transform-origin: center; animation: wingbeat .5s ease-in-out infinite alternate; }
 /* Burung di hero: terbang melintas pelan sambil mengepak halus */
 @keyframes bird-fly {
   0% { translate: -14vw 2vh; opacity: 0; }
@@ -643,9 +647,8 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 @keyframes bird-flap { from { scale: 1 1; } to { scale: 1 .84; } }
 .bird-flap { transform-origin: 50% 40%; animation: bird-flap .5s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .rover-run, .rover-bob, .wheel-spin, .beacon-glow, .bird-fly, .bird-flap { animation: none !important; }
-  .beacon-glow { opacity: .5; }
-  .rover-run { translate: 30vw 0; }
+  .wisp, .glide, svg .wingbeat, .bird-fly, .bird-flap { animation: none !important; }
+  .glide { translate: 30vw 0; }
 }
 
 /* UFO berkunjung sebentar tiap 26 detik: masuk dari kanan atas, melayang, pergi ke atas */

@@ -338,3 +338,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **CTA**: kembali ke **bintang kembar yang bergerak melingkar** (versi awal: bintang putih besar + bintang kuning kecil di cincin putus-putus, 14 detik/putaran), warnanya disesuaikan dengan latar biru siang. Roket/planet/rasi dilepas.
 - [ ] **Pilih varian bintang kembar**: A versi awal (terpasang), B dengan jejak cahaya, C bintang mainan 3D tanpa wajah. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
 - [ ] Opsional: prompt t14 (batu & kawah mainan) bila ingin permukaan planet lebih "mainan".
+
+## Putaran 24 (8 Des 2026: footer "senja di padang")
+
+- [x] **Footer baru** (inspirasi: footer berlatar pemandangan nyata, Acme, Ironclad): padang berbukit pada jam emas, 5 lapis dengan perspektif udara (makin jauh makin pudar/kebiruan), cahaya keemasan di tepi bukit yang paling terang di dekat matahari, tekstur rumput halus, pohon-pohon jauh berkabut, dan butiran halus (grain) di seluruh footer supaya terasa seperti foto/cetakan.
+- [x] Gerak yang masuk akal: matahari & cahayanya mengikuti kursor dengan halus (desktop), awan tipis bergeser pelan, burung jauh meluncur dengan sayap melentur. Satu benda "ajaib" kecil: roket mainan berdiri di padang (tema mainan antariksa).
+- [x] Pangkalan antariksa (rover, kubah, menara, piringan) dilepas dari footer; asetnya tetap tersimpan di `public/toys/` bila nanti diperlukan.
+- [ ] Opsional: versi foto/3D yang lebih nyata (prompt t15) untuk menggantikan padang yang digambar kode.

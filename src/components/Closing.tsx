@@ -121,8 +121,9 @@ export function Closing({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Footer terang ---------- */}
-      <footer className="bg-[linear-gradient(180deg,#f4f9ff_0%,#e4f2ff_70%,#d6ecff_100%)] text-navy-800">
-        <div className="mx-auto w-full max-w-[78rem] px-5 pb-4 pt-14 sm:px-8 sm:pt-16">
+      {/* footer "senja di padang": langit terang (menyambung CTA) menghangat ke arah kaki langit, butiran halus */}
+      <footer className="grain relative isolate overflow-hidden bg-[linear-gradient(180deg,#f4f9ff_0%,#f5f5f6_36%,#fff1dc_58%,#ffe4bf_78%,#ffdcae_100%)] text-navy-800">
+        <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-4 pt-14 sm:px-8 sm:pt-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_0.7fr_1.2fr_1fr] lg:gap-12">
             <div className="col-span-2 lg:col-span-1">
               <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="260px" className="h-12 w-auto" />
@@ -168,9 +169,9 @@ export function Closing({ lang }: { lang: Lang }) {
           </div>
 
         </div>
-        {/* kaki footer: pangkalan antariksa mainan di permukaan planet, penjelajah melintas */}
+        {/* kaki footer: padang berbukit di jam emas (FooterScene) */}
         <FooterScene />
-        <div className="bg-navy-900 pb-24 text-white sm:pb-5">
+        <div className="relative z-10 -mt-px bg-[#3a6b2c] pb-24 text-white sm:pb-5">
           <div className="mx-auto flex w-full max-w-[78rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 text-[14px] sm:px-8">
             <p>© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
             <p className="font-display font-bold">{site.tagline}</p>

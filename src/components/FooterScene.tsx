@@ -1,155 +1,131 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { Toy } from "./space/Toy";
 
 /*
-  Adegan kaki footer: "pangkalan antariksa mainan" di permukaan planet jingga (8 Des 2026; ide adegan berlapis yang
-  hidup dipertahankan, tema disesuaikan: bukit & bus -> permukaan planet & penjelajah). Semua digambar kode (SVG)
-  supaya menyatu, tanpa tulisan:
-  - lapisan permukaan planet berkawah (jauh, tengah, depan) dengan kilap plastik di tepi atas;
-  - awan mainan menyeberang di antara lapisan jauh dan tengah (langit "wallpaper" mainan), planet biru kecil;
-  - pangkalan: kubah kaca besar & kecil, menara antena dengan lampu berkedip, piringan satelit (aset mainan t13);
-  - penjelajah (rover) mainan melintas pelan; rodanya gambar terpisah yang berputar.
-  Permukaan planet tetap digambar kode (bukan gambar AI) supaya bisa berlapis & menyesuaikan semua lebar layar.
-  Gerak dijeda saat footer tidak terlihat (OffscreenPause) dan diam saat "kurangi gerakan".
-
-  Lapisan memakai viewBox 1440x230 dengan preserveAspectRatio="none": tinggi permukaan pada x% tertentu selalu sama,
-  jadi benda diletakkan dengan left:% dan bottom:% (dihitung dari kurva) di semua lebar layar.
+  Kaki footer "Senja di padang" (8 Des 2026, inspirasi: footer berlatar pemandangan nyata, Acme, Ironclad).
+  Tujuan: terasa NYATA dan HANGAT, bukan kartun tempelan.
+  - Padang rumput berbukit pada jam emas: 5 lapis dengan perspektif udara (makin jauh makin pudar & kebiruan),
+    tepi bukit disinari cahaya keemasan dari matahari rendah.
+  - Matahari & cahayanya mengikuti kursor secara halus (acuan footer English Now); di HP diam di tempat.
+  - Gerak yang masuk akal di dunia nyata: awan tipis bergeser pelan, dua-tiga burung kecil meluncur jauh.
+  - Satu benda "ajaib" kecil di tengah padang (seperti meja di padang pada inspirasi Acme): roket mainan berdiri di
+    rumput, sesuai tema mainan antariksa.
+  - Tekstur butiran halus di seluruh footer (globals: .grain) supaya gradasi terasa seperti foto/cetakan.
+  Dekoratif (aria-hidden). Gerak dijeda saat tidak terlihat (OffscreenPause) dan diam saat "kurangi gerakan".
 */
 
-const H = 230;
-const b = (y: number) => `${(((H - y) / H) * 100).toFixed(2)}%`; // y viewBox -> bottom:%
-const vars = (v: Record<string, string>) => v as React.CSSProperties;
-
-function Crater({ x, y, rx, ry, dark, rim }: { x: number; y: number; rx: number; ry: number; dark: string; rim: string }) {
-  return (
-    <g>
-      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={dark} />
-      <path d={`M${x - rx} ${y} A ${rx} ${ry} 0 0 0 ${x + rx} ${y}`} fill="none" stroke={rim} strokeWidth="2.2" opacity="0.8" />
-    </g>
-  );
-}
-
-function Rock({ className = "", c = "#e2722f" }: { className?: string; c?: string }) {
-  return (
-    <svg viewBox="0 0 40 22" className={className} aria-hidden>
-      <path d="M3 20 Q2 9 12 6 Q20 1 28 6 Q38 9 37 20 Z" fill={c} />
-      <path d="M11 9 Q18 4 25 7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity="0.45" />
-    </svg>
-  );
-}
-
-// pusat roda pada gambar badan rover (px dari 420): menutupi kaki pendaratnya
-const WHEELS = [57, 198, 344];
-
-const CLOUDS = [
-  { name: "cloud-wide", w: "w-16 sm:w-24 lg:w-28", bottom: "64%", dur: "64s", delay: "-12s", rest: "12vw", o: "opacity-95" },
-  { name: "cloud-small", w: "w-12 sm:w-16 lg:w-20", bottom: "74%", dur: "82s", delay: "-50s", rest: "58vw", o: "opacity-90" },
-  { name: "cloud-mid", w: "w-16 sm:w-20 lg:w-24", bottom: "42%", dur: "72s", delay: "-30s", rest: "40vw", o: "opacity-85" },
-] as const;
+// pohon jauh: x & y (titik kaki) pada kurva bukit lapis 2 (viewBox 1440x360), lebar px
+const FAR_TREES = [
+  { x: 248, y: 160, w: 13 },
+  { x: 266, y: 160, w: 10 },
+  { x: 1174, y: 161, w: 14 },
+  { x: 1334, y: 156, w: 10 },
+];
 
 export function FooterScene() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // matahari mengikuti kursor (hanya perangkat dengan mouse; diperlambat lewat transisi CSS)
+  useEffect(() => {
+    const el = ref.current?.closest("footer");
+    const scene = ref.current;
+    if (!el || !scene || !window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = Math.min(0.85, Math.max(0.15, (e.clientX - r.left) / r.width));
+        scene.style.setProperty("--sx", `${(x * 100).toFixed(1)}%`);
+      });
+    };
+    el.addEventListener("pointermove", move);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <div aria-hidden className="pointer-events-none relative h-[150px] overflow-hidden sm:h-[190px] lg:h-[220px]">
-      {/* langit: planet biru kecil & kilau */}
-      <div className="bob absolute left-[7%] top-[6%] w-8 sm:w-10" style={vars({ "--dur": "9s", "--b": "-6px", "--r": "6deg" })}>
-        <Toy name="planet-blue" sizes="40px" className="h-auto w-full" />
+    <div ref={ref} aria-hidden className="sun-scene pointer-events-none relative h-[230px] sm:h-[300px] lg:h-[360px]" style={{ "--sx": "62%" } as React.CSSProperties}>
+      {/* matahari rendah + cahaya keemasan (mengikuti kursor) */}
+      <div className="absolute top-[30%] size-0" style={{ left: "var(--sx)" }}>
+        <div className="absolute size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_226_160/0.85)_0%,rgb(255_200_140/0.35)_26%,transparent_60%)]" />
+        <div className="absolute size-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#fffbe8_0%,#ffe6a8_45%,rgb(255_220_150/0)_72%)] sm:size-32" />
       </div>
-      {[
-        ["24%", "18%", "-1s"],
-        ["46%", "8%", "-2.4s"],
-        ["88%", "12%", "-0.6s"],
-      ].map(([l, t, d]) => (
-        <svg key={l} viewBox="0 0 20 20" className="twinkle absolute w-3 sm:w-4" style={{ left: l, top: t, ...vars({ "--dur": "3.6s", "--delay": d }) }}>
-          <path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z" fill="#ffc83a" />
+
+      {/* awan tipis bergeser pelan */}
+      <div className="wisp absolute left-[8%] top-[10%] h-6 w-72 rounded-full bg-white/55 blur-xl sm:w-[28rem]" style={{ "--dur": "70s" } as React.CSSProperties} />
+      <div className="wisp absolute left-[48%] top-[20%] h-4 w-56 rounded-full bg-white/45 blur-lg sm:w-96" style={{ "--dur": "90s", animationDelay: "-30s" } as React.CSSProperties} />
+
+      {/* burung jauh meluncur (siluet kecil, sayap melentur pelan) */}
+      <div className="glide absolute left-0 top-[18%]" style={{ "--dur": "46s", animationDelay: "-14s" } as React.CSSProperties}>
+        <svg viewBox="0 0 60 20" className="w-9 sm:w-12" aria-hidden>
+          <path className="wingbeat" d="M2 12 Q10 4 18 11 Q26 4 34 12" fill="none" stroke="#4b5d63" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+          <path className="wingbeat" style={{ animationDelay: "-0.4s" }} d="M36 8 Q42 2 48 7 Q54 2 59 8" fill="none" stroke="#4b5d63" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
+        </svg>
+      </div>
+
+      {/* padang berbukit, 5 lapis */}
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="absolute inset-0 size-full">
+        <defs>
+          <linearGradient id="fl1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c9d9db" /><stop offset="1" stopColor="#d6dfcf" /></linearGradient>
+          <linearGradient id="fl2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#b2cfa9" /><stop offset="1" stopColor="#bcd29a" /></linearGradient>
+          <linearGradient id="fl3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#98c47b" /><stop offset="1" stopColor="#97bd66" /></linearGradient>
+          <linearGradient id="fl4" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#7fb058" /><stop offset="1" stopColor="#6d9f45" /></linearGradient>
+          <linearGradient id="fl5" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5f9640" /><stop offset="0.5" stopColor="#4b8136" /><stop offset="1" stopColor="#3a6b2c" /></linearGradient>
+          <filter id="fl-soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter>
+          <filter id="fl-rim" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="1.6" /></filter>
+          {/* tekstur rumput: noise memanjang vertikal, dipotong sesuai bentuk bukit */}
+          <filter id="fl-grass" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85 0.07" numOctaves="2" seed="7" result="t" />
+            <feColorMatrix in="t" values="0 0 0 0 0.12  0 0 0 0 0.24  0 0 0 0 0.06  0 0 0 1.1 -0.35" result="g" />
+            <feComposite in="g" in2="SourceGraphic" operator="in" />
+          </filter>
+          {/* cahaya tepi bukit paling terang di dekat matahari, memudar ke kiri & kanan */}
+          <linearGradient id="fl-rimg" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#fff0c4" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#fff0c4" stopOpacity="0.55" />
+            <stop offset="0.62" stopColor="#fff4d0" stopOpacity="0.95" />
+            <stop offset="0.82" stopColor="#fff0c4" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#fff0c4" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <g filter="url(#fl-soft)">
+          <path d="M0 150 C 170 112 330 104 520 128 C 720 154 880 96 1080 92 C 1250 88 1370 112 1440 122 V360 H0 Z" fill="url(#fl1)" opacity="0.95" />
+        </g>
+        <path d="M0 190 C 220 150 450 142 690 172 C 920 202 1140 140 1440 158 V360 H0 Z" fill="url(#fl2)" />
+        <path d="M0 190 C 220 150 450 142 690 172 C 920 202 1140 140 1440 158" fill="none" stroke="url(#fl-rimg)" strokeWidth="2.2" opacity="0.8" filter="url(#fl-rim)" />
+        <path d="M0 228 C 280 192 540 188 800 214 C 1040 238 1250 200 1440 206 V360 H0 Z" fill="url(#fl3)" />
+        <path d="M0 228 C 280 192 540 188 800 214 C 1040 238 1250 200 1440 206 V360 H0 Z" fill="#000" filter="url(#fl-grass)" opacity="0.28" />
+        <path d="M0 228 C 280 192 540 188 800 214 C 1040 238 1250 200 1440 206" fill="none" stroke="url(#fl-rimg)" strokeWidth="2.4" opacity="0.7" filter="url(#fl-rim)" />
+        <path d="M0 266 C 250 240 500 236 760 256 C 1020 276 1250 246 1440 250 V360 H0 Z" fill="url(#fl4)" />
+        <path d="M0 266 C 250 240 500 236 760 256 C 1020 276 1250 246 1440 250 V360 H0 Z" fill="#000" filter="url(#fl-grass)" opacity="0.38" />
+        <path d="M0 266 C 250 240 500 236 760 256 C 1020 276 1250 246 1440 250" fill="none" stroke="url(#fl-rimg)" strokeWidth="2.6" opacity="0.6" filter="url(#fl-rim)" />
+        <path d="M0 300 C 300 282 620 280 900 292 C 1150 302 1320 288 1440 290 V360 H0 Z" fill="url(#fl5)" />
+        <path d="M0 300 C 300 282 620 280 900 292 C 1150 302 1320 288 1440 290 V360 H0 Z" fill="#000" filter="url(#fl-grass)" opacity="0.5" />
+        <path d="M0 300 C 300 282 620 280 900 292 C 1150 302 1320 288 1440 290" fill="none" stroke="url(#fl-rimg)" strokeWidth="2.4" opacity="0.45" filter="url(#fl-rim)" />
+      </svg>
+
+      {/* pohon jauh (berkabut) di punggung bukit: SVG kecil terpisah supaya tidak gepeng di layar sempit */}
+      {FAR_TREES.map((t) => (
+        <svg key={t.x} viewBox="0 0 16 22" className="absolute -translate-x-1/2 opacity-75 blur-[0.5px]" style={{ left: `${((t.x / 1440) * 100).toFixed(2)}%`, bottom: `${(((360 - t.y) / 360) * 100).toFixed(2)}%`, width: t.w }}>
+          <rect x="6.8" y="13" width="2.4" height="9" fill="#8fae8a" />
+          <ellipse cx="8" cy="8.5" rx="7" ry="8" fill="#97b98f" />
+          <ellipse cx="5" cy="10" rx="4" ry="4.5" fill="#a5c49c" />
         </svg>
       ))}
 
-      {/* permukaan jauh */}
-      <svg viewBox="0 0 1440 230" preserveAspectRatio="none" className="absolute inset-0 size-full">
-        <defs>
-          <linearGradient id="fs-back" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#ffe6cf" />
-            <stop offset="1" stopColor="#ffd3ab" />
-          </linearGradient>
-        </defs>
-        <path d="M0 118 C 200 88 380 94 560 110 C 760 128 940 90 1140 96 C 1290 100 1390 110 1440 114 V230 H0 Z" fill="url(#fs-back)" />
-        <ellipse cx="300" cy="112" rx="34" ry="6" fill="#ffeedd" opacity="0.9" />
-        <ellipse cx="1010" cy="104" rx="26" ry="5" fill="#ffeedd" opacity="0.9" />
-      </svg>
+      {/* cahaya hangat menyapu padang dari arah matahari */}
+      <div className="absolute inset-0 mix-blend-soft-light" style={{ background: "radial-gradient(60% 90% at var(--sx) 30%, rgb(255 214 140 / 0.9), transparent 70%)" }} />
 
-      {/* awan menyeberang di antara permukaan jauh dan tengah */}
-      {CLOUDS.map((c) => (
-        <div key={c.name} className="cloud-cross absolute left-0" style={{ bottom: c.bottom, ...vars({ "--dur": c.dur, "--delay": c.delay, "--rest": c.rest }) }}>
-          <div className="cloud-bob" style={vars({ "--bob": "10s" })}>
-            <Toy name={c.name} sizes="160px" className={`h-auto ${c.w} ${c.o}`} />
-          </div>
-        </div>
-      ))}
-
-      {/* permukaan tengah + pangkalan */}
-      <svg viewBox="0 0 1440 230" preserveAspectRatio="none" className="absolute inset-0 size-full">
-        <defs>
-          <linearGradient id="fs-mid" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#ffc290" />
-            <stop offset="1" stopColor="#ffa96a" />
-          </linearGradient>
-        </defs>
-        <path d="M0 150 C 240 126 480 130 720 146 C 960 162 1200 128 1440 136 V230 H0 Z" fill="url(#fs-mid)" />
-        <path d="M0 150 C 240 126 480 130 720 146 C 960 162 1200 128 1440 136" fill="none" stroke="#fff" strokeWidth="2.5" opacity="0.35" />
-        <Crater x={210} y={152} rx={30} ry={6} dark="#f39a5a" rim="#ffd8b5" />
-        <Crater x={560} y={158} rx={22} ry={5} dark="#f39a5a" rim="#ffd8b5" />
-        <Crater x={1340} y={150} rx={24} ry={5} dark="#f39a5a" rim="#ffd8b5" />
-      </svg>
-      {/* pangkalan: menara (lampu berkedip), kubah besar & kecil, piringan satelit (aset mainan t13) */}
-      <div className="absolute left-[69%] w-5 -translate-x-1/2 sm:w-7 lg:w-8" style={{ bottom: b(149) }}>
-        <Toy name="tower" sizes="32px" className="h-auto w-full" />
-        <span className="beacon-glow absolute left-1/2 top-[6%] aspect-square w-[230%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_70_60/0.85),rgb(255_70_60/0.25)_35%,transparent_65%)]" />
-      </div>
-      <div className="absolute left-[78%] w-24 -translate-x-1/2 sm:w-32 lg:w-40" style={{ bottom: b(146) }}>
-        <Toy name="dome-big" sizes="(min-width: 1024px) 160px, 128px" className="h-auto w-full" />
-      </div>
-      <div className="absolute left-[87.5%] w-14 -translate-x-1/2 sm:w-20 lg:w-24" style={{ bottom: b(140) }}>
-        <Toy name="dome-small" sizes="96px" className="h-auto w-full" />
-      </div>
-      <div className="absolute left-[95%] w-8 -translate-x-1/2 sm:w-11 lg:w-12" style={{ bottom: b(137) }}>
-        <Toy name="dish" sizes="48px" className="h-auto w-full" />
-      </div>
-
-      {/* permukaan depan */}
-      <svg viewBox="0 0 1440 230" preserveAspectRatio="none" className="absolute inset-0 size-full">
-        <defs>
-          <linearGradient id="fs-front" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#ff9c55" />
-            <stop offset="1" stopColor="#f2813a" />
-          </linearGradient>
-        </defs>
-        <path d="M0 184 C 320 170 640 174 960 180 C 1180 184 1340 176 1440 178 V230 H0 Z" fill="url(#fs-front)" />
-        <path d="M0 184 C 320 170 640 174 960 180 C 1180 184 1340 176 1440 178" fill="none" stroke="#fff" strokeWidth="3" opacity="0.38" />
-        <Crater x={150} y={204} rx={40} ry={7} dark="#e2702c" rim="#ffbd8a" />
-        <Crater x={720} y={212} rx={30} ry={6} dark="#e2702c" rim="#ffbd8a" />
-        <Crater x={1180} y={202} rx={46} ry={8} dark="#e2702c" rim="#ffbd8a" />
-        <rect x="0" y="222" width="1440" height="8" fill="#d8692c" />
-      </svg>
-      {[
-        ["33%", 196, "w-6 sm:w-8"],
-        ["58%", 200, "w-5 sm:w-6"],
-        ["96%", 198, "w-7 sm:w-9"],
-      ].map(([l, y, w]) => (
-        <div key={l as string} className="absolute -translate-x-1/2" style={{ left: l as string, bottom: b(y as number) }}>
-          <Rock className={`h-auto ${w}`} />
-        </div>
-      ))}
-
-      {/* penjelajah melintas: badan + 3 roda terpisah yang berputar (aset mainan t13) */}
-      <div className="rover-run absolute left-0 w-[6.5rem] sm:w-32 lg:w-40" style={{ bottom: b(220) }}>
-        <div className="rover-bob relative aspect-[420/397]">
-          <span className="absolute inset-x-[4%] -bottom-[3%] h-[9%] rounded-[50%] bg-[#8f3f1d]/25 blur-[2px]" />
-          <Toy name="rover-body" sizes="(min-width: 1024px) 160px, 128px" className="absolute left-0 top-0 h-auto w-full" />
-          {WHEELS.map((x) => (
-            <div key={x} className="absolute w-[29.5%] -translate-x-1/2 -translate-y-1/2" style={{ left: `${(x / 4.2).toFixed(2)}%`, top: "84.4%" }}>
-              <Toy name="rover-wheel" sizes="48px" className="wheel-spin h-auto w-full" />
-            </div>
-          ))}
-        </div>
+      {/* roket mainan berdiri di rumput: satu benda "ajaib" di padang yang nyata */}
+      <div className="absolute left-[28%] w-7 -translate-x-1/2 sm:w-9 lg:w-10" style={{ bottom: `${(((360 - 224) / 360) * 100).toFixed(1)}%` }}>
+        <span className="absolute -bottom-[6%] left-1/2 h-[10%] w-[150%] -translate-x-1/2 rounded-[50%] bg-[#2f5a24]/35 blur-[2px]" />
+        <Toy name="rocket-hero" sizes="40px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.55)]" />
       </div>
     </div>
   );
