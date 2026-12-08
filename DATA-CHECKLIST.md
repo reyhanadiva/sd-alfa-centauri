@@ -359,3 +359,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Properti padang mainan (t16) dipasang di bukit: pohon besar & kecil (yang jauh dipudarkan seperti berkabut), semak, dua rumpun bunga (putih & merah muda), dua rumpun rumput. Pohon bulat buatan kode diganti aset ini.
 - [x] Burung kuning (t17) bergabung: satu di hero, dua di kawanan footer (bersama burung biru).
 - [x] Jarak atas isi footer sedikit dikurangi.
+
+## Putaran 27 (8 Des 2026: properti padang dibuat menyatu)
+
+- [x] Masukan: pohon dkk. terasa ditempel dan terpisah-pisah. Penyebab: (1) diletakkan DI ATAS bukit, (2) tersebar satu-satu dengan jarak rata, (3) kilap & hijau limau berbeda dari bukit yang matte dan hangat.
+- [x] Bukit dipecah menjadi 5 SVG terpisah supaya properti bisa diselipkan di antara lapis: pangkal pohon, semak, bunga, rumput, dan roket kini tersembunyi di balik bukit di depannya (tumbuh dari balik bukit).
+- [x] Dikelompokkan seperti di alam: deretan pohon jauh di punggung bukit, dua rumpun pohon dengan semak di kakinya, hamparan bunga & rumput. Letak dihitung otomatis dari kurva bukit (`RIDGES`, `ridgeY`).
+- [x] Warna per kedalaman disamakan dengan cahaya senja (makin jauh makin pudar), kilap plastik diredam. Di HP hanya sebagian properti yang tampil.
