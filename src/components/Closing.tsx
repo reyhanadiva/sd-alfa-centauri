@@ -8,8 +8,8 @@ import { Toy } from "./space/Toy";
 import { CtaEmblem, type EmblemVariant } from "./CtaEmblem";
 import { FooterScene } from "./FooterScene";
 
-// Lambang pusat CTA: "roket" (terpasang), "planet", atau "rasi" (contoh gambar dikirim 8 Des 2026).
-const CTA_EMBLEM: EmblemVariant = "roket";
+// Lambang pusat CTA: bintang kembar "kembar" (terpasang), "kembar-jejak", atau "mainan" (contoh gambar dikirim 8 Des 2026).
+const CTA_EMBLEM: EmblemVariant = "kembar";
 
 function InstagramIcon() {
   return (
@@ -80,7 +80,7 @@ export function Closing({ lang }: { lang: Lang }) {
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          {/* pusat: lambang CTA (pilihan di CtaEmblem.tsx: "roket", "planet", "rasi") */}
+          {/* pusat: bintang kembar mengitari (pilihan di CtaEmblem.tsx) */}
           <CtaEmblem variant={CTA_EMBLEM} />
           <h2 id="cta-title" className="mt-7 text-balance text-[2.6rem] font-black leading-[1.02] tracking-[-0.025em] !text-white [text-shadow:0_4px_0_rgb(20_50_140/0.35)] sm:text-6xl lg:text-[4.4rem]">
             {c.title[0]}

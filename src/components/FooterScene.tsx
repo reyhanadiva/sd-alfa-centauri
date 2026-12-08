@@ -6,8 +6,9 @@ import { Toy } from "./space/Toy";
   supaya menyatu, tanpa tulisan:
   - lapisan permukaan planet berkawah (jauh, tengah, depan) dengan kilap plastik di tepi atas;
   - awan mainan menyeberang di antara lapisan jauh dan tengah (langit "wallpaper" mainan), planet biru kecil;
-  - pangkalan: kubah kaca, menara antena dengan lampu berkedip, piringan satelit bergoyang, bendera bintang;
-  - penjelajah (rover) melintas pelan, roda berputar, antena bergoyang.
+  - pangkalan: kubah kaca besar & kecil, menara antena dengan lampu berkedip, piringan satelit (aset mainan t13);
+  - penjelajah (rover) mainan melintas pelan; rodanya gambar terpisah yang berputar.
+  Permukaan planet tetap digambar kode (bukan gambar AI) supaya bisa berlapis & menyesuaikan semua lebar layar.
   Gerak dijeda saat footer tidak terlihat (OffscreenPause) dan diam saat "kurangi gerakan".
 
   Lapisan memakai viewBox 1440x230 dengan preserveAspectRatio="none": tinggi permukaan pada x% tertentu selalu sama,
@@ -27,66 +28,6 @@ function Crater({ x, y, rx, ry, dark, rim }: { x: number; y: number; rx: number;
   );
 }
 
-function Dome({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 78" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="fs-glass" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#e6f6ff" />
-          <stop offset="0.55" stopColor="#9fdcff" />
-          <stop offset="1" stopColor="#5cbcf0" />
-        </linearGradient>
-      </defs>
-      <path d="M12 62 A48 48 0 0 1 108 62 Z" fill="url(#fs-glass)" opacity="0.92" />
-      <path d="M26 50 A34 34 0 0 1 52 22" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
-      <path d="M60 14 V62 M30 30 Q60 44 90 30" fill="none" stroke="#fff" strokeWidth="1.6" opacity="0.5" />
-      <rect x="6" y="60" width="108" height="12" rx="6" fill="#ffffff" />
-      <rect x="6" y="66" width="108" height="6" rx="3" fill="#ef3b36" />
-      <circle cx="30" cy="66" r="2" fill="#ffc83a" />
-      <circle cx="90" cy="66" r="2" fill="#ffc83a" />
-    </svg>
-  );
-}
-
-function Tower({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 120" className={className} aria-hidden>
-      <path d="M12 118 L20 20 L28 118" fill="none" stroke="#e8edf5" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M14 96 L26 80 M14 72 L25 58 M16 50 L24 38 M26 96 L14 80 M26 72 L15 58 M24 50 L16 38" stroke="#c9d1de" strokeWidth="2" />
-      <circle cx="20" cy="16" r="6" fill="#ef3b36" className="beacon" />
-      <circle cx="18" cy="14" r="2" fill="#fff" opacity="0.8" />
-    </svg>
-  );
-}
-
-function Dish({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 70 80" className={className} aria-hidden>
-      <rect x="31" y="44" width="8" height="34" rx="3" fill="#c9d1de" />
-      <rect x="20" y="72" width="30" height="7" rx="3.5" fill="#e8edf5" />
-      <g className="dish-sway">
-        <path d="M8 18 Q35 62 62 18 Z" fill="#ffffff" />
-        <path d="M8 18 Q35 62 62 18" fill="none" stroke="#c9d1de" strokeWidth="2" />
-        <path d="M35 34 L46 10" stroke="#9aa3b5" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="46" cy="9" r="3.5" fill="#ffc83a" />
-      </g>
-    </svg>
-  );
-}
-
-function Flag({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 44 70" className={className} aria-hidden>
-      <rect x="4" y="4" width="3" height="64" rx="1.5" fill="#e8edf5" />
-      <circle cx="5.5" cy="4" r="3" fill="#ffc83a" />
-      <g className="flag-wave">
-        <path d="M7 7 h30 c-3 6 -3 12 0 18 h-30 z" fill="#4a84f8" />
-        <path d="M20 10.5 l1.9 3.9 4.3.6 -3.1 3 .7 4.3 -3.8-2 -3.8 2 .7-4.3 -3.1-3 4.3-.6 z" fill="#ffc83a" />
-      </g>
-    </svg>
-  );
-}
-
 function Rock({ className = "", c = "#e2722f" }: { className?: string; c?: string }) {
   return (
     <svg viewBox="0 0 40 22" className={className} aria-hidden>
@@ -96,53 +37,8 @@ function Rock({ className = "", c = "#e2722f" }: { className?: string; c?: strin
   );
 }
 
-function Rover() {
-  return (
-    <svg viewBox="0 0 170 112" className="h-auto w-full" aria-hidden>
-      <defs>
-        <linearGradient id="fs-cockpit" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#e6f6ff" />
-          <stop offset="0.6" stopColor="#8fd5ff" />
-          <stop offset="1" stopColor="#48b9f2" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="86" cy="106" rx="72" ry="5" fill="#8f3f1d" opacity="0.28" />
-      {/* panel surya di atas modul belakang */}
-      <rect x="44" y="24" width="4" height="16" rx="2" fill="#c9d1de" />
-      <rect x="18" y="12" width="56" height="14" rx="3.5" fill="#2f63d6" />
-      <path d="M32 12 V26 M46 12 V26 M60 12 V26 M18 19 H74" stroke="#9fdcff" strokeWidth="1.4" opacity="0.8" />
-      {/* antena bergoyang */}
-      <g className="antenna-sway">
-        <path d="M76 40 L82 12" stroke="#9aa3b5" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="82.5" cy="10" r="4.5" fill="#ef3b36" />
-      </g>
-      {/* modul belakang kuning */}
-      <rect x="20" y="38" width="64" height="26" rx="10" fill="#ffc83a" />
-      <rect x="24" y="41" width="56" height="6" rx="3" fill="#ffe08a" opacity="0.8" />
-      <path d="M32 52 H48 M32 57 H48" stroke="#e09c00" strokeWidth="2.5" strokeLinecap="round" />
-      {/* kokpit gelembung kaca */}
-      <path d="M86 62 A32 34 0 0 1 150 62 Z" fill="url(#fs-cockpit)" />
-      <path d="M96 52 A22 24 0 0 1 116 34" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.9" />
-      <rect x="118" y="46" width="4" height="14" rx="2" fill="#2f63d6" opacity="0.6" />
-      <circle cx="120" cy="45" r="3.5" fill="#ef3b36" opacity="0.8" />
-      {/* sasis */}
-      <rect x="12" y="60" width="146" height="20" rx="10" fill="#ffffff" />
-      <rect x="12" y="72" width="146" height="8" rx="4" fill="#ef3b36" />
-      <rect x="18" y="62" width="134" height="4" rx="2" fill="#fff" />
-      <circle cx="154" cy="66" r="4" fill="#ffe27a" />
-      {/* suspensi & roda (berputar) */}
-      <path d="M36 78 V88 M85 78 V88 M134 78 V88" stroke="#9aa3b5" strokeWidth="5" strokeLinecap="round" />
-      {[36, 85, 134].map((x) => (
-        <g key={x} className="wheel">
-          <circle cx={x} cy="90" r="16" fill="#1c2671" />
-          <circle cx={x} cy="90" r="16" fill="none" stroke="#3a4796" strokeWidth="3.5" strokeDasharray="4.5 4" />
-          <circle cx={x} cy="90" r="7.5" fill="#d9dee8" />
-          <path d={`M${x - 7} 90 H${x + 7} M${x} 83 V97`} stroke="#1c2671" strokeWidth="2.2" />
-        </g>
-      ))}
-    </svg>
-  );
-}
+// pusat roda pada gambar badan rover (px dari 420): menutupi kaki pendaratnya
+const WHEELS = [57, 198, 344];
 
 const CLOUDS = [
   { name: "cloud-wide", w: "w-16 sm:w-24 lg:w-28", bottom: "64%", dur: "64s", delay: "-12s", rest: "12vw", o: "opacity-95" },
@@ -203,20 +99,19 @@ export function FooterScene() {
         <Crater x={560} y={158} rx={22} ry={5} dark="#f39a5a" rim="#ffd8b5" />
         <Crater x={1340} y={150} rx={24} ry={5} dark="#f39a5a" rim="#ffd8b5" />
       </svg>
-      <div className="absolute left-[70%] w-5 -translate-x-1/2 sm:w-7" style={{ bottom: b(150) }}>
-        <Tower className="h-auto w-full" />
+      {/* pangkalan: menara (lampu berkedip), kubah besar & kecil, piringan satelit (aset mainan t13) */}
+      <div className="absolute left-[69%] w-5 -translate-x-1/2 sm:w-7 lg:w-8" style={{ bottom: b(149) }}>
+        <Toy name="tower" sizes="32px" className="h-auto w-full" />
+        <span className="beacon-glow absolute left-1/2 top-[3%] size-[140%] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle,rgb(255_80_70/0.75),transparent_62%)]" />
       </div>
-      <div className="absolute left-[78%] w-24 -translate-x-1/2 sm:w-32 lg:w-36" style={{ bottom: b(146) }}>
-        <Dome className="h-auto w-full" />
+      <div className="absolute left-[78%] w-24 -translate-x-1/2 sm:w-32 lg:w-40" style={{ bottom: b(146) }}>
+        <Toy name="dome-big" sizes="(min-width: 1024px) 160px, 128px" className="h-auto w-full" />
       </div>
-      <div className="absolute left-[86.5%] w-14 -translate-x-1/2 sm:w-20" style={{ bottom: b(141) }}>
-        <Dome className="h-auto w-full" />
+      <div className="absolute left-[87.5%] w-14 -translate-x-1/2 sm:w-20 lg:w-24" style={{ bottom: b(140) }}>
+        <Toy name="dome-small" sizes="96px" className="h-auto w-full" />
       </div>
-      <div className="absolute left-[93%] w-9 -translate-x-1/2 sm:w-12" style={{ bottom: b(138) }}>
-        <Dish className="h-auto w-full" />
-      </div>
-      <div className="absolute left-[64%] w-6 -translate-x-1/2 sm:w-8" style={{ bottom: b(148) }}>
-        <Flag className="h-auto w-full" />
+      <div className="absolute left-[95%] w-8 -translate-x-1/2 sm:w-11 lg:w-12" style={{ bottom: b(137) }}>
+        <Toy name="dish" sizes="48px" className="h-auto w-full" />
       </div>
 
       {/* permukaan depan */}
@@ -244,10 +139,16 @@ export function FooterScene() {
         </div>
       ))}
 
-      {/* penjelajah melintas */}
-      <div className="rover-run absolute left-0 w-[6.5rem] sm:w-32 lg:w-36" style={{ bottom: b(219) }}>
-        <div className="rover-bob">
-          <Rover />
+      {/* penjelajah melintas: badan + 3 roda terpisah yang berputar (aset mainan t13) */}
+      <div className="rover-run absolute left-0 w-[6.5rem] sm:w-32 lg:w-40" style={{ bottom: b(220) }}>
+        <div className="rover-bob relative aspect-[420/397]">
+          <span className="absolute inset-x-[4%] -bottom-[3%] h-[9%] rounded-[50%] bg-[#8f3f1d]/25 blur-[2px]" />
+          <Toy name="rover-body" sizes="(min-width: 1024px) 160px, 128px" className="absolute left-0 top-0 h-auto w-full" />
+          {WHEELS.map((x) => (
+            <div key={x} className="absolute w-[29.5%] -translate-x-1/2 -translate-y-1/2" style={{ left: `${(x / 4.2).toFixed(2)}%`, top: "84.4%" }}>
+              <Toy name="rover-wheel" sizes="48px" className="wheel-spin h-auto w-full" />
+            </div>
+          ))}
         </div>
       </div>
     </div>

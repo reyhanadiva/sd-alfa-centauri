@@ -331,3 +331,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **CTA**: rasi berlabel diganti; semua opsi kini tanpa tulisan. Terpasang A: roket mainan melayang di atas api yang berkedip dengan kepulan asap kecil ("siap meluncur"). Opsi lain: B planet bercincin dengan satelit mengorbit, C rasi Alfa Centauri tanpa label. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
 - [x] Perbaikan: elemen yang memakai animasi "melayang" kini diposisikan di pembungkus terpisah (animasi menimpa posisi tengah, membuat roket/planet bergeser).
 - [ ] Opsional: prompt t13 (set pangkalan mainan 3D) bila ingin rover & kubah bergaya mainan mengkilap seperti aset lain.
+
+## Putaran 23 (8 Des 2026: aset pangkalan t13, bintang kembar kembali)
+
+- [x] **Footer** memakai aset mainan t13: rover (badan + 3 roda terpisah yang berputar, roda menutupi kaki pendarat), kubah kaca besar & kecil, menara antena (lampu merah berkedip lewat cahaya CSS), piringan satelit. Bendera & versi SVG lama dilepas. Permukaan planet tetap digambar kode (berlapis, menyesuaikan semua lebar layar).
+- [x] **CTA**: kembali ke **bintang kembar yang bergerak melingkar** (versi awal: bintang putih besar + bintang kuning kecil di cincin putus-putus, 14 detik/putaran), warnanya disesuaikan dengan latar biru siang. Roket/planet/rasi dilepas.
+- [ ] **Pilih varian bintang kembar**: A versi awal (terpasang), B dengan jejak cahaya, C bintang mainan 3D tanpa wajah. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
+- [ ] Opsional: prompt t14 (batu & kawah mainan) bila ingin permukaan planet lebih "mainan".

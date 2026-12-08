@@ -49,6 +49,13 @@ export const TOYS = {
   // t12: bintang kembar Alfa Centauri (CTA)
   "star-smile": [420, 397],
   "star-red": [420, 389],
+  // t13: pangkalan antariksa mainan (footer). Roda terpisah supaya bisa berputar.
+  "rover-body": [420, 359],
+  "rover-wheel": [315, 316],
+  "dome-big": [420, 311],
+  "dome-small": [362, 279],
+  dish: [294, 394],
+  tower: [187, 404],
 } as const;
 
 export type ToyName = keyof typeof TOYS;

@@ -533,7 +533,7 @@ html {
 [data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
   .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
   .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
-  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .rover-run, .rover-bob, .wheel, .flag-wave, .antenna-sway, .dish-sway, .beacon, .bird-fly, .bird-flap) {
+  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .rover-run, .rover-bob, .wheel-spin, .beacon-glow, .bird-fly, .bird-flap) {
   animation-play-state: paused !important;
 }
 
@@ -624,21 +624,15 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 .puff-r { animation: puff-r 2.8s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .puff-l, .puff-r { animation: none !important; opacity: 0; } }
 
-/* Footer (FooterScene): penjelajah melintas, roda berputar, antena & piringan bergoyang, lampu menara, bendera */
+/* Footer (FooterScene): penjelajah melintas, roda berputar, lampu menara berkedip */
 @keyframes rover-run { from { translate: -11rem 0; } to { translate: calc(100vw + 2rem) 0; } }
 .rover-run { animation: rover-run 34s linear -12s infinite; }
 @keyframes rover-bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 30% { translate: 0 -2px; rotate: -.6deg; } 60% { translate: 0 0; rotate: .4deg; } }
 .rover-bob { transform-origin: 50% 90%; animation: rover-bob 1.3s ease-in-out infinite; }
 @keyframes wheel { to { rotate: 360deg; } }
-svg .wheel { transform-box: fill-box; transform-origin: center; animation: wheel 1.4s linear infinite; }
-@keyframes antenna-sway { 0%, 100% { rotate: -6deg; } 50% { rotate: 8deg; } }
-svg .antenna-sway { transform-box: fill-box; transform-origin: 0% 100%; animation: antenna-sway 1.6s ease-in-out infinite; }
-@keyframes dish-sway { 0%, 100% { rotate: -10deg; } 50% { rotate: 12deg; } }
-svg .dish-sway { transform-box: view-box; transform-origin: 35px 44px; animation: dish-sway 7s ease-in-out infinite; }
-@keyframes beacon { 0%, 70%, 100% { opacity: 1; } 80%, 90% { opacity: .25; } }
-svg .beacon { animation: beacon 2.2s steps(1, end) infinite; }
-@keyframes flag-wave { 0%, 100% { scale: 1 1; } 50% { scale: .82 1.06; } }
-svg .flag-wave { transform-box: fill-box; transform-origin: 0 50%; animation: flag-wave 1.6s ease-in-out infinite; }
+.wheel-spin { animation: wheel 1.5s linear infinite; }
+@keyframes beacon-glow { 0%, 60%, 100% { opacity: .15; scale: .7; } 75% { opacity: 1; scale: 1; } }
+.beacon-glow { animation: beacon-glow 2.4s ease-in-out infinite; }
 /* Burung di hero: terbang melintas pelan sambil mengepak halus */
 @keyframes bird-fly {
   0% { translate: -14vw 2vh; opacity: 0; }
@@ -649,7 +643,8 @@ svg .flag-wave { transform-box: fill-box; transform-origin: 0 50%; animation: fl
 @keyframes bird-flap { from { scale: 1 1; } to { scale: 1 .84; } }
 .bird-flap { transform-origin: 50% 40%; animation: bird-flap .5s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .rover-run, .rover-bob, svg .wheel, svg .flag-wave, svg .antenna-sway, svg .dish-sway, svg .beacon, .bird-fly, .bird-flap { animation: none !important; }
+  .rover-run, .rover-bob, .wheel-spin, .beacon-glow, .bird-fly, .bird-flap { animation: none !important; }
+  .beacon-glow { opacity: .5; }
   .rover-run { translate: 30vw 0; }
 }
 
