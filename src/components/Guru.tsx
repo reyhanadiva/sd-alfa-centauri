@@ -256,9 +256,9 @@ export function Guru({ lang }: { lang: Lang }) {
   return (
     <section id="guru" aria-labelledby="guru-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f2fbf3_0%,#fffdf6_50%,#fff9ec_100%)] pb-16 pt-24 lg:pb-20 lg:pt-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* satu aksen diam: papan tulis mainan (t11) di kiri atas */}
+        {/* satu aksen: papan tulis mainan (t11) di kiri atas, melayang pelan */}
         <div className="absolute left-[4%] top-28 hidden w-20 -rotate-6 md:block lg:left-[7%] lg:w-24">
-          <Toy name="chalkboard" sizes="96px" className="h-auto w-full" />
+          <Toy name="chalkboard" sizes="96px" className="bob h-auto w-full" style={{ "--dur": "7s", "--b": "-6px", "--r": "-2deg" } as React.CSSProperties} />
         </div>
         <Sparkle className="twinkle absolute left-[36%] top-20 w-4" color="#48b9f2" />
         <Sparkle className="twinkle absolute right-[22%] bottom-24 w-5 [animation-delay:.8s]" color="#ffc93c" />

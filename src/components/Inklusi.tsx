@@ -42,8 +42,8 @@ export function Inklusi({ lang }: { lang: Lang }) {
       <Hills />
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Star className="absolute -right-10 top-10 size-64 rotate-12 text-white/[0.04]" />
-        {/* satu aksen diam: pot tunas berkuncup bintang (setiap anak tumbuh dengan caranya), desktop saja */}
-        <Toy name="pot-sprout" sizes="80px" className="absolute left-[7%] top-14 hidden h-auto w-16 -rotate-3 lg:block xl:left-[10%] xl:w-20" />
+        {/* satu aksen: pot tunas berkuncup bintang (setiap anak tumbuh dengan caranya), bergoyang pelan, desktop saja */}
+        <Toy name="pot-sprout" sizes="80px" className="bob absolute left-[7%] top-14 hidden h-auto w-16 lg:block xl:left-[10%] xl:w-20" style={{ "--dur": "9s", "--b": "-6px", "--r": "-3deg" } as React.CSSProperties} />
         <div className="dot-field absolute inset-0 opacity-20" />
         <div className="absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_44rem_24rem_at_50%_10rem,rgb(255_226_140/0.28)_0%,rgb(255_226_140/0.12)_50%,transparent_100%)]" />
       </div>

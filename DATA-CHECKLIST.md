@@ -394,3 +394,9 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Pelangi di Inklusi dihapus (section sudah punya metafora rasi bintang).
 - [x] Satu aksen diam per section (Hero, CTA, footer tetap "dunia" yang bergerak): Tentang teleskop, Angka roket + awan latar (awan tidak lagi hanyut), Program buku-roket, Fasilitas globe (satelit dihapus), Guru papan tulis (buku & pensil dihapus), Prestasi piala (roket dihapus), Galeri bulan (planet biru dihapus), Berita pesawat kertas (bintang dihapus), FAQ layang-layang, Lokasi balon udara (roket di kartu dihapus) + maskot. Testimoni & Inklusi tanpa aksen.
 - [x] Aset t19 dipasang (diam): balon percakapan berisi hati di kiri judul Testimoni (layar ≥1280 px), pot tunas berkuncup bintang di kiri atas Inklusi (desktop).
+
+## Putaran 32 (8 Des 2026 malam: aksen bergerak lagi, sinar CTA, roket footer meluncur)
+
+- [x] Aksen di tiap section kembali bergerak halus (melayang/bergoyang pelan): teleskop, roket & awan Catatan perjalanan, buku-roket, globe, papan tulis, piala, bulan, pesawat kertas, layang-layang, balon udara, astronot, balon percakapan, pot tunas. Jumlahnya tetap satu aksen per section; mati otomatis saat "kurangi gerakan".
+- [x] CTA: pusat berkas sinar kini tepat di tengah cincin bintang kembar (sebelumnya ±50–80 px lebih tinggi).
+- [x] Footer: ±1,5 dtk setelah padang terlihat, roket bergetar, menyala (api sprite + kepulan asap), lalu melesat melengkung ke kanan atas keluar layar dalam ±1,4 dtk dan tidak kembali (sekali per kunjungan; batal bila halaman keburu digulir pergi; tidak terjadi saat "kurangi gerakan").

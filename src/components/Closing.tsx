@@ -58,8 +58,9 @@ export function Closing({ lang }: { lang: Lang }) {
         }}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          {/* berkas sinar sangat halus di belakang bintang */}
-          <div className="absolute left-1/2 top-24 size-[70rem] -translate-x-1/2 -translate-y-1/2">
+          {/* berkas sinar sangat halus, berpusat tepat di tengah lambang bintang kembar
+              (pusat = padding atas section + setengah tinggi lambang: 5rem + 4rem, sm: 6rem + 5rem) */}
+          <div className="absolute left-1/2 top-36 size-[70rem] -translate-x-1/2 -translate-y-1/2 sm:top-44">
             <div className="spin size-full rounded-full opacity-50 [background:repeating-conic-gradient(from_0deg,rgb(255_255_255/0.16)_0deg_6deg,transparent_6deg_18deg)] [mask-image:radial-gradient(closest-side,black_10%,transparent_68%)]" style={{ "--dur": "220s" } as React.CSSProperties} />
           </div>
           {/* awan menyeberang langit (±45–60 dtk sekali lintas), naik-turun pelan */}

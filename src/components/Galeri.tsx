@@ -124,7 +124,7 @@ export function Galeri({ lang }: { lang: Lang }) {
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <Comet uid="gal-comet" className="absolute right-[8%] top-[22%] w-60 rotate-[14deg] opacity-90" />
-        <Toy name="moon" className="absolute right-[8%] top-[15rem] h-auto w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14" />
+        <Toy name="moon" className="bob absolute right-[8%] top-[15rem] h-auto w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14" style={{ "--dur": "8s" } as React.CSSProperties} />
       </div>
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>

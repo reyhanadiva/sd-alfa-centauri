@@ -28,7 +28,7 @@ export function About({ lang }: { lang: Lang }) {
     >
       {/* Aksen tipis: planet biru mengintip di kanan, bintang kecil. Section ini lanjut mulus ke "Catatan perjalanan". */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Toy name="telescope" className="absolute right-2 top-[23rem] hidden h-auto w-28 rotate-12 sm:block lg:right-[1%] lg:w-36" />
+        <Toy name="telescope" className="bob absolute right-2 top-[23rem] hidden h-auto w-28 sm:block lg:right-[1%] lg:w-36" style={{ "--dur": "10s", "--r": "12deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[6%] top-28 w-5" color="#ffc93c" />
         <Sparkle className="twinkle absolute left-[14%] top-48 w-3 [animation-delay:1.1s]" color="#48b9f2" />
         <Sparkle className="twinkle absolute right-[20%] bottom-16 w-4 [animation-delay:.6s]" color="#ef3b36" />

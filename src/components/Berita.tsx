@@ -20,7 +20,7 @@ export function Berita({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[4%] top-10 hidden lg:block">
-          <Toy name="paper-plane" className="h-auto w-28 rotate-[-10deg]" />
+          <Toy name="paper-plane" className="bob h-auto w-28" style={{ "--dur": "8s", "--b": "-10px", "--r": "-8deg" } as React.CSSProperties} />
         </div>
         <Sparkle className="twinkle absolute left-[44%] top-12 w-4" color="#ef3b36" />
         <svg className="absolute -right-40 top-16 hidden h-[30rem] w-[60rem] lg:block" viewBox="0 0 960 480" fill="none">

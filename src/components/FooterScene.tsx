@@ -128,6 +128,34 @@ function Hill({ i, children }: { i: number; children?: React.ReactNode }) {
 
 export function FooterScene() {
   const ref = useRef<HTMLDivElement>(null);
+  const pad = useRef<HTMLDivElement>(null);
+
+  // roket meluncur sekali: ±1,5 dtk setelah sebagian besar padang terlihat (batal bila keburu digulir pergi)
+  useEffect(() => {
+    const el = pad.current;
+    const scene = ref.current;
+    if (!el || !scene || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          t ??= setTimeout(() => {
+            el.dataset.launch = "go";
+            io.disconnect();
+          }, 1500);
+        } else if (t) {
+          clearTimeout(t);
+          t = undefined;
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(scene);
+    return () => {
+      io.disconnect();
+      if (t) clearTimeout(t);
+    };
+  }, []);
 
   // matahari mengikuti kursor (hanya perangkat dengan mouse; diperlambat lewat transisi CSS)
   useEffect(() => {
@@ -207,12 +235,31 @@ export function FooterScene() {
       <Props behind={2} />
       <Hill i={2} />
       <Props behind={3} />
-      {/* roket mainan di padang: satu benda "ajaib", pangkalnya tersembunyi di balik bukit seperti properti lain */}
+      {/* roket mainan di padang: satu benda "ajaib", pangkalnya tersembunyi di balik bukit seperti properti lain.
+          ±1,5 dtk setelah padang terlihat, roket bergetar, menyala, lalu melesat melengkung ke kanan atas keluar
+          layar dan tidak kembali (sekali per kunjungan; tanpa gerak bila "kurangi gerakan"). */}
       <div
+        ref={pad}
         className="absolute left-[28%] w-7 -translate-x-1/2 [filter:saturate(.88)_contrast(.92)_sepia(.08)] sm:w-9 lg:w-10"
         style={{ bottom: `${(((360 - ridgeY(3, 403) - 7) / 360) * 100).toFixed(2)}%` }}
       >
-        <Toy name="rocket-hero" sizes="40px" className="h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
+        {/* kepulan asap di landasan (tersembunyi sebagian di balik bukit) */}
+        <span className="absolute bottom-0 left-1/2 size-0">
+          <i className="lf-puff" style={{ "--px": "-150%", "--d": "0.05s" } as React.CSSProperties} />
+          <i className="lf-puff" style={{ "--px": "0%", "--d": "0.15s" } as React.CSSProperties} />
+          <i className="lf-puff" style={{ "--px": "150%", "--d": "0.1s" } as React.CSSProperties} />
+        </span>
+        <div className="lf-x">
+          <div className="lf-y">
+            <div className="lf-r relative">
+              {/* api: pembungkus mengatur muncul (opacity), sprite di dalamnya berkedip per frame */}
+              <span className="lf-flame absolute left-1/2 top-[90%] w-[46%] -translate-x-1/2 opacity-0">
+                <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="w-full" />
+              </span>
+              <Toy name="rocket-hero" sizes="40px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
+            </div>
+          </div>
+        </div>
       </div>
       <Hill i={3} />
       <Props behind={4} />

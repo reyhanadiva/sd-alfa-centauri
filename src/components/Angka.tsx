@@ -82,10 +82,10 @@ export function Angka({ lang }: { lang: Lang }) {
       {/* Awan mainan hanyut pelan di langit siang + sinar matahari lembut */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-40 top-1/4 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(255_247_214/0.7),transparent_65%)]" />
-        <Toy name="cloud" className="absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
-        <Toy name="cloud-mid" className="absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
-        <Toy name="cloud-long" className="absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
-        <Toy name="cloud-tiny" className="absolute right-[22%] bottom-[22%] hidden w-24 opacity-85 [animation-delay:-4s] lg:block h-auto" />
+        <Toy name="cloud" className="drift-slow absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
+        <Toy name="cloud-mid" className="drift-slow absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
+        <Toy name="cloud-long" className="drift-slow absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
+        <Toy name="cloud-tiny" className="drift-slow absolute right-[22%] bottom-[22%] hidden w-24 opacity-85 [animation-delay:-4s] lg:block h-auto" />
       </div>
 
       {/* Roket naik menembus langit di zona transisi atas, dengan jejak putus-putus */}
@@ -93,7 +93,7 @@ export function Angka({ lang }: { lang: Lang }) {
         <svg viewBox="0 0 220 240" className="absolute inset-0 size-full" fill="none">
           <path d="M10 236 C40 190 80 150 120 110 S180 50 196 20" stroke="#ffffff" strokeOpacity=".9" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" />
         </svg>
-        <div className="absolute -right-2 -top-4 w-10 rotate-[40deg] sm:w-12">
+        <div className="bob absolute -right-2 -top-4 w-10 sm:w-12" style={{ "--dur": "5s", "--b": "-8px", "--r": "40deg" } as React.CSSProperties}>
           <Toy name="rocket" className="w-full h-auto" />
         </div>
       </div>

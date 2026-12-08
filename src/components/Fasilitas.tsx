@@ -94,7 +94,7 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
           <ellipse cx="1180" cy="120" rx="420" ry="120" stroke="#43b85c" strokeOpacity=".3" strokeWidth="1.5" strokeDasharray="3 9" />
           <ellipse cx="1180" cy="120" rx="300" ry="80" stroke="#48b9f2" strokeOpacity=".28" strokeWidth="1.5" strokeDasharray="3 9" />
         </svg>
-        <Toy name="globe" className="absolute right-[4%] top-10 hidden h-auto w-16 rotate-3 lg:block" />
+        <Toy name="globe" className="bob absolute right-[4%] top-10 hidden h-auto w-16 lg:block" style={{ "--dur": "9s", "--r": "4deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[3%] bottom-24 w-4" color="#43b85c" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">

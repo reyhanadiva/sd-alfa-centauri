@@ -28,7 +28,7 @@ export function Prestasi({ lang }: { lang: Lang }) {
           <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#ffd75e,#ffc83a_50%,#ffb81f)] p-7 text-navy-900 shadow-[0_8px_0_0_#d99a00,0_30px_50px_-30px_rgb(217_154_0/0.9)] lg:row-span-2 lg:min-h-0 lg:p-8">
             <div aria-hidden className="dot-field absolute inset-0 -z-10 opacity-30" />
             <div aria-hidden className="absolute -right-10 -top-10 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.55),transparent_65%)]" />
-            <Toy name="trophy" className="absolute right-6 top-6 h-auto w-24 rotate-6 lg:w-28" />
+            <Toy name="trophy" className="bob absolute right-6 top-6 h-auto w-24 lg:w-28" style={{ "--dur": "6s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties} />
             <Sparkle className="twinkle absolute left-[48%] top-[42%] w-4" color="#ffffff" />
             <p className="text-[16px] font-semibold text-navy-900">{prestasi.totalTitle}</p>
             <div className="mt-16">
