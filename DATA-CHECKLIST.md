@@ -387,3 +387,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] Slogan di bilah hak cipta paling bawah footer dihapus (slogan tetap ada di hero dan kolom logo footer).
 - [x] Sapaan asisten ("Ingin tahu biaya dan program?") tidak lagi menutupi chip "Terakreditasi A / Lihat sertifikat" di pojok kanan bawah hero (desktop): selama chip terlihat, sapaan ditunda dan muncul ±1,5 dtk setelah chip lewat. Mekanisme umum: elemen bertanda `data-ask-avoid`.
+
+## Putaran 31 (8 Des 2026 malam: lucu tapi tidak kekanakan)
+
+- [x] Satu maskot berwajah saja: astronot melambai di Lokasi (salam perpisahan). Dihapus: astronot di Angka & Guru, alien UFO di Testimoni & FAQ, bintang tersenyum di Prestasi.
+- [x] Pelangi di Inklusi dihapus (section sudah punya metafora rasi bintang).
+- [x] Satu aksen diam per section (Hero, CTA, footer tetap "dunia" yang bergerak): Tentang teleskop, Angka roket + awan latar (awan tidak lagi hanyut), Program buku-roket, Fasilitas globe (satelit dihapus), Guru papan tulis (buku & pensil dihapus), Prestasi piala (roket dihapus), Galeri bulan (planet biru dihapus), Berita pesawat kertas (bintang dihapus), FAQ layang-layang, Lokasi balon udara (roket di kartu dihapus) + maskot. Testimoni & Inklusi tanpa aksen.
+- [ ] Opsional: prompt t19 (balon percakapan + hati untuk Testimoni, pot tunas untuk Inklusi).

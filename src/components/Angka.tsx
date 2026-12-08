@@ -4,7 +4,6 @@ import { getT, type Lang } from "@/lib/i18n";
 import { CertificateDialog } from "./CertificateDialog";
 import { CountUp } from "./CountUp";
 import { Sparkle, ToyStar } from "./space/Art";
-import { Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
@@ -83,10 +82,10 @@ export function Angka({ lang }: { lang: Lang }) {
       {/* Awan mainan hanyut pelan di langit siang + sinar matahari lembut */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-40 top-1/4 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(255_247_214/0.7),transparent_65%)]" />
-        <Toy name="cloud" className="drift-slow absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
-        <Toy name="cloud-mid" className="drift-slow absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
-        <Toy name="cloud-long" className="drift-slow absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
-        <Toy name="cloud-tiny" className="drift-slow absolute right-[22%] bottom-[22%] hidden w-24 opacity-85 [animation-delay:-4s] lg:block h-auto" />
+        <Toy name="cloud" className="absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
+        <Toy name="cloud-mid" className="absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
+        <Toy name="cloud-long" className="absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
+        <Toy name="cloud-tiny" className="absolute right-[22%] bottom-[22%] hidden w-24 opacity-85 [animation-delay:-4s] lg:block h-auto" />
       </div>
 
       {/* Roket naik menembus langit di zona transisi atas, dengan jejak putus-putus */}
@@ -94,15 +93,11 @@ export function Angka({ lang }: { lang: Lang }) {
         <svg viewBox="0 0 220 240" className="absolute inset-0 size-full" fill="none">
           <path d="M10 236 C40 190 80 150 120 110 S180 50 196 20" stroke="#ffffff" strokeOpacity=".9" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" />
         </svg>
-        <div className="bob absolute -right-2 -top-4 w-10 sm:w-12" style={{ "--dur": "5s", "--b": "-8px", "--r": "40deg" } as React.CSSProperties}>
+        <div className="absolute -right-2 -top-4 w-10 rotate-[40deg] sm:w-12">
           <Toy name="rocket" className="w-full h-auto" />
         </div>
       </div>
 
-      {/* Astronot melambai di fajar, kanan bawah */}
-      <div aria-hidden className="pointer-events-none absolute bottom-[3rem] right-[6%] hidden sm:block">
-        <div className="bob w-20 lg:w-24" style={{ "--dur": "6s", "--b": "-10px", "--r": "8deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
-      </div>
       <Sparkle className="twinkle pointer-events-none absolute bottom-[8rem] left-[12%] w-5" color="#ffc83a" />
 
       <div className="mx-auto grid w-full max-w-[78rem] items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">

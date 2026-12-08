@@ -6,8 +6,6 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Rich } from "./Rich";
 import { Sparkle } from "./space/Art";
-import { ALIEN_SEQ, Sprite } from "./space/Sprite";
-import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 /*
@@ -140,10 +138,6 @@ export function Testimoni({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="dot-field absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_55%,black,transparent_80%)]" />
-        <Toy name="star" className="bob absolute left-2 top-40 hidden w-16 sm:block lg:bottom-8 lg:left-[3%] lg:top-auto lg:w-20 h-auto" style={{ "--dur": "11s", "--r": "10deg" } as React.CSSProperties} />
-        <div className="absolute -right-6 bottom-10 hidden w-40 rotate-[-8deg] lg:block xl:right-[3%]">
-          <div className="bob" style={{ "--dur": "6s", "--b": "-10px" } as React.CSSProperties}><Sprite src="/sprites/alien.webp" frames={8} w={298} h={260} seq={ALIEN_SEQ} className="w-full" /></div>
-        </div>
         <Sparkle className="twinkle absolute left-[30%] top-10 w-4" color="#ffc83a" />
         <Sparkle className="twinkle absolute right-[26%] top-24 w-5 [animation-delay:.9s]" color="#ffc93c" />
       </div>

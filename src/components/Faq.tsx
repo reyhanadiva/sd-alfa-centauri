@@ -6,7 +6,6 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Words } from "./Words";
 import { Sparkle } from "./space/Art";
-import { ALIEN_SEQ, Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
 // FAQ: foto + tombol "tanya admin" di kiri (membuka WhatsApp dengan pesan template; tanpa backend),
@@ -23,7 +22,7 @@ export function Faq({ lang }: { lang: Lang }) {
       className="relative isolate overflow-clip bg-[linear-gradient(180deg,#fff4dc_0%,#f4faff_45%,#e6f5ff_100%)] px-5 py-16 sm:px-8 lg:py-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Toy name="kite" className="bob absolute -right-4 -top-2 hidden w-14 sm:block sm:right-2 sm:top-8 sm:w-16 lg:right-[3%] lg:w-20 h-auto" style={{ "--dur": "9s", "--b": "-12px", "--r": "8deg" } as React.CSSProperties} />
+        <Toy name="kite" className="absolute -right-4 -top-2 hidden h-auto w-14 rotate-6 sm:block sm:right-2 sm:top-8 sm:w-16 lg:right-[3%] lg:w-20" />
         <Sparkle className="twinkle absolute left-[48%] top-14 w-4" color="#48b9f2" />
       </div>
       <div className="mx-auto w-full max-w-[78rem]">
@@ -34,10 +33,6 @@ export function Faq({ lang }: { lang: Lang }) {
         <div className="mt-8 grid items-start gap-4 lg:mt-10 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Kiri: foto + tanya admin */}
           <div className="relative lg:sticky lg:top-24">
-          {/* UFO dengan alien ramah "mengawasi" kartu tanya admin */}
-          <div aria-hidden className="pointer-events-none absolute -right-4 -top-12 z-10 w-32 sm:w-36">
-            <div className="bob" style={{ "--dur": "5s", "--b": "-8px", "--r": "6deg" } as React.CSSProperties}><Sprite src="/sprites/alien.webp" frames={8} w={298} h={260} seq={ALIEN_SEQ} className="w-full" /></div>
-          </div>
           <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 480px, 94vw" className="-z-10 object-[30%_40%]" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-lift">

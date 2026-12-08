@@ -5,7 +5,6 @@ import { GalleryHorizontal, LayoutGrid, Search, X } from "lucide-react";
 import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Sparkle } from "./space/Art";
-import { Sprite, WAVE_SEQ } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
@@ -257,18 +256,9 @@ export function Guru({ lang }: { lang: Lang }) {
   return (
     <section id="guru" aria-labelledby="guru-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f2fbf3_0%,#fffdf6_50%,#fff9ec_100%)] pb-16 pt-24 lg:pb-20 lg:pt-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[5%] top-24 hidden lg:block">
-          <div className="bob w-24" style={{ "--dur": "7s", "--b": "-12px", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
-        </div>
-        {/* benda sekolah mainan (t11): papan tulis di kiri atas, tumpukan buku + apel di kanan bawah */}
+        {/* satu aksen diam: papan tulis mainan (t11) di kiri atas */}
         <div className="absolute left-[4%] top-28 hidden w-20 -rotate-6 md:block lg:left-[7%] lg:w-24">
-          <Toy name="chalkboard" sizes="96px" className="bob h-auto w-full" style={{ "--dur": "7s", "--b": "-6px", "--r": "-2deg" } as React.CSSProperties} />
-        </div>
-        <div className="absolute bottom-10 right-[4%] hidden w-20 rotate-3 lg:block xl:right-[6%]">
-          <Toy name="books" sizes="80px" className="h-auto w-full" />
-        </div>
-        <div className="absolute bottom-14 left-[5%] hidden w-14 -rotate-12 xl:block">
-          <Toy name="pencils" sizes="56px" className="h-auto w-full" />
+          <Toy name="chalkboard" sizes="96px" className="h-auto w-full" />
         </div>
         <Sparkle className="twinkle absolute left-[36%] top-20 w-4" color="#48b9f2" />
         <Sparkle className="twinkle absolute right-[22%] bottom-24 w-5 [animation-delay:.8s]" color="#ffc93c" />

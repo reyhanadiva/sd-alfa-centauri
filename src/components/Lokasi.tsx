@@ -15,18 +15,15 @@ export function Lokasi({ lang }: { lang: Lang }) {
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#e6f5ff_0%,#d9efff_100%)] px-5 pb-24 pt-14 sm:px-8 sm:pt-16 lg:pb-28 lg:pt-20"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* balon udara melayang di langit di atas kartu, tidak tertutup kartu */}
-        <Toy name="blimp" className="bob absolute left-[5%] top-2 h-auto w-11 sm:w-14 lg:top-3 lg:w-16" style={{ "--dur": "10s", "--b": "-8px" } as React.CSSProperties} />
+        {/* balon udara (diam) di langit di atas kartu, tidak tertutup kartu */}
+        <Toy name="blimp" className="absolute left-[5%] top-2 h-auto w-11 sm:w-14 lg:top-3 lg:w-16" />
         <Sparkle className="twinkle absolute right-[10%] top-8 w-5" color="#ffc93c" />
         <Sparkle className="twinkle absolute left-[40%] bottom-10 w-3 [animation-delay:1s]" color="#48b9f2" />
-        <div className="bob absolute -right-2 bottom-2 hidden w-20 lg:block xl:right-[2%] xl:w-24" style={{ "--dur": "7s", "--r": "-6deg" } as React.CSSProperties}><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
+        {/* satu-satunya maskot di halaman: astronot melambai sebagai salam perpisahan */}
+        <div className="absolute -right-2 bottom-2 hidden w-20 -rotate-6 lg:block xl:right-[2%] xl:w-24"><Sprite src="/sprites/astronaut-wave.webp" frames={6} w={207} h={300} seq={WAVE_SEQ} className="w-full" /></div>
       </div>
       <div className="mx-auto grid w-full max-w-[78rem] overflow-hidden rounded-[1.75rem] bg-white shadow-lift ring-1 ring-logo-soft lg:min-h-[32rem] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative flex flex-col justify-between gap-8 p-7 sm:p-10">
-          {/* roket "mendarat" di alamat sekolah */}
-          <div aria-hidden className="pointer-events-none absolute right-8 top-6 w-9 sm:right-12 sm:w-11">
-            <Toy name="rocket" className="bob w-full h-auto" style={{ "--dur": "4.5s", "--b": "-6px" } as React.CSSProperties} />
-          </div>
           <p className="text-[14px] font-semibold text-navy-700">{t.label}</p>
           <div>
             <h2 id="lokasi-title" className="text-[2.4rem] leading-[1.05] sm:text-5xl">

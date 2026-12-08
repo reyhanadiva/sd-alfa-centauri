@@ -20,9 +20,8 @@ export function Berita({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[4%] top-10 hidden lg:block">
-          <Toy name="paper-plane" className="bob w-28 rotate-[-6deg] h-auto" style={{ "--dur": "8s", "--b": "-10px", "--r": "-4deg" } as React.CSSProperties} />
+          <Toy name="paper-plane" className="h-auto w-28 rotate-[-10deg]" />
         </div>
-        <Toy name="star" className="bob absolute -left-3 bottom-8 w-16 h-auto lg:w-20" style={{ "--dur": "10s", "--r": "-12deg" } as React.CSSProperties} />
         <Sparkle className="twinkle absolute left-[44%] top-12 w-4" color="#ef3b36" />
         <svg className="absolute -right-40 top-16 hidden h-[30rem] w-[60rem] lg:block" viewBox="0 0 960 480" fill="none">
           <ellipse cx="480" cy="240" rx="470" ry="150" stroke="#ffb59e" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" transform="rotate(-8 480 240)" />

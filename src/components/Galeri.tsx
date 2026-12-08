@@ -123,9 +123,8 @@ export function Galeri({ lang }: { lang: Lang }) {
         <div className="absolute left-[30%] top-[70%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgb(64_170_255/0.18),transparent_65%)]" />
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <Toy name="planet-blue" sizes="200px" className="bob absolute -left-8 top-[48%] hidden w-40 lg:block h-auto" style={{ "--dur": "13s", "--r": "14deg" } as React.CSSProperties} />
         <Comet uid="gal-comet" className="absolute right-[8%] top-[22%] w-60 rotate-[14deg] opacity-90" />
-        <Toy name="moon" className="bob absolute right-[8%] top-[15rem] w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14 h-auto" style={{ "--dur": "8s" } as React.CSSProperties} />
+        <Toy name="moon" className="absolute right-[8%] top-[15rem] h-auto w-12 lg:left-[8%] lg:right-auto lg:top-[17rem] lg:w-14" />
       </div>
       <div className="relative mx-auto grid w-full max-w-[80rem] gap-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
         <div>
