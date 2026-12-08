@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
+
+const vars = (v: Record<string, string>) => v as React.CSSProperties;
 
 /*
   Kaki footer "Senja di padang" (8 Des 2026, inspirasi: footer berlatar pemandangan nyata, Acme, Ironclad).
@@ -9,7 +12,9 @@ import { Toy } from "./space/Toy";
   - Padang rumput berbukit pada jam emas: 5 lapis dengan perspektif udara (makin jauh makin pudar & kebiruan),
     tepi bukit disinari cahaya keemasan dari matahari rendah.
   - Matahari & cahayanya mengikuti kursor secara halus (acuan footer English Now); di HP diam di tempat.
-  - Gerak yang masuk akal di dunia nyata: awan tipis bergeser pelan, dua-tiga burung kecil meluncur jauh.
+  - Gerak tipis: awan tipis bergeser pelan, burung (sprite mengepak, sama dengan hero) terbang jauh; di HP matahari
+    bergeser pelan sendiri karena tidak ada kursor.
+  - Footer dibuat lebih pendek: adegan naik ke belakang bagian bawah kolom tautan (teks membaur dengan latar).
   - Satu benda "ajaib" kecil di tengah padang (seperti meja di padang pada inspirasi Acme): roket mainan berdiri di
     rumput, sesuai tema mainan antariksa.
   - Tekstur butiran halus di seluruh footer (globals: .grain) supaya gradasi terasa seperti foto/cetakan.
@@ -50,7 +55,7 @@ export function FooterScene() {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden className="sun-scene pointer-events-none relative h-[230px] sm:h-[300px] lg:h-[360px]" style={{ "--sx": "62%" } as React.CSSProperties}>
+    <div ref={ref} aria-hidden className="sun-scene pointer-events-none relative -mt-10 h-[200px] sm:-mt-24 sm:h-[250px] lg:-mt-[9.5rem] lg:h-[290px]" style={{ "--sx": "62%" } as React.CSSProperties}>
       {/* matahari rendah + cahaya keemasan (mengikuti kursor) */}
       <div className="absolute top-[30%] size-0" style={{ left: "var(--sx)" }}>
         <div className="absolute size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_226_160/0.85)_0%,rgb(255_200_140/0.35)_26%,transparent_60%)]" />
@@ -61,12 +66,17 @@ export function FooterScene() {
       <div className="wisp absolute left-[8%] top-[10%] h-6 w-72 rounded-full bg-white/55 blur-xl sm:w-[28rem]" style={{ "--dur": "70s" } as React.CSSProperties} />
       <div className="wisp absolute left-[48%] top-[20%] h-4 w-56 rounded-full bg-white/45 blur-lg sm:w-96" style={{ "--dur": "90s", animationDelay: "-30s" } as React.CSSProperties} />
 
-      {/* burung jauh meluncur (siluet kecil, sayap melentur pelan) */}
-      <div className="glide absolute left-0 top-[18%]" style={{ "--dur": "46s", animationDelay: "-14s" } as React.CSSProperties}>
-        <svg viewBox="0 0 60 20" className="w-9 sm:w-12" aria-hidden>
-          <path className="wingbeat" d="M2 12 Q10 4 18 11 Q26 4 34 12" fill="none" stroke="#4b5d63" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
-          <path className="wingbeat" style={{ animationDelay: "-0.4s" }} d="M36 8 Q42 2 48 7 Q54 2 59 8" fill="none" stroke="#4b5d63" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-        </svg>
+      {/* burung (sprite mengepak, sama dengan hero): sepasang terbang ke kanan, satu ke kiri, jauh & kecil */}
+      <div className="glide absolute left-0 top-[8%]" style={vars({ "--dur": "44s", animationDelay: "-10s" })}>
+        <div className="relative h-6 w-12 sm:h-8 sm:w-20">
+          <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={11} className="absolute bottom-0 right-0 w-5 sm:w-8" />
+          <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={9} className="absolute left-0 top-0 w-4 sm:w-6" style={{ animationDelay: "-0.25s" }} />
+        </div>
+      </div>
+      <div className="glide-rev absolute left-0 top-[20%]" style={vars({ "--dur": "58s", animationDelay: "-36s" })}>
+        <div className="-scale-x-100">
+          <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={10} className="w-4 opacity-90 sm:w-6" />
+        </div>
       </div>
 
       {/* padang berbukit, 5 lapis */}

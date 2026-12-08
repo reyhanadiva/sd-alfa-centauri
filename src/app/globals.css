@@ -533,7 +533,7 @@ html {
 [data-offscreen] :is(.marquee, .cloud-drift, .twinkle, .plane-fly, .orbit, .shoot, .halo, .glow-pulse, .sway, .dash-run,
   .halo-brand, .star-a, .star-b, .fab-ping, .cloud-cross, .cloud-bob, .spin, .spin-rev, .breathe, .rk-flame, .astro-wave,
   .ufo-light, .ufo-beam, .bob, .drift-x, .sprite, .drift-slow, .antenna, .blink, .pl-spin, .rk-glint, .rk-spark,
-  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .wisp, .glide, .wingbeat, .bird-fly, .bird-flap) {
+  .ufo-visit, .animate-float, .animate-pulse-dot, .puff-l, .puff-r, .wisp, .glide, .glide-rev, .sun-scene, .bird-fly, .bird-flap) {
   animation-play-state: paused !important;
 }
 
@@ -633,10 +633,13 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 .sun-scene { transition: --sx 1.4s cubic-bezier(.2,.7,.2,1); }
 @keyframes wisp { from { translate: -5vw 0; } to { translate: 9vw 0; } }
 .wisp { animation: wisp var(--dur, 80s) ease-in-out infinite alternate; }
-@keyframes glide { 0% { translate: -8vw 10px; } 50% { translate: 50vw -8px; } 100% { translate: 108vw 6px; } }
+@keyframes glide { 0% { translate: -10vw 10px; } 50% { translate: 50vw -8px; } 100% { translate: 108vw 6px; } }
 .glide { animation: glide var(--dur, 46s) linear infinite; }
-@keyframes wingbeat { from { scale: 1 1; } to { scale: 1 .55; } }
-svg .wingbeat { transform-box: fill-box; transform-origin: center; animation: wingbeat .5s ease-in-out infinite alternate; }
+@keyframes glide-rev { 0% { translate: 106vw 0; } 50% { translate: 48vw 10px; } 100% { translate: -10vw -4px; } }
+.glide-rev { animation: glide-rev var(--dur, 58s) linear infinite; }
+/* HP/tablet tanpa kursor: matahari bergeser pelan sendiri */
+@keyframes sun-drift { 0%, 100% { --sx: 38%; } 50% { --sx: 70%; } }
+@media (hover: none), (pointer: coarse) { .sun-scene { animation: sun-drift 36s ease-in-out infinite; } }
 /* Burung di hero: terbang melintas pelan sambil mengepak halus */
 @keyframes bird-fly {
   0% { translate: -14vw 2vh; opacity: 0; }
@@ -647,8 +650,9 @@ svg .wingbeat { transform-box: fill-box; transform-origin: center; animation: wi
 @keyframes bird-flap { from { scale: 1 1; } to { scale: 1 .84; } }
 .bird-flap { transform-origin: 50% 40%; animation: bird-flap .5s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .wisp, .glide, svg .wingbeat, .bird-fly, .bird-flap { animation: none !important; }
+  .wisp, .glide, .glide-rev, .sun-scene, .bird-fly, .bird-flap { animation: none !important; }
   .glide { translate: 30vw 0; }
+  .glide-rev { translate: 70vw 0; }
 }
 
 /* UFO berkunjung sebentar tiap 26 detik: masuk dari kanan atas, melayang, pergi ke atas */

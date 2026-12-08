@@ -345,3 +345,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Gerak yang masuk akal: matahari & cahayanya mengikuti kursor dengan halus (desktop), awan tipis bergeser pelan, burung jauh meluncur dengan sayap melentur. Satu benda "ajaib" kecil: roket mainan berdiri di padang (tema mainan antariksa).
 - [x] Pangkalan antariksa (rover, kubah, menara, piringan) dilepas dari footer; asetnya tetap tersimpan di `public/toys/` bila nanti diperlukan.
 - [ ] Opsional: versi foto/3D yang lebih nyata (prompt t15) untuk menggantikan padang yang digambar kode.
+
+## Putaran 25 (8 Des 2026: footer lebih pendek, burung sprite)
+
+- [x] Footer ±27% lebih pendek (±780 → ±570 px di desktop): adegan padang naik ke belakang bagian bawah kolom tautan, jadi tulisan membaur dengan latar (kontras teks tetap aman).
+- [x] Burung di footer memakai sprite mengepak yang sama dengan hero: sepasang terbang ke kanan, satu ke kiri (dicerminkan), kecil & jauh.
+- [x] Matahari tetap mengikuti kursor di desktop; di HP/tablet bergeser pelan sendiri (36 detik bolak-balik).
+- [x] Versi foto realistis (t15) tidak dipakai: terlalu realistis dibanding tema lain.
