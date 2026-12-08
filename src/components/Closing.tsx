@@ -188,7 +188,6 @@ export function Closing({ lang }: { lang: Lang }) {
         <div className="relative z-10 -mt-px bg-[#3a6b2c] pb-24 text-white sm:pb-5">
           <div className="mx-auto flex w-full max-w-[78rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 text-[14px] sm:px-8">
             <p>© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
-            <p className="font-display font-bold">{site.tagline}</p>
           </div>
         </div>
       </footer>

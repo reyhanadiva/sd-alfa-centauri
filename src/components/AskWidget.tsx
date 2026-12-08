@@ -59,8 +59,29 @@ export function AskWidget({ lang }: { lang: Lang }) {
         }, { rootMargin: "0px 0px -20% 0px" })
       : null;
     if (cta && io) io.observe(cta);
+    // Elemen yang tidak boleh tertutup sapaan (mis. chip akreditasi di pojok kanan bawah hero, desktop): selama
+    // terlihat, sapaan ditunda, lalu muncul sebentar setelah elemen itu lewat.
+    const avoid = new Set<Element>();
+    let pending = false;
+    let later: ReturnType<typeof setTimeout> | undefined;
+    const io2 = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (e.isIntersecting) avoid.add(e.target);
+        else avoid.delete(e.target);
+      }
+      if (avoid.size) setBubble(false);
+      else if (pending) {
+        pending = false;
+        later = setTimeout(() => show(), 1500);
+      }
+    });
+    document.querySelectorAll("[data-ask-avoid]").forEach((el) => io2.observe(el));
     const show = () => {
       if (quiet.current || document.hidden || atCta) return;
+      if (avoid.size) {
+        pending = true;
+        return;
+      }
       setBi(n++);
       setBubble(true);
       hide = setTimeout(() => setBubble(false), 7000);
@@ -71,7 +92,9 @@ export function AskWidget({ lang }: { lang: Lang }) {
       clearTimeout(first);
       clearInterval(loop);
       if (hide) clearTimeout(hide);
+      if (later) clearTimeout(later);
       io?.disconnect();
+      io2.disconnect();
     };
   }, []);
 

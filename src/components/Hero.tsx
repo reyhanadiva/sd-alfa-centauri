@@ -144,7 +144,7 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="sr-only focus-within:not-sr-only">
           <MotionToggle target="hero" pauseLabel={hero.pauseMotion} playLabel={hero.playMotion} />
         </div>
-        <div className="hidden lg:block">
+        <div data-ask-avoid className="hidden lg:block">
           <Accredited lang={lang} short={hero.accreditedShort} />
         </div>
       </div>

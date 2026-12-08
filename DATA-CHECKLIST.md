@@ -382,3 +382,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Lokasi: balon udara dipindah ke langit di atas kartu (sebelumnya tertutup sudut kartu); jarak atas section sedikit ditambah.
 - [x] Sudut atas CTA: latar di balik sudut membulat kini sewarna akhir section Lokasi (#d9efff), tidak putih lagi.
 - [x] Footer "Kunjungi kami": ikon + teks menjadi satu tautan (ikon bisa dipencet), ikon terangkat sedikit saat disorot.
+
+## Putaran 30 (8 Des 2026 malam: slogan bilah bawah, sapaan asisten)
+
+- [x] Slogan di bilah hak cipta paling bawah footer dihapus (slogan tetap ada di hero dan kolom logo footer).
+- [x] Sapaan asisten ("Ingin tahu biaya dan program?") tidak lagi menutupi chip "Terakreditasi A / Lihat sertifikat" di pojok kanan bawah hero (desktop): selama chip terlihat, sapaan ditunda dan muncul ±1,5 dtk setelah chip lewat. Mekanisme umum: elemen bertanda `data-ask-avoid`.
