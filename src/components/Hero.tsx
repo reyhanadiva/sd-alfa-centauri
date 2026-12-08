@@ -115,7 +115,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
       {/* Teks */}
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[88rem] flex-col px-5 pb-20 pt-28 sm:px-8 lg:justify-end lg:pb-28 lg:pt-32">
-        <div className="max-w-[34rem] lg:max-w-[25rem] xl:max-w-[36rem]">
+        <div data-hero-copy className="max-w-[34rem] lg:max-w-[25rem] xl:max-w-[36rem]">
           <h1 id="hero-title" className="text-[clamp(2.5rem,1.4rem+4.2vw,4.9rem)] font-black leading-[0.98] tracking-[-0.025em] !text-ink [text-shadow:0_3px_0_rgb(255_255_255/0.45),0_10px_40px_rgb(255_255_255/0.35)]">
             <W i={0}>To</W> <W i={1}>Be</W> <W i={2}>The</W> <W i={3}>Finest</W>{" "}
             <W i={4}>School</W> <W i={5}>In</W> <W i={6}>The</W> <W i={7}>World</W>
@@ -130,9 +130,6 @@ export function Hero({ lang }: { lang: Lang }) {
                 <ArrowRight size={18} aria-hidden className="transition group-hover:translate-x-1" />
               </a>
             </Magnetic>
-            <a href="#program" className="btn-lg hidden items-center rounded-full bg-white/70 font-semibold text-navy-900 ring-1 ring-white transition hover:bg-white sm:inline-flex">
-              {hero.explore}
-            </a>
           </div>
           {/* Ponsel/tablet: akreditasi ikut alur teks supaya tidak menutupi foto */}
           <div className="animate-fade-up mt-5 lg:hidden" style={{ animationDelay: "1100ms" }}>

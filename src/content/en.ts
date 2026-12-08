@@ -88,7 +88,6 @@ export const en: Content = {
     alt: "Two SD Alfa Centauri students in sports uniform smiling, holding a racket and a basketball",
     sub: "Raising children who are **Taqwa** (devout), **Cerdas** (smart), and **Kreatif** (creative).",
     register: "Apply Now",
-    explore: "See programs",
     pauseMotion: "Pause background animation", playMotion: "Play background animation",
     accredited: "Accredited A by BAN-S/M",
     accreditedShort: "Accredited A",

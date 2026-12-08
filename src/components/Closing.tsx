@@ -30,7 +30,7 @@ const CONTACT_TILE = {
 
 function Tile({ tone, children }: { tone: keyof typeof CONTACT_TILE; children: React.ReactNode }) {
   return (
-    <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-xl text-white shadow-[0_3px_0_0_rgb(28_38_113/0.15)] ${CONTACT_TILE[tone]}`}>
+    <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-xl text-white shadow-[0_3px_0_0_rgb(28_38_113/0.15)] transition-[translate,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_5px_0_0_rgb(28_38_113/0.18)] group-active:translate-y-0 ${CONTACT_TILE[tone]}`}>
       {children}
     </span>
   );
@@ -46,7 +46,7 @@ const CTA_CLOUDS = [
 export function Closing({ lang }: { lang: Lang }) {
   const { closing: c, lokasi: loc } = getT(lang);
   return (
-    <div className="relative isolate">
+    <div className="relative isolate bg-[#d9efff]">
       {/* ---------- CTA: langit biru logo yang di bagian bawah memudar jadi langit terang, menyambung ke footer (satu langit dari siang ke senja) ---------- */}
       <section
         id="spmb"
@@ -126,7 +126,7 @@ export function Closing({ lang }: { lang: Lang }) {
         <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-4 pt-10 sm:px-8 sm:pt-12">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_0.7fr_1.2fr_1fr] lg:gap-12">
             <div className="col-span-2 lg:col-span-1">
-              <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="260px" className="h-12 w-auto" />
+              <Image src="/images/logo-wordmark.png" alt="SD Alfa Centauri" width={1200} height={176} sizes="280px" className="h-10 w-auto" />
               <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-navy-700">
                 {c.about}
               </p>
@@ -145,11 +145,25 @@ export function Closing({ lang }: { lang: Lang }) {
             <div className="order-2 col-span-2 lg:order-none lg:col-span-1">
               <h3 className="text-[15px] font-bold tracking-wide" style={{ color: LOGO_BLUE }}>{c.visit}</h3>
               <ul className="mt-4 space-y-3 text-[15px] text-navy-800">
-                <li className="flex items-center gap-3"><Tile tone="pin"><MapPin size={16} /></Tile><a href={lokasi.mapLink} target="_blank" rel="noopener noreferrer" className="transition hover:text-logo-ink">{loc.street} {loc.city}</a></li>
-                <li className="flex items-center gap-3"><Tile tone="phone"><Phone size={16} /></Tile><a href={site.phoneHref} className="transition hover:text-logo-ink">{site.phone}</a></li>
-                <li className="flex items-center gap-3"><Tile tone="wa"><MessageCircle size={16} /></Tile><a href={c.askWa} target="_blank" rel="noopener noreferrer" className="transition hover:text-logo-ink">{site.whatsappDisplay} {c.wa}</a></li>
-                <li className="flex items-center gap-3"><Tile tone="ig"><InstagramIcon /></Tile><a href={site.instagram} target="_blank" rel="noopener noreferrer" className="transition hover:text-logo-ink">{site.instagramHandle}</a></li>
-                <li className="flex items-center gap-3"><Tile tone="mail"><Mail size={16} /></Tile><a href={`mailto:${site.email}`} className="break-all transition hover:text-logo-ink">{site.email}</a></li>
+                {[
+                  { tone: "pin", icon: <MapPin size={16} />, label: `${loc.street} ${loc.city}`, href: lokasi.mapLink, ext: true },
+                  { tone: "phone", icon: <Phone size={16} />, label: site.phone, href: site.phoneHref, ext: false },
+                  { tone: "wa", icon: <MessageCircle size={16} />, label: `${site.whatsappDisplay} ${c.wa}`, href: c.askWa, ext: true },
+                  { tone: "ig", icon: <InstagramIcon />, label: site.instagramHandle, href: site.instagram, ext: true },
+                  { tone: "mail", icon: <Mail size={16} />, label: site.email, href: `mailto:${site.email}`, ext: false },
+                ].map((k) => (
+                  /* ikon + teks satu tautan: ikonnya juga bisa dipencet */
+                  <li key={k.tone}>
+                    <a
+                      href={k.href}
+                      {...(k.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group -mx-1 -my-0.5 flex items-center gap-3 rounded-xl px-1 py-0.5 transition-colors hover:text-logo-ink"
+                    >
+                      <Tile tone={k.tone as keyof typeof CONTACT_TILE}>{k.icon}</Tile>
+                      <span className={k.tone === "mail" ? "break-all" : ""}>{k.label}</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 

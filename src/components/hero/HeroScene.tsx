@@ -7,11 +7,13 @@ import { Toy } from "../space/Toy";
 /*
   Langit hero "Langit siang mainan" (canvas) + roket yang meluncur.
   Siang yang cerah seperti langit-langit kamar bermain: biru langit, cahaya matahari hangat di belakang foto siswa,
-  awan empuk bergaya mainan (putih, bawahnya kebiruan) yang hanyut pelan dalam tiga lapis kedalaman.
+  awan mainan 3D (aset t9, sama dengan awan CTA) yang hanyut pelan dalam tiga lapis kedalaman.
 
   Yang digambar di canvas:
    - langit + cahaya matahari + kabut tipis dekat cakrawala (digambar sekali ke kanvas statis)
-   - awan: bentuk dibuat sekali sebagai sprite, lalu digeser tiap frame (lapis jauh lambat, lapis dekat lebih cepat)
+   - awan: gambar awan mainan, digeser tiap frame (lapis jauh lambat & agak pudar, lapis dekat lebih cepat).
+     Awan hanya melayang di ruang langit yang kosong: di layar lebar di atas judul, di ponsel di atas teks dan
+     di antara teks dan foto (posisi teks diukur dari elemen [data-hero-copy]), jadi tidak pernah lewat di belakang tulisan.
    - kilau kecil berkelip di langit
    - asap roket putih empuk yang membesar dan memudar di jejak roket
   Roket sendiri elemen SVG (api berkedip lewat CSS) yang posisinya dihitung tiap frame di lengkung Bezier:
@@ -25,7 +27,29 @@ const CYCLE = 14; // detik per peluncuran
 const FLIGHT = 6.2; // detik roket terlihat terbang
 const FIRST = 1.4; // peluncuran pertama setelah halaman dibuka
 
-type Cloud = { img: HTMLCanvasElement; x: number; y: number; w: number; h: number; v: number; a: number };
+type Cloud = { img: CanvasImageSource; x: number; y: number; w: number; h: number; v: number; a: number };
+
+// awan mainan t9 (public/toys): nama, lebar, tinggi
+const CLOUD_ART: [string, number, number][] = [
+  ["cloud-wide", 485, 254],
+  ["cloud-mid", 417, 274],
+  ["cloud-small", 317, 237],
+  ["cloud-long", 519, 231],
+  ["cloud-tiny", 283, 201],
+];
+const loadArt = () =>
+  Promise.all(
+    CLOUD_ART.map(
+      ([n]) =>
+        new Promise<HTMLImageElement | null>((res) => {
+          const im = new Image();
+          im.decoding = "async";
+          im.onload = () => res(im);
+          im.onerror = () => res(null);
+          im.src = `/toys/${n}.webp`;
+        }),
+    ),
+  );
 type Glint = { x: number; y: number; r: number; tw: number; ph: number };
 type Puff = { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number };
 
@@ -50,59 +74,6 @@ function path(t: number, w: number, h: number, narrow: boolean) {
   const dx = 2 * u * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]);
   const dy = 2 * u * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
   return { x, y, ang: Math.atan2(dy, dx) };
-}
-
-/* Awan mainan: gabungan lingkaran dengan dasar rata, diwarnai putih hangat di atas dan biru lembut di bawah. */
-function makeCloud(rand: () => number, cw: number, dpr: number) {
-  const ch = cw * 0.56;
-  const c = document.createElement("canvas");
-  c.width = Math.ceil(cw * dpr);
-  c.height = Math.ceil(ch * dpr);
-  const g = c.getContext("2d")!;
-  g.scale(dpr, dpr);
-  const base = ch * 0.78;
-  const puffs: [number, number, number][] = [];
-  const n = 4 + Math.floor(rand() * 3);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n;
-    const r = cw * (0.11 + rand() * 0.07) * (1 - Math.abs(t - 0.5) * 0.9);
-    puffs.push([cw * (0.12 + t * 0.76), base - r * 0.55, r]);
-  }
-  // satu-dua gumpal besar di tengah atas
-  puffs.push([cw * (0.42 + rand() * 0.12), base - cw * 0.2, cw * (0.17 + rand() * 0.05)]);
-  if (rand() > 0.4) puffs.push([cw * (0.6 + rand() * 0.1), base - cw * 0.14, cw * (0.13 + rand() * 0.04)]);
-  g.fillStyle = "#fff";
-  g.beginPath();
-  for (const [x, y, r] of puffs) {
-    g.moveTo(x + r, y);
-    g.arc(x, y, r, 0, Math.PI * 2);
-  }
-  const rr = ch * 0.12;
-  g.roundRect(cw * 0.08, base - rr * 2, cw * 0.84, rr * 2, rr);
-  g.fill();
-  g.globalCompositeOperation = "source-atop";
-  const lg = g.createLinearGradient(0, 0, 0, ch);
-  lg.addColorStop(0, "#fffdf6");
-  lg.addColorStop(0.5, "#ffffff");
-  lg.addColorStop(0.78, "#e3f0fb");
-  lg.addColorStop(1, "#bcd8ef");
-  g.fillStyle = lg;
-  g.fillRect(0, 0, cw, ch);
-  // cahaya matahari hangat di sisi kanan atas tiap gumpal
-  for (const [x, y, r] of puffs) {
-    const rg = g.createRadialGradient(x + r * 0.35, y - r * 0.45, 0, x + r * 0.35, y - r * 0.45, r * 0.9);
-    rg.addColorStop(0, "rgba(255,248,226,0.9)");
-    rg.addColorStop(1, "rgba(255,248,226,0)");
-    g.fillStyle = rg;
-    g.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  // bayangan lembut di sela gumpal bagian bawah
-  const ao = g.createLinearGradient(0, base - ch * 0.18, 0, base);
-  ao.addColorStop(0, "rgba(150,190,225,0)");
-  ao.addColorStop(1, "rgba(150,190,225,0.45)");
-  g.fillStyle = ao;
-  g.fillRect(0, base - ch * 0.18, cw, ch * 0.18);
-  return { img: c, w: cw, h: ch };
 }
 
 export function HeroScene() {
@@ -157,20 +128,42 @@ export function HeroScene() {
       g.fillRect(0, h * 0.6, w, h * 0.4);
     };
 
+    let art: (HTMLImageElement | null)[] = [];
     const makeClouds = () => {
-      const narrow = w < 1024;
-      const layers: [number, number, number, number, number][] = narrow
-        ? [[0.34, 2, 5, 0.75, 0.1], [0.55, 2, 9, 0.92, 0.18], [0.8, 1, 14, 1, 0.3]]
-        : [[0.15, 3, 6, 0.7, 0.04], [0.22, 3, 11, 0.9, 0.12], [0.3, 2, 17, 1, 0.22]];
+      const pics = art.map((im, i) => (im ? { im, aw: CLOUD_ART[i][1], ah: CLOUD_ART[i][2] } : null)).filter((p) => p !== null);
       clouds = [];
-      for (const [size, count, v, a, top] of layers) {
+      if (!pics.length) return;
+      const narrow = w < 1024;
+      // ruang langit kosong, diukur dari blok teks hero
+      const r = el.getBoundingClientRect();
+      const copy = el.closest("section")?.querySelector("[data-hero-copy]")?.getBoundingClientRect();
+      const copyTop = copy ? copy.top - r.top : h * 0.45;
+      const copyBottom = copy ? copy.bottom - r.top : h * 0.45;
+      const bands = {
+        top: [h * (narrow ? 0.015 : 0.05), copyTop - 10] as const,
+        low: [copyBottom + 14, h * 0.74] as const,
+      };
+      // [lebar relatif, jumlah, kecepatan px/dtk, opasitas, ruang]
+      const layers: [number, number, number, number, keyof typeof bands][] = narrow
+        ? [[0.2, 1, 4, 0.8, "top"], [0.3, 2, 7, 0.92, "low"], [0.42, 1, 11, 1, "low"]]
+        : [[0.055, 3, 5, 0.78, "top"], [0.085, 2, 9, 0.92, "top"], [0.12, 2, 14, 1, "top"]];
+      for (const [size, count, v, a, band] of layers) {
+        const [b0, b1] = bands[band];
         for (let i = 0; i < count; i++) {
-          const cw = w * size * (0.75 + rand() * 0.5);
-          const c = makeCloud(rand, Math.min(cw, 560), dpr);
+          const p = pics[Math.floor(rand() * pics.length)];
+          let cw = Math.min(narrow ? 220 : 230, w * size * (0.8 + rand() * 0.4));
+          let ch = (cw * p.ah) / p.aw;
+          const room = b1 - b0;
+          if (room < ch * 1.1) {
+            // ruang sempit (layar pendek): kecilkan awan supaya tetap muat; terlalu sempit, lewati
+            if (room < 24) continue;
+            ch = room / 1.1;
+            cw = (ch * p.aw) / p.ah;
+          }
           clouds.push({
-            img: c.img, w: c.w, h: c.h, v, a,
-            x: ((i + rand() * 0.6) / count) * (w + c.w) - c.w * 0.5,
-            y: h * (top + rand() * (narrow ? 0.18 : 0.42)),
+            img: p.im, w: cw, h: ch, v, a,
+            x: ((i + rand() * 0.6) / count) * (w + cw) - cw * 0.5,
+            y: b0 + rand() * Math.max(0, room - ch),
           });
         }
       }
@@ -317,6 +310,12 @@ export function HeroScene() {
     const boot = () => {
       booted = true;
       resize();
+      // tunggu juga huruf selesai dimuat: tinggi blok teks (penentu ruang awan) baru pasti setelahnya
+      Promise.all([loadArt(), document.fonts?.ready]).then(([imgs]) => {
+        art = imgs;
+        makeClouds();
+        if (reduce) draw(0, 0);
+      });
       ro.observe(el);
       io = new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;

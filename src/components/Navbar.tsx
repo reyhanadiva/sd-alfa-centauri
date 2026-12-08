@@ -136,13 +136,13 @@ export function Navbar({ lang }: { lang: Lang }) {
             }`}
           >
             <Image
-              src="/images/logo-horizontal.png"
+              src="/images/logo-wordmark.png"
               alt="SD Alfa Centauri"
               width={1200}
-              height={232}
+              height={176}
               loading="eager"
-              sizes="210px"
-              className={`h-8 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-9 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
+              sizes="220px"
+              className={`h-7 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-8 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
             />
             <Image
               src="/images/logo-star.png"
@@ -259,7 +259,7 @@ export function Navbar({ lang }: { lang: Lang }) {
           }`}
         >
           <div className="flex h-20 items-center justify-between px-5">
-            <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="190px" className="h-9 w-auto" />
+            <Image src="/images/logo-wordmark.png" alt="SD Alfa Centauri" width={1200} height={176} sizes="220px" className="h-8 w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}

@@ -67,7 +67,6 @@ export const id = {
     alt: "Dua siswa SD Alfa Centauri berseragam olahraga tersenyum memegang raket dan bola basket",
     sub: "Menumbuhkan anak yang **Taqwa**, **Cerdas**, dan **Kreatif**.",
     register: "Daftar SPMB",
-    explore: "Lihat program",
     pauseMotion: "Jeda animasi latar", playMotion: "Putar animasi latar",
     accredited: "Terakreditasi A oleh BAN-S/M",
     accreditedShort: "Terakreditasi A",

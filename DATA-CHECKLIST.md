@@ -372,3 +372,13 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Aset t18 (matte seperti tanah liat, cahaya keemasan di tepi dari matahari di belakang) menggantikan t16 yang mengilap: rumpun 3 pohon, pohon tunggal, semak lebar, hamparan bunga, rumpun rumput, deretan pohon jauh. Karena gayanya sudah cocok, pewarnaan kode cukup untuk perspektif udara pohon jauh.
 - [x] Letak tetap diselipkan di antara lapis bukit; jumlah benda berkurang (15) karena satu aset sudah berupa kelompok.
 - [x] Aset t16 tetap disimpan di `public/toys/` (tidak dipakai).
+
+## Putaran 29 (8 Des 2026 malam: favicon, logo, awan hero, detail kecil)
+
+- [x] Favicon: bintang dibuat memenuhi ikon (sebelumnya ada ruang kosong dan bintangnya menempel ke atas). Ikon aplikasi (apple-icon, icon-192/512, maskable) ikut diperbesar; maskable tetap di dalam zona aman.
+- [x] Logo navbar & footer: slogan "To Be The Finest School in The World" dihapus dari gambar logo (slogan tetap ada sebagai teks di hero & footer). File baru `logo-wordmark.png` (nama baru supaya cache gambar lama tidak terpakai). Ukuran disesuaikan: navbar h-7/h-8, footer h-10, menu HP h-8.
+- [x] Awan hero: awan buatan kode (bentuk pipih memanjang dengan dasar rata, terasa aneh) diganti awan mainan 3D t9, sama dengan awan CTA. Awan hanya melayang di ruang langit kosong (diukur dari blok teks `[data-hero-copy]`), jadi tidak pernah lewat di belakang judul. Deret awan bawah hero tetap.
+- [x] Tombol "Lihat program" di hero dihapus (kunci konten `hero.explore` ikut dihapus).
+- [x] Lokasi: balon udara dipindah ke langit di atas kartu (sebelumnya tertutup sudut kartu); jarak atas section sedikit ditambah.
+- [x] Sudut atas CTA: latar di balik sudut membulat kini sewarna akhir section Lokasi (#d9efff), tidak putih lagi.
+- [x] Footer "Kunjungi kami": ikon + teks menjadi satu tautan (ikon bisa dipencet), ikon terangkat sedikit saat disorot.
