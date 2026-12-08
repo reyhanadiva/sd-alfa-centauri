@@ -87,7 +87,7 @@ export function Hero({ lang }: { lang: Lang }) {
             <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={12} className="w-full" />
           </div>
           <div className="bob absolute left-0 top-0 w-9" style={{ "--dur": "6s", "--b": "-8px", "--delay": "-2s" } as React.CSSProperties}>
-            <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={10} className="w-full" style={{ animationDelay: "-0.2s" }} />
+            <Sprite src="/sprites/bird-flap-yellow.webp" frames={6} w={151} h={120} fps={10} className="w-full" style={{ animationDelay: "-0.2s" }} />
           </div>
         </div>
         {/* Kilau kecil: detail halus, tidak bersaing dengan judul */}

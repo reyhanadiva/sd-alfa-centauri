@@ -56,6 +56,13 @@ export const TOYS = {
   "dome-small": [362, 279],
   dish: [294, 394],
   tower: [187, 404],
+  // t16: properti padang (footer)
+  "tree-big": [318, 360],
+  "tree-small": [279, 353],
+  bush: [360, 225],
+  "flowers-white": [360, 304],
+  "flowers-pink": [360, 302],
+  "grass-tuft": [360, 288],
 } as const;
 
 export type ToyName = keyof typeof TOYS;

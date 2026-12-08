@@ -40,21 +40,21 @@ function Tile({ tone, children }: { tone: keyof typeof CONTACT_TILE; children: R
 const CTA_CLOUDS = [
   { name: "cloud-wide", top: "1.25rem", w: "w-32 opacity-95 lg:w-44", dur: "46s", delay: "-6s", bob: "8s", rest: "4vw" },
   { name: "cloud-tiny", top: "5rem", w: "hidden w-14 opacity-70 md:block lg:w-20", dur: "60s", delay: "-38s", bob: "9s", rest: "70vw" },
-  { name: "cloud-small", top: "calc(100% - 6.25rem)", w: "w-24 opacity-90 lg:w-28", dur: "40s", delay: "-25s", bob: "7s", rest: "82vw" },
+  { name: "cloud-small", top: "calc(100% - 8.5rem)", w: "w-24 opacity-90 lg:w-28", dur: "40s", delay: "-25s", bob: "7s", rest: "82vw" },
 ] as const;
 
 export function Closing({ lang }: { lang: Lang }) {
   const { closing: c, lokasi: loc } = getT(lang);
   return (
-    <div className="relative isolate bg-[linear-gradient(180deg,transparent_50%,#f4f9ff_50%)]">
-      {/* ---------- CTA: langit biru logo, sudut bawah membulat di atas footer terang ---------- */}
+    <div className="relative isolate">
+      {/* ---------- CTA: langit biru logo yang di bagian bawah memudar jadi langit terang, menyambung ke footer (satu langit dari siang ke senja) ---------- */}
       <section
         id="spmb"
         aria-labelledby="cta-title"
-        className="relative overflow-hidden rounded-[3rem] px-5 pb-28 pt-20 text-center text-white sm:rounded-[4.5rem] sm:px-8 sm:pb-32 sm:pt-24"
+        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-40 pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-52 sm:pt-24"
         style={{
           background:
-            "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3a6fe0 68%,#3168d8 100%)",
+            "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3f78ec calc(100% - 9.5rem),#5a8ff3 calc(100% - 7.5rem),#8db4f8 calc(100% - 5.25rem),#c2d8fc calc(100% - 2.75rem),#dce9fd 100%)",
         }}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -122,8 +122,8 @@ export function Closing({ lang }: { lang: Lang }) {
 
       {/* ---------- Footer terang ---------- */}
       {/* footer "senja di padang": langit terang (menyambung CTA) menghangat ke arah kaki langit, butiran halus */}
-      <footer className="grain relative isolate overflow-hidden bg-[linear-gradient(180deg,#f4f9ff_0%,#f5f5f6_36%,#fff1dc_58%,#ffe4bf_78%,#ffdcae_100%)] text-navy-800">
-        <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-4 pt-14 sm:px-8 sm:pt-16">
+      <footer className="grain relative isolate overflow-hidden bg-[linear-gradient(180deg,#dce9fd_0%,#eaf0fa_16%,#f7f2ec_36%,#fff1dc_56%,#ffe4bf_78%,#ffdcae_100%)] text-navy-800">
+        <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-4 pt-10 sm:px-8 sm:pt-12">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_0.7fr_1.2fr_1fr] lg:gap-12">
             <div className="col-span-2 lg:col-span-1">
               <Image src="/images/logo-horizontal.png" alt="SD Alfa Centauri" width={1200} height={232} sizes="260px" className="h-12 w-auto" />

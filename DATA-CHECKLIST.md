@@ -352,3 +352,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Burung di footer memakai sprite mengepak yang sama dengan hero: sepasang terbang ke kanan, satu ke kiri (dicerminkan), kecil & jauh.
 - [x] Matahari tetap mengikuti kursor di desktop; di HP/tablet bergeser pelan sendiri (36 detik bolak-balik).
 - [x] Versi foto realistis (t15) tidak dipakai: terlalu realistis dibanding tema lain.
+
+## Putaran 26 (8 Des 2026: transisi CTA → footer, properti padang, burung kuning)
+
+- [x] Transisi CTA → footer: tidak ada lagi kartu biru membulat di atas latar putih. Bagian bawah CTA memudar dari biru logo ke langit terang, dan footer mulai tepat di warna itu lalu menghangat ke padang senja: satu langit dari siang ke senja. Butiran (grain) footer muncul perlahan dari atas supaya sambungannya tidak terlihat. Teks putih CTA tetap di area biru pekat (kontras aman).
+- [x] Properti padang mainan (t16) dipasang di bukit: pohon besar & kecil (yang jauh dipudarkan seperti berkabut), semak, dua rumpun bunga (putih & merah muda), dua rumpun rumput. Pohon bulat buatan kode diganti aset ini.
+- [x] Burung kuning (t17) bergabung: satu di hero, dua di kawanan footer (bersama burung biru).
+- [x] Jarak atas isi footer sedikit dikurangi.

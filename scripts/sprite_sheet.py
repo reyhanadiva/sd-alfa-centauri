@@ -101,8 +101,10 @@ def main() -> int:
             pts.append((xs.mean(), ys.mean()))
         ax = min(p[0] for p in pts); ay = min(p[1] for p in pts)
         shifted = []
+        cw = max(c.width for c in cells) + 400
+        ch = max(c.height for c in cells) + 400  # sel bisa beda 1 px bila lebar gambar tidak habis dibagi
         for cell, (px, py) in zip(cells, pts):
-            f = Image.new("RGBA", (cell.width + 400, cell.height + 400))
+            f = Image.new("RGBA", (cw, ch))
             f.alpha_composite(cell, (round(200 - (px - ax)), round(200 - (py - ay))))
             shifted.append(f)
         stack = np.max([np.asarray(f)[..., 3] for f in shifted], axis=0)

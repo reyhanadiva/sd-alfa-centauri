@@ -16,17 +16,25 @@ const vars = (v: Record<string, string>) => v as React.CSSProperties;
     bergeser pelan sendiri karena tidak ada kursor.
   - Footer dibuat lebih pendek: adegan naik ke belakang bagian bawah kolom tautan (teks membaur dengan latar).
   - Satu benda "ajaib" kecil di tengah padang (seperti meja di padang pada inspirasi Acme): roket mainan berdiri di
-    rumput, sesuai tema mainan antariksa.
+    rumput, sesuai tema mainan antariksa. Properti padang mainan (t16: pohon, semak, bunga, rumput) kecil-kecil;
+    pohon di bukit jauh dipudarkan supaya perspektif udaranya tetap terasa.
   - Tekstur butiran halus di seluruh footer (globals: .grain) supaya gradasi terasa seperti foto/cetakan.
   Dekoratif (aria-hidden). Gerak dijeda saat tidak terlihat (OffscreenPause) dan diam saat "kurangi gerakan".
 */
 
-// pohon jauh: x & y (titik kaki) pada kurva bukit lapis 2 (viewBox 1440x360), lebar px
-const FAR_TREES = [
-  { x: 248, y: 160, w: 13 },
-  { x: 266, y: 160, w: 10 },
-  { x: 1174, y: 161, w: 14 },
-  { x: 1334, y: 156, w: 10 },
+// Properti padang (aset mainan t16), titik kaki pada kurva bukit (viewBox 1440x360). "haze": jauh, dipudarkan.
+// Urutan = urutan gambar (yang lebih dekat digambar belakangan).
+const PROPS: { name: string; x: number; y: number; w: string; haze?: boolean; sizes: string }[] = [
+  { name: "tree-small", x: 248, y: 162, w: "w-3 sm:w-4 lg:w-5", haze: true, sizes: "20px" },
+  { name: "tree-big", x: 1174, y: 163, w: "w-4 sm:w-5 lg:w-6", haze: true, sizes: "24px" },
+  { name: "tree-small", x: 1334, y: 158, w: "w-3 sm:w-3.5 lg:w-4", haze: true, sizes: "16px" },
+  { name: "tree-small", x: 150, y: 216, w: "w-6 sm:w-8 lg:w-10", sizes: "40px" },
+  { name: "tree-big", x: 1251, y: 214, w: "w-8 sm:w-11 lg:w-14", sizes: "56px" },
+  { name: "bush", x: 1007, y: 266, w: "w-9 sm:w-12 lg:w-14", sizes: "56px" },
+  { name: "flowers-white", x: 620, y: 251, w: "w-7 sm:w-9 lg:w-11", sizes: "44px" },
+  { name: "flowers-pink", x: 690, y: 254, w: "w-5 sm:w-7 lg:w-8", sizes: "32px" },
+  { name: "grass-tuft", x: 210, y: 296, w: "w-7 sm:w-9 lg:w-10", sizes: "40px" },
+  { name: "grass-tuft", x: 1320, y: 294, w: "w-6 sm:w-8 lg:w-9", sizes: "36px" },
 ];
 
 export function FooterScene() {
@@ -70,12 +78,12 @@ export function FooterScene() {
       <div className="glide absolute left-0 top-[8%]" style={vars({ "--dur": "44s", animationDelay: "-10s" })}>
         <div className="relative h-6 w-12 sm:h-8 sm:w-20">
           <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={11} className="absolute bottom-0 right-0 w-5 sm:w-8" />
-          <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={9} className="absolute left-0 top-0 w-4 sm:w-6" style={{ animationDelay: "-0.25s" }} />
+          <Sprite src="/sprites/bird-flap-yellow.webp" frames={6} w={151} h={120} fps={9} className="absolute left-0 top-0 w-4 sm:w-6" style={{ animationDelay: "-0.25s" }} />
         </div>
       </div>
       <div className="glide-rev absolute left-0 top-[20%]" style={vars({ "--dur": "58s", animationDelay: "-36s" })}>
         <div className="-scale-x-100">
-          <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={10} className="w-4 opacity-90 sm:w-6" />
+          <Sprite src="/sprites/bird-flap-yellow.webp" frames={6} w={151} h={120} fps={10} className="w-4 opacity-90 sm:w-6" />
         </div>
       </div>
 
@@ -120,13 +128,15 @@ export function FooterScene() {
         <path d="M0 300 C 300 282 620 280 900 292 C 1150 302 1320 288 1440 290" fill="none" stroke="url(#fl-rimg)" strokeWidth="2.4" opacity="0.45" filter="url(#fl-rim)" />
       </svg>
 
-      {/* pohon jauh (berkabut) di punggung bukit: SVG kecil terpisah supaya tidak gepeng di layar sempit */}
-      {FAR_TREES.map((t) => (
-        <svg key={t.x} viewBox="0 0 16 22" className="absolute -translate-x-1/2 opacity-75 blur-[0.5px]" style={{ left: `${((t.x / 1440) * 100).toFixed(2)}%`, bottom: `${(((360 - t.y) / 360) * 100).toFixed(2)}%`, width: t.w }}>
-          <rect x="6.8" y="13" width="2.4" height="9" fill="#8fae8a" />
-          <ellipse cx="8" cy="8.5" rx="7" ry="8" fill="#97b98f" />
-          <ellipse cx="5" cy="10" rx="4" ry="4.5" fill="#a5c49c" />
-        </svg>
+      {/* properti padang mainan: pohon (yang jauh dipudarkan seperti berkabut), semak, bunga, rumput */}
+      {PROPS.map((p, i) => (
+        <div
+          key={i}
+          className={`absolute -translate-x-1/2 ${p.w} ${p.haze ? "opacity-70 blur-[0.4px] brightness-110 saturate-[0.55]" : ""}`}
+          style={{ left: `${((p.x / 1440) * 100).toFixed(2)}%`, bottom: `${(((360 - p.y) / 360) * 100).toFixed(2)}%` }}
+        >
+          <Toy name={p.name as "bush"} sizes={p.sizes} className="h-auto w-full" />
+        </div>
       ))}
 
       {/* cahaya hangat menyapu padang dari arah matahari */}
