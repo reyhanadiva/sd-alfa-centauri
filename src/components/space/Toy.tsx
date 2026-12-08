@@ -70,6 +70,9 @@ export const TOYS = {
   "m-flowers": [360, 196],
   "m-grass": [360, 250],
   "m-trees-far": [360, 190],
+  // t19: aksen Testimoni & Inklusi
+  "chat-heart": [360, 311],
+  "pot-sprout": [248, 360],
 } as const;
 
 export type ToyName = keyof typeof TOYS;

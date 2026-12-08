@@ -6,6 +6,7 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 import { Rich } from "./Rich";
 import { Sparkle } from "./space/Art";
+import { Toy } from "./space/Toy";
 import { Words } from "./Words";
 
 /*
@@ -138,6 +139,8 @@ export function Testimoni({ lang }: { lang: Lang }) {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="dot-field absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_55%,black,transparent_80%)]" />
+        {/* satu aksen diam: balon percakapan berisi hati (cerita orang tua) */}
+        <Toy name="chat-heart" sizes="96px" className="absolute left-[3%] top-12 hidden h-auto w-16 -rotate-6 xl:block 2xl:left-[7%] 2xl:w-24" />
         <Sparkle className="twinkle absolute left-[30%] top-10 w-4" color="#ffc83a" />
         <Sparkle className="twinkle absolute right-[26%] top-24 w-5 [animation-delay:.9s]" color="#ffc93c" />
       </div>
