@@ -58,49 +58,41 @@ function ridgeY(i: number, x: number) {
   Properti padang (aset mainan t16), dibuat MENYATU dengan bukit:
   - "behind": nomor lapis bukit (1-4, 0 = terjauh) yang menutupi pangkalnya. Kaki benda diletakkan sedikit DI BAWAH punggung
     bukit itu ("sink"), lalu bukit digambar di depannya, jadi benda terasa tumbuh dari balik bukit, bukan ditempel di atasnya.
-  - Warna disamakan dengan cahaya senja per kedalaman (makin jauh makin pudar), kilap plastiknya diredam.
+  - Aset t18: matte seperti tanah liat, dengan cahaya keemasan di tepi (matahari dari belakang), sama dengan bukitnya.
+    Yang jauh dipudarkan (perspektif udara).
   - Bergerombol seperti di alam: deretan pohon jauh, dua rumpun pohon dengan semak di kakinya, hamparan bunga & rumput.
   "mob": tampil juga di HP (selain itu hanya sm ke atas, supaya layar kecil tidak ramai).
 */
 type Prop = { name: string; x: number; behind: number; sink: number; w: string; sizes: string; flip?: boolean; mob?: boolean };
 const PROPS: Prop[] = [
   // deretan pohon jauh di punggung bukit kedua
-  { name: "tree-small", x: 300, behind: 1, sink: 4, w: "w-3 lg:w-4", sizes: "16px" },
-  { name: "tree-big", x: 320, behind: 1, sink: 5, w: "w-3.5 lg:w-5", sizes: "20px", mob: true },
-  { name: "tree-small", x: 343, behind: 1, sink: 4, w: "w-2.5 lg:w-3.5", sizes: "14px", flip: true },
-  { name: "tree-big", x: 1012, behind: 1, sink: 5, w: "w-3.5 lg:w-5", sizes: "20px", mob: true },
-  { name: "tree-small", x: 1036, behind: 1, sink: 4, w: "w-3 lg:w-4", sizes: "16px", flip: true },
+  { name: "m-trees-far", x: 322, behind: 1, sink: 5, w: "w-8 sm:w-10 lg:w-12", sizes: "48px", mob: true },
+  { name: "m-trees-far", x: 1026, behind: 1, sink: 5, w: "w-7 sm:w-8 lg:w-10", sizes: "40px", flip: true },
   // rumpun pohon kiri
-  { name: "tree-small", x: 70, behind: 2, sink: 12, w: "w-6 sm:w-8 lg:w-9", sizes: "36px", flip: true, mob: true },
-  { name: "tree-big", x: 118, behind: 2, sink: 14, w: "w-9 sm:w-12 lg:w-16", sizes: "64px", mob: true },
-  { name: "tree-small", x: 168, behind: 2, sink: 12, w: "w-6 sm:w-9 lg:w-11", sizes: "44px" },
-  { name: "bush", x: 200, behind: 2, sink: 8, w: "w-8 sm:w-11 lg:w-14", sizes: "56px", mob: true },
+  { name: "m-grove", x: 112, behind: 2, sink: 14, w: "w-14 sm:w-20 lg:w-24", sizes: "96px", mob: true },
+  { name: "m-bush", x: 205, behind: 2, sink: 9, w: "w-9 sm:w-11 lg:w-14", sizes: "56px", mob: true },
   // rumpun pohon kanan
-  { name: "tree-small", x: 1186, behind: 2, sink: 12, w: "w-6 sm:w-7 lg:w-8", sizes: "32px", flip: true },
-  { name: "tree-big", x: 1228, behind: 2, sink: 14, w: "w-9 sm:w-11 lg:w-14", sizes: "56px", mob: true },
-  { name: "tree-small", x: 1272, behind: 2, sink: 12, w: "w-6 sm:w-8 lg:w-10", sizes: "40px", mob: true },
-  { name: "bush", x: 1304, behind: 2, sink: 8, w: "w-7 sm:w-9 lg:w-12", sizes: "48px", flip: true },
+  { name: "m-tree", x: 1182, behind: 2, sink: 14, w: "w-6 sm:w-8 lg:w-10", sizes: "40px" },
+  { name: "m-grove", x: 1252, behind: 2, sink: 14, w: "w-14 sm:w-20 lg:w-24", sizes: "96px", flip: true, mob: true },
+  { name: "m-bush", x: 1334, behind: 2, sink: 9, w: "w-8 sm:w-10 lg:w-12", sizes: "48px" },
   // semak di lereng tengah
-  { name: "bush", x: 952, behind: 3, sink: 9, w: "w-8 sm:w-10 lg:w-12", sizes: "48px", mob: true },
-  { name: "bush", x: 990, behind: 3, sink: 8, w: "w-5 sm:w-6 lg:w-8", sizes: "32px", flip: true },
+  { name: "m-bush", x: 962, behind: 3, sink: 9, w: "w-9 sm:w-11 lg:w-14", sizes: "56px", mob: true },
   // hamparan bunga & rumput di balik punggung bukit terdepan
-  { name: "grass-tuft", x: 58, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-9", sizes: "36px", mob: true },
-  { name: "flowers-white", x: 470, behind: 4, sink: 7, w: "w-6 sm:w-8 lg:w-9", sizes: "36px", mob: true },
-  { name: "flowers-pink", x: 503, behind: 4, sink: 7, w: "w-5 sm:w-6 lg:w-7", sizes: "28px", mob: true },
-  { name: "grass-tuft", x: 534, behind: 4, sink: 6, w: "w-5 sm:w-6 lg:w-7", sizes: "28px" },
-  { name: "flowers-pink", x: 790, behind: 4, sink: 7, w: "w-5 sm:w-6 lg:w-8", sizes: "32px" },
-  { name: "flowers-white", x: 820, behind: 4, sink: 7, w: "w-4 sm:w-5 lg:w-6", sizes: "24px", flip: true },
-  { name: "grass-tuft", x: 1140, behind: 4, sink: 6, w: "w-5 sm:w-6 lg:w-7", sizes: "28px", flip: true },
-  { name: "flowers-white", x: 1172, behind: 4, sink: 7, w: "w-5 sm:w-6 lg:w-7", sizes: "28px" },
-  { name: "grass-tuft", x: 1392, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-8", sizes: "32px", mob: true },
+  { name: "m-grass", x: 62, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-10", sizes: "40px", mob: true },
+  { name: "m-flowers", x: 492, behind: 4, sink: 8, w: "w-9 sm:w-12 lg:w-14", sizes: "56px", mob: true },
+  { name: "m-grass", x: 548, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-8", sizes: "32px" },
+  { name: "m-flowers", x: 802, behind: 4, sink: 8, w: "w-8 sm:w-10 lg:w-11", sizes: "44px", flip: true },
+  { name: "m-grass", x: 1148, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-8", sizes: "32px", flip: true },
+  { name: "m-flowers", x: 1186, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-10", sizes: "40px" },
+  { name: "m-grass", x: 1394, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-9", sizes: "36px", mob: true },
 ];
 
-// pewarnaan per kedalaman: cocokkan dengan cahaya senja & perspektif udara, redam kilap plastik
+// pewarnaan per kedalaman: aset t18 sudah matte & bercahaya senja, jadi cukup perspektif udara untuk yang jauh
 const GRADE: Record<number, string> = {
-  1: "opacity-70 [filter:saturate(.45)_brightness(1.16)_contrast(.78)_blur(.35px)]",
-  2: "[filter:saturate(.7)_contrast(.86)_brightness(1.02)_sepia(.14)]",
-  3: "[filter:saturate(.78)_contrast(.88)_sepia(.12)]",
-  4: "[filter:saturate(.84)_contrast(.9)_sepia(.1)]",
+  1: "opacity-75 [filter:saturate(.6)_brightness(1.12)_contrast(.85)_blur(.3px)]",
+  2: "[filter:saturate(.95)]",
+  3: "",
+  4: "",
 };
 
 function Props({ behind }: { behind: number }) {

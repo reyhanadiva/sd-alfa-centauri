@@ -366,3 +366,9 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Bukit dipecah menjadi 5 SVG terpisah supaya properti bisa diselipkan di antara lapis: pangkal pohon, semak, bunga, rumput, dan roket kini tersembunyi di balik bukit di depannya (tumbuh dari balik bukit).
 - [x] Dikelompokkan seperti di alam: deretan pohon jauh di punggung bukit, dua rumpun pohon dengan semak di kakinya, hamparan bunga & rumput. Letak dihitung otomatis dari kurva bukit (`RIDGES`, `ridgeY`).
 - [x] Warna per kedalaman disamakan dengan cahaya senja (makin jauh makin pudar), kilap plastik diredam. Di HP hanya sebagian properti yang tampil.
+
+## Putaran 28 (8 Des 2026: properti padang t18)
+
+- [x] Aset t18 (matte seperti tanah liat, cahaya keemasan di tepi dari matahari di belakang) menggantikan t16 yang mengilap: rumpun 3 pohon, pohon tunggal, semak lebar, hamparan bunga, rumpun rumput, deretan pohon jauh. Karena gayanya sudah cocok, pewarnaan kode cukup untuk perspektif udara pohon jauh.
+- [x] Letak tetap diselipkan di antara lapis bukit; jumlah benda berkurang (15) karena satu aset sudah berupa kelompok.
+- [x] Aset t16 tetap disimpan di `public/toys/` (tidak dipakai).

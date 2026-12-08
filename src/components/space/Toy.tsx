@@ -56,13 +56,20 @@ export const TOYS = {
   "dome-small": [362, 279],
   dish: [294, 394],
   tower: [187, 404],
-  // t16: properti padang (footer)
+  // t16: properti padang mengilap (disimpan, diganti t18)
   "tree-big": [318, 360],
   "tree-small": [279, 353],
   bush: [360, 225],
   "flowers-white": [360, 304],
   "flowers-pink": [360, 302],
   "grass-tuft": [360, 288],
+  // t18: properti padang matte bercahaya senja (footer)
+  "m-grove": [360, 308],
+  "m-tree": [284, 360],
+  "m-bush": [360, 217],
+  "m-flowers": [360, 196],
+  "m-grass": [360, 250],
+  "m-trees-far": [360, 190],
 } as const;
 
 export type ToyName = keyof typeof TOYS;
