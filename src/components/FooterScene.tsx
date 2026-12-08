@@ -102,7 +102,7 @@ export function FooterScene() {
       {/* pangkalan: menara (lampu berkedip), kubah besar & kecil, piringan satelit (aset mainan t13) */}
       <div className="absolute left-[69%] w-5 -translate-x-1/2 sm:w-7 lg:w-8" style={{ bottom: b(149) }}>
         <Toy name="tower" sizes="32px" className="h-auto w-full" />
-        <span className="beacon-glow absolute left-1/2 top-[3%] size-[140%] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle,rgb(255_80_70/0.75),transparent_62%)]" />
+        <span className="beacon-glow absolute left-1/2 top-[6%] aspect-square w-[230%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_70_60/0.85),rgb(255_70_60/0.25)_35%,transparent_65%)]" />
       </div>
       <div className="absolute left-[78%] w-24 -translate-x-1/2 sm:w-32 lg:w-40" style={{ bottom: b(146) }}>
         <Toy name="dome-big" sizes="(min-width: 1024px) 160px, 128px" className="h-auto w-full" />
