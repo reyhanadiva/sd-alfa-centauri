@@ -406,3 +406,11 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Masukan: roket bergerak ke kanan tapi moncongnya masih menghadap ke atas. Penyebab: geser X, geser Y, dan putaran dianimasikan terpisah dengan percepatan berbeda.
 - [x] Sekarang roket terbang di satu lintasan kurva (naik tegak, lalu berbelok ke kanan atas, keluar dari tepi kanan) yang dihitung per frame; arah moncong selalu mengikuti arah lintasan (turunan kurva). Percepatan seperti roket sungguhan: pelan saat lepas landas, makin cepat.
 - [x] Jejak asap seperti roket di hero: kepulan putih krem dari ekor roket (hangat sesaat terkena api), mengembang dan memudar ±1–2 dtk; asap juga dikeluarkan di titik antara supaya jejak menyambung saat roket melaju cepat. Digambar di kanvas yang hanya aktif selama peluncuran; gambar asap dibuat sekali lalu dipakai ulang (uji HP dengan CPU 4× lebih lambat: tetap ±60 fps).
+
+## Putaran 34 (9 Des 2026: footer bertekstur + komposisi tenang)
+
+- [x] Tekstur halus per lapis bukit (kanvas, digambar sekali; ulang hanya saat ukuran berubah): helai rumput yang makin dekat makin besar, ujung rumput tertimpa cahaya senja di punggung bukit, bunga mungil putih/merah muda/kuning yang bergerombol.
+- [x] Kabut tipis di lembah antara bukit jauh dan tengah (gradasi radial, hanyut sangat pelan).
+- [x] Latar depan: bunga & rumput besar yang buram di pojok bawah (kesan fokus kamera / kedalaman).
+- [x] Komposisi tenang: 4 properti + roket (deretan pohon jauh, semak + rumpun pohon di kanan, hamparan bunga di dekat roket); sisi kiri lapang; burung tinggal 3 dalam satu kawanan (burung yang terbang berlawanan arah dihapus); roket sedikit lebih besar.
+- [ ] Opsional: aset t20–t22 (bunga liar latar depan lebih detail, tepi rumput yang bisa diulang, sprite kupu-kupu).

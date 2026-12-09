@@ -65,26 +65,12 @@ function ridgeY(i: number, x: number) {
 */
 type Prop = { name: string; x: number; behind: number; sink: number; w: string; sizes: string; flip?: boolean; mob?: boolean };
 const PROPS: Prop[] = [
-  // deretan pohon jauh di punggung bukit kedua
-  { name: "m-trees-far", x: 322, behind: 1, sink: 5, w: "w-8 sm:w-10 lg:w-12", sizes: "48px", mob: true },
-  { name: "m-trees-far", x: 1026, behind: 1, sink: 5, w: "w-7 sm:w-8 lg:w-10", sizes: "40px", flip: true },
-  // rumpun pohon kiri
-  { name: "m-grove", x: 112, behind: 2, sink: 14, w: "w-14 sm:w-20 lg:w-24", sizes: "96px", mob: true },
-  { name: "m-bush", x: 205, behind: 2, sink: 9, w: "w-9 sm:w-11 lg:w-14", sizes: "56px", mob: true },
-  // rumpun pohon kanan
-  { name: "m-tree", x: 1182, behind: 2, sink: 14, w: "w-6 sm:w-8 lg:w-10", sizes: "40px" },
-  { name: "m-grove", x: 1252, behind: 2, sink: 14, w: "w-14 sm:w-20 lg:w-24", sizes: "96px", flip: true, mob: true },
-  { name: "m-bush", x: 1334, behind: 2, sink: 9, w: "w-8 sm:w-10 lg:w-12", sizes: "48px" },
-  // semak di lereng tengah
-  { name: "m-bush", x: 962, behind: 3, sink: 9, w: "w-9 sm:w-11 lg:w-14", sizes: "56px", mob: true },
-  // hamparan bunga & rumput di balik punggung bukit terdepan
-  { name: "m-grass", x: 62, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-10", sizes: "40px", mob: true },
-  { name: "m-flowers", x: 492, behind: 4, sink: 8, w: "w-9 sm:w-12 lg:w-14", sizes: "56px", mob: true },
-  { name: "m-grass", x: 548, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-8", sizes: "32px" },
-  { name: "m-flowers", x: 802, behind: 4, sink: 8, w: "w-8 sm:w-10 lg:w-11", sizes: "44px", flip: true },
-  { name: "m-grass", x: 1148, behind: 4, sink: 7, w: "w-6 sm:w-7 lg:w-8", sizes: "32px", flip: true },
-  { name: "m-flowers", x: 1186, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-10", sizes: "40px" },
-  { name: "m-grass", x: 1394, behind: 4, sink: 8, w: "w-7 sm:w-8 lg:w-9", sizes: "36px", mob: true },
+  // komposisi tenang (acuan inspirasi: pemandangan luas, sedikit benda, kekayaan dari tekstur & cahaya):
+  // sisi kiri lapang, satu rumpun pohon di kanan dekat matahari, roket + bunga sebagai titik fokus
+  { name: "m-trees-far", x: 1010, behind: 1, sink: 5, w: "w-7 sm:w-8 lg:w-10", sizes: "40px", mob: true },
+  { name: "m-bush", x: 1258, behind: 2, sink: 9, w: "w-7 sm:w-9 lg:w-12", sizes: "48px" },
+  { name: "m-grove", x: 1348, behind: 2, sink: 14, w: "w-16 sm:w-24 lg:w-28", sizes: "112px", flip: true, mob: true },
+  { name: "m-flowers", x: 478, behind: 4, sink: 8, w: "w-9 sm:w-12 lg:w-14", sizes: "56px", mob: true },
 ];
 
 // pewarnaan per kedalaman: aset t18 sudah matte & bercahaya senja, jadi cukup perspektif udara untuk yang jauh
@@ -115,9 +101,9 @@ function Props({ behind }: { behind: number }) {
 */
 const TEX: Record<number, { blades: number; len: number; a: number; flowers: number; fr: number; fringe: number }> = {
   1: { blades: 0.010, len: 2.2, a: 0.22, flowers: 40, fr: 0.9, fringe: 0.5 },
-  2: { blades: 0.014, len: 3.2, a: 0.26, flowers: 70, fr: 1.3, fringe: 0.7 },
-  3: { blades: 0.018, len: 4.4, a: 0.3, flowers: 90, fr: 1.8, fringe: 0.9 },
-  4: { blades: 0.022, len: 6, a: 0.34, flowers: 70, fr: 2.5, fringe: 1.1 },
+  2: { blades: 0.014, len: 3.2, a: 0.26, flowers: 50, fr: 1.3, fringe: 0.7 },
+  3: { blades: 0.018, len: 4.4, a: 0.3, flowers: 60, fr: 1.8, fringe: 0.9 },
+  4: { blades: 0.022, len: 6, a: 0.34, flowers: 42, fr: 2.5, fringe: 1.1 },
 };
 function Texture({ i }: { i: number }) {
   const cv = useRef<HTMLCanvasElement>(null);
@@ -179,7 +165,7 @@ function Texture({ i }: { i: number }) {
       const per = Math.round((t.flowers * Math.max(0.45, sx)) / groups);
       for (let g = 0; g < groups; g++) {
         const cx = rnd() * W;
-        const spread = (40 + rnd() * 90) * Math.max(0.5, sx);
+        const spread = (26 + rnd() * 50) * Math.max(0.5, sx); // gerombol rapat, tidak bertabur rata
         for (let j = 0; j < per; j++) {
           const x = cx + (rnd() + rnd() + rnd() - 1.5) * spread;
           if (x < 0 || x > W) continue;
@@ -213,10 +199,12 @@ function Texture({ i }: { i: number }) {
 /** kabut tipis yang mengendap di lembah antara dua punggung bukit (acuan: lembah berkabut), hanyut sangat pelan */
 function Mist({ i, o }: { i: number; o: number }) {
   const y = (ridgeY(i, 520) + ridgeY(i, 1100)) / 2;
+  // gradasi radial (tanpa filter blur: lebih ringan dan bebas artefak di GPU lemah)
+  const puff = "bg-[radial-gradient(closest-side,rgb(255_255_255/0.85),rgb(255_255_255/0.35)_55%,transparent)]";
   return (
-    <div className="absolute inset-x-0" style={{ bottom: `${(((360 - y - 18) / 360) * 100).toFixed(1)}%`, height: "16%", opacity: o }}>
-      <div className="wisp absolute -left-[10%] top-0 h-full w-[70%] rounded-[50%] bg-white/80 blur-xl" style={{ "--dur": "120s" } as React.CSSProperties} />
-      <div className="wisp absolute left-[35%] top-[20%] h-[80%] w-[75%] rounded-[50%] bg-white/70 blur-xl" style={{ "--dur": "150s", animationDelay: "-60s" } as React.CSSProperties} />
+    <div className="absolute inset-x-0" style={{ bottom: `${(((360 - y - 22) / 360) * 100).toFixed(1)}%`, height: "18%", opacity: o }}>
+      <div className={`wisp absolute -left-[12%] top-0 h-full w-[70%] ${puff}`} style={{ "--dur": "120s" } as React.CSSProperties} />
+      <div className={`wisp absolute left-[38%] top-[15%] h-[85%] w-[78%] ${puff}`} style={{ "--dur": "150s", animationDelay: "-60s" } as React.CSSProperties} />
     </div>
   );
 }
@@ -439,11 +427,6 @@ export function FooterScene() {
           <Sprite src="/sprites/bird-flap-yellow.webp" frames={6} w={151} h={120} fps={9} className="absolute left-0 top-0 w-4 sm:w-6" style={{ animationDelay: "-0.25s" }} />
         </div>
       </div>
-      <div className="glide-rev absolute left-0 top-[20%]" style={vars({ "--dur": "58s", animationDelay: "-36s" })}>
-        <div className="-scale-x-100">
-          <Sprite src="/sprites/bird-flap-yellow.webp" frames={6} w={151} h={120} fps={10} className="w-4 opacity-90 sm:w-6" />
-        </div>
-      </div>
 
       {/* padang berbukit, 5 lapis (SVG terpisah per lapis); properti padang diselipkan di antaranya */}
       <Hill i={0}>
@@ -488,7 +471,7 @@ export function FooterScene() {
           bila "kurangi gerakan". */}
       <div
         ref={pad}
-        className="absolute left-[28%] w-7 -translate-x-1/2 [filter:saturate(.88)_contrast(.92)_sepia(.08)] sm:w-9 lg:w-10"
+        className="absolute left-[28%] w-8 -translate-x-1/2 [filter:saturate(.88)_contrast(.92)_sepia(.08)] sm:w-10 lg:w-12"
         style={{ bottom: `${(((360 - ridgeY(3, 403) - 7) / 360) * 100).toFixed(2)}%` }}
       >
         {/* kepulan asap di landasan (tersembunyi sebagian di balik bukit) */}
@@ -504,7 +487,7 @@ export function FooterScene() {
             <span className="lf-flame absolute left-1/2 top-[90%] w-[46%] -translate-x-1/2 opacity-0">
               <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="w-full" />
             </span>
-            <Toy name="rocket-hero" sizes="40px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
+            <Toy name="rocket-hero" sizes="48px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
           </div>
         </div>
       </div>
