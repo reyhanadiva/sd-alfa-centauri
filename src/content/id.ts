@@ -9,13 +9,13 @@ const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
 const waLabel = "Lanjut ke admin (WhatsApp)";
 
 const faqItems = [
-  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki Learning Support & Stimulation Center (LSSC) di bawah pengawasan psikolog, dengan pendampingan individual untuk akademik dan perilaku serta layanan terapi." },
-  { q: "Kurikulum apa yang digunakan?", a: "Kurikulum nasional Kemendikbud yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang sesuai bakat dan keunikannya." },
-  { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran berpusat pada siswa dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan 7 karakter siswa." },
-  { q: "Apa saja ekstrakurikulernya?", a: "Ada 11 pilihan: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
-  { q: "Kapan pendaftaran SPMB dibuka dan apa syaratnya?", a: "Jadwal dan syarat terbaru ada di bagian SPMB. Admin kami siap membantu lewat WhatsApp." },
-  { q: "Berapa biaya pendidikan?", a: "Rincian biaya diinformasikan oleh admin sesuai jenjang kelas dan program. Silakan tanyakan lewat WhatsApp." },
-  { q: "Apakah ada program tahfidz?", a: "Ada. Siswa mengikuti program Tahfidz dengan munaqosyah, serta shalat dhuha dan shalat wajib berjamaah." },
+  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki **Learning Support & Stimulation Center (LSSC)** di bawah **pengawasan psikolog**, dengan **pendampingan individual** untuk akademik dan perilaku serta layanan terapi." },
+  { q: "Kurikulum apa yang digunakan?", a: "**Kurikulum Nasional** yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang **sesuai bakat dan keunikannya**." },
+  { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran **berpusat pada siswa** dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan **7 karakter siswa**." },
+  { q: "Apa saja ekstrakurikulernya?", a: "Ada **11 pilihan**: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
+  { q: "Kapan pendaftaran SPMB dibuka dan apa syaratnya?", a: "Jadwal dan syarat terbaru ada di **bagian SPMB**. Admin kami siap membantu lewat **WhatsApp**." },
+  { q: "Berapa biaya pendidikan?", a: "Rincian biaya diinformasikan oleh admin **sesuai jenjang kelas dan program**. Silakan tanyakan lewat **WhatsApp**." },
+  { q: "Apakah ada program tahfidz?", a: "Ada. Siswa mengikuti **program Tahfidz dengan munaqosyah**, serta shalat dhuha dan **shalat wajib berjamaah**." },
 ];
 const pilar = ["Jujur", "Bersih & Rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & Santun", "Bermanfaat"];
 

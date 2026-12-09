@@ -7,6 +7,7 @@ import { Photo } from "./Photo";
 import { Words } from "./Words";
 import { Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
+import { Rich } from "./Rich";
 
 // FAQ: foto + tombol "tanya admin" di kiri (membuka WhatsApp dengan pesan template; tanpa backend),
 // daftar pertanyaan di kanan (satu terbuka, transisi tinggi halus).
@@ -74,7 +75,7 @@ export function Faq({ lang }: { lang: Lang }) {
                   </h3>
                   <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} inert={!on} className={`grid transition-[grid-template-rows] duration-300 ease-brand ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <p className="overflow-hidden px-5 pr-6 text-[15px] leading-relaxed text-navy-700">
-                      <span className="block pb-4">{f.a}</span>
+                      <span className="block pb-4"><Rich text={f.a} strong="font-semibold text-navy-900" /></span>
                     </p>
                   </div>
                 </li>

@@ -448,3 +448,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 ## Putaran 40 (9 Des 2026: Prestasi digeser di HP)
 
 - [x] Prestasi: tiga kartu ranah (Taqwa, Cerdas, Kreatif) di ponsel kini digeser ke samping (kartu berikutnya mengintip, titik penanda di bawah; komponen `SnapRail` yang sama dengan Berita). Tinggi section di HP 390 px turun ke ±980 px. Tablet & desktop tetap seperti sebelumnya (desktop: panel total di kiri, Taqwa & Cerdas di atas, Kreatif melebar di bawah).
+
+## Putaran 41 (9 Des 2026: teks tebal di jawaban FAQ)
+
+- [x] FAQ: poin penting di tiap jawaban ditebalkan (1–3 frasa per jawaban, ID & EN), ditulis dengan `**…**` di `faqItems` dan dirender oleh `Rich`. Asisten chat ikut menampilkan tebal karena memakai jawaban yang sama.
+- [x] Jawaban kurikulum: "Kurikulum nasional Kemendikbud" → "Kurikulum Nasional" (nama kementerian sudah berganti; hapus jika sekolah ingin menyebut kementeriannya, tulis "Kemendikdasmen").

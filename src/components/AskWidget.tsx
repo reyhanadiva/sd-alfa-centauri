@@ -5,6 +5,7 @@ import { MessageCircleMore, Send, X } from "lucide-react";
 import { ToyStar } from "./space/Art";
 import Image from "next/image";
 import { getT, type Lang } from "@/lib/i18n";
+import { Rich } from "./Rich";
 
 type Link = { label: string; href: string };
 type Msg = { from: "bot" | "me"; text: string; links?: Link[] };
@@ -159,7 +160,7 @@ export function AskWidget({ lang }: { lang: Lang }) {
           <div ref={scroller} aria-live="polite" className="flex-1 space-y-2 overflow-y-auto bg-brand-50/60 px-4 py-4">
             {msgs.map((m, i) => (
               <div key={i} className={`fade-in flex flex-col gap-2 ${m.from === "me" ? "items-end" : "items-start"}`}>
-                <p className={`max-w-[88%] rounded-2xl px-4 py-2 text-[14px] leading-snug ${m.from === "me" ? "rounded-br-md bg-brand-600 text-white" : "rounded-bl-md bg-white text-navy-900 ring-1 ring-brand-100"}`}>{m.text}</p>
+                <p className={`max-w-[88%] rounded-2xl px-4 py-2 text-[14px] leading-snug ${m.from === "me" ? "rounded-br-md bg-brand-600 text-white" : "rounded-bl-md bg-white text-navy-900 ring-1 ring-brand-100"}`}>{m.from === "me" ? m.text : <Rich text={m.text} strong="font-semibold" />}</p>
                 {m.links?.map((l) => (
                   <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn-sm inline-flex items-center rounded-full bg-navy-900 font-semibold text-white transition hover:bg-navy-700">{l.label}</a>
                 ))}

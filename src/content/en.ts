@@ -30,13 +30,13 @@ const roleEn = (r: string) =>
     .replace(/^Guru LSU Kelas (\d)$/, "LSU Teacher, Grade $1");
 
 const faqItems = [
-  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a Learning Support & Stimulation Center (LSSC) supervised by psychologists, with individual support for academics and behavior, plus integrated therapy services." },
-  { q: "Which curriculum do you use?", a: "The national curriculum (Kemendikbud), adapted to students' needs so every child can grow according to their talents and uniqueness." },
-  { q: "How do children learn in class?", a: "Learning is student-centered and collaborative, makes use of technology, and is paired with good daily habits to instill our 7 student characters." },
-  { q: "What extracurriculars are offered?", a: "There are 11 options: Scouts, Tahsin (Qur'an recitation), robotics, comics, dance, swimming, futsal, badminton, archery, karate, and pencak silat." },
-  { q: "When does SPMB (admissions) open and what are the requirements?", a: "The latest schedule and requirements are in the admissions (SPMB) section. Our admin team is happy to help via WhatsApp." },
-  { q: "How much is tuition?", a: "Fees are shared by our admin team based on grade level and program. Please ask via WhatsApp." },
-  { q: "Is there a tahfidz program?", a: "Yes. Students join the Tahfidz (Qur'an memorization) program with munaqosyah assessments, along with Dhuha prayer and congregational obligatory prayers." },
+  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a **Learning Support & Stimulation Center (LSSC)** **supervised by psychologists**, with **individual support** for academics and behavior, plus integrated therapy services." },
+  { q: "Which curriculum do you use?", a: "The **national curriculum**, adapted to students' needs so every child can grow **according to their talents and uniqueness**." },
+  { q: "How do children learn in class?", a: "Learning is **student-centered** and collaborative, makes use of technology, and is paired with good daily habits to instill our **7 student characters**." },
+  { q: "What extracurriculars are offered?", a: "There are **11 options**: Scouts, Tahsin (Qur'an recitation), robotics, comics, dance, swimming, futsal, badminton, archery, karate, and pencak silat." },
+  { q: "When does SPMB (admissions) open and what are the requirements?", a: "The latest schedule and requirements are in the **admissions (SPMB) section**. Our admin team is happy to help via **WhatsApp**." },
+  { q: "How much is tuition?", a: "Fees are shared by our admin team **based on grade level and program**. Please ask via **WhatsApp**." },
+  { q: "Is there a tahfidz program?", a: "Yes. Students join the **Tahfidz (Qur'an memorization) program** with munaqosyah assessments, along with Dhuha prayer and **congregational obligatory prayers**." },
 ];
 const pilar = ["Honest", "Clean & Tidy", "Independent", "Disciplined", "Resilient", "Polite & Courteous", "Useful to Others"];
 const net = _j("Language Course for Da'wah and Ummah");
