@@ -197,6 +197,7 @@ export const en: Content = {
 
   prestasi: {
     title: "Student achievements",
+    groupsAria: "Achievements by domain: Taqwa, Cerdas, Kreatif",
     sub: "Grouped by the school's three domains.",
     totalTitle: "Total achievements",
     totalLabel: "achievements since {y}, from city to national level", total: id.prestasi.total, since: id.prestasi.since,

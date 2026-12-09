@@ -444,3 +444,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] Hero: pills diganti coretan tangan "ayunan berujung" (pilihan 5) di bawah tiap kata, warna ranah (hijau/biru/jingga), lengkung tiap coretan sedikit berbeda, berlapis putih tipis supaya tetap terlihat di langit biru. Kata tetap biru tua (kontras aman; warna ranah langsung pada teks hanya ±3,7–4,2:1).
 - [x] Coretan "tergambar" sekali dari kiri ke kanan berurutan (±1,05 / 1,25 / 1,45 dtk) setelah kalimat muncul; tanpa animasi saat "kurangi gerakan".
+
+## Putaran 40 (9 Des 2026: Prestasi digeser di HP)
+
+- [x] Prestasi: tiga kartu ranah (Taqwa, Cerdas, Kreatif) di ponsel kini digeser ke samping (kartu berikutnya mengintip, titik penanda di bawah; komponen `SnapRail` yang sama dengan Berita). Tinggi section di HP 390 px turun ke ±980 px. Tablet & desktop tetap seperti sebelumnya (desktop: panel total di kiri, Taqwa & Cerdas di atas, Kreatif melebar di bawah).

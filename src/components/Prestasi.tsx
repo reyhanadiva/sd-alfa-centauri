@@ -1,5 +1,6 @@
 import { getT, type Lang } from "@/lib/i18n";
 import { CountUp } from "./CountUp";
+import { SnapRail } from "./SnapRail";
 import { Sparkle } from "./space/Art";
 import { Toy } from "./space/Toy";
 import { Words } from "./Words";
@@ -23,9 +24,9 @@ export function Prestasi({ lang }: { lang: Lang }) {
         </h2>
         <p className="mt-3 max-w-xl text-[17px] text-navy-700">{prestasi.sub}</p>
 
-        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto]">
+        <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,2fr)]">
           {/* Panel total: angka besar */}
-          <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#ffd75e,#ffc83a_50%,#ffb81f)] p-7 text-navy-900 shadow-[0_8px_0_0_#d99a00,0_30px_50px_-30px_rgb(217_154_0/0.9)] lg:row-span-2 lg:min-h-0 lg:p-8">
+          <div className="reveal relative isolate flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#ffd75e,#ffc83a_50%,#ffb81f)] p-7 text-navy-900 shadow-[0_8px_0_0_#d99a00,0_30px_50px_-30px_rgb(217_154_0/0.9)] lg:min-h-0 lg:p-8">
             <div aria-hidden className="dot-field absolute inset-0 -z-10 opacity-30" />
             <div aria-hidden className="absolute -right-10 -top-10 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.55),transparent_65%)]" />
             <Toy name="trophy" className="trophy-hop absolute right-6 top-6 h-auto w-24 lg:w-28" />
@@ -41,7 +42,9 @@ export function Prestasi({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* Kelompok per ranah: Taqwa & Cerdas di atas, Kreatif melebar di bawah */}
+          {/* Kelompok per ranah: Taqwa & Cerdas di atas, Kreatif melebar di bawah. Di ponsel digeser ke samping
+              (kartu berikutnya mengintip, titik penanda di bawah) supaya halaman tidak memanjang. */}
+          <SnapRail label={prestasi.groupsAria} basis="86%" className="sm:grid sm:gap-4 lg:grid-cols-2">
           {prestasi.groups.map((g, i) => {
             const t = TONE[g.tone];
             return (
@@ -68,6 +71,7 @@ export function Prestasi({ lang }: { lang: Lang }) {
               </article>
             );
           })}
+          </SnapRail>
         </div>
       </div>
     </section>

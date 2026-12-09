@@ -210,6 +210,7 @@ export const id = {
   // Dikelompokkan per ranah. SEMUA isian masih contoh (TODO(data real)): nama lomba, juara, tingkat, tahun, jumlah.
   prestasi: {
     title: "Prestasi siswa",
+    groupsAria: "Prestasi per ranah: Taqwa, Cerdas, Kreatif",
     sub: "Dikelompokkan menurut tiga ranah sekolah.",
     totalTitle: "Total prestasi",
     totalLabel: "prestasi sejak {y}, di tingkat kota hingga nasional", total: null as number | null, since: 2009,
