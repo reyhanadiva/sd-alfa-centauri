@@ -429,3 +429,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Piala Prestasi melompat kecil sambil miring + kilau; layang-layang FAQ bergoyang tertiup angin lebih lebar.
 - [x] Kaki footer: bilah hijau polos diganti tanah berumput yang menyambung dari bukit (bertekstur, tanpa garis sambungan). Tepi rumput bervariasi (tinggi di kiri-kanan, rendah di tengah, potongan pita berbeda) dan hak cipta duduk di "lapangan" tengah; di ponsel rata kiri supaya tidak tertutup tombol asisten.
 - [x] Jaringan pendidikan: "Yayasan Alfa Centauri" → "Yayasan Taqwa Cerdas Kreatif".
+
+## Putaran 37 (9 Des 2026: bunga pojok & rumput pengapit hak cipta)
+
+- [x] Bunga liar buram di pojok kiri-kanan tidak lagi terlihat melayang: pangkalnya kini terpotong tepi bawah halaman (seperti bunga yang sangat dekat dengan kamera). Di ponsel tidak dipakai supaya teks lega.
+- [x] Rumpun rumput besar yang tajam (t18) mengapit teks hak cipta di kiri dan kanan (layar sm ke atas), warnanya sedikit diredupkan supaya menyatu dengan tanah yang teduh.

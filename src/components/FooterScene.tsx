@@ -546,16 +546,30 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
           className="absolute -bottom-2.5 right-0 h-[3.25rem] w-[48%] -scale-x-100 bg-repeat-x [background-size:auto_100%] [mask-composite:intersect] [mask-image:linear-gradient(to_right,#000_70%,transparent),linear-gradient(to_bottom,#000_72%,transparent)] sm:h-[4.25rem] lg:h-[5.25rem]"
           style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)", backgroundPosition: "-61% 100%" } : undefined}
         />
-        {/* latar depan: bunga liar besar yang buram (t20), berdiri di garis tanah */}
-        <div className="absolute -left-[4%] bottom-0 w-24 translate-y-[22%] blur-[1.5px] sm:w-40 lg:w-56">
-          <Toy name="fg-cosmos" sizes="224px" className="h-auto w-full" />
-        </div>
-        <div className="absolute bottom-0 left-[5%] w-20 translate-y-[24%] blur-[1.2px] sm:left-[7%] sm:w-36 lg:w-48">
-          <Toy name="fg-daisies" sizes="192px" className="h-auto w-full" />
-        </div>
-        <div className="absolute -right-[3%] bottom-0 hidden w-32 translate-y-[20%] blur-[1.5px] sm:block lg:w-48">
-          <Toy name="fg-foxtail" sizes="192px" className="h-auto w-full" />
-        </div>
+      </div>
+      {/* latar depan: bunga liar besar yang buram (t20) di pojok, pangkalnya terpotong tepi bawah halaman supaya
+          tidak terlihat melayang (seperti bunga yang dekat sekali dengan kamera). Ponsel: tidak dipakai, ruangnya untuk teks. */}
+      <div aria-hidden className="pointer-events-none absolute -bottom-8 -left-[4%] hidden w-40 blur-[1.5px] sm:block lg:-bottom-10 lg:w-56">
+        <Toy name="fg-cosmos" sizes="224px" className="h-auto w-full" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-7 left-[7%] hidden w-36 blur-[1.2px] sm:block lg:-bottom-9 lg:w-48">
+        <Toy name="fg-daisies" sizes="192px" className="h-auto w-full" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-[3%] hidden w-32 blur-[1.5px] sm:block lg:-bottom-10 lg:w-48">
+        <Toy name="fg-foxtail" sizes="192px" className="h-auto w-full" />
+      </div>
+      {/* rumpun rumput besar yang tajam mengapit teks hak cipta (layar sm ke atas, teks di tengah) */}
+      <div aria-hidden className="pointer-events-none absolute -bottom-2 right-[calc(50%+12rem)] hidden w-20 sm:block lg:right-[calc(50%+12.5rem)] lg:w-24">
+        <Toy name="m-grass" sizes="96px" className="h-auto w-full [filter:brightness(.86)_saturate(.9)]" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-1.5 right-[calc(50%+16.5rem)] hidden w-12 -scale-x-100 sm:block lg:right-[calc(50%+17.5rem)] lg:w-14">
+        <Toy name="m-grass" sizes="56px" className="h-auto w-full [filter:brightness(.82)_saturate(.88)]" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-2 left-[calc(50%+12rem)] hidden w-20 -scale-x-100 sm:block lg:left-[calc(50%+12.5rem)] lg:w-24">
+        <Toy name="m-grass" sizes="96px" className="h-auto w-full [filter:brightness(.86)_saturate(.9)]" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-1.5 left-[calc(50%+16.5rem)] hidden w-12 sm:block lg:left-[calc(50%+17.5rem)] lg:w-14">
+        <Toy name="m-grass" sizes="56px" className="h-auto w-full [filter:brightness(.82)_saturate(.88)]" />
       </div>
       {children}
     </div>
