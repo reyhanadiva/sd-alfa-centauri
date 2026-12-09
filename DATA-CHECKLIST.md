@@ -400,3 +400,9 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Aksen di tiap section kembali bergerak halus (melayang/bergoyang pelan): teleskop, roket & awan Catatan perjalanan, buku-roket, globe, papan tulis, piala, bulan, pesawat kertas, layang-layang, balon udara, astronot, balon percakapan, pot tunas. Jumlahnya tetap satu aksen per section; mati otomatis saat "kurangi gerakan".
 - [x] CTA: pusat berkas sinar kini tepat di tengah cincin bintang kembar (sebelumnya ±50–80 px lebih tinggi).
 - [x] Footer: ±1,5 dtk setelah padang terlihat, roket bergetar, menyala (api sprite + kepulan asap), lalu melesat melengkung ke kanan atas keluar layar dalam ±1,4 dtk dan tidak kembali (sekali per kunjungan; batal bila halaman keburu digulir pergi; tidak terjadi saat "kurangi gerakan").
+
+## Putaran 33 (9 Des 2026: roket footer lebih halus + jejak asap)
+
+- [x] Masukan: roket bergerak ke kanan tapi moncongnya masih menghadap ke atas. Penyebab: geser X, geser Y, dan putaran dianimasikan terpisah dengan percepatan berbeda.
+- [x] Sekarang roket terbang di satu lintasan kurva (naik tegak, lalu berbelok ke kanan atas, keluar dari tepi kanan) yang dihitung per frame; arah moncong selalu mengikuti arah lintasan (turunan kurva). Percepatan seperti roket sungguhan: pelan saat lepas landas, makin cepat.
+- [x] Jejak asap seperti roket di hero: kepulan putih krem dari ekor roket (hangat sesaat terkena api), mengembang dan memudar ±1–2 dtk; asap juga dikeluarkan di titik antara supaya jejak menyambung saat roket melaju cepat. Digambar di kanvas yang hanya aktif selama peluncuran; gambar asap dibuat sekali lalu dipakai ulang (uji HP dengan CPU 4× lebih lambat: tetap ±60 fps).

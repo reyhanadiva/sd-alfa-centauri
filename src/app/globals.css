@@ -591,20 +591,15 @@ html {
 @keyframes sprite { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 .sprite { background-position: var(--still, 0%) 0; animation: sprite var(--dur, 1s) steps(var(--frames, 8), jump-none) infinite; }
 /* awan dekorasi: bergeser pelan bolak-balik */
-/* roket footer: getar + nyala, lalu melesat melengkung keluar layar (x makin cepat, y cepat lalu mendatar = lengkung) */
+/* roket footer: getar + nyala + kepulan di landasan (CSS); terbang & jejak asapnya digerakkan JS di FooterScene.tsx */
 .lf-puff { position: absolute; left: 0; bottom: 0; width: 1.7rem; height: 1.7rem; margin-left: -0.85rem; border-radius: 9999px; opacity: 0;
   background: radial-gradient(circle, #fffaf0 0%, rgb(255 246 230 / 0.85) 48%, transparent 72%); }
 [data-launch] .lf-puff { animation: lf-puff 1.5s ease-out var(--d, 0s) forwards; }
 [data-launch] .lf-flame { animation: lf-flame 0.25s ease-out 0.05s forwards; }
-[data-launch] .lf-r { animation: lf-shake 0.5s linear, lf-tilt 1.35s cubic-bezier(0.55, 0, 0.85, 0.45) 0.5s forwards; }
-[data-launch] .lf-x { animation: lf-x 1.35s cubic-bezier(0.55, 0, 0.95, 0.5) 0.5s forwards; }
-[data-launch] .lf-y { animation: lf-y 1.35s cubic-bezier(0.15, 0.55, 0.35, 1) 0.5s forwards; }
+[data-launch] .lf-r { animation: lf-shake 0.45s linear; }
 @keyframes lf-puff { 0% { opacity: 0; translate: 0 0; scale: 0.3; } 15% { opacity: 0.95; } 100% { opacity: 0; translate: var(--px) -70%; scale: 2.6; } }
 @keyframes lf-flame { to { opacity: 1; } }
 @keyframes lf-shake { 0%, 100% { translate: 0 0; } 25% { translate: -1px 0; } 50% { translate: 1px -1px; } 75% { translate: -1px 0; } }
-@keyframes lf-tilt { to { rotate: 58deg; } }
-@keyframes lf-x { to { translate: 90vw 0; } }
-@keyframes lf-y { to { translate: 0 -46vh; } }
 @keyframes drift-slow { from { translate: -18px 0; } to { translate: 26px 0; } }
 .drift-slow { animation: drift-slow 16s ease-in-out infinite alternate; }
 
@@ -625,7 +620,7 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 @keyframes rk-spark { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .rk-flame, .lf-puff, .lf-flame, .lf-r, .lf-x, .lf-y, .astro-wave, .ufo-light, .ufo-beam, .bob, .drift-x, .drift-slow, .sprite,
+  .rk-flame, .lf-puff, .lf-flame, .lf-r, .astro-wave, .ufo-light, .ufo-beam, .bob, .drift-x, .drift-slow, .sprite,
   .antenna, .blink, .pl-spin, .rk-glint, .rk-spark { animation: none !important; }
   .rk-glint, .rk-spark { opacity: 0; }
   .drift-x { translate: 26vw 0; }

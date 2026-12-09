@@ -129,19 +129,145 @@ function Hill({ i, children }: { i: number; children?: React.ReactNode }) {
 export function FooterScene() {
   const ref = useRef<HTMLDivElement>(null);
   const pad = useRef<HTMLDivElement>(null);
+  const fly = useRef<HTMLDivElement>(null);
+  const smoke = useRef<HTMLCanvasElement>(null);
 
   // roket meluncur sekali: ±1,5 dtk setelah sebagian besar padang terlihat (batal bila keburu digulir pergi)
   useEffect(() => {
     const el = pad.current;
     const scene = ref.current;
-    if (!el || !scene || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const body = fly.current;
+    const cv = smoke.current;
+    if (!el || !scene || !body || !cv || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let t: ReturnType<typeof setTimeout> | undefined;
+    let raf = 0;
+
+    const launch = () => {
+      el.dataset.launch = "go"; // CSS: getar 0,45 dtk, api menyala, kepulan asap di landasan
+      const footer = scene.closest("footer");
+      const ctx = cv.getContext("2d");
+      if (!footer || !ctx) return;
+      const fr = footer.getBoundingClientRect();
+      const sr = scene.getBoundingClientRect();
+      const br = body.getBoundingClientRect();
+      // kanvas: selebar padang, dari atas footer sampai dasar padang
+      const W = sr.width;
+      const H = sr.bottom - fr.top;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      cv.style.height = `${H}px`;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // gambar sebutir asap dibuat sekali (gradasi lembut), lalu tinggal ditempel & diskalakan tiap frame: ringan di HP
+      const puffSprite = (c0: string, c1: string) => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g2 = c.getContext("2d");
+        if (g2) {
+          const g = g2.createRadialGradient(22, 21, 3, 32, 32, 32);
+          g.addColorStop(0, c0);
+          g.addColorStop(0.7, c1);
+          g.addColorStop(1, "rgba(255,240,220,0)");
+          g2.fillStyle = g;
+          g2.fillRect(0, 0, 64, 64);
+        }
+        return c;
+      };
+      const puffWhite = puffSprite("#ffffff", "#fff8ee");
+      const puffWarm = puffSprite("#ffe2a8", "#ffc27a");
+      // titik awal (pusat roket) dalam koordinat kanvas
+      const x0 = br.left + br.width / 2 - sr.left;
+      const y0 = br.top + br.height / 2 - (sr.bottom - H);
+      const size = br.height;
+      // lintasan kurva Bezier: naik tegak dulu, lalu berbelok ke kanan atas dan keluar dari tepi kanan
+      const rise = Math.max(size * 3, Math.min(y0 - size * 1.5, window.innerHeight * 0.5, 520));
+      const ex = W + size * 1.6;
+      const ey = y0 - rise;
+      const P = [
+        [x0, y0],
+        [x0, y0 - rise * 0.62],
+        [x0 + (ex - x0) * 0.22, ey + rise * 0.12],
+        [ex, ey],
+      ];
+      const bez = (k: number, i: 0 | 1) => {
+        const u = 1 - k;
+        return u * u * u * P[0][i] + 3 * u * u * k * P[1][i] + 3 * u * k * k * P[2][i] + k * k * k * P[3][i];
+      };
+      const dbez = (k: number, i: 0 | 1) => {
+        const u = 1 - k;
+        return 3 * u * u * (P[1][i] - P[0][i]) + 6 * u * k * (P[2][i] - P[1][i]) + 3 * k * k * (P[3][i] - P[2][i]);
+      };
+
+      type Puff = { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number };
+      let puffs: Puff[] = [];
+      const IGNITE = 450; // ms getar sebelum lepas landas
+      const FLIGHT = 1700; // ms terbang sampai keluar layar
+      let start = 0;
+      let last = 0;
+      let tail: [number, number] | null = null;
+      const frame = (now: number) => {
+        if (!start) start = last = now;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const p = (now - start - IGNITE) / FLIGHT;
+        if (p >= 0 && p <= 1) {
+          // percepatan seperti roket sungguhan: pelan saat lepas landas, makin cepat
+          const k = Math.pow(p, 1.6);
+          const x = bez(k, 0);
+          const y = bez(k, 1);
+          const ang = Math.atan2(dbez(Math.max(k, 0.001), 1), dbez(Math.max(k, 0.001), 0));
+          body.style.transform = `translate(${(x - x0).toFixed(1)}px, ${(y - y0).toFixed(1)}px) rotate(${(ang + Math.PI / 2).toFixed(3)}rad)`;
+          // asap dari ekor roket (arah berlawanan dengan arah terbang), seperti roket di hero. Saat roket melaju
+          // cepat, asap juga dikeluarkan di titik-titik antara posisi lama dan baru supaya jejaknya menyambung.
+          const back = ang + Math.PI;
+          const tx = x + Math.cos(back) * size * 0.5;
+          const ty = y + Math.sin(back) * size * 0.5;
+          const [px, py] = tail ?? [tx, ty];
+          const steps = Math.min(8, Math.max(1, Math.ceil(Math.hypot(tx - px, ty - py) / (size * 0.22))));
+          for (let i = 1; i <= steps; i++) {
+            const f = i / steps;
+            const sp = size * (0.25 + Math.random() * 0.6);
+            const a = back + (Math.random() - 0.5) * 0.9;
+            puffs.push({
+              x: px + (tx - px) * f, y: py + (ty - py) * f,
+              vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + 6,
+              r: size * (0.12 + Math.random() * 0.1), life: 1.2 + Math.random() * 1.0, age: (1 - f) * dt,
+            });
+          }
+          tail = [tx, ty];
+        } else if (p > 1) {
+          body.style.opacity = "0";
+        }
+        ctx.clearRect(0, 0, W, H);
+        puffs = puffs.filter((q) => (q.age += dt) < q.life);
+        for (const q of puffs) {
+          const k = q.age / q.life;
+          const x = q.x + q.vx * q.age;
+          const y = q.y + q.vy * q.age;
+          const r = q.r + Math.sqrt(k) * size * 0.55; // cepat mengembang di awal, lalu melambat
+          const a = 0.85 * (1 - k) * (1 - k * 0.6);
+          // baru keluar: hangat terkena api, lalu cepat menjadi putih krem (dua gambar asap yang dibuat sekali)
+          const warm = Math.max(0, 1 - k / 0.12);
+          ctx.globalAlpha = a * (1 - warm);
+          ctx.drawImage(puffWhite, x - r, y - r, r * 2, r * 2);
+          if (warm > 0) {
+            ctx.globalAlpha = a * warm;
+            ctx.drawImage(puffWarm, x - r, y - r, r * 2, r * 2);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (p <= 1 || puffs.length) raf = requestAnimationFrame(frame);
+        else cv.style.height = "0px"; // selesai: kanvas dikosongkan
+      };
+      raf = requestAnimationFrame(frame);
+    };
+
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
           t ??= setTimeout(() => {
-            el.dataset.launch = "go";
             io.disconnect();
+            launch();
           }, 1500);
         } else if (t) {
           clearTimeout(t);
@@ -154,6 +280,7 @@ export function FooterScene() {
     return () => {
       io.disconnect();
       if (t) clearTimeout(t);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -235,9 +362,12 @@ export function FooterScene() {
       <Props behind={2} />
       <Hill i={2} />
       <Props behind={3} />
+      {/* jejak asap roket (kanvas setinggi footer, digambar hanya selama peluncuran); di depan bukit belakang, di belakang roket */}
+      <canvas ref={smoke} className="absolute bottom-0 left-0 h-0 w-full" />
       {/* roket mainan di padang: satu benda "ajaib", pangkalnya tersembunyi di balik bukit seperti properti lain.
-          ±1,5 dtk setelah padang terlihat, roket bergetar, menyala, lalu melesat melengkung ke kanan atas keluar
-          layar dan tidak kembali (sekali per kunjungan; tanpa gerak bila "kurangi gerakan"). */}
+          ±1,5 dtk setelah padang terlihat, roket bergetar, menyala, lalu melesat di lintasan kurva (naik tegak, lalu
+          berbelok ke kanan) keluar layar dan tidak kembali, meninggalkan jejak asap. Sekali per kunjungan; tanpa gerak
+          bila "kurangi gerakan". */}
       <div
         ref={pad}
         className="absolute left-[28%] w-7 -translate-x-1/2 [filter:saturate(.88)_contrast(.92)_sepia(.08)] sm:w-9 lg:w-10"
@@ -249,15 +379,14 @@ export function FooterScene() {
           <i className="lf-puff" style={{ "--px": "0%", "--d": "0.15s" } as React.CSSProperties} />
           <i className="lf-puff" style={{ "--px": "150%", "--d": "0.1s" } as React.CSSProperties} />
         </span>
-        <div className="lf-x">
-          <div className="lf-y">
-            <div className="lf-r relative">
-              {/* api: pembungkus mengatur muncul (opacity), sprite di dalamnya berkedip per frame */}
-              <span className="lf-flame absolute left-1/2 top-[90%] w-[46%] -translate-x-1/2 opacity-0">
-                <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="w-full" />
-              </span>
-              <Toy name="rocket-hero" sizes="40px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
-            </div>
+        {/* badan roket: posisi & arah diatur JS per frame (arah selalu mengikuti lintasan) */}
+        <div ref={fly}>
+          <div className="lf-r relative">
+            {/* api: pembungkus mengatur muncul (opacity), sprite di dalamnya berkedip per frame */}
+            <span className="lf-flame absolute left-1/2 top-[90%] w-[46%] -translate-x-1/2 opacity-0">
+              <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="w-full" />
+            </span>
+            <Toy name="rocket-hero" sizes="40px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
           </div>
         </div>
       </div>
