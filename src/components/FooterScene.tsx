@@ -107,6 +107,120 @@ function Props({ behind }: { behind: number }) {
   ));
 }
 
+/*
+  Tekstur halus per lapis bukit (acuan inspirasi padang bunga & lembah berkabut): helai rumput dan bunga mungil
+  digambar SEKALI di kanvas (digambar ulang hanya saat ukuran berubah), di depan lapis bukitnya sendiri dan di belakang
+  lapis berikutnya. Makin dekat makin besar & rapat (perspektif), bunga bergerombol seperti di alam, ujung rumput di
+  punggung bukit membentuk siluet halus yang tertimpa cahaya senja. Acak tetap (berbiji) supaya tidak berubah tiap muat.
+*/
+const TEX: Record<number, { blades: number; len: number; a: number; flowers: number; fr: number; fringe: number }> = {
+  1: { blades: 0.010, len: 2.2, a: 0.22, flowers: 40, fr: 0.9, fringe: 0.5 },
+  2: { blades: 0.014, len: 3.2, a: 0.26, flowers: 70, fr: 1.3, fringe: 0.7 },
+  3: { blades: 0.018, len: 4.4, a: 0.3, flowers: 90, fr: 1.8, fringe: 0.9 },
+  4: { blades: 0.022, len: 6, a: 0.34, flowers: 70, fr: 2.5, fringe: 1.1 },
+};
+function Texture({ i }: { i: number }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = cv.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    const t = TEX[i];
+    const draw = () => {
+      const W = c.clientWidth;
+      const H = c.clientHeight;
+      if (!W || !H) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      let seed = 1234 + i * 977;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const sx = W / 1440;
+      const sy = H / 360;
+      const k = Math.min(1.15, Math.max(0.6, sy * 1.25)); // skala ukuran helai/bunga mengikuti tinggi padang
+      const top = (x: number) => ridgeY(i, x / sx) * sy;
+      const bot = (x: number) => (i < 4 ? ridgeY(i + 1, x / sx) * sy : H);
+      // helai rumput di sepanjang pita lapis yang terlihat
+      const area = W * Math.max(8, (bot(W / 2) - top(W / 2)) * 1.1);
+      const n = Math.round(area * t.blades);
+      ctx.lineCap = "round";
+      for (let j = 0; j < n; j++) {
+        const x = rnd() * W;
+        const y0 = top(x);
+        const y = y0 + 1 + rnd() * Math.max(2, bot(x) - y0 + 4);
+        const len = t.len * k * (0.6 + rnd() * 0.8);
+        const lean = (rnd() - 0.45) * 0.7;
+        const light = rnd() < 0.42;
+        ctx.strokeStyle = light ? `rgba(255,236,170,${t.a * 0.8})` : `rgba(34,72,26,${t.a})`;
+        ctx.lineWidth = (light ? 0.7 : 0.9) * Math.max(0.8, k);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + lean * len * 0.3, y - len * 0.6, x + lean * len, y - len);
+        ctx.stroke();
+      }
+      // siluet ujung rumput di punggung bukit, tertimpa cahaya senja
+      const m = Math.round(W * t.fringe * 0.55);
+      for (let j = 0; j < m; j++) {
+        const x = rnd() * W;
+        const y = top(x) + 1.5;
+        const len = t.len * k * (0.5 + rnd() * 0.7);
+        const lean = (rnd() - 0.4) * 0.8;
+        ctx.strokeStyle = rnd() < 0.6 ? `rgba(255,230,160,${t.a * 0.9})` : `rgba(60,100,40,${t.a * 0.8})`;
+        ctx.lineWidth = 0.8 * Math.max(0.8, k);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + lean * len, y - len);
+        ctx.stroke();
+      }
+      // bunga mungil bergerombol (putih, merah muda, kuning)
+      const groups = 5 + Math.round(rnd() * 4);
+      const per = Math.round((t.flowers * Math.max(0.45, sx)) / groups);
+      for (let g = 0; g < groups; g++) {
+        const cx = rnd() * W;
+        const spread = (40 + rnd() * 90) * Math.max(0.5, sx);
+        for (let j = 0; j < per; j++) {
+          const x = cx + (rnd() + rnd() + rnd() - 1.5) * spread;
+          if (x < 0 || x > W) continue;
+          const y0 = top(x);
+          const y = y0 + 2 + rnd() * Math.max(2, bot(x) - y0 + 2);
+          const r = t.fr * k * (0.7 + rnd() * 0.6);
+          const pick = rnd();
+          ctx.globalAlpha = 0.75 + rnd() * 0.25;
+          ctx.fillStyle = pick < 0.6 ? "#fffaf0" : pick < 0.85 ? "#f7b9c9" : "#ffd66b";
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          if (r > 1.6 && pick < 0.85) {
+            ctx.fillStyle = "#ffc93c";
+            ctx.beginPath();
+            ctx.arc(x, y, r * 0.38, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(c);
+    return () => ro.disconnect();
+  }, [i]);
+  return <canvas ref={cv} className="absolute inset-0 size-full" />;
+}
+
+/** kabut tipis yang mengendap di lembah antara dua punggung bukit (acuan: lembah berkabut), hanyut sangat pelan */
+function Mist({ i, o }: { i: number; o: number }) {
+  const y = (ridgeY(i, 520) + ridgeY(i, 1100)) / 2;
+  return (
+    <div className="absolute inset-x-0" style={{ bottom: `${(((360 - y - 18) / 360) * 100).toFixed(1)}%`, height: "16%", opacity: o }}>
+      <div className="wisp absolute -left-[10%] top-0 h-full w-[70%] rounded-[50%] bg-white/80 blur-xl" style={{ "--dur": "120s" } as React.CSSProperties} />
+      <div className="wisp absolute left-[35%] top-[20%] h-[80%] w-[75%] rounded-[50%] bg-white/70 blur-xl" style={{ "--dur": "150s", animationDelay: "-60s" } as React.CSSProperties} />
+    </div>
+  );
+}
+
 /** satu lapis bukit sebagai SVG tersendiri, supaya properti bisa diselipkan di antara lapis */
 function Hill({ i, children }: { i: number; children?: React.ReactNode }) {
   const d = ridgeArea(i);
@@ -357,10 +471,14 @@ export function FooterScene() {
             </linearGradient>
           </defs>
       </Hill>
+      <Mist i={1} o={0.55} />
       <Props behind={1} />
       <Hill i={1} />
+      <Texture i={1} />
+      <Mist i={2} o={0.3} />
       <Props behind={2} />
       <Hill i={2} />
+      <Texture i={2} />
       <Props behind={3} />
       {/* jejak asap roket (kanvas setinggi footer, digambar hanya selama peluncuran); di depan bukit belakang, di belakang roket */}
       <canvas ref={smoke} className="absolute bottom-0 left-0 h-0 w-full" />
@@ -391,8 +509,17 @@ export function FooterScene() {
         </div>
       </div>
       <Hill i={3} />
+      <Texture i={3} />
       <Props behind={4} />
       <Hill i={4} />
+      <Texture i={4} />
+      {/* latar depan: bunga & rumput besar yang buram (seperti fokus kamera pada padang), dipotong tepi bawah */}
+      <div className="absolute -bottom-[16%] -left-[3%] w-28 blur-[1.5px] sm:w-40 lg:w-56">
+        <Toy name="m-flowers" sizes="224px" className="h-auto w-full" />
+      </div>
+      <div className="absolute -bottom-[12%] -right-[2%] hidden w-32 -scale-x-100 blur-[1.5px] sm:block lg:w-44">
+        <Toy name="m-grass" sizes="176px" className="h-auto w-full" />
+      </div>
 
       {/* cahaya hangat menyapu padang dari arah matahari */}
       <div className="absolute inset-0 mix-blend-soft-light" style={{ background: "radial-gradient(60% 90% at var(--sx) 30%, rgb(255 214 140 / 0.9), transparent 70%)" }} />
