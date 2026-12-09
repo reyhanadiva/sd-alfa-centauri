@@ -512,13 +512,14 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
       <Props behind={4} />
       <Hill i={4} />
       <Texture i={4} />
-      {/* sepasang kupu-kupu (t22) mengepak di atas hamparan bunga dekat roket, berkelana pelan; disembunyikan saat "kurangi gerakan" */}
+      {/* sepasang kupu-kupu (t22) mengepak di atas hamparan bunga dekat roket: mulai saling berhadapan lalu berkelana dengan
+          tempo berbeda (tidak serempak seperti robot); disembunyikan saat "kurangi gerakan" */}
       <div className="flutter absolute bottom-[30%] left-[32%]" style={{ "--dur": "16s" } as React.CSSProperties}>
         <div className="flutter-bob">
           <Sprite src="/sprites/butterfly.webp" frames={6} w={90} h={120} fps={12} className="w-4 sm:w-5 lg:w-6" />
         </div>
       </div>
-      <div className="flutter absolute bottom-[23%] left-[37%]" style={{ "--dur": "19s", animationDelay: "-7s" } as React.CSSProperties}>
+      <div className="flutter flutter-b absolute bottom-[23%] left-[41%]" style={{ "--dur": "19s" } as React.CSSProperties}>
         <div className="flutter-bob" style={{ animationDelay: "-0.4s" }}>
           <Sprite src="/sprites/butterfly.webp" frames={6} w={90} h={120} fps={10} className="w-3.5 sm:w-4 lg:w-5" />
         </div>

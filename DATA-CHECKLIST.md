@@ -434,3 +434,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] Bunga liar buram di pojok kiri-kanan tidak lagi terlihat melayang: pangkalnya kini terpotong tepi bawah halaman (seperti bunga yang sangat dekat dengan kamera). Di ponsel tidak dipakai supaya teks lega.
 - [x] Rumpun rumput besar yang tajam (t18) mengapit teks hak cipta di kiri dan kanan (layar sm ke atas), warnanya sedikit diredupkan supaya menyatu dengan tanah yang teduh.
+
+## Putaran 38 (9 Des 2026: kupu-kupu saling berhadapan; CTA tetap)
+
+- [x] CTA: usulan foto polaroid + alur 3 langkah TIDAK dipakai (pengguna memilih CTA yang sekarang). Kodenya tersimpan di cabang lokal `cta-isi` bila kelak dibutuhkan.
+- [x] Kupu-kupu footer: saat mulai, keduanya saling berhadapan dan terbang mendekat (jalur kupu-kupu kedua adalah cermin yang pertama); temponya berbeda (16 dtk vs 19 dtk), jadi lama-lama arahnya tidak serempak dan tidak terasa seperti robot.

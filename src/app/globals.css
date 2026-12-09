@@ -612,6 +612,19 @@ html {
   100% { translate: 0 0; scale: -1 1; }
 }
 .flutter { animation: flutter var(--dur, 16s) ease-in-out infinite; }
+/* kupu-kupu kedua: cermin dari yang pertama, jadi saat mulai keduanya saling berhadapan dan terbang mendekat;
+   karena tempo keduanya berbeda (16 dtk vs 19 dtk), lama-lama arah hadapnya tidak lagi serempak */
+@keyframes flutter-b {
+  0% { translate: 0 0; scale: 1 1; }
+  20% { translate: -30px -12px; scale: 1 1; }
+  38% { translate: -58px -6px; scale: 1 1; }
+  42% { translate: -60px -12px; scale: -1 1; }
+  62% { translate: -26px -20px; scale: -1 1; }
+  82% { translate: 4px -6px; scale: -1 1; }
+  88% { translate: 6px -2px; scale: 1 1; }
+  100% { translate: 0 0; scale: 1 1; }
+}
+.flutter-b { animation-name: flutter-b; }
 @keyframes flutter-bob { to { translate: 0 -4px; } }
 .flutter-bob { animation: flutter-bob 1.1s ease-in-out infinite alternate; }
 /* piala Prestasi: melompat kecil sambil miring, lebih hidup daripada melayang biasa */
