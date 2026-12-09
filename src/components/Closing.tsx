@@ -71,7 +71,7 @@ export function Closing({ lang }: { lang: Lang }) {
               </div>
             </div>
           ))}
-          <div className="absolute left-[7%] top-[44%] hidden w-16 md:block lg:left-[11%] lg:w-20">
+          <div className="absolute left-[7%] top-[44%] hidden w-16 lg:left-[11%] lg:block lg:w-20">
             <Toy name="balloon" className="bob w-full h-auto" style={{ "--dur": "9s", "--b": "-14px", "--r": "3deg" } as React.CSSProperties} />
           </div>
           <Toy name="planet-orange" className="bob absolute -right-6 top-16 hidden w-32 md:block lg:right-[6%] lg:w-40 h-auto" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
@@ -185,12 +185,12 @@ export function Closing({ lang }: { lang: Lang }) {
 
         </div>
         {/* kaki footer: padang berbukit di jam emas (FooterScene) */}
-        <FooterScene />
-        <div className="relative z-10 -mt-px bg-[#3a6b2c] pb-24 text-white sm:pb-5">
-          <div className="mx-auto flex w-full max-w-[78rem] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pt-1 text-[14px] sm:px-8">
-            <p>© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
+        <FooterScene>
+          {/* hak cipta di "lapangan" tengah tanah terdepan; di ponsel rata kiri supaya tidak tertutup tombol asisten */}
+          <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-6 pt-3 text-[14px] [text-shadow:0_1px_2px_rgb(10_30_8/0.5)] sm:px-8 sm:pb-5 sm:pt-2 sm:text-center">
+            <p className="max-w-[15rem] sm:mx-auto sm:max-w-none">© {thisYear} <span className="font-bold">{site.name}</span>. {c.rights}</p>
           </div>
-        </div>
+        </FooterScene>
       </footer>
     </div>
   );

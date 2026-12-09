@@ -420,3 +420,12 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] t20 bunga liar detail (kosmos, aster, rumput ekor rubah; semanggi disimpan) menggantikan bunga buram latar depan: kosmos + aster di pojok kiri, rumput ekor rubah di pojok kanan, tetap sedikit buram.
 - [x] t21 tepi rumput terdepan, diulang selebar layar dan duduk tepat di atas bilah hak cipta. Ubin dibuat dari pita asli + cerminannya, jadi sambungannya mulus dan pola berulang hanya ±2× selebar layar desktop. Gambar (60 KB) baru dimuat saat footer sudah dekat.
 - [x] t22 sepasang kupu-kupu kuning mengepak dan berkelana pelan di atas hamparan bunga dekat roket (frame disejajarkan pada badan supaya hanya sayap yang bergerak). Disembunyikan saat "kurangi gerakan", dijeda saat footer jauh dari layar.
+
+## Putaran 36 (9 Des 2026: tablet & layar pendek, foto Bu Alia, gerak piala/layang-layang, kaki footer)
+
+- [x] Tablet mendatar / laptop pendek (mis. 1024×600, 1100×610): balon udara & burung hero disembunyikan bila tinggi layar < 760 px (sebelumnya menutupi judul); chip "Terakreditasi A" dipindah ke samping tombol Daftar SPMB di semua ukuran (sebelumnya menutupi foto siswa dan tertutup tombol asisten).
+- [x] Pemeriksa otomatis `scripts/overlap_check.py`: mencari dekorasi yang menutupi teks di 11 ukuran layar. Temuan yang diperbaiki: bulan Galeri menutupi judul (dipindah ke langit senja), buku-roket Program dan balon CTA di tablet (disembunyikan di rentang itu), teleskop Tentang di 1024–1439 px, roket diam hero di ponsel saat "kurangi gerakan", pohon footer di belakang teks kolom kanan (jarak footer di 1024–1359 px), burung footer saat "kurangi gerakan".
+- [x] Foto Bu Alia Halima: kartu puzzle hijau toska yang dipegang kembali tampil (penyesuaian per foto `TUNE` di guru_portrait.py; gerbang rona juga kini menyesuaikan keseragaman kain). Potret lain diproses ulang, hasil praktis sama.
+- [x] Piala Prestasi melompat kecil sambil miring + kilau; layang-layang FAQ bergoyang tertiup angin lebih lebar.
+- [x] Kaki footer: bilah hijau polos diganti tanah berumput yang menyambung dari bukit (bertekstur, tanpa garis sambungan). Tepi rumput bervariasi (tinggi di kiri-kanan, rendah di tengah, potongan pita berbeda) dan hak cipta duduk di "lapangan" tengah; di ponsel rata kiri supaya tidak tertutup tombol asisten.
+- [x] Jaringan pendidikan: "Yayasan Alfa Centauri" → "Yayasan Taqwa Cerdas Kreatif".

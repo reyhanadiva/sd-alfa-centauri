@@ -76,13 +76,15 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
         {/* Satu planet jauh, setengah tertutup awan: bagian dari langit, bukan tempelan */}
         <Toy name="planet-orange" sizes="(min-width:1024px) 220px, 30vw" className="bob absolute -right-[6%] top-[44%] w-[30vw] max-w-[12rem] opacity-95 sm:-right-[2%] sm:top-[28%] lg:right-[6%] lg:top-[11%] lg:w-[13vw] lg:max-w-[14rem]" style={{ "--dur": "13s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties} />
-        {/* Detail langit kecil di ruang kosong kiri atas (desktop saja): balon udara jauh dan sekawanan burung */}
-        <div className="absolute left-[27%] top-[17%] hidden w-[3.4rem] lg:block xl:left-[30%]">
+        {/* Detail langit kecil di ruang kosong kiri atas (desktop yang cukup tinggi saja): balon udara jauh dan sekawanan
+            burung. Di layar lebar tapi pendek (tablet mendatar, laptop kecil) ruang di atas judul habis, jadi disembunyikan
+            supaya tidak menutupi judul. */}
+        <div className="absolute left-[27%] top-[17%] hidden w-[3.4rem] xl:left-[30%] lg:[@media(min-height:760px)]:block">
           <Toy name="balloon" sizes="56px" className="bob h-auto w-full opacity-95" style={{ "--dur": "11s", "--b": "-12px", "--r": "2deg" } as React.CSSProperties} />
         </div>
         {/* dua burung terbang melintas pelan dari kiri ke tengah langit (30 dtk), sayap mengepak (sprite 6 frame),
             kecepatan kepak sedikit berbeda supaya tidak serempak */}
-        <div className="bird-fly absolute left-[22%] top-[26%] hidden h-14 w-24 lg:block">
+        <div className="bird-fly absolute left-[22%] top-[26%] hidden h-14 w-24 lg:[@media(min-height:760px)]:block">
           <div className="bob absolute bottom-0 right-0 w-12" style={{ "--dur": "5s", "--b": "-10px" } as React.CSSProperties}>
             <Sprite src="/sprites/bird-flap.webp" frames={6} w={149} h={120} fps={12} className="w-full" />
           </div>
@@ -130,22 +132,18 @@ export function Hero({ lang }: { lang: Lang }) {
                 <ArrowRight size={18} aria-hidden className="transition group-hover:translate-x-1" />
               </a>
             </Magnetic>
-          </div>
-          {/* Ponsel/tablet: akreditasi ikut alur teks supaya tidak menutupi foto */}
-          <div className="animate-fade-up mt-5 lg:hidden" style={{ animationDelay: "1100ms" }}>
+            {/* akreditasi di samping tombol daftar (semua ukuran): tanda kepercayaan dekat ajakan, tidak pernah menutupi
+                foto siswa atau tertutup tombol asisten di layar pendek */}
             <Accredited lang={lang} short={hero.accreditedShort} />
           </div>
         </div>
       </div>
 
-      {/* Akreditasi: chip kaca kecil di kanan bawah. Tombol jeda animasi (WCAG 2.2.2) disembunyikan secara visual
-          dan baru muncul saat difokus lewat keyboard (Tab); "kurangi gerakan" di sistem tetap menghentikan semua animasi. */}
-      <div className="animate-fade-up absolute bottom-[4.4rem] right-4 z-10 flex items-center gap-2 sm:bottom-[5.4rem] sm:right-8 lg:right-10" style={{ animationDelay: "1100ms" }}>
+      {/* Tombol jeda animasi (WCAG 2.2.2) disembunyikan secara visual dan baru muncul saat difokus lewat keyboard (Tab);
+          "kurangi gerakan" di sistem tetap menghentikan semua animasi. */}
+      <div className="absolute bottom-[5.4rem] right-4 z-10 sm:right-8 lg:right-10">
         <div className="sr-only focus-within:not-sr-only">
           <MotionToggle target="hero" pauseLabel={hero.pauseMotion} playLabel={hero.playMotion} />
-        </div>
-        <div data-ask-avoid className="hidden lg:block">
-          <Accredited lang={lang} short={hero.accreditedShort} />
         </div>
       </div>
     </section>

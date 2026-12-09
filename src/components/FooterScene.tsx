@@ -228,7 +228,7 @@ function Hill({ i, children }: { i: number; children?: React.ReactNode }) {
   );
 }
 
-export function FooterScene() {
+export function FooterScene({ children }: { children?: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const pad = useRef<HTMLDivElement>(null);
   const fly = useRef<HTMLDivElement>(null);
@@ -424,7 +424,8 @@ export function FooterScene() {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden className="sun-scene pointer-events-none relative -mt-10 h-[200px] sm:-mt-24 sm:h-[250px] lg:-mt-[9.5rem] lg:h-[290px]" style={{ "--sx": "62%" } as React.CSSProperties}>
+    <>
+    <div ref={ref} aria-hidden className="sun-scene pointer-events-none relative -mt-10 h-[200px] sm:-mt-24 sm:h-[250px] lg:-mt-[6rem] lg:h-[290px] min-[1360px]:-mt-[9.5rem]" style={{ "--sx": "62%" } as React.CSSProperties}>
       {/* matahari rendah + cahaya keemasan (mengikuti kursor) */}
       <div className="absolute top-[30%] size-0" style={{ left: "var(--sx)" }}>
         <div className="absolute size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_226_160/0.85)_0%,rgb(255_200_140/0.35)_26%,transparent_60%)]" />
@@ -522,25 +523,105 @@ export function FooterScene() {
           <Sprite src="/sprites/butterfly.webp" frames={6} w={90} h={120} fps={10} className="w-3.5 sm:w-4 lg:w-5" />
         </div>
       </div>
-      {/* tepi rumput terdepan (t21, diulang selebar layar; dimuat saat footer mendekat), duduk di atas bilah hak cipta */}
-      <div
-        className="absolute inset-x-0 -bottom-1 h-9 bg-repeat-x [background-size:auto_100%] sm:h-11 lg:h-14"
-        style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)" } : undefined}
-      />
-      {/* latar depan: bunga liar besar yang buram (t20), seperti fokus kamera pada padang, dipotong tepi bawah */}
-      <div className="absolute -bottom-[16%] -left-[4%] w-28 blur-[1.5px] sm:w-40 lg:w-56">
-        <Toy name="fg-cosmos" sizes="224px" className="h-auto w-full" />
-      </div>
-      <div className="absolute -bottom-[12%] left-[5%] w-24 blur-[1.2px] sm:left-[7%] sm:w-36 lg:w-48">
-        <Toy name="fg-daisies" sizes="192px" className="h-auto w-full" />
-      </div>
-      <div className="absolute -bottom-[10%] -right-[3%] hidden w-32 blur-[1.5px] sm:block lg:w-48">
-        <Toy name="fg-foxtail" sizes="192px" className="h-auto w-full" />
-      </div>
-
       {/* cahaya hangat menyapu padang dari arah matahari */}
       <div className="absolute inset-0 mix-blend-soft-light" style={{ background: "radial-gradient(60% 90% at var(--sx) 30%, rgb(255 214 140 / 0.9), transparent 70%)" }} />
 
     </div>
+
+    {/* Tanah terdepan: sambungan bukit paling depan (bukan bilah polos), bertekstur rumput, tempat teks hak cipta.
+        Tepi rumput (t21) tumbuh dari garis tanah: tinggi & rimbun di kiri-kanan, lebih rendah di tengah (lapangan kecil
+        untuk teks), tiap bagian memakai potongan pita yang berbeda supaya tidak terlihat seragam. */}
+    <div className="relative bg-[linear-gradient(180deg,#456e2b_0%,#3a682b_30%,#31602a_60%,#2a5423_100%)] text-white">
+      <GroundTexture />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full">
+        <div
+          className="absolute -bottom-2.5 left-0 h-12 w-[46%] bg-repeat-x [background-size:auto_100%] [mask-composite:intersect] [mask-image:linear-gradient(to_right,#000_70%,transparent),linear-gradient(to_bottom,#000_72%,transparent)] sm:h-[3.75rem] lg:h-[4.75rem]"
+          style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)", backgroundPosition: "0 100%" } : undefined}
+        />
+        <div
+          className="absolute -bottom-2 left-1/2 h-6 w-[52%] -translate-x-1/2 bg-repeat-x opacity-90 [background-size:auto_100%] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent),linear-gradient(to_bottom,#000_72%,transparent)] sm:h-7 lg:h-8"
+          style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)", backgroundPosition: "-37% 100%" } : undefined}
+        />
+        <div
+          className="absolute -bottom-2.5 right-0 h-[3.25rem] w-[48%] -scale-x-100 bg-repeat-x [background-size:auto_100%] [mask-composite:intersect] [mask-image:linear-gradient(to_right,#000_70%,transparent),linear-gradient(to_bottom,#000_72%,transparent)] sm:h-[4.25rem] lg:h-[5.25rem]"
+          style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)", backgroundPosition: "-61% 100%" } : undefined}
+        />
+        {/* latar depan: bunga liar besar yang buram (t20), berdiri di garis tanah */}
+        <div className="absolute -left-[4%] bottom-0 w-24 translate-y-[22%] blur-[1.5px] sm:w-40 lg:w-56">
+          <Toy name="fg-cosmos" sizes="224px" className="h-auto w-full" />
+        </div>
+        <div className="absolute bottom-0 left-[5%] w-20 translate-y-[24%] blur-[1.2px] sm:left-[7%] sm:w-36 lg:w-48">
+          <Toy name="fg-daisies" sizes="192px" className="h-auto w-full" />
+        </div>
+        <div className="absolute -right-[3%] bottom-0 hidden w-32 translate-y-[20%] blur-[1.5px] sm:block lg:w-48">
+          <Toy name="fg-foxtail" sizes="192px" className="h-auto w-full" />
+        </div>
+      </div>
+      {children}
+    </div>
+    </>
   );
+}
+
+/** tekstur tanah terdepan: helai rumput & sedikit bunga mungil, digambar sekali; lebih gelap di tengah (di belakang teks) */
+function GroundTexture() {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = cv.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    const draw = () => {
+      const W = c.clientWidth;
+      const H = c.clientHeight;
+      if (!W || !H) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      let seed = 4242;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      // bayangan lembut di tengah supaya teks putih tetap jelas
+      const g = ctx.createRadialGradient(W / 2, H * 0.55, 0, W / 2, H * 0.55, Math.max(W * 0.35, 220));
+      g.addColorStop(0, "rgba(16,40,12,0.32)");
+      g.addColorStop(1, "rgba(16,40,12,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.lineCap = "round";
+      const n = Math.round(W * H * 0.02);
+      for (let j = 0; j < n; j++) {
+        const x = rnd() * W;
+        const y = rnd() * (H + 6);
+        const len = 5 + rnd() * 6;
+        const lean = (rnd() - 0.45) * 0.8;
+        const light = rnd() < 0.35;
+        ctx.strokeStyle = light ? "rgba(255,236,170,0.13)" : "rgba(12,36,10,0.32)";
+        ctx.lineWidth = light ? 0.8 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + lean * len * 0.3, y - len * 0.6, x + lean * len, y - len);
+        ctx.stroke();
+      }
+      // bunga mungil jarang, menjauhi bagian tengah (tempat teks)
+      const m = Math.round(W / 34);
+      for (let j = 0; j < m; j++) {
+        const x = rnd() * W;
+        // jauhi teks: di layar lebar teks di tengah, di ponsel rata kiri
+        if (W >= 640 ? Math.abs(x - W / 2) < Math.min(260, W * 0.36) : x < W * 0.72) continue;
+        const y = 4 + rnd() * (H - 8);
+        const pick = rnd();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = pick < 0.6 ? "#fffaf0" : pick < 0.85 ? "#f7b9c9" : "#ffd66b";
+        ctx.beginPath();
+        ctx.arc(x, y, 1.6 + rnd() * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(c);
+    return () => ro.disconnect();
+  }, []);
+  return <canvas ref={cv} aria-hidden className="pointer-events-none absolute inset-0 size-full" />;
 }

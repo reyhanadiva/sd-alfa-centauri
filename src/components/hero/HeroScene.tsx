@@ -231,7 +231,8 @@ export function HeroScene() {
       let pos = path(0.55, w, h, narrow);
       if (reduce) {
         pos = { x: w * (narrow ? 0.82 : 0.42), y: h * 0.16, ang: -Math.PI / 2 - 0.5 };
-        show = true;
+        // ponsel/tablet tegak: langit atas terisi judul, jadi roket diam tidak ditampilkan (supaya tidak menutupi judul)
+        show = !narrow;
       } else {
         const c = time - FIRST;
         if (c >= 0) {

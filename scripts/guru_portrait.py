@@ -25,6 +25,7 @@ Versi 3 (7 Des 2026):
 Butuh: pip install pillow numpy opencv-python-headless opencv-contrib-python-headless rembg pymatting
 Model YuNet (~230 KB) diunduh otomatis dari opencv_zoo (GitHub) ke scripts/.yunet.onnx saat pertama dipakai.
 """
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -42,6 +43,13 @@ WORK_H = 1000            # tinggi resolusi kerja
 KW = 5.0                 # lebar bingkai = KW x ukuran wajah
 EYE_Y = 0.36             # garis mata dari atas bingkai (ada ruang untuk kerudung)
 WIDE = 1.7               # pemotongan latar dikerjakan pada area 1.7x lebih lebar, lalu bingkai digeser ke tengah
+
+
+# Penyesuaian per foto (kunci = nama file hasil). gr0: ambang "kehijauan" latar; dinaikkan bila orang memegang benda
+# hijau yang warnanya dekat dengan kain (benda itu kurang hijau daripada kain, jadi tetap tersimpan).
+TUNE: dict[str, dict] = {
+    "alia-halima-sadiyah": {"gr0": 64},  # memegang kartu puzzle hijau toska
+}
 
 
 def face_ref(bgr: np.ndarray):
@@ -158,7 +166,8 @@ def portrait(src: str, dst: str, session) -> str:
 
     if green:
         # 1) kunci hijau = penentu utama (barang yang dipegang ikut tersimpan)
-        bg_gr = np.clip((gr - 16) / 42, 0, 1)
+        gr0 = TUNE.get(Path(dst).stem, {}).get("gr0", 16)
+        bg_gr = np.clip((gr - gr0) / 42, 0, 1)
         # lipatan kain hijau yang gelap: dikenali dari rasio hijau, hanya di luar tubuh
         ratio = gr / np.maximum(g, 1)
         bg_ratio = np.clip((ratio - 0.22) / 0.18, 0, 1) * (g > 20)
@@ -168,7 +177,14 @@ def portrait(src: str, dst: str, session) -> str:
         # Di pita tepi tubuh tidak dibatasi, supaya campuran kerudung+kain tetap bersih.
         hue = hsv[..., 0] * 180
         h0 = float(np.median(hue[(gr > 40) & (inside > 0.5)]))
-        hue_w = np.clip(1 - (np.abs(hue - h0) - 8) / 10, 0, 1)
+        # lebar gerbang rona mengikuti keseragaman kain: kain sangat seragam -> gerbang sempit, jadi benda
+        # kehijauan yang dipegang (kartu/mainan hijau toska) tidak ikut terhapus; kain belang -> gerbang lebar (8/10)
+        spread = float(np.percentile(np.abs(hue[(gr > 40) & (inside > 0.5)] - h0), 99))
+        tol = min(8.0, max(3.0, spread + 2))
+        fall = min(10.0, max(5.0, spread + 4))
+        hue_w = np.clip(1 - (np.abs(hue - h0) - tol) / fall, 0, 1)
+        if os.environ.get("GURU_DEBUG"):
+            print(f"  rona kain {h0:.0f}, sebaran p99 {spread:.1f} -> gerbang {tol:.1f}/{fall:.1f}", flush=True)
         band = cv2.dilate(person.astype(np.uint8), np.ones((13, 13), np.uint8)) - cv2.erode(
             person.astype(np.uint8), np.ones((13, 13), np.uint8)
         )
