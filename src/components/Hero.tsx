@@ -15,8 +15,30 @@ const W = ({ i, children }: { i: number; children: React.ReactNode }) => (
 );
 
 // Tiga kata ranah di subjudul jadi "keping mainan" berwarna ranahnya (sama dengan tab Program dan kelompok Prestasi).
-const RANAH = ["text-taqwa-ink", "text-cerdas-ink", "text-kreatif-ink"];
-// Ketiga keping selalu satu baris (tidak pernah "Kreatif" sendirian di baris kedua).
+// Taqwa, Cerdas, Kreatif: teks biru tua (kontras aman di langit), warna ranah dibawa oleh coretan tangan di bawahnya.
+// Tiap coretan sedikit berbeda (tidak seperti cetakan), berlapis putih tipis supaya tetap terlihat di langit biru, dan
+// "tergambar" sekali dari kiri ke kanan setelah kalimat muncul (tanpa gerak bila "kurangi gerakan").
+const SWOOSH = [
+  { color: "#3fb158", d: "M2 8 C 25 12.5, 62 13, 88 7 C 95 5.2, 99.5 7.2, 95 9.4" },
+  { color: "#2b8fe0", d: "M3 7 C 28 11.8, 60 12.8, 87 8 C 94 6.4, 99 8.4, 94.5 10.2" },
+  { color: "#ff7a2b", d: "M2 9 C 24 13.2, 64 12.4, 89 6.6 C 96 5, 99.6 7.4, 95.2 9.6" },
+];
+function Swoosh({ k }: { k: number }) {
+  const { color, d } = SWOOSH[k % 3];
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 16"
+      preserveAspectRatio="none"
+      className="swoosh pointer-events-none absolute -bottom-[0.5em] -left-[4%] h-[0.72em] w-[108%] overflow-visible"
+      style={{ "--d": `${1.05 + k * 0.2}s` } as React.CSSProperties}
+    >
+      <path d={d} fill="none" stroke="#fff" strokeOpacity={0.6} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 6 }} />
+      <path d={d} fill="none" stroke={color} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 3.4 }} />
+    </svg>
+  );
+}
+// Ketiga kata selalu satu baris (tidak pernah "Kreatif" sendirian di baris kedua).
 function SubRanah({ text }: { text: string }) {
   let k = 0;
   const cut = text.indexOf("**");
@@ -25,10 +47,13 @@ function SubRanah({ text }: { text: string }) {
   return (
     <>
       <span>{lead}</span>
-      <span className="inline-block whitespace-nowrap">
+      <span className="inline-block whitespace-nowrap pb-[0.3em]">
         {chips.split("**").map((part, i) =>
           i % 2 ? (
-            <strong key={i} className={`${k === 0 ? "" : "ml-1"} inline-block rounded-full bg-white/90 px-2.5 py-0.5 font-semibold shadow-[0_3px_0_0_rgb(28_38_113/0.12)] ${RANAH[k++ % 3]}`}>{part}</strong>
+            <strong key={i} className="relative inline-block font-bold text-ink">
+              {part}
+              <Swoosh k={k++} />
+            </strong>
           ) : (
             <span key={i}>{part}</span>
           ),

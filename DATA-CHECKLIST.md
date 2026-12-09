@@ -439,3 +439,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] CTA: usulan foto polaroid + alur 3 langkah TIDAK dipakai (pengguna memilih CTA yang sekarang). Kodenya tersimpan di cabang lokal `cta-isi` bila kelak dibutuhkan.
 - [x] Kupu-kupu footer: saat mulai, keduanya saling berhadapan dan terbang mendekat (jalur kupu-kupu kedua adalah cermin yang pertama); temponya berbeda (16 dtk vs 19 dtk), jadi lama-lama arahnya tidak serempak dan tidak terasa seperti robot.
+
+## Putaran 39 (9 Des 2026: Taqwa, Cerdas, Kreatif tanpa pills)
+
+- [x] Hero: pills diganti coretan tangan "ayunan berujung" (pilihan 5) di bawah tiap kata, warna ranah (hijau/biru/jingga), lengkung tiap coretan sedikit berbeda, berlapis putih tipis supaya tetap terlihat di langit biru. Kata tetap biru tua (kontras aman; warna ranah langsung pada teks hanya ±3,7–4,2:1).
+- [x] Coretan "tergambar" sekali dari kiri ke kanan berurutan (±1,05 / 1,25 / 1,45 dtk) setelah kalimat muncul; tanpa animasi saat "kurangi gerakan".

@@ -643,6 +643,10 @@ html {
   75% { translate: 12px -9px; rotate: -2deg; }
 }
 .kite-sway { animation: kite-sway 7s ease-in-out infinite; transform-origin: 50% 85%; }
+/* coretan di bawah Taqwa/Cerdas/Kreatif (hero): tergambar sekali dari kiri ke kanan */
+@keyframes swoosh-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.swoosh { animation: swoosh-reveal 0.65s cubic-bezier(0.55, 0.05, 0.3, 1) var(--d, 1s) backwards; } /* backwards: setelah selesai tidak lagi dipotong */
+@media (prefers-reduced-motion: reduce) { .swoosh { animation: none; } }
 @keyframes drift-slow { from { translate: -18px 0; } to { translate: 26px 0; } }
 .drift-slow { animation: drift-slow 16s ease-in-out infinite alternate; }
 
