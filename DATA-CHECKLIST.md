@@ -413,4 +413,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Kabut tipis di lembah antara bukit jauh dan tengah (gradasi radial, hanyut sangat pelan).
 - [x] Latar depan: bunga & rumput besar yang buram di pojok bawah (kesan fokus kamera / kedalaman).
 - [x] Komposisi tenang: 4 properti + roket (deretan pohon jauh, semak + rumpun pohon di kanan, hamparan bunga di dekat roket); sisi kiri lapang; burung tinggal 3 dalam satu kawanan (burung yang terbang berlawanan arah dihapus); roket sedikit lebih besar.
-- [ ] Opsional: aset t20–t22 (bunga liar latar depan lebih detail, tepi rumput yang bisa diulang, sprite kupu-kupu).
+- [x] Aset t20–t22 dipasang (lihat putaran 35).
+
+## Putaran 35 (9 Des 2026: aset detail footer t20–t22)
+
+- [x] t20 bunga liar detail (kosmos, aster, rumput ekor rubah; semanggi disimpan) menggantikan bunga buram latar depan: kosmos + aster di pojok kiri, rumput ekor rubah di pojok kanan, tetap sedikit buram.
+- [x] t21 tepi rumput terdepan, diulang selebar layar dan duduk tepat di atas bilah hak cipta. Ubin dibuat dari pita asli + cerminannya, jadi sambungannya mulus dan pola berulang hanya ±2× selebar layar desktop. Gambar (60 KB) baru dimuat saat footer sudah dekat.
+- [x] t22 sepasang kupu-kupu kuning mengepak dan berkelana pelan di atas hamparan bunga dekat roket (frame disejajarkan pada badan supaya hanya sayap yang bergerak). Disembunyikan saat "kurangi gerakan", dijeda saat footer jauh dari layar.

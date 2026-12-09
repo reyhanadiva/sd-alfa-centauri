@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
 
@@ -233,6 +233,21 @@ export function FooterScene() {
   const pad = useRef<HTMLDivElement>(null);
   const fly = useRef<HTMLDivElement>(null);
   const smoke = useRef<HTMLCanvasElement>(null);
+  const [near, setNear] = useState(false);
+
+  // tekstur tepi rumput baru dimuat saat footer sudah dekat (hemat data di awal halaman)
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // roket meluncur sekali: ±1,5 dtk setelah sebagian besar padang terlihat (batal bila keburu digulir pergi)
   useEffect(() => {
@@ -496,12 +511,31 @@ export function FooterScene() {
       <Props behind={4} />
       <Hill i={4} />
       <Texture i={4} />
-      {/* latar depan: bunga & rumput besar yang buram (seperti fokus kamera pada padang), dipotong tepi bawah */}
-      <div className="absolute -bottom-[16%] -left-[3%] w-28 blur-[1.5px] sm:w-40 lg:w-56">
-        <Toy name="m-flowers" sizes="224px" className="h-auto w-full" />
+      {/* sepasang kupu-kupu (t22) mengepak di atas hamparan bunga dekat roket, berkelana pelan; disembunyikan saat "kurangi gerakan" */}
+      <div className="flutter absolute bottom-[30%] left-[32%]" style={{ "--dur": "16s" } as React.CSSProperties}>
+        <div className="flutter-bob">
+          <Sprite src="/sprites/butterfly.webp" frames={6} w={90} h={120} fps={12} className="w-4 sm:w-5 lg:w-6" />
+        </div>
       </div>
-      <div className="absolute -bottom-[12%] -right-[2%] hidden w-32 -scale-x-100 blur-[1.5px] sm:block lg:w-44">
-        <Toy name="m-grass" sizes="176px" className="h-auto w-full" />
+      <div className="flutter absolute bottom-[23%] left-[37%]" style={{ "--dur": "19s", animationDelay: "-7s" } as React.CSSProperties}>
+        <div className="flutter-bob" style={{ animationDelay: "-0.4s" }}>
+          <Sprite src="/sprites/butterfly.webp" frames={6} w={90} h={120} fps={10} className="w-3.5 sm:w-4 lg:w-5" />
+        </div>
+      </div>
+      {/* tepi rumput terdepan (t21, diulang selebar layar; dimuat saat footer mendekat), duduk di atas bilah hak cipta */}
+      <div
+        className="absolute inset-x-0 -bottom-1 h-9 bg-repeat-x [background-size:auto_100%] sm:h-11 lg:h-14"
+        style={near ? { backgroundImage: "url(/textures/meadow-edge.webp)" } : undefined}
+      />
+      {/* latar depan: bunga liar besar yang buram (t20), seperti fokus kamera pada padang, dipotong tepi bawah */}
+      <div className="absolute -bottom-[16%] -left-[4%] w-28 blur-[1.5px] sm:w-40 lg:w-56">
+        <Toy name="fg-cosmos" sizes="224px" className="h-auto w-full" />
+      </div>
+      <div className="absolute -bottom-[12%] left-[5%] w-24 blur-[1.2px] sm:left-[7%] sm:w-36 lg:w-48">
+        <Toy name="fg-daisies" sizes="192px" className="h-auto w-full" />
+      </div>
+      <div className="absolute -bottom-[10%] -right-[3%] hidden w-32 blur-[1.5px] sm:block lg:w-48">
+        <Toy name="fg-foxtail" sizes="192px" className="h-auto w-full" />
       </div>
 
       {/* cahaya hangat menyapu padang dari arah matahari */}

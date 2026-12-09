@@ -73,6 +73,11 @@ export const TOYS = {
   // t19: aksen Testimoni & Inklusi
   "chat-heart": [360, 311],
   "pot-sprout": [248, 360],
+  // t20: bunga liar latar depan footer (detail, matte)
+  "fg-daisies": [480, 237],
+  "fg-cosmos": [480, 316],
+  "fg-foxtail": [480, 309],
+  "fg-clover": [480, 209],
 } as const;
 
 export type ToyName = keyof typeof TOYS;
