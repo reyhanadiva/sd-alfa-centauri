@@ -732,7 +732,7 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
    - Desktop: tinggi ~78% hero, tapi lebarnya dibatasi ruang kosong di kanan judul lalu dipusatkan di ruang itu,
      supaya tidak pernah menindih judul di layar mana pun (1024 sampai 2560+). Persen = lebar section (tanpa scrollbar). */
 .hero-photo {
-  --ar: 1.3039;
+  --ar: 1.3126;
   --ph: min(50svh, 86vw);
   height: var(--ph);
   width: min(calc(var(--ph) * var(--ar)), 100%);

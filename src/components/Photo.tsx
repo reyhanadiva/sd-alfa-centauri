@@ -37,7 +37,8 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
   const next = () => setSt({ src, stage: stage + 1 });
 
   const remote = !!src && /^https?:\/\//.test(src);
-  const sources = src ? [src] : [];
+  // Lokal: 0 = dioptimasi Vercel (/_next/image), 1 = file asli langsung (kalau optimasi gagal/kuota habis), lalu placeholder.
+  const sources = src ? (remote ? [src] : [src, src]) : [];
   const current = sources[stage];
   const failed = !current;
 
@@ -64,7 +65,7 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
       )}
 
       {current && !remote && (
-        <Image src={current} alt={alt} fill sizes={sizes} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} />
+        <Image key={stage} src={current} alt={alt} fill sizes={sizes} unoptimized={stage > 0} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} />
       )}
       {current && remote && (
         // eslint-disable-next-line @next/next/no-img-element

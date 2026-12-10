@@ -462,3 +462,9 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Teks alt hero (ID/EN) diperbarui sesuai foto baru.
 - [x] Ekskul: foto stok Pramuka & Badminton diganti foto siswa asli (DSC09780, DSC09750) yang dipotong dan ditaruh di atas foto gedung/halaman sekolah yang diburamkan: `public/images/ekskul-pramuka.jpg`, `ekskul-badminton.jpg`.
 - [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (folder aslinya untuk brosur).
+
+## Putaran 43 (10 Des 2026: perbaikan potongan hero, foto FAQ, testimoni)
+
+- [x] Hero: lengan siswi yang terpotong diperbaiki (bagian di depan dinding putih kini mengikuti garis luar asli: lengan atas, siku, tali dan bawah ransel utuh). Rambut siswa berbatik dibuat halus (alpha lembut + warna tepi dibersihkan dari latar hijau). File baru `hero-siswa-tawa-v2.webp` (nama baru supaya cache lama tidak terpakai). Diuji ulang 16 ukuran layar.
+- [x] Foto (komponen `Photo`): kalau optimasi gambar Vercel gagal/kuota habis, foto asli dimuat langsung, baru placeholder bila file asli pun gagal (penyebab foto FAQ "hilang").
+- [x] Testimoni Dr. M. Zein Permana (ID): kalimat pembuka dirapikan ("Setelah meriset beberapa sekolah, saya jatuh cinta pada misi …"); isi tidak diubah. Sebaiknya dikabarkan ke beliau.
