@@ -64,7 +64,7 @@ export const id = {
   ],
 
   hero: {
-    alt: "Dua siswa SD Alfa Centauri berseragam olahraga tersenyum memegang raket dan bola basket",
+    alt: "Tiga siswa SD Alfa Centauri berseragam dan berbatik tertawa bersama sambil membawa buku dan tas sekolah",
     sub: "Menumbuhkan anak yang **Taqwa**, **Cerdas**, dan **Kreatif**.",
     register: "Daftar SPMB",
     pauseMotion: "Jeda animasi latar", playMotion: "Putar animasi latar",
@@ -150,14 +150,14 @@ export const id = {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "kegiatan sesuai minat ananda.", countChip: "{n} pilihan", countLabel: "pilihan kegiatan",
       view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
-        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: px(9302795) },
+        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka.jpg" },
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
         { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/tari-fls2n.jpg" },
         { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: px(12615996) },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
-        { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton", photo: px(14605729) },
+        { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton", photo: "/images/ekskul-badminton.jpg" },
         { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: px(6655617) },
         { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: px(4044373) },
         { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: px(1394759) },

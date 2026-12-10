@@ -65,9 +65,10 @@ function SubRanah({ text }: { text: string }) {
 
 /*
   Hero = foto besar + "langit siang mainan" beranimasi:
-  - Foto siswa asli memenuhi tinggi layar (latarnya dihapus: public/images/hero-siswa-cutout*.webp).
-    Ganti foto: buat WebP/PNG siswa berlatar transparan, pangkas rapat di sekitar siswa, simpan dengan nama yang sama
-    lalu sesuaikan aspect-[954/868] dengan ukuran barunya.
+  - Foto siswa asli (latarnya dihapus: public/images/hero-siswa-tawa.webp, 3 siswa dari foto green screen
+    "Kebutuhan Brosur" DSC09856, jarak antar-anak dirapatkan sedikit). Ukurannya diatur kelas .hero-photo di globals.css:
+    desktop setinggi ~78% hero tapi dibatasi ruang kosong di kanan judul; ponsel/tablet di bawah teks, dipusatkan.
+    Ganti foto: buat WebP berlatar transparan, pangkas rapat, simpan dengan nama yang sama, lalu ubah --ar (lebar/tinggi).
   - Di belakangnya SATU dunia langit siang (HeroScene: awan empuk hanyut, kilau, satu roket meluncur dengan asap
     putih dari balik bahu siswa), sinar matahari berputar pelan, satu planet jauh, kilau kecil, dan (desktop)
     balon udara jauh + sekawanan burung di ruang kosong kiri atas. Sengaja tidak ramai
@@ -90,7 +91,7 @@ function Accredited({ lang, short }: { lang: Lang; short: string }) {
 export function Hero({ lang }: { lang: Lang }) {
   const { hero } = getT(lang);
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative isolate h-[100svh] min-h-[38rem] overflow-hidden text-navy-900 lg:max-h-[62rem] lg:min-h-[40rem]">
+    <section id="hero" aria-labelledby="hero-title" className="relative isolate h-[100svh] min-h-[max(38rem,calc(28.5rem+min(50svh,86vw)))] overflow-hidden sm:min-h-[max(38rem,calc(26rem+56svh))] text-navy-900 lg:max-h-[62rem] lg:min-h-[40rem]">
       <HeroScene />
 
       {/* Benda langit (di belakang foto) */}
@@ -100,7 +101,7 @@ export function Hero({ lang }: { lang: Lang }) {
           <div className="spin size-full rounded-full opacity-60 [background:repeating-conic-gradient(from_0deg,rgb(255_255_255/0.28)_0deg_7deg,transparent_7deg_20deg)] [mask-image:radial-gradient(closest-side,black_8%,transparent_70%)]" style={{ "--dur": "200s" } as React.CSSProperties} />
         </div>
         {/* Satu planet jauh, setengah tertutup awan: bagian dari langit, bukan tempelan */}
-        <Toy name="planet-orange" sizes="(min-width:1024px) 220px, 30vw" className="bob absolute -right-[6%] top-[44%] w-[30vw] max-w-[12rem] opacity-95 sm:-right-[2%] sm:top-[28%] lg:right-[6%] lg:top-[11%] lg:w-[13vw] lg:max-w-[14rem]" style={{ "--dur": "13s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties} />
+        <Toy name="planet-orange" sizes="(min-width:1024px) 220px, 30vw" className="bob absolute -right-[6%] top-[44%] w-[30vw] max-w-[12rem] opacity-95 sm:-right-[2%] sm:top-[28%] lg:right-[2%] lg:top-[10%] lg:w-[7vw] lg:max-w-[8rem]" style={{ "--dur": "13s", "--b": "-8px", "--r": "-5deg" } as React.CSSProperties} />
         {/* Detail langit kecil di ruang kosong kiri atas (desktop yang cukup tinggi saja): balon udara jauh dan sekawanan
             burung. Di layar lebar tapi pendek (tablet mendatar, laptop kecil) ruang di atas judul habis, jadi disembunyikan
             supaya tidak menutupi judul. */}
@@ -125,14 +126,14 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
 
       {/* Foto siswa: besar, menempel di bawah, ditutup tepi planet */}
-      <div className="rise-in pointer-events-none absolute bottom-0 left-1/2 z-0 aspect-[954/868] h-[min(50svh,86vw)] -translate-x-1/2 sm:h-[56svh] lg:left-auto lg:right-[1vw] lg:h-[min(76svh,40rem)] lg:translate-x-0 xl:-right-[1vw] xl:h-[min(82svh,50rem)] 2xl:right-[2vw]">
+      <div className="hero-photo rise-in pointer-events-none absolute bottom-0 z-0">
         <div aria-hidden className="absolute inset-x-[8%] bottom-0 top-[20%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_247_214/0.8),rgb(255_226_150/0.3)_60%,transparent)] blur-2xl" />
         <Image
-          src="/images/hero-siswa-cutout.webp"
+          src="/images/hero-siswa-tawa.webp"
           alt={hero.alt}
           fill
           preload
-          sizes="(min-width:1280px) 60vw, (min-width:1024px) 50vw, 94vw"
+          sizes="(min-width:1024px) 62vw, 104vw"
           className="object-contain object-bottom"
         />
       </div>

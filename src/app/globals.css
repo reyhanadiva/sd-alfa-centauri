@@ -726,6 +726,36 @@ svg .twinkle, .blink, .antenna { transform-box: fill-box; transform-origin: cent
 .ufo-visit { animation: ufo-visit 26s cubic-bezier(.45,0,.25,1) 3s infinite both; }
 /* pakai transform (bukan translate) supaya tidak menimpa -translate-x-1/2 yang memusatkan foto di HP */
 /* Foto siswa hero naik pelan TANPA memudar: foto langsung terlihat sejak awal (penting untuk LCP/kecepatan). */
+/* Foto siswa hero (cutout transparan, rasio --ar = lebar/tinggi). Foto di dalam kotak: object-contain, rata bawah.
+   - Ponsel & tablet: tinggi seperti sebelumnya, dipusatkan di bawah teks, tidak lebih lebar dari layar (tidak ada bagian
+     anak yang terpotong). Hero di ponsel pendek memanjang sedikit (min-h di Hero.tsx) supaya foto selalu di bawah teks.
+   - Desktop: tinggi ~78% hero, tapi lebarnya dibatasi ruang kosong di kanan judul lalu dipusatkan di ruang itu,
+     supaya tidak pernah menindih judul di layar mana pun (1024 sampai 2560+). Persen = lebar section (tanpa scrollbar). */
+.hero-photo {
+  --ar: 1.3039;
+  --ph: min(50svh, 86vw);
+  height: var(--ph);
+  width: min(calc(var(--ph) * var(--ar)), 100%);
+  left: 50%;
+  translate: -50% 0;
+}
+@media (min-width: 640px) { .hero-photo { --ph: 56svh; } }
+@media (min-width: 1024px) {
+  .hero-photo {
+    --hh: clamp(40rem, 100svh, 62rem);
+    --copy: 25rem;
+    --zone: calc(100% - max(0px, (100% - 88rem) / 2) - 2rem - var(--copy) - 1rem);
+    --pw: min(calc(var(--hh) * 0.78 * var(--ar)), var(--zone));
+    width: var(--pw);
+    height: auto;
+    aspect-ratio: var(--ar);
+    left: auto;
+    right: calc((var(--zone) - var(--pw)) / 2);
+    translate: none;
+  }
+}
+@media (min-width: 1280px) { .hero-photo { --copy: 36rem; } }
+
 @keyframes rise-in { from { transform: translateY(5%); } to { transform: none; } }
 .rise-in { animation: rise-in 1.2s var(--ease-brand) .15s both; }
 @media (prefers-reduced-motion: reduce) {

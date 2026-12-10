@@ -85,7 +85,7 @@ export const en: Content = {
   ],
 
   hero: {
-    alt: "Two SD Alfa Centauri students in sports uniform smiling, holding a racket and a basketball",
+    alt: "Three SD Alfa Centauri students in uniform and batik laughing together, holding books and school bags",
     sub: "Raising children who are **Taqwa** (devout), **Cerdas** (smart), and **Kreatif** (creative).",
     register: "Apply Now",
     pauseMotion: "Pause background animation", playMotion: "Play background animation",

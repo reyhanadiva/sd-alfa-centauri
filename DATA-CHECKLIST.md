@@ -453,3 +453,12 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] FAQ: poin penting di tiap jawaban ditebalkan (1–3 frasa per jawaban, ID & EN), ditulis dengan `**…**` di `faqItems` dan dirender oleh `Rich`. Asisten chat ikut menampilkan tebal karena memakai jawaban yang sama.
 - [x] Jawaban kurikulum: "Kurikulum nasional Kemendikbud" → "Kurikulum Nasional" (nama kementerian sudah berganti; hapus jika sekolah ingin menyebut kementeriannya, tulis "Kemendikdasmen").
+
+## Putaran 42 (10 Des 2026: hero baru + foto asli di ekskul)
+
+- [x] Hero: foto baru "Tawa bersama" dari folder OneDrive *Foto-foto/2026-2027/Kebutuhan Brosur* (DSC09856, 3 siswa, latar green screen dihapus; jarak antar-anak dirapatkan sedikit, ransel kanan utuh). File: `public/images/hero-siswa-tawa.webp` (nama baru supaya cache gambar lama tidak terpakai; file lama `hero-siswa-cutout*.webp` dihapus).
+- [x] Ukuran foto hero diatur kelas `.hero-photo` (globals.css): desktop ~78% tinggi hero tapi dibatasi ruang kosong di kanan judul dan dipusatkan; ponsel/tablet di bawah teks, tidak lebih lebar dari layar. Di ponsel pendek hero memanjang sedikit supaya foto tidak menindih teks. Diuji 16 ukuran (320×568 sampai 2560×1440, termasuk ponsel mendatar & tablet): tidak menindih teks, tidak ada bagian anak terpotong, tanpa scroll samping.
+- [x] Planet hero (desktop) dikecilkan dan dipindah ke celah antara navbar dan kepala siswa.
+- [x] Teks alt hero (ID/EN) diperbarui sesuai foto baru.
+- [x] Ekskul: foto stok Pramuka & Badminton diganti foto siswa asli (DSC09780, DSC09750) yang dipotong dan ditaruh di atas foto gedung/halaman sekolah yang diburamkan: `public/images/ekskul-pramuka.jpg`, `ekskul-badminton.jpg`.
+- [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (folder aslinya untuk brosur).
