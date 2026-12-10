@@ -475,3 +475,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Roket hero & footer tidak lagi bisa menabrak burung: sebelum meluncur, posisi burung selama penerbangan diprediksi dari animasi CSS-nya (`src/lib/birds.ts`); bila lintasan roket (atau jejak asapnya) akan mengenai burung, peluncuran ditunda sampai burung lewat. Diuji kasus terburuk (burung tepat di titik silang): hero 1024/1440/1920, footer 390/768/1440; jarak terdekat selalu ≥31 px. Di HP burung footer terbang lambat, jadi roket footer kadang baru meluncur ±10–15 dtk setelah terlihat.
 - [x] Sapu bug: 0 error JS/hidrasi, 0 pelanggaran axe (normal & kurangi gerakan, ID/EN, 1440/390), tanpa scroll samping 320–1920 px, tumpang-tindih sama dengan hasil yang sudah diterima (awan Angka, gambar kartu Berita), foto yang tampil di layar semuanya termuat (foto guru di karusel dimuat tepat sebelum masuk layar).
 - [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (sekarang 5 siswa: hero 3, CTA 2, plus foto ekskul).
+
+## Putaran 45 (10 Des 2026: dasar awan CTA tidak lagi terpotong rata)
+
+- [x] CTA: awan pijakan dua siswa sebelumnya terpotong lurus oleh tepi bawah section. Kini siswa + awan diangkat (`bottom` di `.cta-kid`) sehingga awan tampil utuh dengan dasar bulat, mengambang 1rem di atas tepi section; tepi bawah foto siswa memudar lebih awal supaya tetap tersembunyi di dalam awan. Padding bawah section di layar < 1280 px ditambah 2rem (21rem / sm 24rem) supaya jarak tombol ke ujung jari tetap lega. Diuji 14 ukuran (320–2560 px).

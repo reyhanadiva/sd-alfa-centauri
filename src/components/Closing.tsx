@@ -51,7 +51,7 @@ export function Closing({ lang }: { lang: Lang }) {
       <section
         id="spmb"
         aria-labelledby="cta-title"
-        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-[19rem] pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-[22rem] sm:pt-24 xl:pb-52"
+        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-[21rem] pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-[24rem] sm:pt-24 xl:pb-52"
         style={{
           background:
             "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3f78ec calc(100% - 9.5rem),#5a8ff3 calc(100% - 7.5rem),#8db4f8 calc(100% - 5.25rem),#c2d8fc calc(100% - 2.75rem),#dce9fd 100%)",
