@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Sprite } from "./space/Sprite";
 import { Toy } from "./space/Toy";
+import { hitsBirds, predictBird } from "@/lib/birds";
 
 const vars = (v: Record<string, string>) => v as React.CSSProperties;
 
@@ -258,9 +259,11 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
     if (!el || !scene || !body || !cv || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let t: ReturnType<typeof setTimeout> | undefined;
     let raf = 0;
+    let tries = 0;
+    const IGNITE = 450; // ms getar sebelum lepas landas
+    const FLIGHT = 1700; // ms terbang sampai keluar layar
 
     const launch = () => {
-      el.dataset.launch = "go"; // CSS: getar 0,45 dtk, api menyala, kepulan asap di landasan
       const footer = scene.closest("footer");
       const ctx = cv.getContext("2d");
       if (!footer || !ctx) return;
@@ -270,6 +273,41 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
       // kanvas: selebar padang, dari atas footer sampai dasar padang
       const W = sr.width;
       const H = sr.bottom - fr.top;
+      // titik awal (pusat roket) dalam koordinat kanvas
+      const x0 = br.left + br.width / 2 - sr.left;
+      const y0 = br.top + br.height / 2 - (sr.bottom - H);
+      const size = br.height;
+      // lintasan kurva Bezier: naik tegak dulu, lalu berbelok ke kanan atas dan keluar dari tepi kanan
+      const rise = Math.max(size * 3, Math.min(y0 - size * 1.5, window.innerHeight * 0.5, 520));
+      const ex = W + size * 1.6;
+      const ey = y0 - rise;
+      const P = [
+        [x0, y0],
+        [x0, y0 - rise * 0.62],
+        [x0 + (ex - x0) * 0.22, ey + rise * 0.12],
+        [ex, ey],
+      ];
+      const bez = (k: number, i: 0 | 1) => {
+        const u = 1 - k;
+        return u * u * u * P[0][i] + 3 * u * u * k * P[1][i] + 3 * u * k * k * P[2][i] + k * k * k * P[3][i];
+      };
+      // Jangan menabrak kawanan burung (.glide): prediksi posisinya selama getar + terbang; bila lintasan
+      // (atau jejak asapnya) akan mengenai burung, tunda 0,3 dtk lalu cek lagi. Batas 45 dtk = satu putaran penuh
+      // kawanan (44 dtk), jadi praktis roket selalu menunggu sampai burung lewat; di HP burung lambat, tunggu bisa ±15 dtk.
+      const top = sr.bottom - H;
+      const samples = [];
+      for (let i = 0; i <= 40; i++) {
+        const ms = (i / 40) * (IGNITE + FLIGHT);
+        const k = Math.pow(Math.max(0, ms - IGNITE) / FLIGHT, 1.6);
+        samples.push({ s: ms / 1000, x: sr.left + bez(k, 0), y: top + bez(k, 1) });
+      }
+      const flock = [...scene.querySelectorAll(".glide")].map(predictBird);
+      if (tries++ < 150 && hitsBirds(flock, samples, size * 0.6 + 28)) {
+        t = setTimeout(launch, 300);
+        return;
+      }
+
+      el.dataset.launch = "go"; // CSS: getar 0,45 dtk, api menyala, kepulan asap di landasan
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       cv.style.height = `${H}px`;
       cv.width = Math.round(W * dpr);
@@ -292,24 +330,6 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
       };
       const puffWhite = puffSprite("#ffffff", "#fff8ee");
       const puffWarm = puffSprite("#ffe2a8", "#ffc27a");
-      // titik awal (pusat roket) dalam koordinat kanvas
-      const x0 = br.left + br.width / 2 - sr.left;
-      const y0 = br.top + br.height / 2 - (sr.bottom - H);
-      const size = br.height;
-      // lintasan kurva Bezier: naik tegak dulu, lalu berbelok ke kanan atas dan keluar dari tepi kanan
-      const rise = Math.max(size * 3, Math.min(y0 - size * 1.5, window.innerHeight * 0.5, 520));
-      const ex = W + size * 1.6;
-      const ey = y0 - rise;
-      const P = [
-        [x0, y0],
-        [x0, y0 - rise * 0.62],
-        [x0 + (ex - x0) * 0.22, ey + rise * 0.12],
-        [ex, ey],
-      ];
-      const bez = (k: number, i: 0 | 1) => {
-        const u = 1 - k;
-        return u * u * u * P[0][i] + 3 * u * u * k * P[1][i] + 3 * u * k * k * P[2][i] + k * k * k * P[3][i];
-      };
       const dbez = (k: number, i: 0 | 1) => {
         const u = 1 - k;
         return 3 * u * u * (P[1][i] - P[0][i]) + 6 * u * k * (P[2][i] - P[1][i]) + 3 * k * k * (P[3][i] - P[2][i]);
@@ -317,8 +337,6 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
 
       type Puff = { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number };
       let puffs: Puff[] = [];
-      const IGNITE = 450; // ms getar sebelum lepas landas
-      const FLIGHT = 1700; // ms terbang sampai keluar layar
       let start = 0;
       let last = 0;
       let tail: [number, number] | null = null;

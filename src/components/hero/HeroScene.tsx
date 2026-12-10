@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Sprite } from "../space/Sprite";
 import { Toy } from "../space/Toy";
+import { hitsBirds, predictBird } from "@/lib/birds";
 
 /*
   Langit hero "Langit siang mainan" (canvas) + roket yang meluncur.
@@ -26,6 +27,8 @@ import { Toy } from "../space/Toy";
 const CYCLE = 14; // detik per peluncuran
 const FLIGHT = 6.2; // detik roket terlihat terbang
 const FIRST = 1.4; // peluncuran pertama setelah halaman dibuka
+const RETRY = 0.4; // detik: bila lintasan akan menabrak burung, peluncuran ditunda lalu dicek lagi
+const MAX_WAIT = 31; // detik: batas penundaan = satu putaran burung (30 dtk), jadi praktis roket selalu menunggu burung lewat
 
 type Cloud = { img: CanvasImageSource; x: number; y: number; w: number; h: number; v: number; a: number };
 
@@ -96,6 +99,8 @@ export function HeroScene() {
     let glints: Glint[] = [];
     let puffs: Puff[] = [];
     let raf = 0, t0 = 0, last = 0, running = false, visible = true;
+    // jadwal roket: flightStart = detik lepas landas (null = di darat), nextTry = kapan boleh mencoba meluncur lagi
+    let flightStart: number | null = null, nextTry = FIRST, waitFrom = -1;
     const rand = rng(20090712);
 
     const paintSky = () => {
@@ -203,6 +208,20 @@ export function HeroScene() {
 
     const rocketSize = () => Math.max(60, Math.min(140, h * 0.17));
 
+    // Burung hero (.bird-fly) ada di section yang sama; tersembunyi di ponsel/layar pendek (tidak perlu dicek).
+    const willHitBird = (narrow: boolean, size: number) => {
+      const birds = [predictBird(el.parentElement?.querySelector(".bird-fly"))];
+      if (!birds[0]) return false;
+      const r = el.getBoundingClientRect();
+      const samples = [];
+      for (let i = 0; i <= 48; i++) {
+        const s = (i / 48) * FLIGHT;
+        const q = path(Math.pow(s / FLIGHT, 1.45), w, h, narrow);
+        samples.push({ s, x: r.left + q.x, y: r.top + q.y });
+      }
+      return hitsBirds(birds, samples, size * 0.45 + 24);
+    };
+
     const draw = (time: number, dt: number) => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha = 1;
@@ -234,10 +253,21 @@ export function HeroScene() {
         // ponsel/tablet tegak: langit atas terisi judul, jadi roket diam tidak ditampilkan (supaya tidak menutupi judul)
         show = !narrow;
       } else {
-        const c = time - FIRST;
-        if (c >= 0) {
-          const k = (c % CYCLE) / FLIGHT;
-          if (k <= 1) {
+        // Sebelum meluncur: prediksi posisi burung selama penerbangan; bila lintasan akan mengenai burung
+        // (atau jejak asapnya), tunda sebentar lalu cek lagi.
+        if (flightStart === null && time >= nextTry) {
+          if (waitFrom < 0) waitFrom = time;
+          if (time - waitFrom > MAX_WAIT || !willHitBird(narrow, size)) {
+            flightStart = time;
+            waitFrom = -1;
+          } else nextTry = time + RETRY;
+        }
+        if (flightStart !== null) {
+          const k = (time - flightStart) / FLIGHT;
+          if (k > 1) {
+            flightStart = null;
+            nextTry = time + (CYCLE - FLIGHT);
+          } else {
             show = true;
             // percepatan: lambat saat lepas landas, makin cepat
             pos = path(Math.pow(k, 1.45), w, h, narrow);
@@ -276,15 +306,12 @@ export function HeroScene() {
 
     // Hemat kerja (baterai HP): di luar penerbangan roket, awan & kilau digambar ±30 fps (geraknya pelan, tetap mulus);
     // saat roket terbang dan asapnya masih ada, setiap frame.
-    const busy = (time: number) => {
-      const c = time - FIRST;
-      return puffs.length > 0 || (c >= 0 && (c % CYCLE) / FLIGHT <= 1);
-    };
+    const busy = () => puffs.length > 0 || flightStart !== null;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (!t0) t0 = now;
       const time = (now - t0) / 1000;
-      if (last && now - last < 31 && !busy(time)) return;
+      if (last && now - last < 31 && !busy()) return;
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
       last = now;
       draw(time, dt);

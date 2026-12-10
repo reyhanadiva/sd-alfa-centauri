@@ -51,7 +51,7 @@ export function Closing({ lang }: { lang: Lang }) {
       <section
         id="spmb"
         aria-labelledby="cta-title"
-        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-40 pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-52 sm:pt-24"
+        className="relative overflow-hidden rounded-t-[3rem] px-5 pb-[19rem] pt-20 text-center text-white sm:rounded-t-[4.5rem] sm:px-8 sm:pb-[22rem] sm:pt-24 xl:pb-52"
         style={{
           background:
             "radial-gradient(60rem 26rem at 50% -6%, rgb(255 255 255 / 0.3), transparent 62%), linear-gradient(180deg,#5b93fb 0%,#4a84f8 30%,#3f78ec calc(100% - 9.5rem),#5a8ff3 calc(100% - 7.5rem),#8db4f8 calc(100% - 5.25rem),#c2d8fc calc(100% - 2.75rem),#dce9fd 100%)",
@@ -71,13 +71,29 @@ export function Closing({ lang }: { lang: Lang }) {
               </div>
             </div>
           ))}
-          <div className="absolute left-[7%] top-[44%] hidden w-16 lg:left-[11%] lg:block lg:w-20">
+          <div className="absolute left-[7%] top-[44%] hidden w-16 lg:left-[11%] lg:block lg:w-20 xl:top-[22%]">
             <Toy name="balloon" className="bob w-full h-auto" style={{ "--dur": "9s", "--b": "-14px", "--r": "3deg" } as React.CSSProperties} />
           </div>
           <Toy name="planet-orange" className="bob absolute -right-6 top-16 hidden w-32 md:block lg:right-[6%] lg:w-40 h-auto" style={{ "--dur": "12s", "--r": "-14deg" } as React.CSSProperties} />
           <Sparkle className="twinkle absolute left-[24%] top-20 w-4" color="#ffffff" />
           <Sparkle className="twinkle absolute right-[26%] top-40 w-3 [animation-delay:1.2s]" color="#fff6c8" />
-          <Sparkle className="twinkle absolute left-[16%] top-[58%] hidden w-3 [animation-delay:2s] md:block" color="#ffffff" />
+          <Sparkle className="twinkle absolute left-[16%] top-[58%] hidden w-3 [animation-delay:2s] md:block xl:top-[34%]" color="#ffffff" />
+        </div>
+
+        {/* Dua siswa menunjuk ke atas (foto green screen "Kebutuhan Brosur" DSC09824 & DSC09832), berdiri di awan.
+            Layar < 1280 px: berdampingan di bawah tombol. >= 1280 px: mengapit teks di ruang kosong kiri-kanan.
+            Ukuran & posisi: kelas .cta-kids di globals.css. Bagian bawah foto memudar dan tertutup awan. */}
+        <div aria-hidden className="cta-kids pointer-events-none absolute inset-0">
+          {([
+            ["l", "/images/cta-siswa-kiri.webp", 644, "0.7156"],
+            ["r", "/images/cta-siswa-kanan.webp", 636, "0.7067"],
+          ] as const).map(([side, src, iw, r]) => (
+            <div key={side} className={`cta-kid cta-kid-${side}`} style={{ "--r": r } as React.CSSProperties}>
+              <Image src={src} alt="" width={iw} height={900} sizes="(min-width:1280px) 336px, (min-width:640px) 200px, 172px" className="cta-kid-img" />
+              <Toy name="cloud-long" sizes="300px" className="cta-cloud-a h-auto" />
+              <Toy name="cloud-small" sizes="160px" className="cta-cloud-b h-auto" />
+            </div>
+          ))}
         </div>
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
