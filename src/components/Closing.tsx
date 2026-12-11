@@ -80,16 +80,17 @@ export function Closing({ lang }: { lang: Lang }) {
           <Sparkle className="twinkle absolute left-[16%] top-[58%] hidden w-3 [animation-delay:2s] md:block xl:top-[34%]" color="#ffffff" />
         </div>
 
-        {/* Dua siswa menunjuk ke atas (foto green screen "Kebutuhan Brosur" DSC09824 & DSC09832), berdiri di awan.
+        {/* Dua siswa menunjuk ke atas (foto green screen "Kebutuhan Brosur" DSC09824 & DSC09821), berdiri di awan.
+            Warna sudah diselaraskan dengan langit (lebih cerah, bayangan kebiruan, cahaya tepi tipis).
             Layar < 1280 px: berdampingan di bawah tombol. >= 1280 px: mengapit teks di ruang kosong kiri-kanan.
             Ukuran & posisi: kelas .cta-kids di globals.css. Bagian bawah foto memudar dan tertutup awan. */}
         <div aria-hidden className="cta-kids pointer-events-none absolute inset-0">
           {([
-            ["l", "/images/cta-siswa-kiri.webp", 644, "0.7156"],
-            ["r", "/images/cta-siswa-kanan.webp", 636, "0.7067"],
+            ["l", "/images/cta-siswa-kiri-v2.webp", 644, "0.7156"],
+            ["r", "/images/cta-siswa-kanan-v2.webp", 701, "0.7789"],
           ] as const).map(([side, src, iw, r]) => (
             <div key={side} className={`cta-kid cta-kid-${side}`} style={{ "--r": r } as React.CSSProperties}>
-              <Image src={src} alt="" width={iw} height={900} sizes="(min-width:1280px) 336px, (min-width:640px) 200px, 172px" className="cta-kid-img" />
+              <Image src={src} alt="" width={iw} height={900} sizes="(min-width:1280px) 366px, (min-width:640px) 218px, 172px" className="cta-kid-img" />
               <Toy name="cloud-long" sizes="300px" className="cta-cloud-a h-auto" />
               <Toy name="cloud-small" sizes="160px" className="cta-cloud-b h-auto" />
             </div>

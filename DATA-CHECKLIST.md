@@ -479,3 +479,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 ## Putaran 45 (10 Des 2026: dasar awan CTA tidak lagi terpotong rata)
 
 - [x] CTA: awan pijakan dua siswa sebelumnya terpotong lurus oleh tepi bawah section. Kini siswa + awan diangkat (`bottom` di `.cta-kid`) sehingga awan tampil utuh dengan dasar bulat, mengambang 1rem di atas tepi section; tepi bawah foto siswa memudar lebih awal supaya tetap tersembunyi di dalam awan. Padding bawah section di layar < 1280 px ditambah 2rem (21rem / sm 24rem) supaya jarak tombol ke ujung jari tetap lega. Diuji 14 ukuran (320–2560 px).
+
+## Putaran 46 (11 Des 2026: CTA lebih cerah + siswa menghadap depan, angka per ranah Prestasi dihapus)
+
+- [x] CTA: foto siswa kanan diganti DSC09821 (menghadap kamera; versi lama melirik ke samping). Lengan siswa yang menutupi lengan baju siswi di foto asli dipisahkan dengan masker warna kulit. Warna kedua foto diselaraskan dengan langit: lebih cerah, bayangan sedikit kebiruan, cahaya tepi tipis dari langit; sisa hijau/zaitun di tepi rompi dibersihkan; bayangan CSS ditipiskan. File baru `cta-siswa-kiri-v2.webp`, `cta-siswa-kanan-v2.webp` (file lama dihapus). Rumus tinggi `.cta-kid` memakai rasio terlebar 0,7789 supaya dua siswa tetap muat berdampingan di HP 320 px. Diuji 14 ukuran layar.
+- [x] Prestasi: angka "XX" di kartu Taqwa, Cerdas, Kreatif dihapus (kesiswaan belum punya rekap rapi). Angka tampil lagi otomatis bila `count` diisi di `src/content/id.ts`.
+- [ ] Prestasi: panel "Total prestasi XX+" masih menunggu keputusan (alasan yang sama, belum ada data).
+- [ ] Hero: ganti frame (pose anak tengah) dan bersihkan sisa bayangan/hijau, menunggu pilihan frame.

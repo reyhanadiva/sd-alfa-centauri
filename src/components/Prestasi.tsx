@@ -7,7 +7,7 @@ import { Words } from "./Words";
 
 // Prestasi (tata letak versi lama yang disukai): angka total besar di panel kiri, kelompok di kanan.
 // Kelompok kini per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN),
-// dengan warna ranah yang sama seperti tab Program. Angka `null` tampil "XX"/"XX+" (belum ada data). Isian masih contoh.
+// dengan warna ranah yang sama seperti tab Program. Total `null` tampil "XX+"; jumlah per ranah `null` tidak ditampilkan. Isian masih contoh.
 const TONE = {
   taqwa: { card: "bg-[linear-gradient(160deg,#e8f8eb,#ffffff_70%)] ring-[#c8ecd0] shadow-[0_6px_0_0_#c8ecd0]", planet: "radial-gradient(circle at 32% 28%, #e2f8e6, #43b85c 55%, #1f7a3a)", chip: "bg-taqwa-soft text-taqwa-ink", num: "text-taqwa-ink" },
   cerdas: { card: "bg-[linear-gradient(160deg,#e6f5ff,#ffffff_70%)] ring-[#c7e7fb] shadow-[0_6px_0_0_#c7e7fb]", planet: "radial-gradient(circle at 32% 28%, #d9f1ff, #48b9f2 55%, #1666b8)", chip: "bg-cerdas-soft text-cerdas-ink", num: "text-cerdas-ink" },
@@ -58,7 +58,10 @@ export function Prestasi({ lang }: { lang: Lang }) {
                       <p className="mt-1.5 text-[14px] leading-snug text-navy-700">{g.scope}</p>
                     </div>
                   </div>
-                  <p className={`shrink-0 font-display text-[2.6rem] font-black leading-none tracking-[-0.04em] ${t.num}`}>{g.count ?? "XX"}</p>
+                  {/* Jumlah per ranah hanya tampil bila datanya ada (kesiswaan belum punya rekap rapi, jadi kosong). */}
+                  {typeof g.count === "number" && (
+                    <p className={`shrink-0 font-display text-[2.6rem] font-black leading-none tracking-[-0.04em] ${t.num}`}>{g.count}</p>
+                  )}
                 </div>
                 <ul className={`mt-6 grid gap-3 ${i === 2 ? "sm:grid-cols-3 sm:gap-4" : ""}`}>
                   {g.items.map(([rank, text]) => (
