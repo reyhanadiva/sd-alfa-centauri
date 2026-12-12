@@ -485,7 +485,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] CTA: foto siswa kanan diganti DSC09821 (menghadap kamera; versi lama melirik ke samping). Lengan siswa yang menutupi lengan baju siswi di foto asli dipisahkan dengan masker warna kulit. Warna kedua foto diselaraskan dengan langit: lebih cerah, bayangan sedikit kebiruan, cahaya tepi tipis dari langit; sisa hijau/zaitun di tepi rompi dibersihkan; bayangan CSS ditipiskan. File baru `cta-siswa-kiri-v2.webp`, `cta-siswa-kanan-v2.webp` (file lama dihapus). Rumus tinggi `.cta-kid` memakai rasio terlebar 0,7789 supaya dua siswa tetap muat berdampingan di HP 320 px. Diuji 14 ukuran layar.
 - [x] Prestasi: angka "XX" di kartu Taqwa, Cerdas, Kreatif dihapus (kesiswaan belum punya rekap rapi). Angka tampil lagi otomatis bila `count` diisi di `src/content/id.ts`.
 - [ ] Prestasi: panel "Total prestasi XX+" masih menunggu keputusan (alasan yang sama, belum ada data).
-- [ ] Hero: ganti frame (pose anak tengah) dan bersihkan sisa bayangan/hijau, menunggu pilihan frame.
+- [x] Hero: sisa bayangan/hijau dibersihkan di putaran 48 (frame tetap).
 
 ## Putaran 47 (12 Des 2026: foto dari Drive HUMAS "Website SD Alfa Centauri 2026")
 
@@ -496,6 +496,15 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Fasilitas: Internet, Proyektor, TV interaktif, AC, CCTV memakai foto Drive (`fasilitas-*.jpg`). Kelima foto aslinya tersimpan miring 90° (tulisan DAIKIN, imou, Ruijie, EPSON, papan tulis terbaca dari atas ke bawah; tag EXIF normal), jadi diputar tegak. Item baru "Perpustakaan" (EN: Library) ditambahkan karena fotonya ada di folder Fasilitas.
 - [x] Galeri: Perpustakaan, Munaqosyah, Fieldtrip memakai foto Drive. Kartu Taqwa di Program tetap foto lama (`munaqosyah.jpg`) karena folder Taqwa-Cerdas-Kreatif masih kosong.
 - [ ] Galeri Olimpiade: file di Drive berformat HEIC (`Olimpiade.HEIC`), tidak bisa diambil lewat konektor Microsoft 365. Perlu diunggah ulang sebagai JPG/PNG; sementara tetap foto lama.
-- [ ] Foto Munaqosyah: nama siswa tercetak di selempang wisuda (sebagian terbaca saat diperbesar). Dibiarkan karena foto resmi HUMAS; mohon konfirmasi.
+- [x] Foto Munaqosyah: nama siswa tercetak di selempang wisuda. Disamarkan di putaran 48.
 - [x] File lama yang tidak terpakai dihapus: `berita-karakter-bersih.jpg`, `berita-karakter-disiplin.jpg`, `berita-studi-tiru.jpg`, `berita-papan.jpg`, `ekskul-pramuka.jpg`, `perpustakaan.jpg`.
 - [x] Cek: 0 error JS, 0 gambar gagal dimuat, axe 0 pelanggaran (ID/EN, 1440/390).
+
+## Putaran 48 (12 Des 2026: Pekan Refleksi, nama di selempang disamarkan, hero dibersihkan)
+
+- [x] "Pekan Kreativitas" diganti "Pekan Refleksi" (label foto Program Kreatif dan kartu Galeri; EN: Reflection Week). Karena daftar Kreatif sudah punya item "Pekan Refleksi", item hasil ganti nama yang dobel dihapus; daftar Kreatif kini 4 item.
+- [x] Foto Munaqosyah (Galeri): nama siswa di selempang wisuda dihapus (huruf putih di selempang diisi ulang dengan warna selempang); wajah, tangan, buku dan plakat tidak diubah. File baru `galeri-munaqosyah-wisuda.jpg`, file lama dihapus.
+- [x] Hero: foto yang sama (DSC09856, komposisi dan pose tidak berubah) dibersihkan menjadi `hero-siswa-tawa-v3.webp`: sisa latar setengah tembus dibuang (garis tipis di kiri hijab, bintik di sekitar ransel dan tali ransel), gumpal lantai putih di bawah ransel kanan dihapus, pantulan hijau di lengan anak kanan dan di tepi topi dikurangi, pinggiran putih di tepi celana dirapikan. Bagian buku dan ransel yang ikut tembus (gambar celana hijau di sampul, punggung buku hijau, logo GSE) diisi lagi dari foto asli sehingga tidak lagi terlihat kebiruan.
+- [ ] Hero: pilihan frame lain (pose anak tengah) ditunda; pengguna memilih tetap memakai frame sekarang.
+- [ ] Galeri Olimpiade: foto HEIC sudah bisa dibuka sebagai pratinjau JPG di peramban, tetapi pemindahannya ke ruang kerja diblokir oleh mode otomatis. Perlu persetujuan pengguna atau HUMAS mengunggah ulang sebagai JPG. Sementara tetap foto lama.
+- [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).
