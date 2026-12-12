@@ -150,17 +150,17 @@ export const id = {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "kegiatan sesuai minat ananda.", countChip: "{n} pilihan", countLabel: "pilihan kegiatan",
       view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
-        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka.jpg" },
+        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka-latihan.jpg" },
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
-        { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/tari-fls2n.jpg" },
-        { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: px(12615996) },
+        { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.jpg" },
+        { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.jpg" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
         { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton", photo: "/images/ekskul-badminton.jpg" },
-        { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: px(6655617) },
-        { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: px(4044373) },
-        { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: px(1394759) },
+        { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: "/images/ekskul-panahan.jpg" },
+        { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: "/images/ekskul-karate.jpg" },
+        { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: "/images/ekskul-silat.jpg" },
       ] as { icon: string; art: string; label: string; photo?: string }[],
     },
   },
@@ -171,13 +171,15 @@ export const id = {
     perKelas: ["Proyektor", "AC", "CCTV", "Internet 24 jam"],
     perKelasIcon: ["proyektor", "ac", "cctv", "internet"], // ikon mainan 3D (ToyIcon), urutan sama dengan perKelas
     listAria: "Daftar fasilitas",
-    // Sumber: website lama. Hanya yang tertulis di sana. TODO(foto): ganti dengan foto asli tiap fasilitas.
+    // Sumber: website lama + folder Drive HUMAS "Website SD Alfa Centauri 2026/Fasilitas" (foto asli, Des 2026).
+    // TODO(foto): Ruang multimedia, Mushola, Portal Orang Tua belum ada foto asli.
     items: [
-      { title: "Internet 24 jam", photo: px(11025019) },
-      { title: "Proyektor", photo: px(15225230) },
-      { title: "TV interaktif", photo: px(8141591) },
-      { title: "AC", photo: px(8617956) },
-      { title: "CCTV", photo: px(13156207) },
+      { title: "Internet 24 jam", photo: "/images/fasilitas-internet.jpg" },
+      { title: "Proyektor", photo: "/images/fasilitas-proyektor.jpg" },
+      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.jpg" },
+      { title: "AC", photo: "/images/fasilitas-ac.jpg" },
+      { title: "CCTV", photo: "/images/fasilitas-cctv.jpg" },
+      { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.jpg" },
       { title: "Ruang multimedia", photo: "/images/kelas-komputer.jpg" },
       { title: "Mushola", photo: px(29832037) },
       { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
@@ -260,11 +262,11 @@ export const id = {
   galeri: {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
-      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/perpustakaan.jpg", more: ["/images/siswa-membaca.jpg"] },
+      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/fasilitas-perpustakaan.jpg", more: ["/images/siswa-membaca.jpg"] },
       { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: px(7656985) },
       { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: px(4261270) },
-      { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/munaqosyah.jpg" },
-      { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: px(34251808) },
+      { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah.jpg" },
+      { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: "/images/galeri-fieldtrip.jpg" },
       { title: "Pekan Kreativitas", caption: "Karya dan ide ananda tampil.", photo: "/images/tari-fls2n.jpg", more: ["/images/pentas-siswa.jpg"] },
       { title: "Expo", caption: "Pameran hasil belajar siswa.", photo: px(7868885) },
       { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/siswa-olahraga.jpg" },
@@ -285,14 +287,14 @@ export const id = {
     ] as { quote: string; highlight: string; name: string; persona: string; note: string; photo?: string }[],
   },
 
-  // MOCKUP: 3 berita pertama diambil dari judul di website lama (poster dipotong dari tangkapan layar, resolusi rendah); ringkasan dan tanggal saya tulis ulang. Ganti dengan berita asli + foto resolusi penuh.
+  // Foto berita dari folder Drive HUMAS "Website SD Alfa Centauri 2026/Berita" (Des 2026). Judul dari website lama; ringkasan dan tanggal masih tulisan ulang, tautan masih "#".
   berita: {
     title: ["Kabar ", "sekolah"], sub: "Kabar kegiatan, prestasi, dan pengumuman dari sekolah.", all: "Semua berita", featured: "Sorotan", aria: "Berita terbaru", photoLabel: "Foto berita",
     items: [
-      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-karakter-bersih.jpg" },
-      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-karakter-disiplin.jpg" },
-      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru.jpg" },
-      { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-papan.jpg" },
+      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-duta-bersih-rapi.jpg" },
+      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-duta-disiplin.jpg" },
+      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru-sapen.jpg" },
+      { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-spmb-poster.jpg" },
     ],
   },
 

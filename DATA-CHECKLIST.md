@@ -486,3 +486,16 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Prestasi: angka "XX" di kartu Taqwa, Cerdas, Kreatif dihapus (kesiswaan belum punya rekap rapi). Angka tampil lagi otomatis bila `count` diisi di `src/content/id.ts`.
 - [ ] Prestasi: panel "Total prestasi XX+" masih menunggu keputusan (alasan yang sama, belum ada data).
 - [ ] Hero: ganti frame (pose anak tengah) dan bersihkan sisa bayangan/hijau, menunggu pilihan frame.
+
+## Putaran 47 (12 Des 2026: foto dari Drive HUMAS "Website SD Alfa Centauri 2026")
+
+Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa Centauri 2026 (subfolder Berita, Ekskul, Fasilitas, Galeri Kegiatan; Taqwa-Cerdas-Kreatif masih kosong).
+
+- [x] Berita: 4 kartu memakai foto Drive (Duta Karakter Bersih dan Rapi, Duta Karakter Disiplin, Study tiru, SPMB). File `berita-duta-bersih-rapi.jpg`, `berita-duta-disiplin.jpg`, `berita-studi-tiru-sapen.jpg`, `berita-spmb-poster.jpg`.
+- [x] Ekskul: Pramuka, Menari (Tari), Panahan, Karate, Pencak Silat, Renang memakai foto Drive (`ekskul-*.jpg`). Renang diambil dari folder Galeri Kegiatan karena Galeri tidak punya kartu Renang. Panahan digeser sedikit supaya pemanah tetap di tengah di HP. Dua papan nama siswa yang terbaca di foto Pramuka disamarkan.
+- [x] Fasilitas: Internet, Proyektor, TV interaktif, AC, CCTV memakai foto Drive (`fasilitas-*.jpg`). Kelima foto aslinya tersimpan miring 90° (tulisan DAIKIN, imou, Ruijie, EPSON, papan tulis terbaca dari atas ke bawah; tag EXIF normal), jadi diputar tegak. Item baru "Perpustakaan" (EN: Library) ditambahkan karena fotonya ada di folder Fasilitas.
+- [x] Galeri: Perpustakaan, Munaqosyah, Fieldtrip memakai foto Drive. Kartu Taqwa di Program tetap foto lama (`munaqosyah.jpg`) karena folder Taqwa-Cerdas-Kreatif masih kosong.
+- [ ] Galeri Olimpiade: file di Drive berformat HEIC (`Olimpiade.HEIC`), tidak bisa diambil lewat konektor Microsoft 365. Perlu diunggah ulang sebagai JPG/PNG; sementara tetap foto lama.
+- [ ] Foto Munaqosyah: nama siswa tercetak di selempang wisuda (sebagian terbaca saat diperbesar). Dibiarkan karena foto resmi HUMAS; mohon konfirmasi.
+- [x] File lama yang tidak terpakai dihapus: `berita-karakter-bersih.jpg`, `berita-karakter-disiplin.jpg`, `berita-studi-tiru.jpg`, `berita-papan.jpg`, `ekskul-pramuka.jpg`, `perpustakaan.jpg`.
+- [x] Cek: 0 error JS, 0 gambar gagal dimuat, axe 0 pelanggaran (ID/EN, 1440/390).

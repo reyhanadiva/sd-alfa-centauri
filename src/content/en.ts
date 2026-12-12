@@ -173,7 +173,7 @@ export const en: Content = {
     listAria: "Facilities list",
     items: mix(id.fasilitas.items, [
       { title: "24-hour internet" }, { title: "Projector" }, { title: "Interactive TV" }, { title: "Air conditioning" },
-      { title: "CCTV" }, { title: "Multimedia room" }, { title: "Prayer room (Mushola)" },
+      { title: "CCTV" }, { title: "Library" }, { title: "Multimedia room" }, { title: "Prayer room (Mushola)" },
       { title: "Parent Portal", caption: "Follow your child's academic and character progress." },
     ]),
   },
