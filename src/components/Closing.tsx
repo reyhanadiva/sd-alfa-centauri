@@ -91,8 +91,8 @@ export function Closing({ lang }: { lang: Lang }) {
           ] as const).map(([side, src, iw, r]) => (
             <div key={side} className={`cta-kid cta-kid-${side}`} style={{ "--r": r } as React.CSSProperties}>
               <Image src={src} alt="" width={iw} height={900} sizes="(min-width:1280px) 366px, (min-width:640px) 218px, 172px" className="cta-kid-img" />
-              <Toy name="cloud-long" sizes="300px" className="cta-cloud-a h-auto" />
-              <Toy name="cloud-small" sizes="160px" className="cta-cloud-b h-auto" />
+              <Toy name="cloud-long" sizes="500px" className="cta-cloud-a h-auto" />
+              <Toy name="cloud-small" sizes="230px" className="cta-cloud-b h-auto" />
             </div>
           ))}
         </div>

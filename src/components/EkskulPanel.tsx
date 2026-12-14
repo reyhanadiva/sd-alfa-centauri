@@ -138,7 +138,7 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
           >
             {ekskul.map((e) => (
               <li key={e.label} className="relative isolate size-full shrink-0 snap-center">
-                <Photo src={e.photo} alt="" decorative label={e.label} sizes="(min-width:1024px) 460px, 90vw" className="-z-20" />
+                <Photo src={e.photo} alt="" decorative label={e.label} sizes="(min-width:1280px) 780px, (min-width:1024px) 1170px, (min-width:640px) 90vw, 480px" className="-z-20" />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0f3f78]/80 via-transparent to-transparent" />
                 <p className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-navy-900/65 py-1 pl-1.5 pr-4 text-lg font-semibold backdrop-blur">
                   <Image src={e.art} alt="" width={192} height={192} sizes="32px" className="size-8" />

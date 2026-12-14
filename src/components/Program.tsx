@@ -141,7 +141,7 @@ export function Program({ lang }: { lang: Lang }) {
               <div className="relative isolate aspect-[16/10] overflow-hidden rounded-2xl bg-paper-line xl:aspect-auto xl:min-h-[20rem]">
                 {ranah.map((r, i) => (
                   <div key={r.key} aria-hidden={i !== active} className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-brand ${i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}>
-                    <Photo src={r.photo} alt="" label={r.photoLabel} sizes="(min-width: 1280px) 22rem, (min-width: 1024px) 40rem, 92vw" />
+                    <Photo src={r.photo} alt="" label={r.photoLabel} sizes="(min-width: 1280px) 840px, (min-width: 1024px) 40rem, 92vw" />
                   </div>
                 ))}
               </div>

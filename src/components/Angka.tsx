@@ -82,9 +82,9 @@ export function Angka({ lang }: { lang: Lang }) {
       {/* Awan mainan hanyut pelan di langit siang + sinar matahari lembut */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-40 top-1/4 size-[40rem] rounded-full bg-[radial-gradient(circle,rgb(255_247_214/0.7),transparent_65%)]" />
-        <Toy name="cloud" className="drift-slow absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
+        <Toy name="cloud" sizes="(min-width: 1024px) 224px, 176px" className="drift-slow absolute left-[2%] top-[22%] w-44 opacity-95 lg:w-56 h-auto" />
         <Toy name="cloud-mid" className="drift-slow absolute right-[6%] top-[14rem] w-32 opacity-90 [animation-delay:-8s] lg:w-40 h-auto" />
-        <Toy name="cloud-long" className="drift-slow absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
+        <Toy name="cloud-long" sizes="(min-width: 1024px) 224px, 176px" className="drift-slow absolute left-[38%] bottom-[16rem] w-44 opacity-90 [animation-delay:-14s] lg:w-56 h-auto" />
         <Toy name="cloud-tiny" className="drift-slow absolute right-[22%] bottom-[22%] hidden w-24 opacity-85 [animation-delay:-4s] lg:block h-auto" />
       </div>
 

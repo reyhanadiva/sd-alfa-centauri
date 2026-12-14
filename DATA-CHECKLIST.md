@@ -523,3 +523,12 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Folder Drive HUMAS "Taqwa-Cerdas-Kreatif" kini berisi `Taqwa.jpg` (Tasmi' Juz 30). Dipasang di kartu Program Taqwa sebagai `program-taqwa-tasmi.jpg` (1920 px; sisi kanan dipangkas sedikit supaya tulisan "TASMI' JUZ 30" tetap utuh di bingkai tegak desktop). Label foto: "Tasmi' Juz 30". Foto lama `munaqosyah.jpg` dihapus.
 - [x] Bingkai diukur: desktop ≥1280 px tegak (±0,54–0,56), di bawahnya 16:10. Tulisan spanduk, siswa yang membaca, dan mushaf di spanduk terlihat di semua ukuran.
 - [ ] Foto Cerdas dan Kreatif belum ada di folder itu (masih `kelas-komputer.jpg` dan `pentas-siswa.jpg`).
+
+## Putaran 51 (14 Des 2026: foto pecah di Ekskul dan Program)
+
+- [x] Penyebab foto "pecah": atribut `sizes` hanya menghitung lebar bingkai, padahal foto melebar (3:2) yang mengisi bingkai tegak (object-cover) tampil jauh lebih lebar dari bingkainya. Browser jadi mengambil versi gambar yang terlalu kecil lalu memperbesarnya: Ekskul 1,4x (desktop) sampai 2,2x (layar 1024), Program 2,0–2,35x, Galeri sampai 2,1x, FAQ 1,3x. `sizes` di Ekskul, Program, Galeri (kartu & tampilan besar), FAQ, Fasilitas, dan awan CTA/Angka disetel ulang; diukur lagi di 6 ukuran layar, tidak ada lagi foto yang diperbesar lebih dari 1,1x karena `sizes`.
+- [x] Program Taqwa: potongan digeser supaya "TASMI' JUZ 30" utuh di bingkai tegak (`program-taqwa-tasmi-v2.jpg`).
+- [x] Program Cerdas: foto kelas komputer (sumber website lama, 1389×868) diperhalus ke 1920×1200 (`program-cerdas-komputer.jpg`). Tetap lebih lembut dari foto Drive karena sumbernya kecil. Kartu "Ruang multimedia" di Fasilitas masih memakai file lama.
+- [x] Ekskul Badminton: foto dilepas dulu (bukan dari Drive HUMAS); tampil sebagai kartu kosong sampai ada foto resmi.
+- [ ] Program Kreatif: `pentas-siswa.jpg` (1344×896, cahaya panggung hijau) menunggu pilihan pengganti.
+- [ ] Pencak Silat: file asli di Drive HUMAS hanya 1248×831, jadi masih sedikit lembut di desktop. Perlu file resolusi lebih besar.

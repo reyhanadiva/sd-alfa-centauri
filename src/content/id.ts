@@ -114,7 +114,7 @@ export const id = {
     title: ["Program yang menumbuhkan ", "Taqwa, Cerdas, dan Kreatif"],
     tabsAria: "Ranah program",
     ranah: [
-      { key: "Taqwa", photo: "/images/program-taqwa-tasmi.jpg" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
+      { key: "Taqwa", photo: "/images/program-taqwa-tasmi-v2.jpg" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
         items: [
           { icon: "quran", title: "Tahfidz & Munaqosyah", desc: "Menghafal Al-Qur'an, diuji lewat munaqosyah" },
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
@@ -122,7 +122,7 @@ export const id = {
         ],
         // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
         chips: { title: "7 karakter yang dibiasakan setiap hari", items: ["Jujur", "Bersih & rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & santun", "Bermanfaat"] } as { title: string; items: string[] } | undefined },
-      { key: "Cerdas", photo: "/images/kelas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
+      { key: "Cerdas", photo: "/images/program-cerdas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
           // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
           // Surala Math = e-learning matematika (istilah di brosur SPMB 2027-2028).
@@ -156,7 +156,7 @@ export const id = {
         { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.jpg" },
         { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.jpg" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
-        { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton", photo: "/images/ekskul-badminton.jpg" },
+        { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton" }, // foto dilepas dulu: menunggu foto resmi dari Drive HUMAS
         { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: "/images/ekskul-panahan.jpg" },
         { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: "/images/ekskul-karate.jpg" },
         { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: "/images/ekskul-silat.jpg" },
