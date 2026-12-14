@@ -1,163 +1,205 @@
 # Checklist verifikasi data (data integrity)
 
-Daftar hal yang **belum terkonfirmasi** dengan sekolah. Cek semuanya sebelum website live,
-lalu hapus tanda TODO di kode.
+Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan riwayat setiap putaran perubahan.
+`[x]` = selesai atau hanya catatan, `[ ]` = masih terbuka.
+
+**Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
+butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
+
+## Status terkini (14 Des 2026): yang masih terbuka
+
+### Data dari sekolah
+- [ ] Jumlah siswa aktif dan alumni (masih "XX+").
+- [ ] Prestasi: total, dan daftar lomba per ranah (masih contoh bertanda [ ]).
+- [ ] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin.
+- [ ] LSSC: layanan terapi, alur 3 langkah, kuota dan asesmen masuk, klaim "di bawah pengawasan psikolog".
+- [ ] Bimbel SSC: kelas, jadwal, biaya, arti "eksklusif", tautan (bila ada). Rumusan "Matematika Gakko Tosho & Surala Math".
+- [ ] Tautan Portal Orang Tua dan Portal Guru (masih "#"); tautan kalender akademik.
+- [ ] Telepon, WhatsApp, email masih aktif.
+- [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
+- [ ] Video profil: versi terbaru (yang sekarang unggahan 2022) dan izin embed.
+- [ ] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif.
+- [ ] Klaim jenjang TK–SD–SMP–SMA dan nama LCDU di footer.
+- [ ] TV interaktif ada di setiap kelas atau tidak (baris "Di setiap kelas").
+- [ ] Data untuk asisten: jam sekolah, seragam, antar-jemput, katering, UKS.
+- [ ] Pin peta tepat di lokasi sekolah.
+
+### Foto
+- [ ] 9 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua; Galeri River Clean Up, Parents Day, Expo.
+- [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" dan Program Cerdas masih foto kelas komputer lama (resolusi kecil).
+- [ ] Pencak Silat: file di Drive HUMAS hanya 1248×831, perlu yang lebih besar.
+- [ ] `siswa-membaca.jpg` (FAQ, album Perpustakaan) tampak siswa SMP.
+- [ ] Foto gedung (poster video profil) masih ada spanduk "Tahun Ajaran 2022/2023" di kiri bawah.
+- [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; tautan "#", halaman artikel belum ada.
+
+### Izin dan keputusan
+- [ ] Izin orang tua untuk foto siswa di website (hero, CTA, ekskul, galeri, program).
+- [ ] Testimoni: izin tertulis, persetujuan kalimat sorotan, kalimat utuh Pak Luthfi.
+- [ ] Deskripsi meta "integrasi nilai keislaman": dipertahankan atau dihapus.
+- [ ] Foto Olimpiade di HP: papan "Elementary School Pribadi Bandung" disamarkan atau dibiarkan.
+- [ ] Hero: frame lain (pose anak tengah) ditunda.
+- [ ] FAQ memakai "Anda", asisten memakai "kamu": disamakan atau tidak.
+- [ ] Domain `sdalfacentauri.sch.id` diarahkan ke Vercel.
+
+### Teks tulisan saya yang perlu dibaca sekolah
+- [ ] Terjemahan English (sebaiknya dibaca guru bahasa Inggris atau tim English Now).
+- [ ] Tagline hero; tagline dan subtitle tiap poin Program; kalimat LSSC; judul "Catatan perjalanan kami" dan kalimat "mengelilingi Matahari"; deskripsi footer; judul testimoni.
 
 ## Wajib dikonfirmasi
 
-- [ ] **Jumlah siswa aktif**: stat bar masih "XXX+" (`stats` di `src/lib/site.ts`)
-- [ ] **Jadwal SPMB**: tanggal penutupan dan gelombang masih placeholder (`spmb` di `src/lib/site.ts`)
-- [ ] **LSU, "Layanan Terapi Terintegrasi"**: apakah layanan ini benar ada?
-- [ ] **LSU, alur 3 langkah** (asesmen, rencana pendampingan, evaluasi bersama orang tua): sesuai proses sebenarnya?
-- [ ] **LSU, kuota dan asesmen masuk**: ada atau tidak? (akan ditanyakan orang tua, masuk FAQ)
-- [ ] **Kemitraan Bimbel Sony Sugema College (SSC)**: kelas berapa, jadwal, termasuk biaya atau tidak, arti "eksklusif".
+- [ ] **Jumlah siswa aktif**: stat bar masih "XXX+" (`stats` di `src/lib/site.ts`) → *Status terkini*
+- [ ] **Jadwal SPMB**: tanggal penutupan dan gelombang masih placeholder (`spmb` di `src/lib/site.ts`) → *Status terkini*
+- [ ] **LSU, "Layanan Terapi Terintegrasi"**: apakah layanan ini benar ada? → *Status terkini*
+- [ ] **LSU, alur 3 langkah** (asesmen, rencana pendampingan, evaluasi bersama orang tua): sesuai proses sebenarnya? → *Status terkini*
+- [ ] **LSU, kuota dan asesmen masuk**: ada atau tidak? (akan ditanyakan orang tua, masuk FAQ) → *Status terkini*
+- [ ] **Kemitraan Bimbel Sony Sugema College (SSC)**: kelas berapa, jadwal, termasuk biaya atau tidak, arti "eksklusif". → *Status terkini*
       Keputusan: **tanpa logo SSC**, hanya backlink internal.
-- [ ] **Surala**: benar e-learning matematika?
-- [ ] **Link Portal Orang Tua dan Portal Guru** (`portals` di `src/lib/site.ts`, masih `#`)
-- [ ] **Nomor telepon, WhatsApp, email**: diambil dari website lama, pastikan masih aktif
+- [ ] **Surala**: benar e-learning matematika? → *Status terkini*
+- [ ] **Link Portal Orang Tua dan Portal Guru** (`portals` di `src/lib/site.ts`, masih `#`) → *Status terkini*
+- [ ] **Nomor telepon, WhatsApp, email**: diambil dari website lama, pastikan masih aktif → *Status terkini*
 
-- [ ] **7 Pilar Karakter**: sekarang hanya pills (nama saja), tidak ada penjabaran. Pastikan 7 nama sudah benar.
-- [ ] **Video profil**: sementara memakai YouTube FFhuIIKqQnQ (diunggah 26 Sep 2022, kemungkinan sudah usang). Ganti `profileVideo` di `src/lib/site.ts` bila ada versi baru. Pastikan video boleh di-embed.
-- [ ] **Tautan SSC**: isi `ssc.href` kalau ada tautan internal yang dimaksud (sekarang teks biasa tanpa tautan)
-- [ ] **Scan sertifikat akreditasi**: masih placeholder di dialog "Lihat sertifikat"
-- [ ] Teks "Didirikan 2009 oleh Sony Sugema (alm.)": diambil dari website lama, pastikan masih akurat
+- [ ] **7 Pilar Karakter**: sekarang hanya pills (nama saja), tidak ada penjabaran. Pastikan 7 nama sudah benar. → *Status terkini*
+- [ ] **Video profil**: sementara memakai YouTube FFhuIIKqQnQ (diunggah 26 Sep 2022, kemungkinan sudah usang). Ganti `profileVideo` di `src/lib/site.ts` bila ada versi baru. Pastikan video boleh di-embed. → *Status terkini*
+- [ ] **Tautan SSC**: isi `ssc.href` kalau ada tautan internal yang dimaksud (sekarang teks biasa tanpa tautan) → *Status terkini*
+- [x] **Scan sertifikat akreditasi**: masih placeholder di dialog "Lihat sertifikat" *(selesai: sertifikat terpasang, putaran 9)*
+- [ ] Teks "Didirikan 2009 oleh Sony Sugema (alm.)": diambil dari website lama, pastikan masih akurat → *Status terkini*
 
 ## Konten yang masih placeholder
 
-- [ ] Semua foto (slot `Photo` berlabel "Foto: ..."): ganti dengan foto asli
-- [ ] Terjemahan EN belum ada (tombol ID/EN baru tampilan)
-- [ ] Foto kegiatan LSU: jangan tampilkan wajah anak tanpa izin orang tua
+- [ ] Semua foto (slot `Photo` berlabel "Foto: ..."): ganti dengan foto asli → *Status terkini*
+- [x] Terjemahan EN belum ada (tombol ID/EN baru tampilan) *(selesai: versi English di /en, putaran 8)*
+- [ ] Foto kegiatan LSU: jangan tampilkan wajah anak tanpa izin orang tua → *Status terkini*
 
 ## Dari transkrip video profil (auto-generated, banyak salah dengar: verifikasi)
 
-- [ ] Tanggal berdiri **12 Juli 2009** dan "di bawah naungan Yayasan Taqwa Cerdas Kreatif" (dipakai di kartu Tentang Kami)
-- [ ] Asal nama: **bintang kembar Alfa Centauri**, "gugus bintang ketiga yang paling terang" (klaim astronomi di video; kartu hanya memakai "bintang kembar")
-- [ ] LSU: "di bawah pengawasan psikolog", "pendampingan individual akademik dan perilaku", "layanan terapi" (sudah dipakai di kartu LSU)
-- [ ] Kemitraan internasional: transkrip menyebut "Bridge" dan "The Hills ... Australia sejak 2018" (nama tertulis rusak). **Belum dipakai di website.** Pastikan nama sekolah/organisasinya.
-- [ ] Program Surala (e-learning matematika asal Jepang), Reading Challenge, LMS/Zoom, Project Based Learning, pekan refleksi, Parents Day, pekan kreativitas, Expo (belum dipakai kecuali yang ada di pills)
-- [ ] Pembiasaan pagi: upacara, olahraga, murojaah, Yunda Jumat, bersih, berkisah (untuk section Program)
-- [ ] Ekskul di video: sinematografi, marching band, musik, Pramuka, renang, futsal, robotik, taekwondo (untuk explorer Ekskul)
-- [ ] Pengembangan guru: seminar, workshop, kelas bahasa Inggris, penguasaan teknologi
+- [ ] Tanggal berdiri **12 Juli 2009** dan "di bawah naungan Yayasan Taqwa Cerdas Kreatif" (dipakai di kartu Tentang Kami) → *Status terkini*
+- [x] Asal nama: **bintang kembar Alfa Centauri**, "gugus bintang ketiga yang paling terang" (klaim astronomi di video; kartu hanya memakai "bintang kembar") *(catatan: kartu hanya memakai "bintang kembar")*
+- [ ] LSU: "di bawah pengawasan psikolog", "pendampingan individual akademik dan perilaku", "layanan terapi" (sudah dipakai di kartu LSU) → *Status terkini*
+- [x] Kemitraan internasional: transkrip menyebut "Bridge" dan "The Hills ... Australia sejak 2018" (nama tertulis rusak). **Belum dipakai di website.** Pastikan nama sekolah/organisasinya. *(catatan: belum dipakai di website)*
+- [x] Program Surala (e-learning matematika asal Jepang), Reading Challenge, LMS/Zoom, Project Based Learning, pekan refleksi, Parents Day, pekan kreativitas, Expo (belum dipakai kecuali yang ada di pills) *(catatan dari transkrip; program yang dipakai sudah ada di section Program)*
+- [x] Pembiasaan pagi: upacara, olahraga, murojaah, Yunda Jumat, bersih, berkisah (untuk section Program) *(catatan dari transkrip)*
+- [x] Ekskul di video: sinematografi, marching band, musik, Pramuka, renang, futsal, robotik, taekwondo (untuk explorer Ekskul) *(catatan dari transkrip; daftar 11 ekskul sudah ditetapkan)*
+- [x] Pengembangan guru: seminar, workshop, kelas bahasa Inggris, penguasaan teknologi *(catatan dari transkrip)*
 
 ## Foto
 
-- [ ] Foto stock di strip LSU masih **Unsplash hotlink** (`stock` di `src/lib/site.ts`). Isinya belum bisa saya lihat langsung; cek semuanya, dan ganti dengan foto asli sekolah (tanpa wajah anak LSU kecuali izin orang tua). Kalau gagal dimuat, otomatis jadi placeholder.
-- [ ] Foto asli yang sudah dipakai: `gedung-sd.jpg` (hero), `siswa-membaca.jpg` (bento Program Unggulan). Foto siswa itu tampak siswa SMP; ganti dengan siswa SD bila ada.
-- [ ] Banner "Tahun Ajaran 2022/2023" di kiri bawah foto gedung sudah usang; minta foto baru atau crop.
+- [x] Foto stock di strip LSU masih **Unsplash hotlink** (`stock` di `src/lib/site.ts`). Isinya belum bisa saya lihat langsung; cek semuanya, dan ganti dengan foto asli sekolah (tanpa wajah anak LSU kecuali izin orang tua). Kalau gagal dimuat, otomatis jadi placeholder. *(tidak berlaku lagi: strip foto stok LSU sudah tidak ada)*
+- [ ] Foto asli yang sudah dipakai: `gedung-sd.jpg` (hero), `siswa-membaca.jpg` (bento Program Unggulan). Foto siswa itu tampak siswa SMP; ganti dengan siswa SD bila ada. → *Status terkini*
+- [ ] Banner "Tahun Ajaran 2022/2023" di kiri bawah foto gedung sudah usang; minta foto baru atau crop. → *Status terkini*
 
 ## Fasilitas, Program
 
 - [x] **Daftar fasilitas** sudah dikoreksi: hanya yang tertulis di website lama (internet 24 jam, proyektor, TV interaktif, AC, CCTV, ruang multimedia, mushola, Portal Orang Tua). Draf awal saya (perpustakaan, ruang kreativitas, lapangan, taman, UKS, kantin) dihapus karena tidak ada di data.
-- [ ] Tambahkan fasilitas lain yang benar-benar ada (mis. perpustakaan, hanya muncul sebagai menu di website lama tanpa keterangan) + keterangan singkat.
-- [ ] Baris "Di setiap kelas: Proyektor, AC, CCTV, Internet 24 jam" (`perKelas`): konfirmasi TV interaktif juga di setiap kelas atau tidak.
-- [ ] **Foto fasilitas**: semua kartu placeholder berlabel; minta foto asli tiap fasilitas.
+- [x] Tambahkan fasilitas lain yang benar-benar ada (mis. perpustakaan, hanya muncul sebagai menu di website lama tanpa keterangan) + keterangan singkat. *(selesai: Perpustakaan ditambahkan, putaran 47)*
+- [ ] Baris "Di setiap kelas: Proyektor, AC, CCTV, Internet 24 jam" (`perKelas`): konfirmasi TV interaktif juga di setiap kelas atau tidak. → *Status terkini*
+- [ ] **Foto fasilitas**: semua kartu placeholder berlabel; minta foto asli tiap fasilitas. → *Status terkini*
 - [x] Fasilitas memakai gaya Daftar. Gaya Kipas dipindah jadi Galeri Kegiatan.
-- [ ] **Program per ranah**: nama program dari transkrip + salinan Mas Reyhan. Kalimat tagline per tab ("Iman yang tumbuh lewat kebiasaan", dst.) dan deskripsi pendek (Surala, Reading Challenge) adalah tulisan saya.
-- [ ] Foto tab Taqwa dan Kreatif masih placeholder; tab Cerdas memakai foto siswa membaca.
-- [ ] Ekskul: daftar dari transkrip ("Menari" kemungkinan salah dengar); foto per kegiatan diisi lewat `photo` di `ekskul`
+- [ ] **Program per ranah**: nama program dari transkrip + salinan Mas Reyhan. Kalimat tagline per tab ("Iman yang tumbuh lewat kebiasaan", dst.) dan deskripsi pendek (Surala, Reading Challenge) adalah tulisan saya. → *Status terkini*
+- [x] Foto tab Taqwa dan Kreatif masih placeholder; tab Cerdas memakai foto siswa membaca. *(selesai: foto Taqwa, Cerdas, Kreatif diganti, putaran 50–52)*
+- [x] Ekskul: daftar dari transkrip ("Menari" kemungkinan salah dengar); foto per kegiatan diisi lewat `photo` di `ekskul` *(selesai: Menari dipastikan ada (foto Tari dari Drive HUMAS))*
 
 ## Info Orang Tua (akses cepat) — DIKELUARKAN dari page
 
 Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pakai lagi bila sudah ada portal/kalender, atau sebarkan ke section lain.
 
-- [ ] Kartu Portal Orang Tua dan Kalender akademik: isi `href` asli (sekarang "#"). Kalender akademik ada di website lama, tautannya belum diketahui.
+- [ ] Kartu Portal Orang Tua dan Kalender akademik: isi `href` asli (sekarang "#"). Kalender akademik ada di website lama, tautannya belum diketahui. → *Status terkini*
 - [x] Jam sekolah, antar-jemput, katering, seragam, UKS: dihapus karena tidak ada di data. Tambahkan lagi bila sekolah memberi datanya.
 
 ## Prestasi (semua placeholder)
 
-- [ ] Total prestasi (120+), jumlah per kategori, dan sorotan juara di `prestasi` (site.ts) adalah contoh. Isi dari sekolah (nama lomba, tingkat, tahun). Kategori (Akademik, Olahraga, Seni & Kreativitas, Tahfidz) juga usulan.
+- [ ] Total prestasi (120+), jumlah per kategori, dan sorotan juara di `prestasi` (site.ts) adalah contoh. Isi dari sekolah (nama lomba, tingkat, tahun). Kategori (Akademik, Olahraga, Seni & Kreativitas, Tahfidz) juga usulan. → *Status terkini*
 
 ## Berita, FAQ, Lokasi
 
-- [ ] Berita: MOCKUP. Judul, kategori, tanggal di `berita` (site.ts) hanya contoh (topik mengacu program di website lama); foto memakai potongan foto gedung dan siswa membaca. Ganti dengan berita dan foto liputan asli. Halaman artikel belum ada.
-- [ ] FAQ: no. 1-4 dan 7 mengacu transkrip video; no. 5-6 (jadwal/syarat SPMB, biaya) jawaban umum, isi detailnya. Tambah pertanyaan nyata yang sering masuk ke admin.
-- [ ] Peta: memakai embed Google Maps berdasarkan nama + alamat. Pastikan pin tepat; kalau meleset, ganti `mapEmbed` dengan link "Share > Embed" dari lokasi sebenarnya.
-- [ ] Berita: kartu pertama (Sorotan) memakai `excerpt` mockup.
-- [ ] Hero: subtitle "Menumbuhkan anak yang bertakwa, cerdas, dan kreatif." adalah tulisan saya; ganti bila punya tagline resmi.
-- [ ] FAQ "Tanya admin" hanya membuka WhatsApp dengan pesan template (tanpa backend).
-- [ ] Footer/CTA kini satu adegan (Closing.tsx): siluet sekolah hanya ilustrasi generik, bukan gambar gedung asli.
-- [ ] Footer: deskripsi singkat adalah tulisan saya; tautan jaringan dari Mas Reyhan (Yayasan, TK, SMP, SMA, English Now, LCDU). Instagram/sosmed belum ada, tambahkan bila ada.
-- [ ] CTA penutup: tombol Daftar SPMB membuka WhatsApp (belum ada halaman pendaftaran). Tahun ajaran 2026/2027 masih placeholder.
+- [ ] Berita: MOCKUP. Judul, kategori, tanggal di `berita` (site.ts) hanya contoh (topik mengacu program di website lama); foto memakai potongan foto gedung dan siswa membaca. Ganti dengan berita dan foto liputan asli. Halaman artikel belum ada. → *Status terkini*
+- [ ] FAQ: no. 1-4 dan 7 mengacu transkrip video; no. 5-6 (jadwal/syarat SPMB, biaya) jawaban umum, isi detailnya. Tambah pertanyaan nyata yang sering masuk ke admin. → *Status terkini*
+- [ ] Peta: memakai embed Google Maps berdasarkan nama + alamat. Pastikan pin tepat; kalau meleset, ganti `mapEmbed` dengan link "Share > Embed" dari lokasi sebenarnya. → *Status terkini*
+- [ ] Berita: kartu pertama (Sorotan) memakai `excerpt` mockup. → *Status terkini*
+- [ ] Hero: subtitle "Menumbuhkan anak yang bertakwa, cerdas, dan kreatif." adalah tulisan saya; ganti bila punya tagline resmi. → *Status terkini*
+- [x] FAQ "Tanya admin" hanya membuka WhatsApp dengan pesan template (tanpa backend). *(catatan)*
+- [x] Footer/CTA kini satu adegan (Closing.tsx): siluet sekolah hanya ilustrasi generik, bukan gambar gedung asli. *(catatan)*
+- [ ] Footer: deskripsi singkat adalah tulisan saya; tautan jaringan dari Mas Reyhan (Yayasan, TK, SMP, SMA, English Now, LCDU). Instagram/sosmed belum ada, tambahkan bila ada. → *Status terkini*
+- [x] CTA penutup: tombol Daftar SPMB membuka WhatsApp (belum ada halaman pendaftaran). Tahun ajaran 2026/2027 masih placeholder. *(tahun ajaran kini mengikuti brosur 2027/2028; pendaftaran tetap lewat WhatsApp)*
 
 ## Galeri, Testimoni, penutup
 
-- [ ] Galeri Kegiatan: nama kegiatan dari website lama; hanya Reading Challenge memakai foto asli. Minta foto kegiatan lain (dan izin memuat wajah anak).
-- [ ] Testimoni: 6 CONTOH (nama "[Nama]", profesi/jabatan, kutipan semuanya isian, label "contoh" sudah dihapus dari halaman). Ganti dengan testimoni nyata + foto + persetujuan tertulis. Foto: simpan persegi/portrait 4:5 di public/images/testimoni/, isi `photo`.
-- [ ] Asisten "Tanya Alfa" (kanan bawah): jawabannya dari `faqs` (site.ts) dan fasilitas; ikut berubah bila FAQ diisi data asli. Bukan AI, tanpa backend.
-- [ ] Section Angka (tahun, ranah, ekskul, pilar) dan Jenjang (TK-SD-SMP-SMA) memakai data yang ada; cek kebenaran klaim jenjang.
-- [ ] LCDU di footer ditulis "Language Course for Da'wah dan Ummah" sesuai halaman lcdu.org; konfirmasi nama yang dipakai.
-- [ ] Instagram footer: @sdalfacentauri_official (dari Mas Reyhan).
+- [ ] Galeri Kegiatan: nama kegiatan dari website lama; hanya Reading Challenge memakai foto asli. Minta foto kegiatan lain (dan izin memuat wajah anak). → *Status terkini*
+- [x] Testimoni: 6 CONTOH (nama "[Nama]", profesi/jabatan, kutipan semuanya isian, label "contoh" sudah dihapus dari halaman). Ganti dengan testimoni nyata + foto + persetujuan tertulis. Foto: simpan persegi/portrait 4:5 di public/images/testimoni/, isi `photo`. *(tidak berlaku lagi: diganti 4 testimoni asli, putaran 9)*
+- [x] Asisten "Tanya Alfa" (kanan bawah): jawabannya dari `faqs` (site.ts) dan fasilitas; ikut berubah bila FAQ diisi data asli. Bukan AI, tanpa backend. *(catatan)*
+- [ ] Section Angka (tahun, ranah, ekskul, pilar) dan Jenjang (TK-SD-SMP-SMA) memakai data yang ada; cek kebenaran klaim jenjang. → *Status terkini*
+- [ ] LCDU di footer ditulis "Language Course for Da'wah dan Ummah" sesuai halaman lcdu.org; konfirmasi nama yang dipakai. → *Status terkini*
+- [x] Instagram footer: @sdalfacentauri_official (dari Mas Reyhan). *(selesai: Instagram terpasang di footer)*
 
 ## Putaran 7 (foto stok, asisten, angka)
 
-- [ ] **Foto stok Pexels** (26 foto: ekskul, ranah Taqwa/Kreatif, fasilitas, galeri) di `site.ts` lewat `px(id)`. Hanya penampung agar tampilan terbayang; ID diambil dari URL halaman Pexels (lisensi bebas pakai), tapi saya tidak bisa melihat gambarnya langsung. Sebagian kurang cocok (Proyektor = orang dewasa presentasi; Taekwondo = karate; Parents Day dan River Clean Up kurang pas; Marching Band pemainnya kemungkinan dewasa). Ganti semuanya dengan foto asli sekolah (izin wajah anak).
-- [ ] Subtitle tiap poin Program (mis. "Dibiasakan bersama di sekolah") adalah rumusan saya; cocokkan dengan kegiatan sebenarnya.
-- [ ] Angka di bawah "Mengapa memilih": hanya "17 tahun" yang pasti; siswa aktif, guru, alumni masih "XX+".
-- [ ] "Bukan SD Islam": kata "Islam" dihapus dari footer dan judul tab browser. Deskripsi meta di layout.tsx masih menyebut "integrasi nilai keislaman" (dari website lama): putuskan dipakai atau tidak. Cek juga bagian lain yang menyebut keislaman (Tahfidz, shalat, mushola adalah fakta program, bukan label sekolah).
-- [ ] Brosur: `site.brosurHref` kosong, tombol di CTA/asisten sementara meminta brosur via WhatsApp. Isi path PDF bila sudah ada.
-- [ ] Asisten "Bintang": basis pengetahuan (`kb` di AskWidget.tsx) hanya berisi fakta yang ada di data. Tambahkan entri saat ada data baru (jam sekolah, seragam, antar-jemput, katering, UKS belum ada datanya).
+- [ ] **Foto stok Pexels** (26 foto: ekskul, ranah Taqwa/Kreatif, fasilitas, galeri) di `site.ts` lewat `px(id)`. Hanya penampung agar tampilan terbayang; ID diambil dari URL halaman Pexels (lisensi bebas pakai), tapi saya tidak bisa melihat gambarnya langsung. Sebagian kurang cocok (Proyektor = orang dewasa presentasi; Taekwondo = karate; Parents Day dan River Clean Up kurang pas; Marching Band pemainnya kemungkinan dewasa). Ganti semuanya dengan foto asli sekolah (izin wajah anak). → *Status terkini*
+- [ ] Subtitle tiap poin Program (mis. "Dibiasakan bersama di sekolah") adalah rumusan saya; cocokkan dengan kegiatan sebenarnya. → *Status terkini*
+- [ ] Angka di bawah "Mengapa memilih": hanya "17 tahun" yang pasti; siswa aktif, guru, alumni masih "XX+". → *Status terkini*
+- [ ] "Bukan SD Islam": kata "Islam" dihapus dari footer dan judul tab browser. Deskripsi meta di layout.tsx masih menyebut "integrasi nilai keislaman" (dari website lama): putuskan dipakai atau tidak. Cek juga bagian lain yang menyebut keislaman (Tahfidz, shalat, mushola adalah fakta program, bukan label sekolah). → *Status terkini*
+- [x] Brosur: `site.brosurHref` kosong, tombol di CTA/asisten sementara meminta brosur via WhatsApp. Isi path PDF bila sudah ada. *(selesai: brosur SPMB 2027/2028 terpasang)*
+- [ ] Asisten "Bintang": basis pengetahuan (`kb` di AskWidget.tsx) hanya berisi fakta yang ada di data. Tambahkan entri saat ada data baru (jam sekolah, seragam, antar-jemput, katering, UKS belum ada datanya). → *Status terkini*
 - [x] Section "Jenjang" dihapus; tautan unit tetap di footer.
 
 ## Putaran 8 (versi English, brosur, asisten)
 
-- [ ] **Teks sekarang ada di `src/content/id.ts` dan `src/content/en.ts`** (bukan lagi di `site.ts`; `site.ts` hanya kontak, tautan, angka). Semua file dan data di checklist di atas yang menyebut `site.ts` untuk teks (berita, FAQ, prestasi, testimoni, fasilitas, galeri, portal) kini ada di file `content`. Satu entri = satu objek utuh (teks + foto + ikon), bentuk yang kelak mudah diisi dari panel admin.
-- [ ] **Terjemahan English adalah tulisan saya** (bukan penutur asli/sekolah). Minta guru bahasa Inggris atau tim English Now membaca ulang, terutama: hero ("Taqwa (devout), Cerdas (smart), Kreatif (creative)"), nama program, FAQ, dan deskripsi meta.
-- [ ] Toggle ID/EN di navbar pindah halaman: `/` (Indonesia) dan `/en` (English). Tautan hreflang sudah dipasang di metadata. Domain dasar: `NEXT_PUBLIC_SITE_URL` (default https://sdalfacentauri.sch.id); isi di Vercel bila domain berbeda.
-- [ ] **Brosur**: tombol CTA sekarang "Unduh brosur" langsung ke PDF. `public/brosur-sd-alfa-centauri.pdf` dan `-en.pdf` adalah placeholder; timpa dengan brosur asli (nama file sama, atau ubah `site.brosur`).
-- [ ] **Foto kosong**: foto Pexels kadang tidak termuat (blok jaringan/hotlink). Jalankan `npm run fetch-stock` di komputer berinternet untuk mengunduh semuanya ke `public/images/stock/` lalu commit; situs memakai berkas lokal lebih dulu. Itu pun hanya penampung: ganti dengan foto asli sekolah. Placeholder yang gagal termuat kini lebih rapi (label kegiatan di atas gradien).
-- [ ] Asisten: nama "Bintang" dihapus. Tombol kanan bawah memakai logo bintang dengan balon sapaan kecil ("Halo! Ada yang bisa kami bantu?" / "Hi! How can we help?"). Basis jawaban: `assistant.kb` di `src/content/*.ts`, bukan baca dari tampilan halaman.
-- [ ] Deskripsi meta (`meta.description` di id.ts) masih menyebut "integrasi nilai keislaman": pertahankan atau hapus? (sekolah bukan "SD Islam")
+- [x] **Teks sekarang ada di `src/content/id.ts` dan `src/content/en.ts`** (bukan lagi di `site.ts`; `site.ts` hanya kontak, tautan, angka). Semua file dan data di checklist di atas yang menyebut `site.ts` untuk teks (berita, FAQ, prestasi, testimoni, fasilitas, galeri, portal) kini ada di file `content`. Satu entri = satu objek utuh (teks + foto + ikon), bentuk yang kelak mudah diisi dari panel admin. *(catatan)*
+- [ ] **Terjemahan English adalah tulisan saya** (bukan penutur asli/sekolah). Minta guru bahasa Inggris atau tim English Now membaca ulang, terutama: hero ("Taqwa (devout), Cerdas (smart), Kreatif (creative)"), nama program, FAQ, dan deskripsi meta. → *Status terkini*
+- [x] Toggle ID/EN di navbar pindah halaman: `/` (Indonesia) dan `/en` (English). Tautan hreflang sudah dipasang di metadata. Domain dasar: `NEXT_PUBLIC_SITE_URL` (default https://sdalfacentauri.sch.id); isi di Vercel bila domain berbeda. *(catatan; soal domain lihat Status terkini)*
+- [x] **Brosur**: tombol CTA sekarang "Unduh brosur" langsung ke PDF. `public/brosur-sd-alfa-centauri.pdf` dan `-en.pdf` adalah placeholder; timpa dengan brosur asli (nama file sama, atau ubah `site.brosur`). *(selesai: brosur SPMB 2027/2028 terpasang)*
+- [ ] **Foto kosong**: foto Pexels kadang tidak termuat (blok jaringan/hotlink). Jalankan `npm run fetch-stock` di komputer berinternet untuk mengunduh semuanya ke `public/images/stock/` lalu commit; situs memakai berkas lokal lebih dulu. Itu pun hanya penampung: ganti dengan foto asli sekolah. Placeholder yang gagal termuat kini lebih rapi (label kegiatan di atas gradien). → *Status terkini*
+- [x] Asisten: nama "Bintang" dihapus. Tombol kanan bawah memakai logo bintang dengan balon sapaan kecil ("Halo! Ada yang bisa kami bantu?" / "Hi! How can we help?"). Basis jawaban: `assistant.kb` di `src/content/*.ts`, bukan baca dari tampilan halaman. *(catatan)*
+- [ ] Deskripsi meta (`meta.description` di id.ts) masih menyebut "integrasi nilai keislaman": pertahankan atau hapus? (sekolah bukan "SD Islam") → *Status terkini*
 
 ## Putaran 9 (testimoni asli, sertifikat, foto sekolah)
 
-- [ ] **Testimoni**: 4 testimoni asli dengan foto. Teks Pak Zein sudah sesuai kiriman terbaru. Teks Pak Luthfi: kalimat terakhir di sumbernya masih janggal ("beberapa potensi yang tidak saat berinteraksi..."), jadi saya ringkas; minta kalimat utuhnya. Pastikan ada izin tertulis. Terjemahan English tulisan saya.
-- [ ] **Sertifikat akreditasi**: sudah dipasang (`public/images/sertifikat-akreditasi.jpg`); keterangan "Terakreditasi A (Unggul), nilai 95, berlaku sampai 31 Desember 2028" diambil dari sertifikat.
-- [ ] **Berita**: 3 berita pertama memakai judul dari website lama dan poster dipotong dari tangkapan layar (resolusi rendah, ±430px); ringkasan dan tanggal ("Sep 2026") saya tulis. Ganti dengan berita asli + foto resolusi penuh.
-- [ ] **Foto sekolah baru** menggantikan sebagian foto stok: kelas komputer (Ranah Cerdas, Ruang multimedia), pentas siswa (Ranah Kreatif, Pekan Kreativitas), perpustakaan (Reading Challenge), siswa olahraga (Olimpiade, pemetaan sementara), pembiasaan cuci piring (kartu galeri baru "Pembiasaan Karakter"). Pemetaan foto ke kegiatan adalah tebakan saya.
-- [ ] Foto munaqosyah dan prestasi belum teridentifikasi di lampiran; Munaqosyah di galeri masih foto stok. Prestasi belum memakai foto.
+- [ ] **Testimoni**: 4 testimoni asli dengan foto. Teks Pak Zein sudah sesuai kiriman terbaru. Teks Pak Luthfi: kalimat terakhir di sumbernya masih janggal ("beberapa potensi yang tidak saat berinteraksi..."), jadi saya ringkas; minta kalimat utuhnya. Pastikan ada izin tertulis. Terjemahan English tulisan saya. → *Status terkini*
+- [x] **Sertifikat akreditasi**: sudah dipasang (`public/images/sertifikat-akreditasi.jpg`); keterangan "Terakreditasi A (Unggul), nilai 95, berlaku sampai 31 Desember 2028" diambil dari sertifikat. *(selesai)*
+- [ ] **Berita**: 3 berita pertama memakai judul dari website lama dan poster dipotong dari tangkapan layar (resolusi rendah, ±430px); ringkasan dan tanggal ("Sep 2026") saya tulis. Ganti dengan berita asli + foto resolusi penuh. → *Status terkini*
+- [x] **Foto sekolah baru** menggantikan sebagian foto stok: kelas komputer (Ranah Cerdas, Ruang multimedia), pentas siswa (Ranah Kreatif, Pekan Kreativitas), perpustakaan (Reading Challenge), siswa olahraga (Olimpiade, pemetaan sementara), pembiasaan cuci piring (kartu galeri baru "Pembiasaan Karakter"). Pemetaan foto ke kegiatan adalah tebakan saya. *(diperbarui: sebagian besar sudah diganti foto Drive HUMAS, putaran 47–52)*
+- [x] Foto munaqosyah dan prestasi belum teridentifikasi di lampiran; Munaqosyah di galeri masih foto stok. Prestasi belum memakai foto. *(selesai: Munaqosyah dari Drive HUMAS, putaran 47–48)*
 
 ## Putaran 10 (testimoni ringkas, asisten lebih terlihat)
 
-- [ ] Testimoni kini tampil ringkas: satu kalimat sorotan (kutipan langsung dari teks orang tua, dipotong/diringkas sedikit untuk Pak Zein dan Pak Luthfi) + 2-3 poin kunci (`tags`, tulisan saya) + tombol "Baca selengkapnya" yang membuka teks penuh. Mohon orang tua yang bersangkutan setuju dengan sorotan dan poinnya.
-- [ ] Sapaan asisten berupa pertanyaan pendek (id.ts/en.ts `assistant.bubbles`); muncul bergantian maks 4 kali dan berhenti bila ditutup/dibuka.
-- [ ] Teks kotak FAQ dibuat formal ("Anda"). Asisten masih memakai "kamu"; samakan bila perlu.
+- [ ] Testimoni kini tampil ringkas: satu kalimat sorotan (kutipan langsung dari teks orang tua, dipotong/diringkas sedikit untuk Pak Zein dan Pak Luthfi) + 2-3 poin kunci (`tags`, tulisan saya) + tombol "Baca selengkapnya" yang membuka teks penuh. Mohon orang tua yang bersangkutan setuju dengan sorotan dan poinnya. → *Status terkini*
+- [x] Sapaan asisten berupa pertanyaan pendek (id.ts/en.ts `assistant.bubbles`); muncul bergantian maks 4 kali dan berhenti bila ditutup/dibuka. *(catatan)*
+- [ ] Teks kotak FAQ dibuat formal ("Anda"). Asisten masih memakai "kamu"; samakan bila perlu. → *Status terkini*
 
 ## Putaran 11 (feedback UI)
 
-- [ ] Testimoni: kalimat sorotan kini dipotong pendek dari kalimat asli orang tua (mis. "Sekolah sebagai rumah kedua bagi putri kami"), dengan frasa kunci berwarna; bullet dihapus. Mohon konfirmasi masing-masing orang tua.
-- [ ] Galeri: tiap kegiatan bisa punya beberapa foto (`more` di `galeri` id.ts). Baru Reading Challenge dan Pekan Kreativitas yang punya lebih dari satu foto; tambahkan foto serupa lain agar tiap kartu jadi album yang bisa digeser.
-- [ ] Berita: judul mockup disamakan panjangnya; tanggal ("Sep/Okt 2026") hanya contoh.
+- [ ] Testimoni: kalimat sorotan kini dipotong pendek dari kalimat asli orang tua (mis. "Sekolah sebagai rumah kedua bagi putri kami"), dengan frasa kunci berwarna; bullet dihapus. Mohon konfirmasi masing-masing orang tua. → *Status terkini*
+- [x] Galeri: tiap kegiatan bisa punya beberapa foto (`more` di `galeri` id.ts). Baru Reading Challenge dan Pekan Kreativitas yang punya lebih dari satu foto; tambahkan foto serupa lain agar tiap kartu jadi album yang bisa digeser. *(catatan)*
+- [ ] Berita: judul mockup disamakan panjangnya; tanggal ("Sep/Okt 2026") hanya contoh. → *Status terkini*
 
 ## Putaran 12 (Des 2026: tema space + perbaikan tampilan laptop)
 
 - [x] ~~**Tema space**: nama planet hanya dekorasi di hero (orrery).~~ Orrery diganti di putaran 13. Nama kelas tidak ditulis di situs (keputusan: "hanya tema visual").
 - [x] **Bug laptop** (bento terpotong, fasilitas, berita menabrak FAQ, lokasi terpotong): penyebabnya tinggi tetap berbasis layar (`lg:h-[min(..., calc(100svh-..))]`) + `overflow-hidden`. Semua diganti tinggi mengikuti isi. Dicek di 1280×650, 1366×657, 1440×780, 1536×730, 1920×960, 1024×700, 390×844.
-- [ ] **Section "Mengapa memilih" dilebur jadi "Alfa Centauri dalam angka"** (`angka` di content). Pasti: 17 tahun (dihitung otomatis dari 2009), Akreditasi A nilai 95, 11 ekskul. Masih `XX+`: siswa aktif, guru & tendik, prestasi, alumni. Kartu "Bisa kami bantu?" dihapus (disetujui). **Kemitraan bimbel SSC** dipindah ke daftar program tab Cerdas (tanpa logo; isi `ssc.href` bila ada tautan).
-- [ ] Kalimat "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami." adalah tulisan saya.
-- [ ] **Program Cerdas**: Reading Challenge dihapus. "Gakko Tosho" (dulu salah ditulis "budaya literasi") dan "Surala" digabung jadi **"Matematika Gakko Tosho & Surala"** = buku matematika dari penerbit Jepang Gakko Tosho (seri *Belajar Bersama Temanmu Matematika*, Kurikulum Merdeka) + e-learning matematika Surala (Surala Ninja!, SuRaLa Net). Konfirmasi rumusan resminya.
-- [ ] Tagline tab Cerdas diganti jadi "Bernalar, berhitung, dan berkarya dengan teknologi." (tulisan saya; "literasi" dihapus karena Reading Challenge tidak ada lagi).
+- [ ] **Section "Mengapa memilih" dilebur jadi "Alfa Centauri dalam angka"** (`angka` di content). Pasti: 17 tahun (dihitung otomatis dari 2009), Akreditasi A nilai 95, 11 ekskul. Masih `XX+`: siswa aktif, guru & tendik, prestasi, alumni. Kartu "Bisa kami bantu?" dihapus (disetujui). **Kemitraan bimbel SSC** dipindah ke daftar program tab Cerdas (tanpa logo; isi `ssc.href` bila ada tautan). → *Status terkini*
+- [ ] Kalimat "Sejak 12 Juli 2009, Bumi sudah {n} kali mengelilingi Matahari bersama kami." adalah tulisan saya. → *Status terkini*
+- [ ] **Program Cerdas**: Reading Challenge dihapus. "Gakko Tosho" (dulu salah ditulis "budaya literasi") dan "Surala" digabung jadi **"Matematika Gakko Tosho & Surala"** = buku matematika dari penerbit Jepang Gakko Tosho (seri *Belajar Bersama Temanmu Matematika*, Kurikulum Merdeka) + e-learning matematika Surala (Surala Ninja!, SuRaLa Net). Konfirmasi rumusan resminya. → *Status terkini*
+- [ ] Tagline tab Cerdas diganti jadi "Bernalar, berhitung, dan berkarya dengan teknologi." (tulisan saya; "literasi" dihapus karena Reading Challenge tidak ada lagi). → *Status terkini*
 - [x] Galeri: kartu "Reading Challenge" diganti judulnya jadi "Perpustakaan" (foto tetap). Dibiarkan; galeri akan diganti sekolah.
-- [ ] **Ekskul 11**: Pramuka, Tahsin, Robotik, Komik, Menari, Renang, Futsal, Badminton, Panahan, Karate, Pencak Silat. "Menari" masih dari transkrip lama: pastikan masih ada.
-- [ ] **LSU → LSSC** (Learning Support & Stimulation Center): judul "Kegiatan pendampingan" kini h3 besar + kalimat penjelas (tulisan saya: "Latihan motorik, keseimbangan, dan konsentrasi lewat kegiatan sehari-hari.").
-- [ ] **Prestasi** per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN). Semua angka tampil `XX` dan isian lomba masih contoh bertanda [ ].
-- [ ] **Section Guru & staf (baru)**: semua kartu placeholder (`guru` di content). Manajemen tanpa pills; Guru: Guru Kelas / Guru Mapel / Guru LSSC; Staf: Caraka / Security / Staf IT, Kepegawaian & Perpustakaan / Staf TU & Keuangan. Isi nama, jabatan, foto potret 4:5 di `public/images/guru/`. Pastikan izin foto. Label "Guru Mapel" (permintaan: "guru MP") bisa diganti.
+- [x] **Ekskul 11**: Pramuka, Tahsin, Robotik, Komik, Menari, Renang, Futsal, Badminton, Panahan, Karate, Pencak Silat. "Menari" masih dari transkrip lama: pastikan masih ada. *(selesai: Menari dipastikan ada)*
+- [ ] **LSU → LSSC** (Learning Support & Stimulation Center): judul "Kegiatan pendampingan" kini h3 besar + kalimat penjelas (tulisan saya: "Latihan motorik, keseimbangan, dan konsentrasi lewat kegiatan sehari-hari."). → *Status terkini*
+- [ ] **Prestasi** per ranah: Taqwa (lomba keagamaan), Cerdas (akademik, OSN), Kreatif (seni & olahraga, FLS2N, O2SN). Semua angka tampil `XX` dan isian lomba masih contoh bertanda [ ]. → *Status terkini*
+- [x] **Section Guru & staf (baru)**: semua kartu placeholder (`guru` di content). Manajemen tanpa pills; Guru: Guru Kelas / Guru Mapel / Guru LSSC; Staf: Caraka / Security / Staf IT, Kepegawaian & Perpustakaan / Staf TU & Keuangan. Isi nama, jabatan, foto potret 4:5 di `public/images/guru/`. Pastikan izin foto. Label "Guru Mapel" (permintaan: "guru MP") bisa diganti. *(selesai: 61 dari 61 guru & staf, putaran 19)*
 - [x] **Testimoni**: gaya baru gabungan dua referensi. Lima bintang hanya hiasan (disetujui), tanpa angka "5,0".
-- [ ] Judul testimoni "Cerita mereka, tentang sekolah." diambil dari referensi.
+- [ ] Judul testimoni "Cerita mereka, tentang sekolah." diambil dari referensi. → *Status terkini*
 - [x] ~~Font: Bricolage Grotesque (judul) + Poppins (teks).~~ Diganti di putaran 13. Font brand "Funtastic" tidak dipakai (berbayar/tidak tersedia di npm); bisa dipasang bila sekolah punya berkas lisensinya.
 
 ## Putaran 13 (Des 2026: hero foto besar, font, seksi angka, aksen space berwarna)
 
 - [x] **Brosur**: `public/brosur-spmb-sd-alfa-centauri-2027-2028.pdf` (6 halaman dari zip SPMB 2027-2028, 2,5 MB). Brosur lama dihapus. Belum ada versi English: tombol di `/en` memberi tahu bahwa brosurnya berbahasa Indonesia. Bila ada brosur EN, isi `site.brosur.en` di `src/lib/site.ts`.
-- [ ] **Font judul: Rubik Black (900)**, dipilih paling mirip "Funtastic" Canva dari tangkapan layar (bulat, tebal, rapat). Teks tetap Poppins. Untuk mengganti: ubah `--font-display` di `src/app/globals.css` (bila sekolah punya berkas lisensi Funtastic untuk web, taruh di `public/fonts/` dan daftarkan dengan `@font-face`).
-- [ ] **Hero**: foto siswa besar (potongan tanpa latar dari `siswa-olahraga.jpg`) + langit animasi (bintang berkelip, bintang jatuh, roket lepas landas tiap 14 detik, bulan, satelit, UFO, astronot). Foto **sementara**: ganti dengan foto baru. Cara: foto potret siswa resolusi tinggi → hapus latar (remove.bg / Canva) → simpan PNG/WebP transparan ±1000 px lebar sebagai `public/images/hero-siswa-cutout.webp` (+ versi kecil `-sm.webp` ±560 px). Jika rasio foto beda, ubah `aspect-[954/868]` di `src/components/Hero.tsx`.
+- [x] **Font judul: Rubik Black (900)**, dipilih paling mirip "Funtastic" Canva dari tangkapan layar (bulat, tebal, rapat). Teks tetap Poppins. Untuk mengganti: ubah `--font-display` di `src/app/globals.css` (bila sekolah punya berkas lisensi Funtastic untuk web, taruh di `public/fonts/` dan daftarkan dengan `@font-face`). *(catatan)*
+- [x] **Hero**: foto siswa besar (potongan tanpa latar dari `siswa-olahraga.jpg`) + langit animasi (bintang berkelip, bintang jatuh, roket lepas landas tiap 14 detik, bulan, satelit, UFO, astronot). Foto **sementara**: ganti dengan foto baru. Cara: foto potret siswa resolusi tinggi → hapus latar (remove.bg / Canva) → simpan PNG/WebP transparan ±1000 px lebar sebagai `public/images/hero-siswa-cutout.webp` (+ versi kecil `-sm.webp` ±560 px). Jika rasio foto beda, ubah `aspect-[954/868]` di `src/components/Hero.tsx`. *(tidak berlaku lagi: hero memakai foto "Tawa bersama", putaran 42–48)*
 - [x] Parallax mouse di hero dihapus; parallax di CTA dikurangi ±3×.
 - [x] Chip "Terakreditasi A" kecil di kanan bawah hero (desktop), di bawah tombol (HP).
-- [ ] **Seksi angka** berganti judul **"Catatan perjalanan kami"** (tulisan saya). Isi: Akreditasi A (95), **20 murid maksimal per kelas** dan **gratis bimbel SSC** (keduanya dari brosur 2027-2028), lalu siswa aktif, guru & tendik, alumni masih `XX+`. Ekskul dikeluarkan dari seksi ini. Kalimat "17 kali mengelilingi Matahari" kini di bawah grafik orbit.
-- [ ] **Program Taqwa**: ditambah kotak "7 karakter yang dibiasakan setiap hari": Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat (dari brosur). Pastikan urutan/rumusan sesuai sekolah.
-- [ ] **Cerdas**: "Matematika Gakko Tosho & Surala Math" dan "Gratis bimbel SSC" (rumusan brosur). Konfirmasi.
-- [ ] **Ekskul**: konsep lama kembali (grid bisa diklik + tampilan foto). **6 foto stok sementara** dari Pexels: Tahsin, Komik, Badminton, Panahan, Karate, Pencak Silat (`px(...)` di `src/content/id.ts`). Ganti dengan foto kegiatan sekolah.
-- [ ] **Prestasi**: tata letak lama kembali (angka besar kiri). Angka total `XX+` menunggu data (jawaban: "belum pasti"; 120+ tidak dipakai).
-- [ ] **Guru & staf**: kartu "awak misi" (helm berwarna per tab). Foto potret masih menyusul.
+- [ ] **Seksi angka** berganti judul **"Catatan perjalanan kami"** (tulisan saya). Isi: Akreditasi A (95), **20 murid maksimal per kelas** dan **gratis bimbel SSC** (keduanya dari brosur 2027-2028), lalu siswa aktif, guru & tendik, alumni masih `XX+`. Ekskul dikeluarkan dari seksi ini. Kalimat "17 kali mengelilingi Matahari" kini di bawah grafik orbit. → *Status terkini*
+- [ ] **Program Taqwa**: ditambah kotak "7 karakter yang dibiasakan setiap hari": Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat (dari brosur). Pastikan urutan/rumusan sesuai sekolah. → *Status terkini*
+- [ ] **Cerdas**: "Matematika Gakko Tosho & Surala Math" dan "Gratis bimbel SSC" (rumusan brosur). Konfirmasi. → *Status terkini*
+- [ ] **Ekskul**: konsep lama kembali (grid bisa diklik + tampilan foto). **6 foto stok sementara** dari Pexels: Tahsin, Komik, Badminton, Panahan, Karate, Pencak Silat (`px(...)` di `src/content/id.ts`). Ganti dengan foto kegiatan sekolah. → *Status terkini*
+- [ ] **Prestasi**: tata letak lama kembali (angka besar kiri). Angka total `XX+` menunggu data (jawaban: "belum pasti"; 120+ tidak dipakai). → *Status terkini*
+- [x] **Guru & staf**: kartu "awak misi" (helm berwarna per tab). Foto potret masih menyusul. *(selesai: 61 dari 61 guru & staf, putaran 19)*
 - [x] **Testimoni** ala TK: potret kapsul di tengah, kartu teks di kiri/kanan sesuai posisi foto, muat satu layar laptop. Bug oval→kotak diperbaiki (potret selalu kapsul). Kutipan panjang dipotong 2 baris + "Baca selengkapnya"; rotasi otomatis berhenti saat kutipan dibuka.
 - [x] Transisi warna antar-seksi menyambung (warna bawah satu seksi = warna atas seksi berikutnya). Galeri: senja → malam nebula → pagi.
 - [x] Aksen space berwarna: roket merah-putih, astronot, alien di UFO, planet bercincin (oranye, koral, hijau), satelit, komet. Semua dekorasi `aria-hidden` dan berhenti bergerak bila "kurangi gerakan" aktif.
@@ -180,16 +222,16 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **Malam hanya tersisa** di Galeri dan CTA/footer (sesuai keputusan). Hero = langit siang dengan awan bergerak, sinar matahari, deret awan ke seksi Tentang. Angka = langit siang + lencana mainan. LSSC = hijau rumput dengan tepi bukit. Ekskul = panel biru mainan. Prestasi = panel kuning.
 - [x] **Aset 3D ChatGPT** (lembar gaya Tahap 1A + roket 1B) dipotong ke `public/toys/*.webp` dan dipakai di hero dan seksi lain lewat komponen `Toy` (`src/components/space/Toy.tsx`). Alien sengaja jingga (bukan hijau).
 - [x] Karakter/logo film tidak dipakai (hak cipta Disney/Pixar); semua aset orisinal.
-- [ ] **Sprite sheet (Tahap 2)**: komponen `Sprite` + `scripts/sprite_sheet.py` sudah siap untuk animasi frame-per-frame (api roket, alien berkedip, astronot melambai) begitu file dari ChatGPT dikirim.
-- [ ] **Data guru & foto**: folder foto (latar hijau, siap dipotong) sudah terbaca dari OneDrive. Spreadsheet daftar guru (OneDrive Bu Risa) belum bisa dibuka dari akun ini.
+- [x] **Sprite sheet (Tahap 2)**: komponen `Sprite` + `scripts/sprite_sheet.py` sudah siap untuk animasi frame-per-frame (api roket, alien berkedip, astronot melambai) begitu file dari ChatGPT dikirim. *(selesai: sprite api roket, astronot, burung, kupu-kupu terpasang)*
+- [x] **Data guru & foto**: folder foto (latar hijau, siap dipotong) sudah terbaca dari OneDrive. Spreadsheet daftar guru (OneDrive Bu Risa) belum bisa dibuka dari akun ini. *(selesai: putaran 19)*
 
 ## Putaran 16 (Des 2026: sprite ChatGPT + data Manajemen)
 
 - [x] **Sprite sheet Tahap 2** terpasang (`public/sprites/`): alien berkedip & melambai (hero, Testimoni, FAQ), astronot melambai (hero, Angka, Guru, Lokasi), api roket berkedip (roket hero). Komponen `Sprite` mendukung urutan `seq` (diam lama, berkedip cepat, melambai dua kali) tanpa menggandakan frame.
 - [x] **Manajemen (11 orang)** dari CSV "Data Guru dan Karyawan SD Alfa Centauri": nama + jabatan, urutan sesuai CSV (QA paling atas). Singkatan "Wakasek" ditulis lengkap di kartu ("Wakil Kepala Sekolah Bidang ..."); "Staff Wk." menjadi "Staf Wakasek". Mohon dicek.
 - [x] Foto 3 orang sudah tampil (latar hijau dihapus, wajah di helm biru): Eka Fransisca Yulianie, Devi Febriyani, Nita Puspitasari. Skrip: `scripts/guru_portrait.py`.
-- [ ] **Foto 8 orang lainnya belum bisa diambil**: file aslinya 7–8 MB, sedangkan koneksi OneDrive hanya bisa membuka gambar ≤ 5 MB. Perlu versi lebih kecil (≤ 5 MB, mis. diekspor 2000 px) atau file dikirim langsung.
-- [ ] **Tab Guru & Staf** masih placeholder: CSV hanya berisi Manajemen. Perlu daftar guru (Guru Kelas / Guru Mapel / Guru LSSC) dan staf (Caraka / Security / IT-Kepegawaian-Perpustakaan / TU-Keuangan).
+- [x] **Foto 8 orang lainnya belum bisa diambil**: file aslinya 7–8 MB, sedangkan koneksi OneDrive hanya bisa membuka gambar ≤ 5 MB. Perlu versi lebih kecil (≤ 5 MB, mis. diekspor 2000 px) atau file dikirim langsung. *(selesai: putaran 19)*
+- [x] **Tab Guru & Staf** masih placeholder: CSV hanya berisi Manajemen. Perlu daftar guru (Guru Kelas / Guru Mapel / Guru LSSC) dan staf (Caraka / Security / IT-Kepegawaian-Perpustakaan / TU-Keuangan). *(selesai: putaran 19)*
 
 ## Putaran 17 (Des 2026: Guru & Staf lengkap, ikon ekskul 3D)
 
@@ -198,10 +240,10 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Kelompok besar dibuka bertahap: 6 kartu di HP, 10 di layar lebar, lalu tombol "Lihat semua".
 - [x] Angka "guru dan tenaga kependidikan" kini **61** (orang unik di spreadsheet), bukan "XX+".
 - [x] **Foto 11 orang** tampil di helm biru. Foto berlatar dinding putih (subfolder Pak Ihza/Bu Tria, Pak Syahrul/Bu Huri) dipotong otomatis dengan model rembg di `scripts/guru_portrait.py`.
-- [ ] **Foto 50 orang lainnya** menunggu: file asli 6–9 MB (batas koneksi OneDrive 5 MB). Jalur: unduh folder dari SharePoint ke Mac (Downloads/foto-guru), lalu diproses lewat koneksi Mac. Tidak dipakai: 5 foto orang yang tidak ada di daftar TP 2026/2027 (Andri, Hasanah, Nida Trihartini, Renitha, Ulfie).
+- [x] **Foto 50 orang lainnya** menunggu: file asli 6–9 MB (batas koneksi OneDrive 5 MB). Jalur: unduh folder dari SharePoint ke Mac (Downloads/foto-guru), lalu diproses lewat koneksi Mac. Tidak dipakai: 5 foto orang yang tidak ada di daftar TP 2026/2027 (Andri, Hasanah, Nida Trihartini, Renitha, Ulfie). *(selesai: putaran 19)*
 - [x] **Ikon ekskul 3D (Tahap 3 ChatGPT)** menggantikan ikon garis: 11 kegiatan + kamera untuk "Lihat semua foto" (`public/ekskul/`, dipotong `scripts/slice_grid.py`).
 - [x] Aksesibilitas mode foto ekskul: rel foto bisa difokus keyboard; teks alt tidak lagi dobel dengan label.
-- [ ] Prompt ChatGPT berikutnya (t4 Program, t5 LSSC, t6 fasilitas kelas, t7 sprite bintang) sudah diberikan; pasang begitu file dikirim.
+- [x] Prompt ChatGPT berikutnya (t4 Program, t5 LSSC, t6 fasilitas kelas, t7 sprite bintang) sudah diberikan; pasang begitu file dikirim. *(selesai: aset t4–t7 terpasang atau disimpan (lihat panduan aset))*
 
 ## Putaran 18 (Des 2026, kerja malam: aset ChatGPT t4-t7, cari guru, SEO, kecepatan, bug)
 
@@ -216,7 +258,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] sitemap.xml (versi ID/EN saling tertaut), robots.txt, manifest + ikon aplikasi (192/512/maskable), apple-touch-icon.
 - [x] Data terstruktur schema.org `ElementarySchool`: nama, alamat, telepon, email, Instagram, tanggal berdiri.
 - [x] Halaman 404 bertema (dua bahasa). Warna bilah browser HP = biru langit hero.
-- [ ] **Domain**: alamat situs otomatis mengikuti domain produksi Vercel. Bila `sdalfacentauri.sch.id` sudah diarahkan ke Vercel, pasang sebagai domain produksi di Vercel; metadata ikut berpindah saat build berikutnya.
+- [ ] **Domain**: alamat situs otomatis mengikuti domain produksi Vercel. Bila `sdalfacentauri.sch.id` sudah diarahkan ke Vercel, pasang sebagai domain produksi di Vercel; metadata ikut berpindah saat build berikutnya. → *Status terkini*
 
 **Kecepatan** (Lighthouse HP: 74 → 85; desktop 98; Aksesibilitas 100, SEO 100)
 - [x] Foto siswa hero langsung terlihat (animasi naik tanpa memudar).
@@ -231,11 +273,11 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Dicek bersih: tidak ada error JS/hidrasi, ID ganda, tautan anchor mati, tombol tanpa nama; 0 animasi berjalan saat "kurangi gerakan"; tidak ada sisa bahasa Indonesia di halaman EN.
 
 **Masih isian contoh (perlu data asli dari sekolah)**
-- [ ] Prestasi: daftar lomba "[Lomba tahfidz], tingkat kota, 20XX" dan total "XX+".
-- [ ] Angka: siswa aktif dan alumni masih "XX+".
-- [ ] Berita: 4 berita contoh (tautan "#").
-- [ ] Foto fasilitas & 6 ekskul masih foto stok Pexels.
-- [ ] Foto 50 guru/staf: siapkan folder `Downloads/foto-guru` lalu Add folder di aplikasi Claude; `scripts/guru_batch.py` memproses semuanya sekaligus.
+- [ ] Prestasi: daftar lomba "[Lomba tahfidz], tingkat kota, 20XX" dan total "XX+". → *Status terkini*
+- [ ] Angka: siswa aktif dan alumni masih "XX+". → *Status terkini*
+- [ ] Berita: 4 berita contoh (tautan "#"). → *Status terkini*
+- [ ] Foto fasilitas & 6 ekskul masih foto stok Pexels. → *Status terkini*
+- [x] Foto 50 guru/staf: siapkan folder `Downloads/foto-guru` lalu Add folder di aplikasi Claude; `scripts/guru_batch.py` memproses semuanya sekaligus. *(selesai: putaran 19)*
 
 ## Putaran 19 (7 Des 2026: masukan hero, guru ala TK, CTA & footer, 61 foto)
 
@@ -301,8 +343,8 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Dicek: build & lint bersih, axe 0 pelanggaran (ID/EN, desktop/HP, semua keadaan tab), tidak ada luapan horizontal di 9 ukuran layar, tidak ada error konsol.
 - [x] Hemat baterai: animasi berulang (melayang, berkedip, sprite) hanya berjalan di bagian yang terlihat; kanvas langit hero ±30 fps di luar penerbangan roket. Kerja "style & layout" di HP turun ±25%.
 - [x] "Kurangi gerakan": daftar guru yang digulir ke samping bisa difokus & digulir dengan keyboard.
-- [ ] Kecepatan HP (Lighthouse simulasi) ±86–91, masih berubah-ubah antar-pengukuran; LCP nyata (tanpa simulasi) ±0,3 dtk.
-- [ ] **Pilihan bingkai kartu guru**: terpasang A (kartu kru). Alternatif B (jendela lengkung) dan C (persegi penuh ala English Now) sudah dibuatkan contoh gambar; tinggal pilih bila ingin ganti.
+- [x] Kecepatan HP (Lighthouse simulasi) ±86–91, masih berubah-ubah antar-pengukuran; LCP nyata (tanpa simulasi) ±0,3 dtk. *(catatan)*
+- [x] **Pilihan bingkai kartu guru**: terpasang A (kartu kru). Alternatif B (jendela lengkung) dan C (persegi penuh ala English Now) sudah dibuatkan contoh gambar; tinggal pilih bila ingin ganti. *(catatan: tetap A (kartu kru))*
 
 ## Putaran 21 (8 Des 2026: foto, footer, CTA, video, burung)
 
@@ -316,7 +358,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 **CTA**
 - [x] Bintang tersenyum diganti **rasi Alfa Centauri yang menunjuk ke Gubuk Penceng** (rasi penunjuk arah selatan). Alfa Centauri digambar sebagai bintang ganda yang intinya saling mengorbit pelan.
-- [ ] **Pilih lambang CTA**: A rasi (terpasang), B bintang logo putih, C bintang mainan tanpa wajah. Contoh gambar sudah dikirim; ganti cukup di satu baris `CTA_EMBLEM` (Closing.tsx).
+- [x] **Pilih lambang CTA**: A rasi (terpasang), B bintang logo putih, C bintang mainan tanpa wajah. Contoh gambar sudah dikirim; ganti cukup di satu baris `CTA_EMBLEM` (Closing.tsx). *(selesai: bintang kembar versi awal dipilih)*
 - [x] Awan CTA kini menyeberangi langit (±40–60 detik sekali lintas) di jalur yang tidak melewati teks.
 
 **Lainnya**
@@ -330,21 +372,21 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] **Footer** disesuaikan dengan tema antariksa mainan, ide adegan berlapis yang hidup tetap: permukaan planet jingga berkawah (3 lapis, kilap plastik di tepi), awan mainan menyeberang di antara lapisan, planet biru kecil & kilau, pangkalan (kubah kaca, menara antena dengan lampu berkedip, piringan satelit bergoyang, bendera bintang), dan penjelajah (rover) berkokpit kaca yang melintas pelan. Bukit, pohon, sekolah, dan bus dilepas. Hak cipta di atas pita navy (seperti "angkasa" di bawah planet).
 - [x] **CTA**: rasi berlabel diganti; semua opsi kini tanpa tulisan. Terpasang A: roket mainan melayang di atas api yang berkedip dengan kepulan asap kecil ("siap meluncur"). Opsi lain: B planet bercincin dengan satelit mengorbit, C rasi Alfa Centauri tanpa label. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
 - [x] Perbaikan: elemen yang memakai animasi "melayang" kini diposisikan di pembungkus terpisah (animasi menimpa posisi tengah, membuat roket/planet bergeser).
-- [ ] Opsional: prompt t13 (set pangkalan mainan 3D) bila ingin rover & kubah bergaya mainan mengkilap seperti aset lain.
+- [x] Opsional: prompt t13 (set pangkalan mainan 3D) bila ingin rover & kubah bergaya mainan mengkilap seperti aset lain. *(tidak dilanjutkan)*
 
 ## Putaran 23 (8 Des 2026: aset pangkalan t13, bintang kembar kembali)
 
 - [x] **Footer** memakai aset mainan t13: rover (badan + 3 roda terpisah yang berputar, roda menutupi kaki pendarat), kubah kaca besar & kecil, menara antena (lampu merah berkedip lewat cahaya CSS), piringan satelit. Bendera & versi SVG lama dilepas. Permukaan planet tetap digambar kode (berlapis, menyesuaikan semua lebar layar).
 - [x] **CTA**: kembali ke **bintang kembar yang bergerak melingkar** (versi awal: bintang putih besar + bintang kuning kecil di cincin putus-putus, 14 detik/putaran), warnanya disesuaikan dengan latar biru siang. Roket/planet/rasi dilepas.
-- [ ] **Pilih varian bintang kembar**: A versi awal (terpasang), B dengan jejak cahaya, C bintang mainan 3D tanpa wajah. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx).
-- [ ] Opsional: prompt t14 (batu & kawah mainan) bila ingin permukaan planet lebih "mainan".
+- [x] **Pilih varian bintang kembar**: A versi awal (terpasang), B dengan jejak cahaya, C bintang mainan 3D tanpa wajah. Ganti di satu baris `CTA_EMBLEM` (Closing.tsx). *(selesai: versi awal (A) dipilih)*
+- [x] Opsional: prompt t14 (batu & kawah mainan) bila ingin permukaan planet lebih "mainan". *(tidak dilanjutkan)*
 
 ## Putaran 24 (8 Des 2026: footer "senja di padang")
 
 - [x] **Footer baru** (inspirasi: footer berlatar pemandangan nyata, Acme, Ironclad): padang berbukit pada jam emas, 5 lapis dengan perspektif udara (makin jauh makin pudar/kebiruan), cahaya keemasan di tepi bukit yang paling terang di dekat matahari, tekstur rumput halus, pohon-pohon jauh berkabut, dan butiran halus (grain) di seluruh footer supaya terasa seperti foto/cetakan.
 - [x] Gerak yang masuk akal: matahari & cahayanya mengikuti kursor dengan halus (desktop), awan tipis bergeser pelan, burung jauh meluncur dengan sayap melentur. Satu benda "ajaib" kecil: roket mainan berdiri di padang (tema mainan antariksa).
 - [x] Pangkalan antariksa (rover, kubah, menara, piringan) dilepas dari footer; asetnya tetap tersimpan di `public/toys/` bila nanti diperlukan.
-- [ ] Opsional: versi foto/3D yang lebih nyata (prompt t15) untuk menggantikan padang yang digambar kode.
+- [x] Opsional: versi foto/3D yang lebih nyata (prompt t15) untuk menggantikan padang yang digambar kode. *(tidak dilanjutkan (t15 ditolak))*
 
 ## Putaran 25 (8 Des 2026: footer lebih pendek, burung sprite)
 
@@ -461,7 +503,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] Planet hero (desktop) dikecilkan dan dipindah ke celah antara navbar dan kepala siswa.
 - [x] Teks alt hero (ID/EN) diperbarui sesuai foto baru.
 - [x] Ekskul: foto stok Pramuka & Badminton diganti foto siswa asli (DSC09780, DSC09750) yang dipotong dan ditaruh di atas foto gedung/halaman sekolah yang diburamkan: `public/images/ekskul-pramuka.jpg`, `ekskul-badminton.jpg`.
-- [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (folder aslinya untuk brosur).
+- [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (folder aslinya untuk brosur). → *Status terkini*
 
 ## Putaran 43 (10 Des 2026: perbaikan potongan hero, foto FAQ, testimoni)
 
@@ -474,7 +516,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [x] CTA (opsi B): dua siswa menunjuk ke atas (DSC09824 & DSC09832, folder *Kebutuhan Brosur*) berdiri di awan. Layar ≥1280 px: mengapit teks kiri-kanan; di bawahnya: berdampingan di bawah tombol (padding bawah section ditambah). Foto dipotong pas ke porsi badan yang tampil, ujung jari & topi utuh, tepi bawah memudar dan tertutup awan. File: `public/images/cta-siswa-kiri.webp`, `cta-siswa-kanan.webp`; ukuran/posisi di kelas `.cta-kid*` (globals.css). Balon & kilau kiri dinaikkan di ≥1280 px. Diuji 14 ukuran (320 s.d. 2560): tidak menindih teks/tombol/balon/planet, tanpa scroll samping.
 - [x] Roket hero & footer tidak lagi bisa menabrak burung: sebelum meluncur, posisi burung selama penerbangan diprediksi dari animasi CSS-nya (`src/lib/birds.ts`); bila lintasan roket (atau jejak asapnya) akan mengenai burung, peluncuran ditunda sampai burung lewat. Diuji kasus terburuk (burung tepat di titik silang): hero 1024/1440/1920, footer 390/768/1440; jarak terdekat selalu ≥31 px. Di HP burung footer terbang lambat, jadi roket footer kadang baru meluncur ±10–15 dtk setelah terlihat.
 - [x] Sapu bug: 0 error JS/hidrasi, 0 pelanggaran axe (normal & kurangi gerakan, ID/EN, 1440/390), tanpa scroll samping 320–1920 px, tumpang-tindih sama dengan hasil yang sudah diterima (awan Angka, gambar kartu Berita), foto yang tampil di layar semuanya termuat (foto guru di karusel dimuat tepat sebelum masuk layar).
-- [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (sekarang 5 siswa: hero 3, CTA 2, plus foto ekskul).
+- [ ] Konfirmasi izin orang tua untuk publikasi foto siswa di website (sekarang 5 siswa: hero 3, CTA 2, plus foto ekskul). → *Status terkini*
 
 ## Putaran 45 (10 Des 2026: dasar awan CTA tidak lagi terpotong rata)
 
@@ -484,7 +526,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 
 - [x] CTA: foto siswa kanan diganti DSC09821 (menghadap kamera; versi lama melirik ke samping). Lengan siswa yang menutupi lengan baju siswi di foto asli dipisahkan dengan masker warna kulit. Warna kedua foto diselaraskan dengan langit: lebih cerah, bayangan sedikit kebiruan, cahaya tepi tipis dari langit; sisa hijau/zaitun di tepi rompi dibersihkan; bayangan CSS ditipiskan. File baru `cta-siswa-kiri-v2.webp`, `cta-siswa-kanan-v2.webp` (file lama dihapus). Rumus tinggi `.cta-kid` memakai rasio terlebar 0,7789 supaya dua siswa tetap muat berdampingan di HP 320 px. Diuji 14 ukuran layar.
 - [x] Prestasi: angka "XX" di kartu Taqwa, Cerdas, Kreatif dihapus (kesiswaan belum punya rekap rapi). Angka tampil lagi otomatis bila `count` diisi di `src/content/id.ts`.
-- [ ] Prestasi: panel "Total prestasi XX+" masih menunggu keputusan (alasan yang sama, belum ada data).
+- [ ] Prestasi: panel "Total prestasi XX+" masih menunggu keputusan (alasan yang sama, belum ada data). → *Status terkini*
 - [x] Hero: sisa bayangan/hijau dibersihkan di putaran 48 (frame tetap).
 
 ## Putaran 47 (12 Des 2026: foto dari Drive HUMAS "Website SD Alfa Centauri 2026")
@@ -505,7 +547,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] "Pekan Kreativitas" diganti "Pekan Refleksi" (label foto Program Kreatif dan kartu Galeri; EN: Reflection Week). Karena daftar Kreatif sudah punya item "Pekan Refleksi", item hasil ganti nama yang dobel dihapus; daftar Kreatif kini 4 item.
 - [x] Foto Munaqosyah (Galeri): nama siswa di selempang wisuda dihapus (huruf putih di selempang diisi ulang dengan warna selempang); wajah, tangan, buku dan plakat tidak diubah. File baru `galeri-munaqosyah-wisuda.jpg`, file lama dihapus.
 - [x] Hero: foto yang sama (DSC09856, komposisi dan pose tidak berubah) dibersihkan menjadi `hero-siswa-tawa-v3.webp`: sisa latar setengah tembus dibuang (garis tipis di kiri hijab, bintik di sekitar ransel dan tali ransel), gumpal lantai putih di bawah ransel kanan dihapus, pantulan hijau di lengan anak kanan dan di tepi topi dikurangi, pinggiran putih di tepi celana dirapikan. Bagian buku dan ransel yang ikut tembus (gambar celana hijau di sampul, punggung buku hijau, logo GSE) diisi lagi dari foto asli sehingga tidak lagi terlihat kebiruan.
-- [ ] Hero: pilihan frame lain (pose anak tengah) ditunda; pengguna memilih tetap memakai frame sekarang.
+- [ ] Hero: pilihan frame lain (pose anak tengah) ditunda; pengguna memilih tetap memakai frame sekarang. → *Status terkini*
 - [x] Galeri Olimpiade: terpasang di putaran 49.
 - [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).
 
@@ -513,7 +555,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 
 - [x] `Olimpiade.HEIC` disalin ke OneDrive pengguna, diubah ke JPG resolusi penuh (3024×4032) lewat pratinjau OneDrive, lalu dipasang sebagai `galeri-olimpiade.jpg` (plafon dipotong, 1600 px). Salinan kerja di root OneDrive pengguna: `Olimpiade-untuk-website.HEIC` dan `Olimpiade-untuk-website.jpg` (boleh dihapus).
 - [x] Komponen `Photo` kini menerima `position` (titik fokus potongan) dan item Galeri boleh punya `pos`. Olimpiade memakai `pos: "50% 88%"`: di kartu melebar desktop (5:4) papan nama sekolah tuan rumah di dinding tidak ikut dan kaki siswa utuh.
-- [ ] Catatan: di kartu tegak (HP/tablet) dan saat diperbesar (4:5), papan "Elementary School Pribadi Bandung" (tempat lomba) tetap terlihat di atas, karena enam siswa berjajar tidak muat di potongan tegak tanpa bagian atas foto. Dibiarkan apa adanya; bisa disamarkan bila diminta.
+- [ ] Catatan: di kartu tegak (HP/tablet) dan saat diperbesar (4:5), papan "Elementary School Pribadi Bandung" (tempat lomba) tetap terlihat di atas, karena enam siswa berjajar tidak muat di potongan tegak tanpa bagian atas foto. Dibiarkan apa adanya; bisa disamarkan bila diminta. → *Status terkini*
 - [x] Tidak ada papan nama siswa yang terbaca (yang di kerah hanya lencana).
 - [x] `siswa-olahraga.jpg` (foto lama Olimpiade) dihapus karena tidak dipakai lagi.
 - [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).
@@ -522,7 +564,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 
 - [x] Folder Drive HUMAS "Taqwa-Cerdas-Kreatif" kini berisi `Taqwa.jpg` (Tasmi' Juz 30). Dipasang di kartu Program Taqwa sebagai `program-taqwa-tasmi.jpg` (1920 px; sisi kanan dipangkas sedikit supaya tulisan "TASMI' JUZ 30" tetap utuh di bingkai tegak desktop). Label foto: "Tasmi' Juz 30". Foto lama `munaqosyah.jpg` dihapus.
 - [x] Bingkai diukur: desktop ≥1280 px tegak (±0,54–0,56), di bawahnya 16:10. Tulisan spanduk, siswa yang membaca, dan mushaf di spanduk terlihat di semua ukuran.
-- [ ] Foto Cerdas dan Kreatif belum ada di folder itu (masih `kelas-komputer.jpg` dan `pentas-siswa.jpg`).
+- [ ] Foto Cerdas dan Kreatif belum ada di folder itu (masih `kelas-komputer.jpg` dan `pentas-siswa.jpg`). → *Status terkini*
 
 ## Putaran 51 (14 Des 2026: foto pecah di Ekskul dan Program)
 
@@ -530,5 +572,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Program Taqwa: potongan digeser supaya "TASMI' JUZ 30" utuh di bingkai tegak (`program-taqwa-tasmi-v2.jpg`).
 - [x] Program Cerdas: foto kelas komputer (sumber website lama, 1389×868) diperhalus ke 1920×1200 (`program-cerdas-komputer.jpg`). Tetap lebih lembut dari foto Drive karena sumbernya kecil. Kartu "Ruang multimedia" di Fasilitas masih memakai file lama.
 - [x] Ekskul Badminton: foto dilepas dulu (bukan dari Drive HUMAS); tampil sebagai kartu kosong sampai ada foto resmi.
-- [ ] Program Kreatif: `pentas-siswa.jpg` (1344×896, cahaya panggung hijau) menunggu pilihan pengganti.
-- [ ] Pencak Silat: file asli di Drive HUMAS hanya 1248×831, jadi masih sedikit lembut di desktop. Perlu file resolusi lebih besar.
+- [x] Program Kreatif: `pentas-siswa.jpg` (1344×896, cahaya panggung hijau) menunggu pilihan pengganti. *(selesai: diganti foto Tari dari Drive HUMAS, putaran 52)*
+- [ ] Pencak Silat: file asli di Drive HUMAS hanya 1248×831, jadi masih sedikit lembut di desktop. Perlu file resolusi lebih besar. → *Status terkini*
+
+## Putaran 52 (14 Des 2026: foto Kreatif, checklist dirapikan)
+
+- [x] Program Kreatif memakai foto Tari dari Drive HUMAS (`program-kreatif-tari.jpg`, 1920 px; label "Siswa menari"), pilihan B dari 4 opsi. Foto ini sama dengan foto ekskul Menari. `pentas-siswa.jpg` tetap dipakai di album Pekan Refleksi.
+- [x] Checklist dirapikan: butir yang sudah selesai dicentang dengan keterangan, butir terbuka dirangkum di *Status terkini* di atas.

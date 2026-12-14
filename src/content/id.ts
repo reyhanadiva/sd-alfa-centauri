@@ -133,7 +133,7 @@ export const id = {
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ],
         chips: undefined },
-      { key: "Kreatif", photo: "/images/pentas-siswa.jpg" as string | undefined, photoLabel: "Pekan Refleksi atau Expo", tagline: "Ruang untuk berkarya dan tampil.",
+      { key: "Kreatif", photo: "/images/program-kreatif-tari.jpg" as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
         items: [
           { icon: "reflect", title: "Pekan Refleksi", desc: "Waktu merefleksikan perjalanan belajar" },
           { icon: "parents", title: "Parents Day", desc: "Hari kebersamaan sekolah dan orang tua" },
