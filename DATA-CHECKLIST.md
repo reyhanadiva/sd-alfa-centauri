@@ -495,7 +495,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Ekskul: Pramuka, Menari (Tari), Panahan, Karate, Pencak Silat, Renang memakai foto Drive (`ekskul-*.jpg`). Renang diambil dari folder Galeri Kegiatan karena Galeri tidak punya kartu Renang. Panahan digeser sedikit supaya pemanah tetap di tengah di HP. Dua papan nama siswa yang terbaca di foto Pramuka disamarkan.
 - [x] Fasilitas: Internet, Proyektor, TV interaktif, AC, CCTV memakai foto Drive (`fasilitas-*.jpg`). Kelima foto aslinya tersimpan miring 90° (tulisan DAIKIN, imou, Ruijie, EPSON, papan tulis terbaca dari atas ke bawah; tag EXIF normal), jadi diputar tegak. Item baru "Perpustakaan" (EN: Library) ditambahkan karena fotonya ada di folder Fasilitas.
 - [x] Galeri: Perpustakaan, Munaqosyah, Fieldtrip memakai foto Drive. Kartu Taqwa di Program tetap foto lama (`munaqosyah.jpg`) karena folder Taqwa-Cerdas-Kreatif masih kosong.
-- [ ] Galeri Olimpiade: file di Drive berformat HEIC (`Olimpiade.HEIC`), tidak bisa diambil lewat konektor Microsoft 365. Perlu diunggah ulang sebagai JPG/PNG; sementara tetap foto lama.
+- [x] Galeri Olimpiade: file di Drive berformat HEIC (`Olimpiade.HEIC`). Terpasang di putaran 49.
 - [x] Foto Munaqosyah: nama siswa tercetak di selempang wisuda. Disamarkan di putaran 48.
 - [x] File lama yang tidak terpakai dihapus: `berita-karakter-bersih.jpg`, `berita-karakter-disiplin.jpg`, `berita-studi-tiru.jpg`, `berita-papan.jpg`, `ekskul-pramuka.jpg`, `perpustakaan.jpg`.
 - [x] Cek: 0 error JS, 0 gambar gagal dimuat, axe 0 pelanggaran (ID/EN, 1440/390).
@@ -506,5 +506,14 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Foto Munaqosyah (Galeri): nama siswa di selempang wisuda dihapus (huruf putih di selempang diisi ulang dengan warna selempang); wajah, tangan, buku dan plakat tidak diubah. File baru `galeri-munaqosyah-wisuda.jpg`, file lama dihapus.
 - [x] Hero: foto yang sama (DSC09856, komposisi dan pose tidak berubah) dibersihkan menjadi `hero-siswa-tawa-v3.webp`: sisa latar setengah tembus dibuang (garis tipis di kiri hijab, bintik di sekitar ransel dan tali ransel), gumpal lantai putih di bawah ransel kanan dihapus, pantulan hijau di lengan anak kanan dan di tepi topi dikurangi, pinggiran putih di tepi celana dirapikan. Bagian buku dan ransel yang ikut tembus (gambar celana hijau di sampul, punggung buku hijau, logo GSE) diisi lagi dari foto asli sehingga tidak lagi terlihat kebiruan.
 - [ ] Hero: pilihan frame lain (pose anak tengah) ditunda; pengguna memilih tetap memakai frame sekarang.
-- [ ] Galeri Olimpiade: foto HEIC sudah bisa dibuka sebagai pratinjau JPG di peramban, tetapi pemindahannya ke ruang kerja diblokir oleh mode otomatis. Perlu persetujuan pengguna atau HUMAS mengunggah ulang sebagai JPG. Sementara tetap foto lama.
+- [x] Galeri Olimpiade: terpasang di putaran 49.
+- [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).
+
+## Putaran 49 (14 Des 2026: foto Olimpiade dari HEIC)
+
+- [x] `Olimpiade.HEIC` disalin ke OneDrive pengguna, diubah ke JPG resolusi penuh (3024×4032) lewat pratinjau OneDrive, lalu dipasang sebagai `galeri-olimpiade.jpg` (plafon dipotong, 1600 px). Salinan kerja di root OneDrive pengguna: `Olimpiade-untuk-website.HEIC` dan `Olimpiade-untuk-website.jpg` (boleh dihapus).
+- [x] Komponen `Photo` kini menerima `position` (titik fokus potongan) dan item Galeri boleh punya `pos`. Olimpiade memakai `pos: "50% 88%"`: di kartu melebar desktop (5:4) papan nama sekolah tuan rumah di dinding tidak ikut dan kaki siswa utuh.
+- [ ] Catatan: di kartu tegak (HP/tablet) dan saat diperbesar (4:5), papan "Elementary School Pribadi Bandung" (tempat lomba) tetap terlihat di atas, karena enam siswa berjajar tidak muat di potongan tegak tanpa bagian atas foto. Dibiarkan apa adanya; bisa disamarkan bila diminta.
+- [x] Tidak ada papan nama siswa yang terbaca (yang di kerah hanya lencana).
+- [x] `siswa-olahraga.jpg` (foto lama Olimpiade) dihapus karena tidak dipakai lagi.
 - [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).

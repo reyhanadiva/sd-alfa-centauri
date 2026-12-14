@@ -268,9 +268,11 @@ export const id = {
       { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: "/images/galeri-fieldtrip.jpg" },
       { title: "Pekan Refleksi", caption: "Karya dan ide ananda tampil.", photo: "/images/tari-fls2n.jpg", more: ["/images/pentas-siswa.jpg"] },
       { title: "Expo", caption: "Pameran hasil belajar siswa.", photo: px(7868885) },
-      { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/siswa-olahraga.jpg" },
+      // Foto Drive HUMAS (Olimpiade.HEIC → JPG). `pos` menurunkan potongan di kartu melebar (5:4) supaya
+      // papan nama sekolah tuan rumah di dinding tidak ikut dan kaki siswa tetap utuh.
+      { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/galeri-olimpiade.jpg", pos: "50% 88%" },
       { title: "Pembiasaan Karakter", caption: "Mandiri dan bersih lewat kebiasaan sehari-hari.", photo: "/images/pembiasaan-bersih.jpg" },
-    ] as { title: string; caption: string; photo?: string; more?: string[] }[], // `more` = foto lain dari kegiatan yang sama (muncul saat kartu diklik)
+    ] as { title: string; caption: string; photo?: string; more?: string[]; pos?: string }[], // `more` = foto lain dari kegiatan yang sama (muncul saat kartu diklik); `pos` = titik fokus potongan foto
   },
 
   // Testimoni asli dari orang tua (dikirim Mas Reyhan, 29 Okt 2026). Pastikan sudah ada izin tertulis untuk dimuat.

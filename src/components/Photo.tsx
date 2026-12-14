@@ -19,6 +19,8 @@ type Props = {
   sizes: string;
   priority?: boolean;
   className?: string;
+  /** Titik fokus potongan (CSS object-position, mis. "50% 88%"). Kosong = tengah. */
+  position?: string;
 };
 
 const tones = [
@@ -30,7 +32,8 @@ const tones = [
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 // Induk harus `relative` dengan ukuran/aspect-ratio sendiri.
-export function Photo({ src, alt, label, sizes, priority, decorative = false, className = "" }: Props) {
+export function Photo({ src, alt, label, sizes, priority, decorative = false, className = "", position }: Props) {
+  const style = position ? { objectPosition: position } : undefined;
   // stage: urutan sumber yang dicoba untuk `src` ini (0 = pertama). Berganti src → mulai dari awal.
   const [st, setSt] = useState({ src, stage: 0 });
   const stage = st.src === src ? st.stage : 0;
@@ -65,7 +68,7 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
       )}
 
       {current && !remote && (
-        <Image key={stage} src={current} alt={alt} fill sizes={sizes} unoptimized={stage > 0} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} />
+        <Image key={stage} src={current} alt={alt} fill sizes={sizes} unoptimized={stage > 0} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} style={style} />
       )}
       {current && remote && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -78,6 +81,7 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
           referrerPolicy="no-referrer"
           onError={next}
           className={`absolute inset-0 size-full object-cover ${className}`}
+          style={style}
         />
       )}
     </>

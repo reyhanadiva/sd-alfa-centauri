@@ -87,7 +87,7 @@ export function Galeri({ lang }: { lang: Lang }) {
           className={`group/t relative isolate block w-full overflow-hidden rounded-xl bg-navy-800 text-left transition-opacity duration-500 group-has-[[data-card]:hover]/m:opacity-55 hover:!opacity-100 ${ratio[k % ratio.length]}`}
         >
           <span className="absolute inset-0 -z-20 transition-transform duration-[900ms] ease-brand group-hover/t:scale-[1.06]">
-            <Photo src={x.photo} alt="" label={x.title} decorative sizes="(min-width: 1024px) 300px, 48vw" />
+            <Photo src={x.photo} alt="" label={x.title} decorative sizes="(min-width: 1024px) 300px, 48vw" position={x.pos} />
           </span>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900/85 via-navy-900/5 to-transparent" />
           <span className="absolute inset-x-4 bottom-4 block">
@@ -183,7 +183,7 @@ export function Galeri({ lang }: { lang: Lang }) {
             >
               {album.map((ph, k) => (
                 <li key={k} className="relative size-full shrink-0 snap-center">
-                  <Photo src={ph} alt="" label={z.title} sizes="420px" className="-z-20" />
+                  <Photo src={ph} alt="" label={z.title} sizes="420px" className="-z-20" position={k === 0 ? z.pos : undefined} />
                 </li>
               ))}
             </ul>
