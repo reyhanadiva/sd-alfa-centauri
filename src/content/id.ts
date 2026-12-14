@@ -290,7 +290,7 @@ export const id = {
 
   // Foto berita dari folder Drive HUMAS "Website SD Alfa Centauri 2026/Berita" (Des 2026). Judul dari website lama; ringkasan dan tanggal masih tulisan ulang, tautan masih "#".
   berita: {
-    title: ["Kabar ", "sekolah"], sub: "Kabar kegiatan, prestasi, dan pengumuman dari sekolah.", all: "Semua berita", allHref: undefined as string | undefined /* TODO: isi alamat halaman semua berita */, featured: "Sorotan", aria: "Berita terbaru", photoLabel: "Foto berita",
+    title: ["Kabar ", "sekolah"], sub: "Kabar kegiatan, prestasi, dan pengumuman dari sekolah.", all: "Semua berita", featured: "Sorotan", aria: "Berita terbaru", photoLabel: "Foto berita",
     items: [
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-duta-bersih-rapi.webp" },
       { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-duta-disiplin.webp" },

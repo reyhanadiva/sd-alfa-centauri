@@ -14,7 +14,7 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin.
 - [ ] LSSC: layanan terapi, alur 3 langkah, kuota dan asesmen masuk, klaim "di bawah pengawasan psikolog".
 - [ ] Bimbel SSC: kelas, jadwal, biaya, arti "eksklusif", tautan (bila ada). Rumusan "Matematika Gakko Tosho & Surala Math".
-- [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Sejak putaran 53 tombol portal disembunyikan selama alamatnya masih "#", dan muncul lagi otomatis begitu `href` diisi (`portals` di `src/content/id.ts` dan `en.ts`).
+- [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Masih "#" (mockup; dikembalikan di putaran 54).
 - [ ] Telepon, WhatsApp, email masih aktif.
 - [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
 - [ ] Video profil: versi terbaru (yang sekarang unggahan 2022) dan izin embed.
@@ -30,7 +30,7 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
 - [ ] `siswa-membaca.jpg` (FAQ, album Perpustakaan) tampak siswa SMP.
 - [ ] Foto gedung (poster video profil) masih ada spanduk "Tahun Ajaran 2022/2023" di kiri bawah.
-- [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; halaman artikel belum ada. Sejak putaran 53 kartu tidak bisa diklik dan tombol "Semua berita" disembunyikan selama alamatnya kosong; isi `href` tiap berita dan `berita.allHref` supaya kembali jadi tautan.
+- [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; halaman artikel belum ada. Tautan masih "#" (mockup; dikembalikan di putaran 54).
 
 ### Izin dan keputusan
 - [ ] Izin orang tua untuk foto siswa di website (hero, CTA, ekskul, galeri, program).
@@ -594,3 +594,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Bug: ukuran gambar kekecilan di avatar testimoni, foto testimoni, roket footer, kartu & tampilan besar Galeri di HP.
 - [x] Tautan English Now memakai https.
 - [x] Cek: tsc & eslint bersih; build OK; 0 error/peringatan konsol (ID/EN, 1440/390); JSON-LD valid; tidak ada geser-samping di 18 lebar layar (320–2560 px, ID & EN); tidak ada aset 404; jangkar menu semua ada; axe 0 pelanggaran.
+
+## Putaran 54 (14 Des 2026: tautan "#" dikembalikan)
+
+- [x] Atas permintaan pengguna (situs masih mockup, nanti pindah ke server sekolah): tombol Portal, kartu berita, dan "Semua berita" kembali seperti semula dengan tautan "#". Logo tetap WebP.

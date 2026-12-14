@@ -254,7 +254,7 @@ export const en: Content = {
   },
 
   berita: {
-    title: ["School ", "news"], sub: "Updates on activities, achievements, and announcements from the school.", all: "All news", allHref: id.berita.allHref, featured: "Featured", aria: "Latest news", photoLabel: "News photo",
+    title: ["School ", "news"], sub: "Updates on activities, achievements, and announcements from the school.", all: "All news", featured: "Featured", aria: "Latest news", photoLabel: "News photo",
     items: mix(id.berita.items, [
       { cat: "Character", date: "Sep 2026", title: "Character Ambassadors for Cleanliness and Tidiness: This Simple Habit Matters at School", excerpt: "Keeping things clean and tidy may look simple in daily life, but the school practices and appreciates it." },
       { cat: "Character", date: "Sep 2026", title: "Discipline Character Ambassadors: Growing from Small Habits", excerpt: "Recognition for students who show disciplined character habits in their daily school life." },
