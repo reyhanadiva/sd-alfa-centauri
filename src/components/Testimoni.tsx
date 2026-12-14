@@ -173,7 +173,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
                   className={`relative block overflow-hidden rounded-full shadow-md transition-[width,height,filter,opacity] duration-500 ease-out ${on ? "border-4 border-white" : "grayscale opacity-70 group-hover:opacity-100 group-hover:grayscale-0"}`}
                   style={{ width: on ? AW : IW, height: on ? AH : IDLE_H[k % IDLE_H.length] }}
                 >
-                  <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="300px" />
+                  <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="360px" />
                 </span>
               </button>
             );
@@ -206,7 +206,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
         {/* Ponsel & tablet: potret aktif, deretan kapsul kecil, kartu di bawah */}
         <div className="mt-8 xl:hidden">
           <div className="relative isolate mx-auto h-[19rem] w-[15rem] overflow-hidden rounded-full border-4 border-white shadow-lift sm:h-[22rem] sm:w-[17rem]">
-            <Photo key={i} src={a.photo} alt="" label={ui.photoLabel} sizes="17rem" className="fade-in" />
+            <Photo key={i} src={a.photo} alt="" label={ui.photoLabel} sizes="360px" className="fade-in" />
           </div>
           <div role="tablist" aria-label={ui.pick} className="mt-5 flex items-end justify-center gap-3">
             {items.map((t, k) => {
@@ -226,7 +226,7 @@ export function Testimoni({ lang }: { lang: Lang }) {
                   onKeyDown={(e) => onKey(e, k, true)}
                   className={`relative h-16 w-11 overflow-hidden rounded-full transition ${on ? "ring-4 ring-brand-500" : "grayscale opacity-70"}`}
                 >
-                  <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="44px" />
+                  <Photo src={t.photo} alt="" label={ui.photoLabel} sizes="64px" />
                 </button>
               );
             })}

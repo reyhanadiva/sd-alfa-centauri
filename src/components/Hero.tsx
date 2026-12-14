@@ -65,7 +65,7 @@ function SubRanah({ text }: { text: string }) {
 
 /*
   Hero = foto besar + "langit siang mainan" beranimasi:
-  - Foto siswa asli (latarnya dihapus: public/images/hero-siswa-tawa-v3.webp, 3 siswa dari foto green screen
+  - Foto siswa asli (latarnya dihapus: public/images/hero-siswa-tawa-v4.webp, 3 siswa dari foto green screen
     "Kebutuhan Brosur" DSC09856, jarak antar-anak dirapatkan sedikit; v3 = sisa latar, gumpal lantai dan pantulan
     hijau dibersihkan, bagian buku/ransel yang ikut tembus diisi lagi dari foto asli). Ukurannya diatur kelas .hero-photo di globals.css:
     desktop setinggi ~78% hero tapi dibatasi ruang kosong di kanan judul; ponsel/tablet di bawah teks, dipusatkan.
@@ -130,7 +130,7 @@ export function Hero({ lang }: { lang: Lang }) {
       <div className="hero-photo rise-in pointer-events-none absolute bottom-0 z-0">
         <div aria-hidden className="absolute inset-x-[8%] bottom-0 top-[20%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_247_214/0.8),rgb(255_226_150/0.3)_60%,transparent)] blur-2xl" />
         <Image
-          src="/images/hero-siswa-tawa-v3.webp"
+          src="/images/hero-siswa-tawa-v4.webp"
           alt={hero.alt}
           fill
           preload

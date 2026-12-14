@@ -74,7 +74,7 @@ export const id = {
   cert: {
     open: "Lihat sertifikat", title: "Sertifikat Akreditasi A", aria: "Sertifikat akreditasi", close: "Tutup",
     alt: "Sertifikat akreditasi A dari BAN-S/M untuk SD Alfa Centauri", label: "Sertifikat akreditasi (BAN-S/M)",
-    img: "/images/sertifikat-akreditasi.jpg", info: "Terakreditasi A (Unggul), nilai 95. Berlaku sampai 31 Desember 2028.",
+    img: "/images/sertifikat-akreditasi.webp", info: "Terakreditasi A (Unggul), nilai 95. Berlaku sampai 31 Desember 2028.",
   },
   about: {
     lead: "SD Alfa Centauri berkomitmen mewujudkan visi",
@@ -114,7 +114,7 @@ export const id = {
     title: ["Program yang menumbuhkan ", "Taqwa, Cerdas, dan Kreatif"],
     tabsAria: "Ranah program",
     ranah: [
-      { key: "Taqwa", photo: "/images/program-taqwa-tasmi-v2.jpg" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
+      { key: "Taqwa", photo: "/images/program-taqwa-tasmi.webp" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
         items: [
           { icon: "quran", title: "Tahfidz & Munaqosyah", desc: "Menghafal Al-Qur'an, diuji lewat munaqosyah" },
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
@@ -122,7 +122,7 @@ export const id = {
         ],
         // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
         chips: { title: "7 karakter yang dibiasakan setiap hari", items: ["Jujur", "Bersih & rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & santun", "Bermanfaat"] } as { title: string; items: string[] } | undefined },
-      { key: "Cerdas", photo: "/images/program-cerdas-komputer.jpg" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
+      { key: "Cerdas", photo: "/images/kelas-komputer.webp" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
           // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
           // Surala Math = e-learning matematika (istilah di brosur SPMB 2027-2028).
@@ -133,7 +133,7 @@ export const id = {
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ],
         chips: undefined },
-      { key: "Kreatif", photo: "/images/program-kreatif-tari.jpg" as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
+      { key: "Kreatif", photo: "/images/ekskul-tari.webp" as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
         items: [
           { icon: "reflect", title: "Pekan Refleksi", desc: "Waktu merefleksikan perjalanan belajar" },
           { icon: "parents", title: "Parents Day", desc: "Hari kebersamaan sekolah dan orang tua" },
@@ -149,17 +149,17 @@ export const id = {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "kegiatan sesuai minat ananda.", countChip: "{n} pilihan", countLabel: "pilihan kegiatan",
       view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
       items: [
-        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka-latihan.jpg" },
+        { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka-latihan-hd.webp" },
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
-        { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.jpg" },
-        { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.jpg" },
+        { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.webp" },
+        { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.webp" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
         { icon: "shuttle", art: "/ekskul/badminton.webp", label: "Badminton" }, // foto dilepas dulu: menunggu foto resmi dari Drive HUMAS
-        { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: "/images/ekskul-panahan.jpg" },
-        { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: "/images/ekskul-karate.jpg" },
-        { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: "/images/ekskul-silat.jpg" },
+        { icon: "target", art: "/ekskul/panahan.webp", label: "Panahan", photo: "/images/ekskul-panahan.webp" },
+        { icon: "fist", art: "/ekskul/karate.webp", label: "Karate", photo: "/images/ekskul-karate.webp" },
+        { icon: "silat", art: "/ekskul/silat.webp", label: "Pencak Silat", photo: "/images/ekskul-silat.webp" },
       ] as { icon: string; art: string; label: string; photo?: string }[],
     },
   },
@@ -173,13 +173,13 @@ export const id = {
     // Sumber: website lama + folder Drive HUMAS "Website SD Alfa Centauri 2026/Fasilitas" (foto asli, Des 2026).
     // TODO(foto): Ruang multimedia, Mushola, Portal Orang Tua belum ada foto asli.
     items: [
-      { title: "Internet 24 jam", photo: "/images/fasilitas-internet.jpg" },
-      { title: "Proyektor", photo: "/images/fasilitas-proyektor.jpg" },
-      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.jpg" },
-      { title: "AC", photo: "/images/fasilitas-ac.jpg" },
-      { title: "CCTV", photo: "/images/fasilitas-cctv.jpg" },
-      { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.jpg" },
-      { title: "Ruang multimedia", photo: "/images/kelas-komputer.jpg" },
+      { title: "Internet 24 jam", photo: "/images/fasilitas-internet.webp" },
+      { title: "Proyektor", photo: "/images/fasilitas-proyektor.webp" },
+      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.webp" },
+      { title: "AC", photo: "/images/fasilitas-ac.webp" },
+      { title: "CCTV", photo: "/images/fasilitas-cctv.webp" },
+      { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.webp" },
+      { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
       { title: "Mushola", photo: px(29832037) },
       { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
     ] as { title: string; caption?: string; photo?: string }[],
@@ -261,41 +261,41 @@ export const id = {
   galeri: {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
-      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/fasilitas-perpustakaan.jpg", more: ["/images/siswa-membaca.jpg"] },
+      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/fasilitas-perpustakaan.webp", more: ["/images/siswa-membaca.webp"] },
       { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: px(7656985) },
       { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: px(4261270) },
-      { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah-wisuda.jpg" },
-      { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: "/images/galeri-fieldtrip.jpg" },
-      { title: "Pekan Refleksi", caption: "Karya dan ide ananda tampil.", photo: "/images/tari-fls2n.jpg", more: ["/images/pentas-siswa.jpg"] },
+      { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah-wisuda.webp" },
+      { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: "/images/galeri-fieldtrip.webp" },
+      { title: "Pekan Refleksi", caption: "Karya dan ide ananda tampil.", photo: "/images/tari-fls2n.webp", more: ["/images/pentas-siswa.webp"] },
       { title: "Expo", caption: "Pameran hasil belajar siswa.", photo: px(7868885) },
       // Foto Drive HUMAS (Olimpiade.HEIC → JPG). `pos` menurunkan potongan di kartu melebar (5:4) supaya
       // papan nama sekolah tuan rumah di dinding tidak ikut dan kaki siswa tetap utuh.
-      { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/galeri-olimpiade.jpg", pos: "50% 88%" },
-      { title: "Pembiasaan Karakter", caption: "Mandiri dan bersih lewat kebiasaan sehari-hari.", photo: "/images/pembiasaan-bersih.jpg" },
+      { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/galeri-olimpiade.webp", pos: "50% 88%" },
+      { title: "Pembiasaan Karakter", caption: "Mandiri dan bersih lewat kebiasaan sehari-hari.", photo: "/images/pembiasaan-bersih.webp" },
     ] as { title: string; caption: string; photo?: string; more?: string[]; pos?: string }[], // `more` = foto lain dari kegiatan yang sama (muncul saat kartu diklik); `pos` = titik fokus potongan foto
   },
 
   // Testimoni asli dari orang tua (dikirim Mas Reyhan, 29 Okt 2026). Pastikan sudah ada izin tertulis untuk dimuat.
-  // `photo`: foto orang tua (mis. "/images/testimoni/bu-sari.jpg", persegi 600x600), kosong = inisial.
+  // `photo`: foto orang tua (mis. "/images/testimoni/bu-sari.webp", persegi 800x800), kosong = inisial.
   testimoni: {
     title: "Cerita mereka, tentang sekolah.", readMore: "Baca selengkapnya", close: "Tutup", prev: "Testimoni sebelumnya", next: "Testimoni berikutnya", pick: "Pilih testimoni", item: "Testimoni {n}: {p}", photoAlt: "Foto {x}", photoLabel: "orang tua", stars: "Lima bintang", pause: "Jeda pergantian otomatis", play: "Putar pergantian otomatis",
     items: [
-      { quote: "Kami dengan yakin memilih SD Alfa Centauri sebagai langkah awal putri kami untuk bertumbuh. SD Alfa Centauri memiliki banyak poin yang kami harapkan, di antaranya pembentukan & penanaman karakter, pendidikan agama yang menyeluruh, tenaga pengajar yang berkualitas, komunikasi antara guru & orang tua yang intens, penerapan adab dan kebiasaan baik yang diterapkan juga di rumah, dan selalu mendapatkan motivasi yang terarah. SD Alfa Centauri membuat kami merasakan telah menemukan partner yang tepat untuk pendidikan putri kami.", name: "Arzhusinta Kumala Dewi", highlight: "Menemukan **partner yang tepat** untuk pendidikan putri kami.", persona: "Ibu Rumah Tangga", note: "Orang tua siswa kelas 1", photo: "/images/testimoni/arzhusinta.jpg" },
-      { quote: "Setelah meriset beberapa sekolah, saya jatuh cinta pada misi SD Alfa Centauri: “Menciptakan suasana lingkungan sekolah yang aman dan ramah untuk seluruh siswa dengan karakteristiknya masing-masing.” Tenaga ahli sekolah, dalam hal ini psikolog, dan para gurunya ternyata orang-orang yang saya kenal dan saya tahu persis etos kerjanya. Karena itu, saya makin yakin untuk berkolaborasi dengan SD Alfa Centauri dalam mendidik anak saya.", name: "Dr. M. Zein Permana, S.Psi., M.Si.", highlight: "Jatuh cinta pada **misi SD Alfa Centauri.**", persona: "Akademisi Psikologi, dosen UNJANI, Founder & BOC sintesawellness.com", note: "Orang tua siswa kelas 3", photo: "/images/testimoni/zein-permana.jpg" },
-      { quote: "Menyekolahkan di Alfa Centauri merupakan keputusan yang tepat. Pengembangan karakter berbasis nilai keagamaan yang diterapkan di sekolah, serta atmosfer kekeluargaan, memberikan kenyamanan untuk tumbuh dan berkembang, baik secara akademis maupun kepribadian. Kami juga sangat menghargai pendekatan para guru dan staf yang suportif dalam mendidik serta mendampingi keseharian. Lingkungan inilah yang menjadikan sekolah sebagai rumah kedua bagi putri kami.", name: "dr. Fathy Fathini, SpJP, FIHA", highlight: "Sekolah sebagai **rumah kedua** bagi putri kami.", persona: "Dokter Spesialis Jantung", note: "Orang tua siswa kelas 2", photo: "/images/testimoni/fathy-fathini.jpg" },
+      { quote: "Kami dengan yakin memilih SD Alfa Centauri sebagai langkah awal putri kami untuk bertumbuh. SD Alfa Centauri memiliki banyak poin yang kami harapkan, di antaranya pembentukan & penanaman karakter, pendidikan agama yang menyeluruh, tenaga pengajar yang berkualitas, komunikasi antara guru & orang tua yang intens, penerapan adab dan kebiasaan baik yang diterapkan juga di rumah, dan selalu mendapatkan motivasi yang terarah. SD Alfa Centauri membuat kami merasakan telah menemukan partner yang tepat untuk pendidikan putri kami.", name: "Arzhusinta Kumala Dewi", highlight: "Menemukan **partner yang tepat** untuk pendidikan putri kami.", persona: "Ibu Rumah Tangga", note: "Orang tua siswa kelas 1", photo: "/images/testimoni/arzhusinta.webp" },
+      { quote: "Setelah meriset beberapa sekolah, saya jatuh cinta pada misi SD Alfa Centauri: “Menciptakan suasana lingkungan sekolah yang aman dan ramah untuk seluruh siswa dengan karakteristiknya masing-masing.” Tenaga ahli sekolah, dalam hal ini psikolog, dan para gurunya ternyata orang-orang yang saya kenal dan saya tahu persis etos kerjanya. Karena itu, saya makin yakin untuk berkolaborasi dengan SD Alfa Centauri dalam mendidik anak saya.", name: "Dr. M. Zein Permana, S.Psi., M.Si.", highlight: "Jatuh cinta pada **misi SD Alfa Centauri.**", persona: "Akademisi Psikologi, dosen UNJANI, Founder & BOC sintesawellness.com", note: "Orang tua siswa kelas 3", photo: "/images/testimoni/zein-permana.webp" },
+      { quote: "Menyekolahkan di Alfa Centauri merupakan keputusan yang tepat. Pengembangan karakter berbasis nilai keagamaan yang diterapkan di sekolah, serta atmosfer kekeluargaan, memberikan kenyamanan untuk tumbuh dan berkembang, baik secara akademis maupun kepribadian. Kami juga sangat menghargai pendekatan para guru dan staf yang suportif dalam mendidik serta mendampingi keseharian. Lingkungan inilah yang menjadikan sekolah sebagai rumah kedua bagi putri kami.", name: "dr. Fathy Fathini, SpJP, FIHA", highlight: "Sekolah sebagai **rumah kedua** bagi putri kami.", persona: "Dokter Spesialis Jantung", note: "Orang tua siswa kelas 2", photo: "/images/testimoni/fathy-fathini.webp" },
       // TODO(konfirmasi): kalimat terakhir pada pesan asli terpotong ("beberapa potensi yang tidak ..."); di sini dipotong sampai kalimat yang utuh.
-      { quote: "Kedua anak kami merupakan siswa pindahan. Penerimaan yang baik dari guru, teman, dan warga sekolah lainnya membuat anak kami berangkat ke sekolah setiap hari dengan penuh semangat. Selain menunjukkan motivasi belajar dan capaian akademik yang baik, mereka juga cenderung membawa kedamaian dan mau membantu teman yang kesulitan belajar.", name: "Muhamad Luthfi Imam Nurhakim, ST., M.T.", highlight: "Berangkat ke sekolah **dengan penuh semangat.**", persona: "Dosen FTMD ITB", note: "Orang tua siswa kelas 2, 5 & 6", photo: "/images/testimoni/luthfi-imam.jpg" },
+      { quote: "Kedua anak kami merupakan siswa pindahan. Penerimaan yang baik dari guru, teman, dan warga sekolah lainnya membuat anak kami berangkat ke sekolah setiap hari dengan penuh semangat. Selain menunjukkan motivasi belajar dan capaian akademik yang baik, mereka juga cenderung membawa kedamaian dan mau membantu teman yang kesulitan belajar.", name: "Muhamad Luthfi Imam Nurhakim, ST., M.T.", highlight: "Berangkat ke sekolah **dengan penuh semangat.**", persona: "Dosen FTMD ITB", note: "Orang tua siswa kelas 2, 5 & 6", photo: "/images/testimoni/luthfi-imam.webp" },
     ] as { quote: string; highlight: string; name: string; persona: string; note: string; photo?: string }[],
   },
 
   // Foto berita dari folder Drive HUMAS "Website SD Alfa Centauri 2026/Berita" (Des 2026). Judul dari website lama; ringkasan dan tanggal masih tulisan ulang, tautan masih "#".
   berita: {
-    title: ["Kabar ", "sekolah"], sub: "Kabar kegiatan, prestasi, dan pengumuman dari sekolah.", all: "Semua berita", featured: "Sorotan", aria: "Berita terbaru", photoLabel: "Foto berita",
+    title: ["Kabar ", "sekolah"], sub: "Kabar kegiatan, prestasi, dan pengumuman dari sekolah.", all: "Semua berita", allHref: undefined as string | undefined /* TODO: isi alamat halaman semua berita */, featured: "Sorotan", aria: "Berita terbaru", photoLabel: "Foto berita",
     items: [
-      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-duta-bersih-rapi.jpg" },
-      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-duta-disiplin.jpg" },
-      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru-sapen.jpg" },
-      { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-spmb-poster.jpg" },
+      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Bersih dan Rapi: Ternyata, Hal Sederhana Ini Diperhatikan Sekolah", excerpt: "Menjaga kebersihan dan kerapian mungkin terlihat seperti hal sederhana dalam keseharian, tetapi dibiasakan dan diapresiasi sekolah.", href: "#", photo: "/images/berita-duta-bersih-rapi.webp" },
+      { cat: "Karakter", date: "Sep 2026", title: "Duta Karakter Disiplin: Tumbuh dari Kebiasaan Kecil", excerpt: "Apresiasi untuk siswa yang menunjukkan pembiasaan karakter disiplin dalam keseharian di sekolah.", href: "#", photo: "/images/berita-duta-disiplin.webp" },
+      { cat: "Kegiatan", date: "Sep 2026", title: "Studi Tiru SD Alfa Centauri ke SD Muhammadiyah Sapen", excerpt: "Bagian dari upaya terus mengembangkan kualitas program pendidikan.", href: "#", photo: "/images/berita-studi-tiru-sapen.webp" },
+      { cat: "Pengumuman", date: "Okt 2026", title: `SPMB ${spmb.academicYear} Resmi Dibuka, Daftarkan Ananda Kini`, excerpt: "Jadwal, syarat, dan cara mendaftar kini bisa ditanyakan langsung ke admin.", href: "#", photo: "/images/berita-spmb-poster.webp" },
     ],
   },
 

@@ -31,6 +31,11 @@ const tones = [
 ];
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
+// Foto stok Pexels: beberapa lebar supaya browser memilih yang pas (Pexels sendiri mengirim AVIF/WebP lewat auto=compress).
+const PEXELS_W = [640, 960, 1280, 1920, 2560];
+const pexelsSrcSet = (url: string) =>
+  url.includes("images.pexels.com") ? PEXELS_W.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(", ") : undefined;
+
 // Induk harus `relative` dengan ukuran/aspect-ratio sendiri.
 export function Photo({ src, alt, label, sizes, priority, decorative = false, className = "", position }: Props) {
   const style = position ? { objectPosition: position } : undefined;
@@ -68,13 +73,15 @@ export function Photo({ src, alt, label, sizes, priority, decorative = false, cl
       )}
 
       {current && !remote && (
-        <Image key={stage} src={current} alt={alt} fill sizes={sizes} unoptimized={stage > 0} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} style={style} />
+        <Image key={stage} src={current} alt={alt} fill sizes={sizes} quality={80} unoptimized={stage > 0} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} onError={next} className={`object-cover ${className}`} style={style} />
       )}
       {current && remote && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={current}
           src={current}
+          srcSet={pexelsSrcSet(current)}
+          sizes={sizes}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"

@@ -146,7 +146,7 @@ export function AskWidget({ lang }: { lang: Lang }) {
         >
           <div className="flex items-center gap-3 bg-navy-900 px-4 py-3 text-white">
             <span className="relative grid size-10 place-items-center rounded-full bg-white">
-              <Image src="/images/logo-star.png" alt="" width={208} height={232} className="h-7 w-auto" />
+              <Image src="/images/logo-star.webp" alt="" width={208} height={232} className="h-7 w-auto" />
             </span>
             <div className="flex-1 leading-tight">
               <p className="text-[16px] font-semibold">{a.name}</p>

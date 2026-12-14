@@ -8,7 +8,9 @@ import { getT, type Lang } from "@/lib/i18n";
 import { LangToggle } from "./LangToggle";
 
 export function Navbar({ lang }: { lang: Lang }) {
-  const { nav, portals, ui } = getT(lang);
+  const { nav, ui } = getT(lang);
+  // Portal tanpa alamat asli ("#") tidak ditampilkan: tautan kosong hanya melompat ke atas halaman.
+  const portals = getT(lang).portals.filter((p) => p.href && p.href !== "#");
   // solid: sudah melewati hero. Navbar mengikuti gerak scroll (naik pelan saat scroll turun, turun lagi saat scroll naik).
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -136,7 +138,7 @@ export function Navbar({ lang }: { lang: Lang }) {
             }`}
           >
             <Image
-              src="/images/logo-wordmark.png"
+              src="/images/logo-wordmark.webp"
               alt="SD Alfa Centauri"
               width={1200}
               height={176}
@@ -145,7 +147,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               className={`h-7 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-8 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
             />
             <Image
-              src="/images/logo-star.png"
+              src="/images/logo-star.webp"
               alt=""
               width={208}
               height={232}
@@ -192,6 +194,7 @@ export function Navbar({ lang }: { lang: Lang }) {
 
           <div className="flex items-center gap-2">
             {/* Portal: dulu di top bar, sekarang dropdown kecil */}
+            {portals.length > 0 && (
             <div className="group relative hidden xl:block">
               <button
                 type="button"
@@ -214,6 +217,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                 </ul>
               </div>
             </div>
+            )}
 
             <LangToggle lang={lang} label={ui.language} className="hidden sm:flex" onDark={false} />
 
@@ -259,7 +263,7 @@ export function Navbar({ lang }: { lang: Lang }) {
           }`}
         >
           <div className="flex h-20 items-center justify-between px-5">
-            <Image src="/images/logo-wordmark.png" alt="SD Alfa Centauri" width={1200} height={176} sizes="220px" className="h-8 w-auto" />
+            <Image src="/images/logo-wordmark.webp" alt="SD Alfa Centauri" width={1200} height={176} sizes="220px" className="h-8 w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -301,6 +305,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                   )}
                 </li>
               ))}
+              {portals.length > 0 && (
               <li className="py-4">
                 <p className="text-sm font-semibold text-navy-700">{ui.portal}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -311,6 +316,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                   ))}
                 </div>
               </li>
+              )}
             </ul>
           </nav>
 

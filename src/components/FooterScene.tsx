@@ -521,7 +521,7 @@ export function FooterScene({ children }: { children?: React.ReactNode }) {
             <span className="lf-flame absolute left-1/2 top-[90%] w-[46%] -translate-x-1/2 opacity-0">
               <Sprite src="/sprites/rocket-flame.webp" frames={6} w={171} h={220} fps={14} className="w-full" />
             </span>
-            <Toy name="rocket-hero" sizes="48px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
+            <Toy name="rocket-hero" sizes="80px" className="relative h-auto w-full drop-shadow-[0_0_10px_rgb(255_226_150/0.5)]" />
           </div>
         </div>
       </div>

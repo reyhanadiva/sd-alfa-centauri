@@ -35,7 +35,7 @@ export function Faq({ lang }: { lang: Lang }) {
           {/* Kiri: foto + tanya admin */}
           <div className="relative lg:sticky lg:top-24">
           <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
-            <Photo src="/images/siswa-membaca.jpg" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 660px, 150vw" className="-z-10 object-[30%_40%]" />
+            <Photo src="/images/siswa-membaca.webp" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 660px, 150vw" className="-z-10 object-[30%_40%]" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-lift">
               <p className="text-[17px] font-semibold leading-snug text-navy-900">{faq.noAnswer}</p>
               <p className="mt-0.5 text-[14px] text-navy-700">{faq.help}</p>

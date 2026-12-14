@@ -82,13 +82,22 @@ export const TOYS = {
 
 export type ToyName = keyof typeof TOYS;
 
+// Versi resolusi tinggi (2x) untuk mainan yang tampil besar. Nama berkas baru supaya cache gambar Vercel tidak memakai versi lama.
+// Ukuran di TOYS tetap ukuran tampil asli (rasio sama), jadi tata letak tidak berubah.
+const FILE: Partial<Record<ToyName, string>> = {
+  cloud: "cloud-v2",
+  "cloud-long": "cloud-long-v2",
+  "cloud-small": "cloud-small-v2",
+  "planet-orange": "planet-orange-v2",
+};
+
 export function Toy({
   name, className = "", style, sizes = "160px", priority = false,
 }: { name: ToyName; className?: string; style?: React.CSSProperties; sizes?: string; priority?: boolean }) {
   const [w, h] = TOYS[name];
   return (
     <Image
-      src={`/toys/${name}.webp`}
+      src={`/toys/${FILE[name] ?? name}.webp`}
       alt=""
       aria-hidden
       width={w}

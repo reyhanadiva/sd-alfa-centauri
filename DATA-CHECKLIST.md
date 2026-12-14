@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (14 Des 2026): yang masih terbuka
+## Status terkini (14 Des 2026, putaran 53): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -14,7 +14,7 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin.
 - [ ] LSSC: layanan terapi, alur 3 langkah, kuota dan asesmen masuk, klaim "di bawah pengawasan psikolog".
 - [ ] Bimbel SSC: kelas, jadwal, biaya, arti "eksklusif", tautan (bila ada). Rumusan "Matematika Gakko Tosho & Surala Math".
-- [ ] Tautan Portal Orang Tua dan Portal Guru (masih "#"); tautan kalender akademik.
+- [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Sejak putaran 53 tombol portal disembunyikan selama alamatnya masih "#", dan muncul lagi otomatis begitu `href` diisi (`portals` di `src/content/id.ts` dan `en.ts`).
 - [ ] Telepon, WhatsApp, email masih aktif.
 - [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
 - [ ] Video profil: versi terbaru (yang sekarang unggahan 2022) dan izin embed.
@@ -27,10 +27,10 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 ### Foto
 - [ ] 9 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua; Galeri River Clean Up, Parents Day, Expo.
 - [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" dan Program Cerdas masih foto kelas komputer lama (resolusi kecil).
-- [ ] Pencak Silat: file di Drive HUMAS hanya 1248×831, perlu yang lebih besar.
+- [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
 - [ ] `siswa-membaca.jpg` (FAQ, album Perpustakaan) tampak siswa SMP.
 - [ ] Foto gedung (poster video profil) masih ada spanduk "Tahun Ajaran 2022/2023" di kiri bawah.
-- [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; tautan "#", halaman artikel belum ada.
+- [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; halaman artikel belum ada. Sejak putaran 53 kartu tidak bisa diklik dan tombol "Semua berita" disembunyikan selama alamatnya kosong; isi `href` tiap berita dan `berita.allHref` supaya kembali jadi tautan.
 
 ### Izin dan keputusan
 - [ ] Izin orang tua untuk foto siswa di website (hero, CTA, ekskul, galeri, program).
@@ -579,3 +579,18 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 
 - [x] Program Kreatif memakai foto Tari dari Drive HUMAS (`program-kreatif-tari.jpg`, 1920 px; label "Siswa menari"), pilihan B dari 4 opsi. Foto ini sama dengan foto ekskul Menari. `pentas-siswa.jpg` tetap dipakai di album Pekan Refleksi.
 - [x] Checklist dirapikan: butir yang sudah selesai dicentang dengan keterangan, butir terbuka dirangkum di *Status terkini* di atas.
+
+## Putaran 53 (14 Des 2026: semua foto HD dan WebP, sapu bug)
+
+- [x] Audit semua gambar (129 gambar lokal, 6 lebar layar, semua keadaan: tab Program, Fasilitas, Ekskul tampilan foto, album Galeri, Guru, Testimoni, sertifikat). Ukuran tampil terbesar dibandingkan dengan resolusi sumber untuk layar 2x.
+- [x] Semua foto kini **WebP**. Foto yang punya file asli lebih besar di Drive HUMAS diekspor ulang dari aslinya (Ekskul Menari, Karate, Panahan, Renang; Galeri Fieldtrip, Olimpiade; Program Taqwa). Foto yang sumbernya kecil diperbesar 2x dengan model RDN (DIV2K, berorientasi akurasi, tidak "mengarang" detail), lalu disimpan WebP: Pencak Silat, Pramuka, Munaqosyah, Duta Bersih & Rapi, kelas komputer, 6 Fasilitas, Tari FLS2N, pentas, pembiasaan, siswa membaca, sertifikat, 4 testimoni, hero, 2 siswa CTA, 4 awan/planet besar.
+- [x] Hasil audit ulang: tidak ada lagi gambar lokal yang sumbernya lebih kecil dari ukuran tampil di layar 2x, dan tidak ada `sizes` yang membuat browser mengambil gambar terlalu kecil. Semua gambar lokal dikirim sebagai WebP (116 dari 116 di desktop).
+- [x] Berat gambar: layar pertama ±1,9 MB (desktop 2x) / ±0,6 MB (HP 3x); seluruh halaman ±4,7 MB / ±3,5 MB bila digulir sampai bawah.
+- [x] Pengoptimal gambar: format WebP, kualitas 80 untuk foto, 75 untuk ilustrasi (`next.config.ts`).
+- [x] Foto stok Pexels (9, sementara): sebelumnya selalu 900 px; kini memakai srcset 640–2560 px (Pexels mengirim AVIF/WebP sendiri).
+- [x] Tetap JPG/PNG dengan sengaja: gambar pratinjau tautan (opengraph-image.jpg, karena WhatsApp/Facebook kurang andal membaca WebP), ikon situs (PNG), `logo-star.png` untuk data terstruktur Google. Logo yang tampil di situs memakai WebP.
+- [x] Berkas tidak terpakai dihapus: berita-baca, berita-halaman, kegiatan-koridor, logo putih (2), dan semua JPG yang sudah diganti WebP.
+- [x] Bug: tautan "#" (Portal Orang Tua/Guru, 4 kartu berita, "Semua berita") melompat ke atas halaman saat diklik. Kini disembunyikan/tidak bisa diklik sampai alamat asli diisi.
+- [x] Bug: ukuran gambar kekecilan di avatar testimoni, foto testimoni, roket footer, kartu & tampilan besar Galeri di HP.
+- [x] Tautan English Now memakai https.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error/peringatan konsol (ID/EN, 1440/390); JSON-LD valid; tidak ada geser-samping di 18 lebar layar (320–2560 px, ID & EN); tidak ada aset 404; jangkar menu semua ada; axe 0 pelanggaran.

@@ -18,7 +18,7 @@ export const site = {
 
 // Foto stok Pexels (lisensi bebas pakai), dimuat langsung dari CDN. HANYA penampung sementara agar tampilan terbayang:
 // ganti dengan foto asli sekolah. Kalau gagal dimuat, komponen Photo menampilkan placeholder berlabel.
-export const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+export const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1280`;
 
 export const waLink = (text = "Halo SD Alfa Centauri, saya ingin bertanya tentang SPMB.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text.replace(/\u00a0/g, " "))}`; // spasi tak-putus (nama sekolah) jadi spasi biasa di pesan
@@ -41,7 +41,7 @@ export const profileVideo: { mp4?: string; youtubeId?: string; poster: string } 
   mp4: undefined,
   // Video lama (diunggah 26 Sep 2022). Ganti bila ada versi terbaru.
   youtubeId: "FFhuIIKqQnQ",
-  poster: "/images/gedung-sd.jpg",
+  poster: "/images/gedung-sd.webp",
 };
 
 export const lokasi = {

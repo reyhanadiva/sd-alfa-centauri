@@ -86,8 +86,8 @@ export function Closing({ lang }: { lang: Lang }) {
             Ukuran & posisi: kelas .cta-kids di globals.css. Bagian bawah foto memudar dan tertutup awan. */}
         <div aria-hidden className="cta-kids pointer-events-none absolute inset-0">
           {([
-            ["l", "/images/cta-siswa-kiri-v2.webp", 644, "0.7156"],
-            ["r", "/images/cta-siswa-kanan-v2.webp", 701, "0.7789"],
+            ["l", "/images/cta-siswa-kiri-v3.webp", 644, "0.7156"],
+            ["r", "/images/cta-siswa-kanan-v3.webp", 701, "0.7789"],
           ] as const).map(([side, src, iw, r]) => (
             <div key={side} className={`cta-kid cta-kid-${side}`} style={{ "--r": r } as React.CSSProperties}>
               <Image src={src} alt="" width={iw} height={900} sizes="(min-width:1280px) 366px, (min-width:640px) 218px, 172px" className="cta-kid-img" />
@@ -144,7 +144,7 @@ export function Closing({ lang }: { lang: Lang }) {
         <div className="relative z-10 mx-auto w-full max-w-[78rem] px-5 pb-4 pt-10 sm:px-8 sm:pt-12">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_0.7fr_1.2fr_1fr] lg:gap-12">
             <div className="col-span-2 lg:col-span-1">
-              <Image src="/images/logo-wordmark.png" alt="SD Alfa Centauri" width={1200} height={176} sizes="280px" className="h-10 w-auto" />
+              <Image src="/images/logo-wordmark.webp" alt="SD Alfa Centauri" width={1200} height={176} sizes="280px" className="h-10 w-auto" />
               <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-navy-700">
                 {c.about}
               </p>
