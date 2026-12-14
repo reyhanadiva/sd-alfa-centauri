@@ -132,7 +132,7 @@ export const en: Content = {
     title: ["Programs that grow ", "Taqwa, Cerdas, and Kreatif"],
     tabsAria: "Program domains",
     ranah: mix(id.program.ranah, [
-      { key: "Taqwa", photoLabel: "Tahfidz and congregational prayer", tagline: "Faith that grows through habit.",
+      { key: "Taqwa", photoLabel: "Tasmi' Juz 30 (Qur'an recital)", tagline: "Faith that grows through habit.",
         items: mix(id.program.ranah[0].items, [
           { title: "Tahfidz & Munaqosyah", desc: "Memorizing the Qur'an, assessed through munaqosyah" },
           { title: "Dhuha Prayer", desc: "Practiced together at school" },

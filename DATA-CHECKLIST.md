@@ -517,3 +517,9 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Tidak ada papan nama siswa yang terbaca (yang di kerah hanya lencana).
 - [x] `siswa-olahraga.jpg` (foto lama Olimpiade) dihapus karena tidak dipakai lagi.
 - [x] Cek: build OK, 0 error JS, axe 0 pelanggaran (ID/EN, 1440/390).
+
+## Putaran 50 (14 Des 2026: foto Taqwa dari Drive HUMAS)
+
+- [x] Folder Drive HUMAS "Taqwa-Cerdas-Kreatif" kini berisi `Taqwa.jpg` (Tasmi' Juz 30). Dipasang di kartu Program Taqwa sebagai `program-taqwa-tasmi.jpg` (1920 px; sisi kanan dipangkas sedikit supaya tulisan "TASMI' JUZ 30" tetap utuh di bingkai tegak desktop). Label foto: "Tasmi' Juz 30". Foto lama `munaqosyah.jpg` dihapus.
+- [x] Bingkai diukur: desktop ≥1280 px tegak (±0,54–0,56), di bawahnya 16:10. Tulisan spanduk, siswa yang membaca, dan mushaf di spanduk terlihat di semua ukuran.
+- [ ] Foto Cerdas dan Kreatif belum ada di folder itu (masih `kelas-komputer.jpg` dan `pentas-siswa.jpg`).

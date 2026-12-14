@@ -114,7 +114,7 @@ export const id = {
     title: ["Program yang menumbuhkan ", "Taqwa, Cerdas, dan Kreatif"],
     tabsAria: "Ranah program",
     ranah: [
-      { key: "Taqwa", photo: "/images/munaqosyah.jpg" as string | undefined, photoLabel: "Tahfidz dan shalat berjamaah", tagline: "Iman yang tumbuh lewat kebiasaan.",
+      { key: "Taqwa", photo: "/images/program-taqwa-tasmi.jpg" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
         items: [
           { icon: "quran", title: "Tahfidz & Munaqosyah", desc: "Menghafal Al-Qur'an, diuji lewat munaqosyah" },
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
