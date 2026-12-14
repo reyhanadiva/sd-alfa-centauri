@@ -127,7 +127,8 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
 
       {/* Foto siswa: besar, menempel di bawah, ditutup tepi planet */}
-      <div className="hero-photo rise-in pointer-events-none absolute bottom-0 z-0">
+      {/* data-ask-avoid: sapaan asisten menunggu sampai foto lewat, supaya tidak menutupi wajah siswa (terutama di HP) */}
+      <div data-ask-avoid className="hero-photo rise-in pointer-events-none absolute bottom-0 z-0">
         <div aria-hidden className="absolute inset-x-[8%] bottom-0 top-[20%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_247_214/0.8),rgb(255_226_150/0.3)_60%,transparent)] blur-2xl" />
         <Image
           src="/images/hero-siswa-tawa-v4.webp"

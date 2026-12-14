@@ -167,6 +167,9 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
           </div>
         </>
       ) : ytSrc && ytLoaded ? (
+        <>
+        {/* Poster tetap di bawah video: selama YouTube dimuat (atau bila diblokir jaringan) tidak tampil kotak kosong */}
+        <Image src={poster} alt="" fill sizes="(min-width: 1024px) 1100px, 94vw" className="object-cover opacity-90" />
         <iframe
           ref={frameRef}
           src={ytSrc}
@@ -177,6 +180,7 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
           onLoad={onFrameLoad}
           className="absolute inset-0 size-full"
         />
+        </>
       ) : (
         <>
           <Image

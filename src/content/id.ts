@@ -55,7 +55,7 @@ export const id = {
   ] as { label: string; href: string; children?: { label: string; href: string; desc?: string }[] }[],
   ui: {
     mainMenu: "Menu utama", openMenu: "Buka menu", closeMenu: "Tutup menu", mobileMenu: "Menu seluler",
-    portal: "Portal", register: "Daftar SPMB", registerOnline: "Daftar SPMB Online",
+    portal: "Portal", register: "Daftar SPMB", registerShort: "Daftar", registerOnline: "Daftar SPMB Online",
     home: "SD Alfa Centauri, ke beranda", language: "Bahasa", skip: "Lewati ke konten utama",
   },
   portals: [
@@ -172,14 +172,16 @@ export const id = {
     listAria: "Daftar fasilitas",
     // Sumber: website lama + folder Drive HUMAS "Website SD Alfa Centauri 2026/Fasilitas" (foto asli, Des 2026).
     // TODO(foto): Ruang multimedia, Mushola, Portal Orang Tua belum ada foto asli.
+    // Urutan (Des 2026): dibuka dengan ruang yang paling "bercerita" (perpustakaan, TV interaktif, ruang multimedia),
+    // perlengkapan kelas sesudahnya. Urutan item di en.ts harus sama.
     items: [
+      { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.webp" },
+      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.webp" },
+      { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
       { title: "Internet 24 jam", photo: "/images/fasilitas-internet.webp" },
       { title: "Proyektor", photo: "/images/fasilitas-proyektor.webp" },
-      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.webp" },
       { title: "AC", photo: "/images/fasilitas-ac.webp" },
       { title: "CCTV", photo: "/images/fasilitas-cctv.webp" },
-      { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.webp" },
-      { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
       { title: "Mushola", photo: px(29832037) },
       { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
     ] as { title: string; caption?: string; photo?: string }[],

@@ -598,3 +598,16 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 ## Putaran 54 (14 Des 2026: tautan "#" dikembalikan)
 
 - [x] Atas permintaan pengguna (situs masih mockup, nanti pindah ke server sekolah): tombol Portal, kartu berita, dan "Semua berita" kembali seperti semula dengan tautan "#". Logo tetap WebP.
+
+## Putaran 55 (14 Des 2026: tinjauan UI/UX, before/after)
+
+- [x] HP: tombol "Daftar" ringkas muncul di navbar setelah hero lewat; logo menyusut jadi bintang supaya muat sampai 320 px.
+- [x] Navbar: menu induk bagian yang sedang dibaca disorot (desktop dan laci menu HP), `aria-current`.
+- [x] Sapaan asisten: tidak muncul selama foto hero terlihat (`data-ask-avoid`), maks. 4 kali per kunjungan (sebelumnya tanpa batas, tiap 25/40 dtk), tidak muncul lagi selama tab terbuka setelah ditutup.
+- [x] Catatan perjalanan (HP): judul section tampil sebelum lingkaran 17 tahun.
+- [x] FAQ (HP): daftar pertanyaan sebelum kartu "Hubungi admin".
+- [x] Fasilitas: urutan dibuka dengan Perpustakaan, TV interaktif, Ruang multimedia; tampilan otomatis hanya berjalan saat section terlihat (sebelumnya sudah berjalan sejak halaman dibuka).
+- [x] Video profil: poster foto gedung tetap tampil di bawah video YouTube selama memuat atau bila diblokir jaringan.
+- [x] Lokasi: astronot pindah ke kiri bawah, tidak tertutup tombol asisten.
+- [ ] Saran yang menunggu sekolah: info SPMB (jadwal, syarat, biaya) dan jam sekolah; angka XX+ & prestasi contoh (sembunyikan bila belum ada data saat pindah server); slogan hero yang diulang di Tentang (keputusan brand); baris "Di setiap kelas" yang mengulang daftar fasilitas; halaman artikel berita; 9 foto stok; jam layanan di Lokasi.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); tidak ada geser-samping 320–1920 px; axe 0 pelanggaran.

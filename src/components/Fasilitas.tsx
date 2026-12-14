@@ -70,7 +70,18 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  const running = !paused && !reduced;
+  // Tampilan otomatis hanya berjalan saat section terlihat: pengunjung yang baru sampai selalu mulai dari foto pertama
+  // (perpustakaan), bukan foto acak yang kebetulan sedang tampil.
+  const box = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const running = !paused && !reduced && inView;
   useEffect(() => {
     if (!running) return;
     const t = setTimeout(() => setI((x) => (x + 1) % N), 5000);
@@ -87,7 +98,7 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
   }, [i]);
 
   return (
-    <section id="fasilitas" aria-labelledby="fasilitas-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3fbf4_40%,#e2f6e6_100%)] px-5 pb-24 pt-14 sm:px-8 lg:pb-28 lg:pt-16">
+    <section ref={box} id="fasilitas" aria-labelledby="fasilitas-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3fbf4_40%,#e2f6e6_100%)] px-5 pb-24 pt-14 sm:px-8 lg:pb-28 lg:pt-16">
       {/* "Stasiun": orbit putus-putus, satelit melintas pelan, bintang kecil mint */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="absolute inset-x-0 top-10 h-[34rem] w-full" fill="none">

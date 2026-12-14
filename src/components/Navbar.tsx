@@ -12,6 +12,8 @@ export function Navbar({ lang }: { lang: Lang }) {
   // solid: sudah melewati hero. Navbar mengikuti gerak scroll (naik pelan saat scroll turun, turun lagi saat scroll naik).
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  // act: indeks menu utama yang bagiannya sedang dibaca (penanda posisi di navbar), -1 = tidak ada
+  const [act, setAct] = useState(-1);
   const bar = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLElement>(null);
   const openRef = useRef(false);
@@ -23,6 +25,13 @@ export function Navbar({ lang }: { lang: Lang }) {
     let hiddenNow = false;
     let down = 0; // jarak scroll turun berturut-turut sejak melewati hero
     let up = 0; // jarak scroll naik berturut-turut
+    // id bagian halaman -> indeks menu utama (menu induk + semua submenunya)
+    const owner = new Map<string, number>();
+    nav.forEach((it, i) => [it.href, ...(it.children ?? []).map((c) => c.href)].forEach((h) => {
+      const id = h.startsWith("#") ? h.slice(1) : "";
+      if (id && !owner.has(id)) owner.set(id, i);
+    }));
+    const secs = [...owner.keys()].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     const apply = (hide: boolean) => {
       const h = head.current;
       if (!h || hide === hiddenNow) return;
@@ -48,6 +57,11 @@ export function Navbar({ lang }: { lang: Lang }) {
       const hero = document.getElementById("hero");
       const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - 96 : 80;
       setSolid(y > heroEnd);
+      // bagian yang melewati garis 40% tinggi layar = bagian yang sedang dibaca
+      const line = y + window.innerHeight * 0.4;
+      let cur = -1;
+      if (y > heroEnd) for (const s of secs) if (s.offsetTop <= line && s.offsetTop + s.offsetHeight > line) cur = owner.get(s.id) ?? -1;
+      setAct(cur);
       // garis progres baca halaman (tanpa render ulang)
       const max = document.documentElement.scrollHeight - window.innerHeight;
       // pakai properti `scale` (bukan transform): kelas Tailwind v4 scale-x-0 memakai `scale` dan akan menimpa transform
@@ -72,7 +86,7 @@ export function Navbar({ lang }: { lang: Lang }) {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [nav]);
 
   // Laci menu ponsel = dialog modal: fokus masuk ke laci saat dibuka, Tab berputar di dalamnya,
   // Escape menutup, lalu fokus kembali ke tombol menu.
@@ -142,7 +156,7 @@ export function Navbar({ lang }: { lang: Lang }) {
               height={176}
               loading="eager"
               sizes="220px"
-              className={`h-7 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-8 ${solid ? "scale-95 opacity-0" : "opacity-100"}`}
+              className={`h-7 w-auto transition-[opacity,scale] duration-300 ease-brand sm:h-8 ${solid ? "scale-95 opacity-0 max-sm:hidden" : "opacity-100"}`}
             />
             <Image
               src="/images/logo-star.webp"
@@ -155,12 +169,15 @@ export function Navbar({ lang }: { lang: Lang }) {
           </a>
 
           <nav aria-label={ui.mainMenu} className="hidden items-center xl:flex">
-            {nav.map((item) => (
+            {nav.map((item, i) => (
               <div key={item.label} className="group relative">
                 <a
                   href={item.href}
+                  aria-current={act === i ? "true" : undefined}
                   className={`inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition ${
-                    solid ? "text-navy-800 hover:bg-brand-50 hover:text-brand-700" : "text-navy-800 hover:bg-white/50"
+                    act === i
+                      ? "bg-brand-50 text-brand-700"
+                      : solid ? "text-navy-800 hover:bg-brand-50 hover:text-brand-700" : "text-navy-800 hover:bg-white/50"
                   }`}
                 >
                   {item.label}
@@ -223,6 +240,15 @@ export function Navbar({ lang }: { lang: Lang }) {
             >
               <Send size={16} aria-hidden /> {ui.register}
             </a>
+            {/* HP: setelah hero (tombol Daftar di hero sudah lewat), tombol daftar ringkas muncul di samping menu */}
+            {solid && (
+            <a
+              href={spmb.href}
+              className="btn-gold fade-in inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold sm:hidden"
+            >
+              <Send size={15} aria-hidden /> {ui.registerShort}
+            </a>
+            )}
             <button
               ref={menuBtn}
               type="button"
@@ -272,11 +298,11 @@ export function Navbar({ lang }: { lang: Lang }) {
 
           <nav aria-label={ui.mobileMenu} className="flex-1 overflow-y-auto px-5 pb-6">
             <ul className="divide-y divide-brand-100">
-              {nav.map((item) => (
+              {nav.map((item, i) => (
                 <li key={item.label}>
                   {item.children ? (
                     <details className="group">
-                      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-semibold text-navy-900">
+                      <summary className={`flex cursor-pointer list-none items-center justify-between py-4 text-lg font-semibold ${act === i ? "text-brand-700" : "text-navy-900"}`}>
                         {item.label}
                         <ChevronDown size={20} aria-hidden className="transition group-open:rotate-180" />
                       </summary>
@@ -295,7 +321,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                       </ul>
                     </details>
                   ) : (
-                    <a href={item.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-semibold text-navy-900">
+                    <a href={item.href} onClick={() => setOpen(false)} aria-current={act === i ? "true" : undefined} className={`block py-4 text-lg font-semibold ${act === i ? "text-brand-700" : "text-navy-900"}`}>
                       {item.label}
                     </a>
                   )}

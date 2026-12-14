@@ -103,12 +103,13 @@ export function Angka({ lang }: { lang: Lang }) {
       <div className="mx-auto grid w-full max-w-[78rem] items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <YearOrbits years={yearsActive} label={angka.yearsLabel} note={angka.yearsNote} />
 
-        <div>
-          <h2 id="angka-title" className="h-section !text-ink">
+        {/* HP: judul section tampil paling atas (sebelum lingkaran 17 tahun); desktop: tetap di kolom kanan */}
+        <div className="max-lg:contents">
+          <h2 id="angka-title" className="h-section !text-ink max-lg:order-first max-lg:-mb-4">
             <Words text={angka.title} />
           </h2>
 
-          <ul aria-label={angka.aria} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
+          <ul aria-label={angka.aria} className="mt-8 grid grid-cols-2 max-lg:mt-0 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
             {angka.items.map((it, i) => {
               const t = TONES[it.tone] ?? TONES.blue;
               return (

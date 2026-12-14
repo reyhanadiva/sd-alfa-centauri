@@ -33,7 +33,8 @@ export function Faq({ lang }: { lang: Lang }) {
 
         <div className="mt-8 grid items-start gap-4 lg:mt-10 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Kiri: foto + tanya admin */}
-          <div className="relative lg:sticky lg:top-24">
+          {/* HP: daftar pertanyaan dulu, kartu "hubungi admin" sesudahnya (orang tua mencari jawaban lebih dulu) */}
+          <div className="relative max-lg:order-last lg:sticky lg:top-24">
           <div className="reveal relative isolate min-h-[24rem] overflow-hidden rounded-[1.5rem] lg:min-h-[30rem]">
             <Photo src="/images/siswa-membaca.webp" alt={faq.photoAlt} label={faq.photoLabel} sizes="(min-width:1024px) 660px, 150vw" className="-z-10 object-[30%_40%]" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white p-5 shadow-lift">

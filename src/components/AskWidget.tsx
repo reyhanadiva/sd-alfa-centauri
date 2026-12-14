@@ -35,16 +35,27 @@ export function AskWidget({ lang }: { lang: Lang }) {
   const [q, setQ] = useState("");
   const [typing, setTyping] = useState(false);
   // Balon sapaan di atas tombol: muncul berkala & bergiliran (masukan Des 2026: boleh sedikit "mengganggu"),
-  // berhenti total setelah pengunjung menutupnya atau membuka asisten.
+  // maks. 4 kali per kunjungan, berhenti total setelah pengunjung menutupnya atau membuka asisten.
   const [bubble, setBubble] = useState(false);
   const [bi, setBi] = useState(0); // pertanyaan sapaan yang sedang tampil
   const quiet = useRef(false); // true setelah pengunjung menutup sapaan atau membuka asisten: tidak muncul lagi
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  // Ingat bahwa pengunjung sudah menutup sapaan / membuka asisten (per tab; aman bila penyimpanan diblokir).
+  const remember = () => {
+    try {
+      sessionStorage.setItem("ask-quiet", "1");
+    } catch {}
+  };
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Pertama setelah 6 dtk, tampil 7 dtk, lalu muncul lagi tiap 25 dtk (HP: 40 dtk) dengan pertanyaan berikutnya.
+    // Pertama setelah 6 dtk, tampil 7 dtk, lalu muncul lagi tiap 25 dtk (HP: 40 dtk) dengan pertanyaan berikutnya,
+    // paling banyak MAX_BUBBLES kali per kunjungan. Sapaan yang sudah ditutup tidak muncul lagi selama tab masih terbuka.
+    const MAX_BUBBLES = 4;
+    try {
+      if (sessionStorage.getItem("ask-quiet") === "1") quiet.current = true;
+    } catch {}
     const wide = window.matchMedia("(min-width: 640px)").matches;
     const every = wide ? 25000 : 40000;
     let n = 0;
@@ -79,6 +90,10 @@ export function AskWidget({ lang }: { lang: Lang }) {
     document.querySelectorAll("[data-ask-avoid]").forEach((el) => io2.observe(el));
     const show = () => {
       if (quiet.current || document.hidden || atCta) return;
+      if (n >= MAX_BUBBLES) {
+        clearInterval(loop);
+        return;
+      }
       if (avoid.size) {
         pending = true;
         return;
@@ -131,6 +146,7 @@ export function AskWidget({ lang }: { lang: Lang }) {
 
   const toggle = () => {
     quiet.current = true;
+    remember();
     setBubble(false);
     setOpen((o) => !o);
     setTimeout(() => input.current?.focus(), 50);
@@ -194,7 +210,7 @@ export function AskWidget({ lang }: { lang: Lang }) {
           <div key={bi} className="bubble-in absolute bottom-[calc(100%+0.8rem)] right-0 w-max max-w-[min(16rem,calc(100vw-2rem))] origin-bottom-right">
             <div className="relative flex items-center gap-1 rounded-2xl rounded-br-md bg-white py-2.5 pl-4 pr-2 text-[15px] font-semibold leading-snug text-navy-900 shadow-[0_5px_0_0_#ffc83a,0_18px_40px_-14px_rgb(28_38_113/0.45)] ring-2 ring-toy-yellow">
               <button type="button" onClick={toggle} className="text-left">{a.bubbles[bi % a.bubbles.length]}</button>
-              <button type="button" onClick={() => { quiet.current = true; setBubble(false); }} aria-label={a.bubbleClose} className="grid size-7 shrink-0 place-items-center rounded-full text-navy-700 transition hover:bg-brand-50 hover:text-navy-900">
+              <button type="button" onClick={() => { quiet.current = true; remember(); setBubble(false); }} aria-label={a.bubbleClose} className="grid size-7 shrink-0 place-items-center rounded-full text-navy-700 transition hover:bg-brand-50 hover:text-navy-900">
                 <X size={16} aria-hidden />
               </button>
               <span aria-hidden className="absolute -bottom-2 right-6 size-3.5 rotate-45 bg-white ring-2 ring-toy-yellow [clip-path:polygon(100%_0,100%_100%,0_100%)]" />

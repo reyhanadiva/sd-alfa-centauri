@@ -76,7 +76,7 @@ export const en: Content = {
   ],
   ui: {
     mainMenu: "Main menu", openMenu: "Open menu", closeMenu: "Close menu", mobileMenu: "Mobile menu",
-    portal: "Portals", register: "Apply Now", registerOnline: "Apply Online",
+    portal: "Portals", register: "Apply Now", registerShort: "Apply", registerOnline: "Apply Online",
     home: "SD Alfa Centauri, back to top", language: "Language", skip: "Skip to main content",
   },
   portals: [
@@ -171,8 +171,8 @@ export const en: Content = {
     perKelasIcon: id.fasilitas.perKelasIcon,
     listAria: "Facilities list",
     items: mix(id.fasilitas.items, [
-      { title: "24-hour internet" }, { title: "Projector" }, { title: "Interactive TV" }, { title: "Air conditioning" },
-      { title: "CCTV" }, { title: "Library" }, { title: "Multimedia room" }, { title: "Prayer room (Mushola)" },
+      { title: "Library" }, { title: "Interactive TV" }, { title: "Multimedia room" }, { title: "24-hour internet" },
+      { title: "Projector" }, { title: "Air conditioning" }, { title: "CCTV" }, { title: "Prayer room (Mushola)" },
       { title: "Parent Portal", caption: "Follow your child's academic and character progress." },
     ]),
   },
