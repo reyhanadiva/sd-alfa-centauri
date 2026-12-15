@@ -263,7 +263,7 @@ export const id = {
   galeri: {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
-      { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/fasilitas-perpustakaan.webp", more: ["/images/siswa-membaca.webp"] },
+      { title: "Membaca Bersama", caption: "Menumbuhkan kebiasaan membaca sejak dini.", photo: "/images/siswa-membaca.webp", pos: "85% 40%" }, // kegiatan, bukan tempat (putaran 61); foto ruang perpustakaan kosong tetap di Fasilitas; pos beda dari FAQ supaya tidak tampak sama
       { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: "/images/galeri-river-clean-up.webp", pos: "50% 78%" },
       { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: "/images/galeri-parents-day.webp" },
       { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah-wisuda.webp" },

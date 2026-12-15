@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 60): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 61): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -656,3 +656,8 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Ikon kartu "Program Sesuai Kebutuhan Anak" sebelumnya kepingan puzzle, padahal panduan aset melarang simbol puzzle untuk inklusi. Diganti ikon buku berhati (`program-refleksi`, juga dipakai Pekan Refleksi di section Program). Kegiatan "Puzzle" (nama kegiatan) tetap.
 - [x] Ditutup: Gakko Tosho (masih dipakai), kontak (WA sama dengan brosur, telepon & email tetap), Expo (acara SD), siswa-membaca (tetap). Dokter Cilik: ditahan.
 - [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran.
+
+## Putaran 61 (15 Des 2026: Galeri "Perpustakaan" → "Membaca Bersama")
+
+- [x] Kartu Galeri kegiatan "Perpustakaan" (nama tempat, fotonya ruang perpustakaan kosong) diganti jadi kegiatan "Membaca Bersama" / EN "Reading Together", caption "Menumbuhkan kebiasaan membaca sejak dini." Foto sampul: `siswa-membaca.webp` (sebelumnya hanya di album), titik fokus `85% 40%` supaya potongannya beda dari foto FAQ. Foto ruang perpustakaan tetap di Fasilitas.
+- [x] Cek: semua judul Galeri lain sudah nama kegiatan/acara. tsc & eslint bersih; build OK; 0 error konsol.

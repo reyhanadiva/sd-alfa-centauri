@@ -231,7 +231,7 @@ export const en: Content = {
   galeri: {
     title: ["Activity ", "gallery"], aria: "Activity gallery", zoom: "Enlarge: {x}", close: "Close", prev: "Previous", next: "Next",
     items: mix(id.galeri.items, [
-      { title: "Library", caption: "Reading together in the school library." },
+      { title: "Reading Together", caption: "Building a reading habit from an early age." },
       { title: "River Clean Up", caption: "Learning to care for the environment through real action." },
       { title: "Parents Day", caption: "A day of togetherness for school and parents." },
       { title: "Munaqosyah", caption: "Students' Qur'an memorization exams." },
