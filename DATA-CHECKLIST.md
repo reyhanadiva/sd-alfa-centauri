@@ -6,22 +6,22 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 62): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 63): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
 - [ ] Prestasi: total, dan daftar lomba per ranah (masih contoh bertanda [ ]).
-- [ ] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin.
+- [x] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin. **Selesai:** FAQ 5–6 tetap umum (arahan pengguna); jadwal, syarat, dan biaya lengkap ada di brosur SPMB 2027-2028 yang bisa diunduh di website (putaran 63). Pertanyaan nyata dari admin: opsional.
 - [x] LSSC: dibuat umum sesuai brosur (putaran 60, arahan pengguna). Kartu "PPI" → "Program Sesuai Kebutuhan Anak", "Layanan Terapi Terintegrasi" → "Menunjang Perkembangan Anak"; jawaban FAQ ABK tanpa klaim terapi dan tanpa kuota.
 - [x] Bimbel SSC: "Gratis bimbel SSC" dan "Surala Math" sesuai brosur SPMB 2027-2028 (putaran 59). Rincian kelas/jadwal opsional.
 - [x] "Gakko Tosho" masih dipakai (konfirmasi pengguna).
 - [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Masih "#" (mockup; dikembalikan di putaran 54).
 - [x] Kontak: WhatsApp 0812-2386-2294 sama dengan brosur SPMB 2027-2028; telepon 022-7305453 dan email info@sdalfacentauri.sch.id tetap dipasang (arahan pengguna).
-- [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
+- [x] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat). **Selesai:** nama dan urutan sama persis dengan brosur SPMB 2027-2028 hal. 3 (putaran 63).
 - [x] Video profil: diganti "Alfa Centauri Schools Profile Video" (kanal SD Alfa Centauri, ID `79Gyb8wAoQQ`), putaran 56.
-- [ ] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif.
+- [x] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif. **Selesai:** brosur SPMB 2027-2028 hal. 2: berdiri 12 Juli 2009 di bawah Yayasan Taqwa Cerdas Kreatif, pimpinan Sony Sugema. Website tidak lagi memuat "(alm.)" (putaran 63).
 - [ ] Klaim jenjang TK–SD–SMP–SMA dan nama LCDU di footer.
-- [ ] TV interaktif ada di setiap kelas atau tidak (baris "Di setiap kelas").
+- [x] TV interaktif ada di setiap kelas atau tidak (baris "Di setiap kelas"). **Selesai:** brosur SPMB 2027-2028 hal. 2 menyebut "TV interactive/Proyektor" per ruangan; baris "Di setiap kelas" dan jawaban asisten diubah jadi "TV interaktif/proyektor" (putaran 63).
 - [ ] Data untuk asisten: jam sekolah, seragam, antar-jemput, katering, UKS.
 - [ ] Pin peta tepat di lokasi sekolah.
 
@@ -54,21 +54,21 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 ## Wajib dikonfirmasi
 
 - [ ] **Jumlah siswa aktif**: stat bar masih "XXX+" (`stats` di `src/lib/site.ts`) → *Status terkini*
-- [ ] **Jadwal SPMB**: tanggal penutupan dan gelombang masih placeholder (`spmb` di `src/lib/site.ts`) → *Status terkini*
-- [ ] **LSU, "Layanan Terapi Terintegrasi"**: apakah layanan ini benar ada? → *Status terkini*
-- [ ] **LSU, alur 3 langkah** (asesmen, rencana pendampingan, evaluasi bersama orang tua): sesuai proses sebenarnya? → *Status terkini*
-- [ ] **LSU, kuota dan asesmen masuk**: ada atau tidak? (akan ditanyakan orang tua, masuk FAQ) → *Status terkini*
-- [ ] **Kemitraan Bimbel Sony Sugema College (SSC)**: kelas berapa, jadwal, termasuk biaya atau tidak, arti "eksklusif". → *Status terkini*
+- [x] **Jadwal SPMB**: tanggal penutupan dan gelombang masih placeholder (`spmb` di `src/lib/site.ts`) → *Status terkini* **Selesai:** tidak ada lagi tanggal placeholder di `spmb` (site.ts); jadwal ada di brosur.
+- [x] **LSU, "Layanan Terapi Terintegrasi"**: apakah layanan ini benar ada? → *Status terkini* **Selesai:** kartu dibuat umum (putaran 60).
+- [x] **LSU, alur 3 langkah** (asesmen, rencana pendampingan, evaluasi bersama orang tua): sesuai proses sebenarnya? → *Status terkini* **Selesai:** alur 3 langkah tidak lagi tampil di website.
+- [x] **LSU, kuota dan asesmen masuk**: ada atau tidak? (akan ditanyakan orang tua, masuk FAQ) → *Status terkini* **Selesai:** kuota sengaja tidak dimuat di FAQ (arahan pengguna, putaran 60).
+- [x] **Kemitraan Bimbel Sony Sugema College (SSC)**: kelas berapa, jadwal, termasuk biaya atau tidak, arti "eksklusif". → *Status terkini* **Selesai:** "Gratis bimbel SSC" sesuai brosur SPMB 2027-2028 (putaran 59).
       Keputusan: **tanpa logo SSC**, hanya backlink internal.
-- [ ] **Surala**: benar e-learning matematika? → *Status terkini*
+- [x] **Surala**: benar e-learning matematika? → *Status terkini* **Selesai:** "Surala Math" ada di brosur SPMB 2027-2028 (putaran 59).
 - [ ] **Link Portal Orang Tua dan Portal Guru** (`portals` di `src/lib/site.ts`, masih `#`) → *Status terkini*
-- [ ] **Nomor telepon, WhatsApp, email**: diambil dari website lama, pastikan masih aktif → *Status terkini*
+- [x] **Nomor telepon, WhatsApp, email**: diambil dari website lama, pastikan masih aktif → *Status terkini* **Selesai:** WA sama dengan brosur; telepon & email tetap (putaran 60).
 
-- [ ] **7 Pilar Karakter**: sekarang hanya pills (nama saja), tidak ada penjabaran. Pastikan 7 nama sudah benar. → *Status terkini*
-- [ ] **Video profil**: sementara memakai YouTube FFhuIIKqQnQ (diunggah 26 Sep 2022, kemungkinan sudah usang). Ganti `profileVideo` di `src/lib/site.ts` bila ada versi baru. Pastikan video boleh di-embed. → *Status terkini*
-- [ ] **Tautan SSC**: isi `ssc.href` kalau ada tautan internal yang dimaksud (sekarang teks biasa tanpa tautan) → *Status terkini*
+- [x] **7 Pilar Karakter**: sekarang hanya pills (nama saja), tidak ada penjabaran. Pastikan 7 nama sudah benar. → *Status terkini* **Selesai:** sesuai brosur (putaran 63).
+- [x] **Video profil**: sementara memakai YouTube FFhuIIKqQnQ (diunggah 26 Sep 2022, kemungkinan sudah usang). Ganti `profileVideo` di `src/lib/site.ts` bila ada versi baru. Pastikan video boleh di-embed. → *Status terkini* **Selesai:** diganti video baru 79Gyb8wAoQQ (putaran 56).
+- [x] **Tautan SSC**: isi `ssc.href` kalau ada tautan internal yang dimaksud (sekarang teks biasa tanpa tautan) → *Status terkini* **Selesai:** `ssc.href` = https://sonysugemacollege.com/.
 - [x] **Scan sertifikat akreditasi**: masih placeholder di dialog "Lihat sertifikat" *(selesai: sertifikat terpasang, putaran 9)*
-- [ ] Teks "Didirikan 2009 oleh Sony Sugema (alm.)": diambil dari website lama, pastikan masih akurat → *Status terkini*
+- [x] Teks "Didirikan 2009 oleh Sony Sugema (alm.)": diambil dari website lama, pastikan masih akurat → *Status terkini* **Selesai:** lihat Status terkini (putaran 63).
 
 ## Konten yang masih placeholder
 
@@ -78,9 +78,9 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 
 ## Dari transkrip video profil (auto-generated, banyak salah dengar: verifikasi)
 
-- [ ] Tanggal berdiri **12 Juli 2009** dan "di bawah naungan Yayasan Taqwa Cerdas Kreatif" (dipakai di kartu Tentang Kami) → *Status terkini*
+- [x] Tanggal berdiri **12 Juli 2009** dan "di bawah naungan Yayasan Taqwa Cerdas Kreatif" (dipakai di kartu Tentang Kami) → *Status terkini* **Selesai:** sesuai brosur (putaran 63).
 - [x] Asal nama: **bintang kembar Alfa Centauri**, "gugus bintang ketiga yang paling terang" (klaim astronomi di video; kartu hanya memakai "bintang kembar") *(catatan: kartu hanya memakai "bintang kembar")*
-- [ ] LSU: "di bawah pengawasan psikolog", "pendampingan individual akademik dan perilaku", "layanan terapi" (sudah dipakai di kartu LSU) → *Status terkini*
+- [x] LSU: "di bawah pengawasan psikolog", "pendampingan individual akademik dan perilaku", "layanan terapi" (sudah dipakai di kartu LSU) → *Status terkini* **Selesai:** pengawasan psikolog sesuai brosur; sisanya dibuat umum (putaran 60).
 - [x] Kemitraan internasional: transkrip menyebut "Bridge" dan "The Hills ... Australia sejak 2018" (nama tertulis rusak). **Belum dipakai di website.** Pastikan nama sekolah/organisasinya. *(catatan: belum dipakai di website)*
 - [x] Program Surala (e-learning matematika asal Jepang), Reading Challenge, LMS/Zoom, Project Based Learning, pekan refleksi, Parents Day, pekan kreativitas, Expo (belum dipakai kecuali yang ada di pills) *(catatan dari transkrip; program yang dipakai sudah ada di section Program)*
 - [x] Pembiasaan pagi: upacara, olahraga, murojaah, Yunda Jumat, bersih, berkisah (untuk section Program) *(catatan dari transkrip)*
@@ -90,14 +90,14 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 ## Foto
 
 - [x] Foto stock di strip LSU masih **Unsplash hotlink** (`stock` di `src/lib/site.ts`). Isinya belum bisa saya lihat langsung; cek semuanya, dan ganti dengan foto asli sekolah (tanpa wajah anak LSU kecuali izin orang tua). Kalau gagal dimuat, otomatis jadi placeholder. *(tidak berlaku lagi: strip foto stok LSU sudah tidak ada)*
-- [ ] Foto asli yang sudah dipakai: `gedung-sd.jpg` (hero), `siswa-membaca.jpg` (bento Program Unggulan). Foto siswa itu tampak siswa SMP; ganti dengan siswa SD bila ada. → *Status terkini*
-- [ ] Banner "Tahun Ajaran 2022/2023" di kiri bawah foto gedung sudah usang; minta foto baru atau crop. → *Status terkini*
+- [x] Foto asli yang sudah dipakai: `gedung-sd.jpg` (hero), `siswa-membaca.jpg` (bento Program Unggulan). Foto siswa itu tampak siswa SMP; ganti dengan siswa SD bila ada. → *Status terkini* **Selesai:** siswa-membaca tetap dipakai (keputusan pengguna); poster gedung kini `gedung-sd-v2.webp`.
+- [x] Banner "Tahun Ajaran 2022/2023" di kiri bawah foto gedung sudah usang; minta foto baru atau crop. → *Status terkini* **Selesai:** baris tahun dihapus (putaran 58).
 
 ## Fasilitas, Program
 
 - [x] **Daftar fasilitas** sudah dikoreksi: hanya yang tertulis di website lama (internet 24 jam, proyektor, TV interaktif, AC, CCTV, ruang multimedia, mushola, Portal Orang Tua). Draf awal saya (perpustakaan, ruang kreativitas, lapangan, taman, UKS, kantin) dihapus karena tidak ada di data.
 - [x] Tambahkan fasilitas lain yang benar-benar ada (mis. perpustakaan, hanya muncul sebagai menu di website lama tanpa keterangan) + keterangan singkat. *(selesai: Perpustakaan ditambahkan, putaran 47)*
-- [ ] Baris "Di setiap kelas: Proyektor, AC, CCTV, Internet 24 jam" (`perKelas`): konfirmasi TV interaktif juga di setiap kelas atau tidak. → *Status terkini*
+- [x] Baris "Di setiap kelas: Proyektor, AC, CCTV, Internet 24 jam" (`perKelas`): konfirmasi TV interaktif juga di setiap kelas atau tidak. → *Status terkini* **Selesai:** lihat Status terkini (putaran 63).
 - [ ] **Foto fasilitas**: semua kartu placeholder berlabel; minta foto asli tiap fasilitas. → *Status terkini*
 - [x] Fasilitas memakai gaya Daftar. Gaya Kipas dipindah jadi Galeri Kegiatan.
 - [ ] **Program per ranah**: nama program dari transkrip + salinan Mas Reyhan. Kalimat tagline per tab ("Iman yang tumbuh lewat kebiasaan", dst.) dan deskripsi pendek (Surala, Reading Challenge) adalah tulisan saya. → *Status terkini*
@@ -124,7 +124,7 @@ Komponen `Praktis.tsx` dan data `infoCepat` masih ada tapi tidak ditampilkan. Pa
 - [ ] Hero: subtitle "Menumbuhkan anak yang bertakwa, cerdas, dan kreatif." adalah tulisan saya; ganti bila punya tagline resmi. → *Status terkini*
 - [x] FAQ "Tanya admin" hanya membuka WhatsApp dengan pesan template (tanpa backend). *(catatan)*
 - [x] Footer/CTA kini satu adegan (Closing.tsx): siluet sekolah hanya ilustrasi generik, bukan gambar gedung asli. *(catatan)*
-- [ ] Footer: deskripsi singkat adalah tulisan saya; tautan jaringan dari Mas Reyhan (Yayasan, TK, SMP, SMA, English Now, LCDU). Instagram/sosmed belum ada, tambahkan bila ada. → *Status terkini*
+- [x] Footer: deskripsi singkat adalah tulisan saya; tautan jaringan dari Mas Reyhan (Yayasan, TK, SMP, SMA, English Now, LCDU). Instagram/sosmed belum ada, tambahkan bila ada. → *Status terkini* **Selesai:** Instagram @sdalfacentauri_official sudah terpasang (sesuai brosur); deskripsi tetap perlu dibaca sekolah.
 - [x] CTA penutup: tombol Daftar SPMB membuka WhatsApp (belum ada halaman pendaftaran). Tahun ajaran 2026/2027 masih placeholder. *(tahun ajaran kini mengikuti brosur 2027/2028; pendaftaran tetap lewat WhatsApp)*
 
 ## Galeri, Testimoni, penutup
@@ -668,3 +668,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Kisi ekskul kini penuh 3 × 4, jadi "Lihat semua foto" tidak lagi jadi sel. Penggantinya kartu kuning selebar kisi di bawahnya: kipas tiga foto ekskul asli (Pramuka, Dokter Cilik, Menari), judul "Lihat semua foto", keterangan "Suasana tiap kegiatan, satu per satu", dan tombol panah. Di HP (<640 px) keterangan disembunyikan; di bawah 360 px kipas jadi dua foto, supaya kartu tetap pendek (60 px).
 - [x] Logika lama tetap: bila jumlah ekskul + 1 habis dibagi 3 (mis. 11), "Lihat semua foto" otomatis kembali jadi sel kisi.
 - [x] Cek: tsc & eslint bersih; build OK; tampilan dicek di 320, 390, 768, 1100, 1440 px; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.
+
+## Putaran 63 (15 Des 2026: mencocokkan sisa daftar dengan brosur SPMB)
+
+- [x] Brosur SPMB 2027-2028 (6 halaman) dibaca lengkap. Yang terkonfirmasi: 7 karakter (nama & urutan), berdiri 12 Juli 2009 di bawah Yayasan Taqwa Cerdas Kreatif pimpinan Sony Sugema, terakreditasi A, kelas maks. 20 murid, Kurikulum Nasional, daftar ekskul, Instagram @sdalfacentauri_official, WA Bu Yani, nama penulis testimoni.
+- [x] Koreksi: "Di setiap kelas: Proyektor" → "TV interaktif/proyektor" (brosur: "TV interactive/Proyektor"), ID & EN, termasuk jawaban asisten (ditambah perpustakaan). Diberi titik potong setelah garis miring supaya tidak terpotong di HP 320–390 px.
+- [x] Butir lama di bagian bawah checklist yang sebenarnya sudah selesai di putaran sebelumnya kini dicentang dengan catatan.
+- [ ] Ikon Dokter Cilik masih buatan Claude; versi dari ChatGPT (gaya set ikon ekskul) akan lebih serasi. Prompt sudah dikirim ke pengguna.

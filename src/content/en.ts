@@ -167,7 +167,7 @@ export const en: Content = {
   fasilitas: {
     title: ["Where the school day ", "happens"],
     perKelasLabel: "In every classroom",
-    perKelas: ["Projector", "Air conditioning", "CCTV", "24-hour internet"],
+    perKelas: ["Interactive TV/\u200bprojector", "Air conditioning", "CCTV", "24-hour internet"],
     perKelasIcon: id.fasilitas.perKelasIcon,
     listAria: "Facilities list",
     items: mix(id.fasilitas.items, [
@@ -319,7 +319,7 @@ export const en: Content = {
       { keys: ["teacher", "teachers", "staff", "principal", "homeroom"], text: "Our leadership, teachers (class, subject, and LSSC), and staff are introduced in the Teachers and staff section of this page." },
       { keys: ["tutoring", "ssc", "sony", "grade 5", "extra lessons", "extra class"], text: "Grade 5 tutoring is available with Sony Sugema College (SSC)." },
       { keys: ["portal", "report card", "progress", "grades"], text: "The Parent Portal lets parents follow their child's academic and character progress." },
-      { chip: "Facilities", keys: ["facility", "facilities", "cctv", "projector", "internet", "wifi", "prayer room", "mushola", "multimedia", "classroom", "interactive tv"], text: "Every classroom has a projector, air conditioning, CCTV, and 24-hour internet. We also have interactive TVs, a multimedia room, a prayer room, and the Parent Portal." },
+      { chip: "Facilities", keys: ["facility", "facilities", "cctv", "projector", "internet", "wifi", "prayer room", "mushola", "multimedia", "classroom", "interactive tv"], text: "Every classroom has an interactive TV or a projector, air conditioning, CCTV, and 24-hour internet. We also have a library, a multimedia room, a prayer room, and the Parent Portal." },
       { chip: "Location", keys: ["location", "address", "where", "maps", "map", "directions", "find you"], text: `${site.name} is at ${site.address}.`, links: [{ label: "Open in Google Maps", href: lokasi.mapLink }] },
       { keys: ["phone", "call", "contact", "number", "email", "whatsapp"], text: `School phone ${site.phone}, WhatsApp ${site.whatsappDisplay}, email ${site.email}.`, links: [{ label: "Chat on WhatsApp", href: waLink("Hello SD Alfa Centauri, I would like to ask a question.") }, { label: "Call", href: site.phoneHref }] },
       { keys: ["instagram", "social media", "socials"], text: `Follow us on Instagram ${site.instagramHandle}.`, links: [{ label: "Open Instagram", href: site.instagram }] },

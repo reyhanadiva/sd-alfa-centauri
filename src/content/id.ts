@@ -168,7 +168,7 @@ export const id = {
   fasilitas: {
     title: ["Ruang belajar ", "sehari-hari"],
     perKelasLabel: "Di setiap kelas",
-    perKelas: ["Proyektor", "AC", "CCTV", "Internet 24 jam"],
+    perKelas: ["TV interaktif/\u200bproyektor", "AC", "CCTV", "Internet 24 jam"], // brosur SPMB 2027-2028: "TV interactive/Proyektor" per ruangan (putaran 63)
     perKelasIcon: ["proyektor", "ac", "cctv", "internet"], // ikon mainan 3D (ToyIcon), urutan sama dengan perKelas
     listAria: "Daftar fasilitas",
     // Sumber: website lama + folder Drive HUMAS "Website SD Alfa Centauri 2026/Fasilitas" (foto asli, Des 2026).
@@ -360,7 +360,7 @@ export const id = {
       { keys: ["guru", "pengajar", "staf", "kepala sekolah", "wali kelas"], text: "Profil manajemen, guru (guru kelas, guru mapel, guru LSSC), dan staf ada di bagian Guru dan staf halaman ini." },
       { keys: ["bimbel", "ssc", "sony", "les ", "kelas 5", "kelas lima"], text: "Tersedia bimbel kelas 5 bersama Sony Sugema College (SSC)." },
       { keys: ["portal", "rapor", "raport", "nilai anak", "perkembangan anak"], text: "Portal Orang Tua memungkinkan orang tua memantau perkembangan akademik dan karakter ananda." },
-      { chip: "Fasilitas", keys: ["fasilitas", "cctv", "proyektor", "internet", "wifi", "mushola", "musholla", "multimedia", "ruang kelas", "tv interaktif"], text: "Di setiap kelas ada proyektor, AC, CCTV, dan internet 24 jam. Tersedia juga TV interaktif, ruang multimedia, mushola, dan Portal Orang Tua." },
+      { chip: "Fasilitas", keys: ["fasilitas", "cctv", "proyektor", "internet", "wifi", "mushola", "musholla", "multimedia", "ruang kelas", "tv interaktif"], text: "Di setiap kelas ada TV interaktif atau proyektor, AC, CCTV, dan internet 24 jam. Tersedia juga perpustakaan, ruang multimedia, mushola, dan Portal Orang Tua." },
       { chip: "Lokasi sekolah", keys: ["lokasi", "alamat", "dimana", "di mana", "maps", "peta", "arah", "letak"], text: `${site.name} berada di ${site.address}.`, links: [{ label: "Buka di Google Maps", href: lokasi.mapLink }] },
       { keys: ["telepon", "telpon", "kontak", "hubungi", "nomor", "email", "whatsapp", "nomer"], text: `Telepon sekolah ${site.phone}, WhatsApp ${site.whatsappDisplay}, email ${site.email}.`, links: [{ label: "Chat WhatsApp", href: waLink() }, { label: "Telepon", href: site.phoneHref }] },
       { keys: ["instagram", "sosmed", "media sosial", "sosial media"], text: `Ikuti kami di Instagram ${site.instagramHandle}.`, links: [{ label: "Buka Instagram", href: site.instagram }] },
