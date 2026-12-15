@@ -8,7 +8,7 @@ import { Photo } from "./Photo";
 
 // Ekstrakurikuler (konsep versi lama yang disukai): panel biru dengan dua tampilan, kisi ikon mainan 3D atau satu foto besar
 // per kegiatan yang bisa digeser. Klik kegiatan di kisi = langsung ke fotonya. Kisi 3 kolom selalu penuh:
-// 12 kegiatan = 3 x 4, tombol "Lihat semua foto" di bawahnya. Foto: `photo` per kegiatan di content/*.ts.
+// 11 kegiatan + sel "Lihat semua foto" = 3 x 4 (bila jumlahnya berubah, tombol otomatis pindah ke bawah kisi). Foto: `photo` per kegiatan di content/*.ts.
 export function EkskulPanel({ lang }: { lang: Lang }) {
   const { ekskul: ui } = getT(lang).program;
   const ekskul = ui.items;
