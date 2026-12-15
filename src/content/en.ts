@@ -110,7 +110,7 @@ export const en: Content = {
   },
   video: {
     title: "SD Alfa Centauri profile video", pause: "Pause video", play: "Play video",
-    unmute: "Turn sound on", mute: "Turn sound off", soon: "Profile video coming soon",
+    unmute: "Turn sound on", mute: "Turn sound off", soon: "Profile video coming soon", watch: "Watch on YouTube",
   },
 
   angka: {

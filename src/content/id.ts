@@ -89,7 +89,7 @@ export const id = {
   },
   video: {
     title: "Video profil SD Alfa Centauri", pause: "Jeda video", play: "Putar video",
-    unmute: "Nyalakan suara", mute: "Matikan suara", soon: "Video profil menyusul",
+    unmute: "Nyalakan suara", mute: "Matikan suara", soon: "Video profil menyusul", watch: "Tonton di YouTube",
   },
 
   // Pengganti "Mengapa memilih": hanya angka, sebagai "lencana misi". `n: null` = belum ada data (tampil "XX+").

@@ -24,6 +24,11 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
   const [muted, setMuted] = useState(true);
   const [reduced, setReduced] = useState(false);
   const [ytLoaded, setYtLoaded] = useState(false); // iframe dimuat sekali, lalu tetap ada
+  // Pemutar YouTube menolak (mis. error 150/101/100: video baru belum siap di semua server YouTube, disetel privat,
+  // atau tidak boleh disematkan): coba muat ulang sekali, lalu tampilkan poster + tautan "Tonton di YouTube".
+  const [ytTry, setYtTry] = useState(0);
+  const ytTries = useRef(0);
+  const [ytFailed, setYtFailed] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -74,6 +79,15 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
       }
       if (!d || typeof d !== "object") return;
       if (d.event === "onReady") yt.current.ready = true;
+      if (d.event === "onError") {
+        yt.current.ready = false;
+        if (ytTries.current >= 1) setYtFailed(true);
+        else {
+          ytTries.current = 1;
+          setTimeout(() => setYtTry(1), 3000);
+        }
+        return;
+      }
       if (d.event === "onStateChange" && typeof d.info === "number") yt.current.state = d.info;
       if (d.event === "infoDelivery" && d.info && typeof d.info === "object") {
         yt.current.ready = true;
@@ -174,11 +188,12 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
             </button>
           </div>
         </>
-      ) : ytSrc && ytLoaded ? (
+      ) : ytSrc && ytLoaded && !ytFailed ? (
         <>
         {/* Poster tetap di bawah video: selama YouTube dimuat (atau bila diblokir jaringan) tidak tampil kotak kosong */}
         <Image src={poster} alt="" fill sizes="(min-width: 1024px) 1100px, 94vw" className="object-cover opacity-90" />
         <iframe
+          key={ytTry}
           ref={frameRef}
           src={ytSrc}
           title={title}
@@ -208,6 +223,17 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
             <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[13px] font-semibold text-navy-800">
               {v18.soon}
             </span>
+          )}
+          {youtubeId && ytFailed && (
+            <a
+              href={`https://www.youtube.com/watch?v=${youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 grid place-items-end justify-center pb-6 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-400"
+            >
+              <span className="rounded-full bg-white/95 px-4 py-2 text-[15px] font-semibold text-navy-900 shadow-lift">{v18.watch}</span>
+              <span className="sr-only">: {title}</span>
+            </a>
           )}
         </>
       )}
