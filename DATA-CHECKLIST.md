@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 61): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 62): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -29,7 +29,7 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] 6 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua. (Galeri River Clean Up, Parents Day, Expo sudah foto asli, putaran 57.)
 - [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" masih foto kelas komputer lama (resolusi kecil). Program Cerdas sudah foto Expo asli.
 - [x] "Dokter Cilik" bukan ekskul tersendiri (konfirmasi pengguna): dilepas, ekskul kembali 11 (putaran 59).
-- [ ] Foto `Dokter Cilik.jpg` (Drive Ekskul): ditahan dulu (pengguna), belum dipasang.
+- [x] Dokter Cilik = ekskul ke-12 (konfirmasi pengguna, putaran 62), memakai foto `Dokter Cilik.jpg` dari Drive Ekskul.
 - [x] Galeri Expo: acara SD (konfirmasi pengguna).
 - [ ] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan.
 - [x] Fasilitas Internet, AC, TV interaktif, Proyektor, CCTV memakai foto yang dirapikan Gemini (Drive HUMAS); pengguna memutuskan versi Gemini yang dipakai (15 Des 2026). Perangkatnya sama dengan foto asli, tapi Gemini juga: menghapus foto Presiden/Wapres dan Garuda di atas TV serta tulisan papan tulis; "menyalakan" proyektor (sorot cahaya dan layar biru buatan); mengganti tulisan stiker peringatan proyektor dengan huruf acak (tidak terbaca di ukuran website). Pastikan sekolah setuju.
@@ -661,3 +661,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 
 - [x] Kartu Galeri kegiatan "Perpustakaan" (nama tempat, fotonya ruang perpustakaan kosong) diganti jadi kegiatan "Membaca Bersama" / EN "Reading Together", caption "Menumbuhkan kebiasaan membaca sejak dini." Foto sampul: `siswa-membaca.webp` (sebelumnya hanya di album), titik fokus `85% 40%` supaya potongannya beda dari foto FAQ. Foto ruang perpustakaan tetap di Fasilitas.
 - [x] Cek: semua judul Galeri lain sudah nama kegiatan/acara. tsc & eslint bersih; build OK; 0 error konsol.
+
+## Putaran 62 (15 Des 2026: Dokter Cilik jadi ekskul ke-12, tata letak kisi)
+
+- [x] Dokter Cilik ditambahkan lagi sebagai ekskul ke-12 setelah Komik (EN "Junior Doctors"); FAQ, menu, EN jadi 12. Ikon kotak P3K dan foto `ekskul-dokter-cilik.webp` (2400 px) dipasang kembali.
+- [x] Kisi ekskul kini penuh 3 × 4, jadi "Lihat semua foto" tidak lagi jadi sel. Penggantinya kartu kuning selebar kisi di bawahnya: kipas tiga foto ekskul asli (Pramuka, Dokter Cilik, Menari), judul "Lihat semua foto", keterangan "Suasana tiap kegiatan, satu per satu", dan tombol panah. Di HP (<640 px) keterangan disembunyikan; di bawah 360 px kipas jadi dua foto, supaya kartu tetap pendek (60 px).
+- [x] Logika lama tetap: bila jumlah ekskul + 1 habis dibagi 3 (mis. 11), "Lihat semua foto" otomatis kembali jadi sel kisi.
+- [x] Cek: tsc & eslint bersih; build OK; tampilan dicek di 320, 390, 768, 1100, 1440 px; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.

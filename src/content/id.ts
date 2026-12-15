@@ -12,7 +12,7 @@ const faqItems = [
   { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki **Learning Support & Stimulation Center (LSSC)**, unit layanan dengan **program sesuai kebutuhan dan kemampuan setiap murid**, di bawah **pengawasan psikolog**." }, // rumusan umum sesuai brosur SPMB 2027-2028 (putaran 60)
   { q: "Kurikulum apa yang digunakan?", a: "**Kurikulum Nasional** yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang **sesuai bakat dan keunikannya**." },
   { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran **berpusat pada siswa** dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan **7 karakter siswa**." },
-  { q: "Apa saja ekstrakurikulernya?", a: "Ada **11 pilihan**: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
+  { q: "Apa saja ekstrakurikulernya?", a: "Ada **12 pilihan**: Pramuka, Tahsin, robotik, komik, dokter cilik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
   { q: "Kapan pendaftaran SPMB dibuka dan apa syaratnya?", a: "Jadwal dan syarat terbaru ada di **bagian SPMB**. Admin kami siap membantu lewat **WhatsApp**." },
   { q: "Berapa biaya pendidikan?", a: "Rincian biaya diinformasikan oleh admin **sesuai jenjang kelas dan program**. Silakan tanyakan lewat **WhatsApp**." },
   { q: "Apakah ada program tahfidz?", a: "Ada. Siswa mengikuti **program Tahfidz dengan munaqosyah**, serta shalat dhuha dan **shalat wajib berjamaah**." },
@@ -43,7 +43,7 @@ export const id = {
       { label: "Pendampingan Inklusi", href: "#inklusi", desc: "Learning Support & Stimulation Center" },
       { label: "Matematika Gakko Tosho & Surala Math", href: "#program", desc: "Buku matematika Jepang dan e-learning" },
       { label: "Tahfidz", href: "#program", desc: "Program hafalan Al-Qur'an" },
-      { label: "Ekstrakurikuler", href: "#ekskul", desc: "11 pilihan kegiatan" },
+      { label: "Ekstrakurikuler", href: "#ekskul", desc: "12 pilihan kegiatan" },
     ] },
     { label: "Info Orang Tua", href: "#fasilitas", children: [
       { label: "Fasilitas", href: "#fasilitas", desc: "Ruang belajar dan penunjang" },
@@ -142,17 +142,18 @@ export const id = {
         ],
         chips: undefined },
     ],
-    // 11 ekskul (Des 2026). Dokter Cilik bukan ekskul tersendiri (konfirmasi pengguna, putaran 59). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
+    // 12 ekskul (Des 2026). Dokter Cilik jadi ekskul ke-12 (konfirmasi pengguna, putaran 62). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
     // Ikon `art`: mainan 3D dari ChatGPT (Tahap 3, public/ekskul/*.webp, dipotong scripts/slice_grid.py).
     // Foto 6 ekskul baru masih foto stok Pexels SEMENTARA (TODO: ganti foto asli kegiatan sekolah).
     ekskul: {
       title: "Ekstrakurikuler", short: "Ekskul", sub: "kegiatan sesuai minat ananda.", countChip: "{n} pilihan", countLabel: "pilihan kegiatan",
-      view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto",
+      view: "Tampilan", viewLabel: "Tampilan {x}", grid: "Kisi", photo: "Foto", see: "Lihat foto {x}", prev: "Sebelumnya", next: "Berikutnya", seeAll: "Lihat semua foto", seeAllSub: "Suasana tiap kegiatan, satu per satu",
       items: [
         { icon: "tent", art: "/ekskul/pramuka.webp", label: "Pramuka", photo: "/images/ekskul-pramuka-latihan-hd.webp" },
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
+        { icon: "dokter", art: "/ekskul/dokter-cilik.webp", label: "Dokter Cilik", photo: "/images/ekskul-dokter-cilik.webp" }, // Drive HUMAS (Ekskul/Dokter Cilik.jpg); ekskul ke-12, dikonfirmasi pengguna (putaran 62)
         { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.webp" },
         { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.webp" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },

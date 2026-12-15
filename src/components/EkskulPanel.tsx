@@ -8,13 +8,15 @@ import { Photo } from "./Photo";
 
 // Ekstrakurikuler (konsep versi lama yang disukai): panel biru dengan dua tampilan, kisi ikon mainan 3D atau satu foto besar
 // per kegiatan yang bisa digeser. Klik kegiatan di kisi = langsung ke fotonya. Kisi 3 kolom selalu penuh:
-// 11 kegiatan + sel "Lihat semua foto" = 3 x 4 (bila jumlahnya berubah, tombol otomatis pindah ke bawah kisi). Foto: `photo` per kegiatan di content/*.ts.
+// 12 kegiatan = 3 x 4, lalu kartu "Lihat semua foto" di bawahnya. Bila jumlah + 1 habis dibagi 3 (mis. 11), ia kembali jadi sel kisi. Foto: `photo` per kegiatan di content/*.ts.
 export function EkskulPanel({ lang }: { lang: Lang }) {
   const { ekskul: ui } = getT(lang).program;
   const ekskul = ui.items;
   // Sel "Lihat semua foto" ikut kisi hanya bila melengkapi baris terakhir (mis. 11 + 1 = 3 x 4).
   // Bila tidak (mis. 12 kegiatan), tombolnya pindah ke bawah kisi supaya tidak ada sel menggantung.
   const seeAllCell = (ekskul.length + 1) % 3 === 0;
+  // Tiga foto lokal pertama untuk kipas di kartu "Lihat semua foto" (foto stok luar tidak dipakai di sini).
+  const thumbs = ekskul.map((e) => e.photo).filter((p): p is string => !!p && p.startsWith("/images/")).slice(0, 3);
   const [mode, setMode] = useState<"grid" | "foto">("grid");
   const [idx, setIdx] = useState(0);
   const rail = useRef<HTMLUListElement>(null);
@@ -134,14 +136,33 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
             )}
           </ul>
           {!seeAllCell && (
-          <button
-            type="button"
-            onClick={() => open(0)}
-            className="fade-in mt-2 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gold-400 px-4 py-2.5 text-[14px] font-bold text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-[0.98]"
-          >
-            <Image src="/ekskul/galeri.webp" alt="" width={192} height={192} sizes="32px" draggable={false} className="size-8 select-none drop-shadow-[0_3px_4px_rgb(120_70_0/0.3)]" />
-            {ui.seeAll}
-          </button>
+            // Kisi sudah penuh (mis. 12 = 3 x 4): "Lihat semua foto" jadi kartu lebar di bawahnya,
+            // dengan kipas tiga foto ekskul asli supaya jelas isinya foto, bukan sekadar tombol.
+            <button
+              type="button"
+              onClick={() => open(0)}
+              className="fade-in group mt-2.5 flex w-full items-center gap-3 rounded-2xl bg-gold-400 py-2.5 pl-3 pr-2.5 sm:gap-3.5 text-left text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-[0.98]"
+            >
+              <span aria-hidden className="relative h-10 w-[4.5rem] shrink-0 [--fan:16px] max-[359px]:w-14 sm:h-12 sm:w-[5.5rem] sm:[--fan:20px]">
+                {thumbs.map((src, k) => (
+                  <span
+                    key={src}
+                    className={`absolute top-0 size-10 overflow-hidden rounded-[0.7rem] bg-white sm:size-12 sm:rounded-xl ${k === 2 ? "max-[359px]:hidden" : ""} shadow-[0_4px_8px_-2px_rgb(120_70_0/0.45)] ring-2 ring-white transition-transform duration-300 ease-brand`}
+                    style={{ left: `calc(var(--fan) * ${k})`, zIndex: k === 1 ? 3 : 2 - k, transform: `rotate(${(k - 1) * 8}deg)` }}
+                  >
+                    <Image src={src} alt="" fill sizes="(min-width: 640px) 48px, 40px" draggable={false} className="select-none object-cover" />
+                  </span>
+                ))}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold leading-tight">{ui.seeAll}</span>
+                {/* Di HP keterangan disembunyikan supaya kartu tetap satu baris rapi */}
+                <span className="mt-0.5 hidden text-[13px] leading-snug text-navy-900/75 sm:block">{ui.seeAllSub}</span>
+              </span>
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300 transition-transform duration-300 ease-brand group-hover:translate-x-0.5">
+                <ChevronRight size={18} />
+              </span>
+            </button>
           )}
         </>
       ) : (
