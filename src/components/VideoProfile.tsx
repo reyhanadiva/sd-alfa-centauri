@@ -8,7 +8,7 @@ import { getT, type Lang } from "@/lib/i18n";
 
 // Video profil yang langsung berjalan (muted, loop) saat terlihat di layar, seperti website SMP.
 // - mp4: <video> autoplay, otomatis jeda saat keluar layar, ada tombol jeda dan suara.
-// - youtubeId: iframe dimuat hanya saat terlihat (hemat bandwidth), autoplay muted loop. Saat discroll keluar layar,
+// - youtubeId: iframe dimuat hanya saat terlihat (hemat bandwidth), autoplay muted, diulang lewat API saat selesai. Saat discroll keluar layar,
 //   video DIJEDA (protokol IFrame API: jabat tangan "listening", perintah diulang sampai pemutar melapor berhenti)
 //   dan lanjut dari detik yang sama saat kembali. Bila pengunjung sendiri yang menjeda, tidak diputar ulang otomatis.
 // - keduanya kosong: tampil poster dengan tombol putar (belum ada video).
@@ -80,6 +80,14 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
         const st = (d.info as { playerState?: number }).playerState;
         if (typeof st === "number") yt.current.state = st;
       }
+      // Ulang sendiri saat selesai (0 = ended). Parameter loop=1&playlist=ID tidak dipakai: untuk video profil baru
+      // (Des 2026) parameter itu membuat pemutar menolak dengan error 150 "video tidak tersedia".
+      if (yt.current.state === 0) {
+        yt.current.state = -1;
+        const w = frameRef.current?.contentWindow;
+        for (const [func, args] of [["seekTo", [0, true]], ["playVideo", []]] as const)
+          w?.postMessage(JSON.stringify({ id: "profil", channel: "widget", event: "command", func, args }), "*");
+      }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
@@ -124,7 +132,7 @@ export function VideoProfile({ lang, className = "" }: { lang: Lang; className?:
   // origin hanya dibaca di browser (iframe baru dirender setelah terlihat, jadi tidak ada di HTML server)
   const origin = ytLoaded && typeof window !== "undefined" ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
   const ytSrc = youtubeId
-    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1${origin}&autoplay=${reduced ? 0 : 1}&mute=1&loop=1&playlist=${youtubeId}&controls=1&playsinline=1&rel=0&modestbranding=1`
+    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1${origin}&autoplay=${reduced ? 0 : 1}&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1`
     : null;
 
   return (

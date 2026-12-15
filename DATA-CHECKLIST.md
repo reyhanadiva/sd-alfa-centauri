@@ -615,3 +615,4 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 ## Putaran 56 (15 Des 2026: video profil baru)
 
 - [x] Video profil di section Tentang diganti ke https://www.youtube.com/watch?v=79Gyb8wAoQQ ("Alfa Centauri Schools Profile Video", kanal SD Alfa Centauri). Video publik dan bisa disematkan (oEmbed YouTube menjawab). Poster foto gedung dan perilaku putar otomatis tanpa suara tetap sama.
+- [x] Perbaikan: video baru tampil "This video is unavailable" (YouTube onError 150) karena parameter `loop=1&playlist=ID`. Diuji di browser: tanpa dua parameter itu video bisa diputar. Pengulangan kini lewat API pemutar (saat selesai: seekTo 0 + playVideo), sudah diuji berputar ulang.
