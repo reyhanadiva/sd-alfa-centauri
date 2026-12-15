@@ -12,7 +12,7 @@ const faqItems = [
   { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki **Learning Support & Stimulation Center (LSSC)** di bawah **pengawasan psikolog**, dengan **pendampingan individual** untuk akademik dan perilaku serta layanan terapi." },
   { q: "Kurikulum apa yang digunakan?", a: "**Kurikulum Nasional** yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang **sesuai bakat dan keunikannya**." },
   { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran **berpusat pada siswa** dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan **7 karakter siswa**." },
-  { q: "Apa saja ekstrakurikulernya?", a: "Ada **11 pilihan**: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
+  { q: "Apa saja ekstrakurikulernya?", a: "Ada **12 pilihan**: Pramuka, Tahsin, robotik, komik, dokter cilik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
   { q: "Kapan pendaftaran SPMB dibuka dan apa syaratnya?", a: "Jadwal dan syarat terbaru ada di **bagian SPMB**. Admin kami siap membantu lewat **WhatsApp**." },
   { q: "Berapa biaya pendidikan?", a: "Rincian biaya diinformasikan oleh admin **sesuai jenjang kelas dan program**. Silakan tanyakan lewat **WhatsApp**." },
   { q: "Apakah ada program tahfidz?", a: "Ada. Siswa mengikuti **program Tahfidz dengan munaqosyah**, serta shalat dhuha dan **shalat wajib berjamaah**." },
@@ -43,7 +43,7 @@ export const id = {
       { label: "Pendampingan Inklusi", href: "#inklusi", desc: "Learning Support & Stimulation Center" },
       { label: "Matematika Gakko Tosho & Surala Math", href: "#program", desc: "Buku matematika Jepang dan e-learning" },
       { label: "Tahfidz", href: "#program", desc: "Program hafalan Al-Qur'an" },
-      { label: "Ekstrakurikuler", href: "#ekskul", desc: "11 pilihan kegiatan" },
+      { label: "Ekstrakurikuler", href: "#ekskul", desc: "12 pilihan kegiatan" },
     ] },
     { label: "Info Orang Tua", href: "#fasilitas", children: [
       { label: "Fasilitas", href: "#fasilitas", desc: "Ruang belajar dan penunjang" },
@@ -114,7 +114,7 @@ export const id = {
     title: ["Program yang menumbuhkan ", "Taqwa, Cerdas, dan Kreatif"],
     tabsAria: "Ranah program",
     ranah: [
-      { key: "Taqwa", photo: "/images/program-taqwa-tasmi.webp" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
+      { key: "Taqwa", photo: "/images/program-taqwa-tasmi-v2.webp" as string | undefined, photoPos: "66% 50%" as string | undefined, photoLabel: "Tasmi' Juz 30", tagline: "Iman yang tumbuh lewat kebiasaan.",
         items: [
           { icon: "quran", title: "Tahfidz & Munaqosyah", desc: "Menghafal Al-Qur'an, diuji lewat munaqosyah" },
           { icon: "sun", title: "Shalat Dhuha", desc: "Dibiasakan bersama di sekolah" },
@@ -122,7 +122,7 @@ export const id = {
         ],
         // 7 karakter SD Alfa Centauri (brosur SPMB 2027-2028), dibiasakan setiap hari
         chips: { title: "7 karakter yang dibiasakan setiap hari", items: ["Jujur", "Bersih & rapi", "Mandiri", "Disiplin", "Tangguh", "Sopan & santun", "Bermanfaat"] } as { title: string; items: string[] } | undefined },
-      { key: "Cerdas", photo: "/images/kelas-komputer.webp" as string | undefined, photoLabel: "Siswa belajar di kelas komputer", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
+      { key: "Cerdas", photo: "/images/program-cerdas-expo.webp" as string | undefined, photoPos: "57% 50%" as string | undefined, photoLabel: "Siswa memamerkan proyek di Expo", tagline: "Bernalar, berhitung, dan berkarya dengan teknologi.",
         items: [
           // Gakko Tosho = penerbit buku matematika Jepang (seri "Belajar Bersama Temanmu Matematika" di Kurikulum Merdeka);
           // Surala Math = e-learning matematika (istilah di brosur SPMB 2027-2028).
@@ -133,7 +133,7 @@ export const id = {
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ],
         chips: undefined },
-      { key: "Kreatif", photo: "/images/ekskul-tari.webp" as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
+      { key: "Kreatif", photo: "/images/ekskul-tari.webp" as string | undefined, photoPos: undefined as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
         items: [
           { icon: "reflect", title: "Pekan Refleksi", desc: "Waktu merefleksikan perjalanan belajar" },
           { icon: "parents", title: "Parents Day", desc: "Hari kebersamaan sekolah dan orang tua" },
@@ -142,7 +142,7 @@ export const id = {
         ],
         chips: undefined },
     ],
-    // 11 ekskul (Des 2026). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
+    // 12 ekskul (Des 2026; Dokter Cilik ditambahkan dari Drive HUMAS). Dua tampilan: kisi ikon atau foto besar yang bisa digeser.
     // Ikon `art`: mainan 3D dari ChatGPT (Tahap 3, public/ekskul/*.webp, dipotong scripts/slice_grid.py).
     // Foto 6 ekskul baru masih foto stok Pexels SEMENTARA (TODO: ganti foto asli kegiatan sekolah).
     ekskul: {
@@ -153,6 +153,7 @@ export const id = {
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
+        { icon: "dokter", art: "/ekskul/dokter-cilik.webp", label: "Dokter Cilik", photo: "/images/ekskul-dokter-cilik.webp" }, // Drive HUMAS (Ekskul/Dokter Cilik.jpg)
         { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.webp" },
         { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.webp" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
@@ -178,13 +179,13 @@ export const id = {
       { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.webp" },
       { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.webp" },
       { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
-      { title: "Internet 24 jam", photo: "/images/fasilitas-internet.webp" },
+      { title: "Internet 24 jam", photo: "/images/fasilitas-internet-v2.webp", pos: "50% 30%" }, // Drive HUMAS: hasil rapikan Gemini; pos menjaga ujung antena tidak terpotong di bingkai lebar
       { title: "Proyektor", photo: "/images/fasilitas-proyektor.webp" },
-      { title: "AC", photo: "/images/fasilitas-ac.webp" },
+      { title: "AC", photo: "/images/fasilitas-ac-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "CCTV", photo: "/images/fasilitas-cctv.webp" },
       { title: "Mushola", photo: px(29832037) },
       { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
-    ] as { title: string; caption?: string; photo?: string }[],
+    ] as { title: string; caption?: string; photo?: string; pos?: string }[],
   },
 
   inklusi: {
@@ -264,12 +265,12 @@ export const id = {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
       { title: "Perpustakaan", caption: "Membaca bersama di perpustakaan sekolah.", photo: "/images/fasilitas-perpustakaan.webp", more: ["/images/siswa-membaca.webp"] },
-      { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: px(7656985) },
-      { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: px(4261270) },
+      { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: "/images/galeri-river-clean-up.webp", pos: "50% 78%" },
+      { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: "/images/galeri-parents-day.webp" },
       { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah-wisuda.webp" },
       { title: "Fieldtrip", caption: "Belajar langsung di luar kelas.", photo: "/images/galeri-fieldtrip.webp" },
-      { title: "Pekan Refleksi", caption: "Karya dan ide ananda tampil.", photo: "/images/tari-fls2n.webp", more: ["/images/pentas-siswa.webp"] },
-      { title: "Expo", caption: "Pameran hasil belajar siswa.", photo: px(7868885) },
+      { title: "Pekan Refleksi", caption: "Karya dan ide ananda tampil.", photo: "/images/galeri-pekan-refleksi.webp", pos: "56% 50%", more: ["/images/pentas-siswa.webp", "/images/tari-fls2n.webp"] },
+      { title: "Expo", caption: "Pameran hasil belajar siswa.", photo: "/images/galeri-expo-2026.webp" },
       // Foto Drive HUMAS (Olimpiade.HEIC → JPG). `pos` menurunkan potongan di kartu melebar (5:4) supaya
       // papan nama sekolah tuan rumah di dinding tidak ikut dan kaki siswa tetap utuh.
       { title: "Olimpiade", caption: "Menguji kemampuan lewat kompetisi.", photo: "/images/galeri-olimpiade.webp", pos: "50% 88%" },

@@ -7,11 +7,14 @@ import { getT, type Lang } from "@/lib/i18n";
 import { Photo } from "./Photo";
 
 // Ekstrakurikuler (konsep versi lama yang disukai): panel biru dengan dua tampilan, kisi ikon mainan 3D atau satu foto besar
-// per kegiatan yang bisa digeser. Klik kegiatan di kisi = langsung ke fotonya. 11 kegiatan + 1 sel "Lihat semua foto"
-// supaya kisi 3 kolom selalu penuh (3 x 4). Foto: `photo` per kegiatan di content/*.ts.
+// per kegiatan yang bisa digeser. Klik kegiatan di kisi = langsung ke fotonya. Kisi 3 kolom selalu penuh:
+// 12 kegiatan = 3 x 4, tombol "Lihat semua foto" di bawahnya. Foto: `photo` per kegiatan di content/*.ts.
 export function EkskulPanel({ lang }: { lang: Lang }) {
   const { ekskul: ui } = getT(lang).program;
   const ekskul = ui.items;
+  // Sel "Lihat semua foto" ikut kisi hanya bila melengkapi baris terakhir (mis. 11 + 1 = 3 x 4).
+  // Bila tidak (mis. 12 kegiatan), tombolnya pindah ke bawah kisi supaya tidak ada sel menggantung.
+  const seeAllCell = (ekskul.length + 1) % 3 === 0;
   const [mode, setMode] = useState<"grid" | "foto">("grid");
   const [idx, setIdx] = useState(0);
   const rail = useRef<HTMLUListElement>(null);
@@ -83,50 +86,64 @@ export function EkskulPanel({ lang }: { lang: Lang }) {
       </div>
 
       {mode === "grid" ? (
-        <ul key="grid" className="fade-in mt-5 grid flex-1 auto-rows-fr grid-cols-3 gap-2">
-          {ekskul.map((e, i) => (
-            <li key={e.label} className="flex">
-              <button
-                type="button"
-                onClick={() => open(i)}
-                aria-label={ui.see.replace("{x}", e.label)}
-                className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.12] p-2 py-3.5 text-center shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.12)] ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
-              >
-                <span className="relative grid size-14 place-items-center">
-                  <span aria-hidden className="absolute inset-1.5 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.38),transparent_70%)]" />
+        <>
+          <ul key="grid" className="fade-in mt-5 grid flex-1 auto-rows-fr grid-cols-3 gap-2">
+            {ekskul.map((e, i) => (
+              <li key={e.label} className="flex">
+                <button
+                  type="button"
+                  onClick={() => open(i)}
+                  aria-label={ui.see.replace("{x}", e.label)}
+                  className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-white/[0.12] p-2 py-3.5 text-center shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.12)] ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
+                >
+                  <span className="relative grid size-14 place-items-center">
+                    <span aria-hidden className="absolute inset-1.5 rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.38),transparent_70%)]" />
+                    <Image
+                      src={e.art}
+                      alt=""
+                      width={192}
+                      height={192}
+                      sizes="56px"
+                      draggable={false}
+                      className="relative size-14 select-none drop-shadow-[0_5px_6px_rgb(8_40_92/0.38)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:-rotate-6"
+                    />
+                  </span>
+                  <span className="text-[13.5px] font-semibold leading-tight">{e.label}</span>
+                </button>
+              </li>
+            ))}
+            {seeAllCell && (
+              <li className="flex">
+                <button
+                  type="button"
+                  onClick={() => open(0)}
+                  className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-gold-400 p-2 py-3.5 text-center text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-95"
+                >
                   <Image
-                    src={e.art}
+                    src="/ekskul/galeri.webp"
                     alt=""
                     width={192}
                     height={192}
                     sizes="56px"
                     draggable={false}
-                    className="relative size-14 select-none drop-shadow-[0_5px_6px_rgb(8_40_92/0.38)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:-rotate-6"
+                    className="size-14 select-none drop-shadow-[0_5px_6px_rgb(120_70_0/0.3)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:rotate-6"
                   />
-                </span>
-                <span className="text-[13.5px] font-semibold leading-tight">{e.label}</span>
-              </button>
-            </li>
-          ))}
-          <li className="flex">
-            <button
-              type="button"
-              onClick={() => open(0)}
-              className="group flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-gold-400 p-2 py-3.5 text-center text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-95"
-            >
-              <Image
-                src="/ekskul/galeri.webp"
-                alt=""
-                width={192}
-                height={192}
-                sizes="56px"
-                draggable={false}
-                className="size-14 select-none drop-shadow-[0_5px_6px_rgb(120_70_0/0.3)] transition-transform duration-300 ease-brand group-hover:-translate-y-1 group-hover:rotate-6"
-              />
-              <span className="text-[13.5px] font-bold leading-tight">{ui.seeAll}</span>
-            </button>
-          </li>
-        </ul>
+                  <span className="text-[13.5px] font-bold leading-tight">{ui.seeAll}</span>
+                </button>
+              </li>
+            )}
+          </ul>
+          {!seeAllCell && (
+          <button
+            type="button"
+            onClick={() => open(0)}
+            className="fade-in mt-2 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gold-400 px-4 py-2.5 text-[14px] font-bold text-navy-900 shadow-[inset_0_-3px_0_0_rgb(0_0_0/0.1)] transition hover:bg-gold-300 active:scale-[0.98]"
+          >
+            <Image src="/ekskul/galeri.webp" alt="" width={192} height={192} sizes="32px" draggable={false} className="size-8 select-none drop-shadow-[0_3px_4px_rgb(120_70_0/0.3)]" />
+            {ui.seeAll}
+          </button>
+          )}
+        </>
       ) : (
         <div key="foto" className="fade-in relative mt-5 h-[20rem] min-h-[20rem] flex-1">
           <ul

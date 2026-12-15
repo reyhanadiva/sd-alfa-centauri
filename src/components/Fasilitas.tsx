@@ -48,7 +48,7 @@ function Stack({ f, i, sizes = "100vw" }: { f: F; i: number; sizes?: string }) {
           aria-hidden={k !== i}
           className={`absolute inset-0 transition-[opacity,transform] duration-[1200ms] ease-brand ${k === i ? "scale-100 opacity-100" : "scale-[1.1] opacity-0"}`}
         >
-          <Photo src={x.photo} alt={x.title} label={x.title} sizes={sizes} />
+          <Photo src={x.photo} alt={x.title} label={x.title} sizes={sizes} position={x.pos} />
         </div>
       ))}
     </>
@@ -112,7 +112,7 @@ export function FasilitasDaftar({ lang }: { lang: Lang }) {
         <H2 f={fas} />
         <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
           <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.5rem] text-white shadow-lift sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[24rem]">
-            <Stack f={fas} i={i} sizes="(min-width: 1024px) 760px, 135vw" />
+            <Stack f={fas} i={i} sizes="(min-width: 1360px) 900px, (min-width: 1024px) 66vw, 135vw" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-navy-900/10" />
             <div aria-live="off" key={i} className="fade-in absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-7">
               <h3 className="text-2xl font-bold !text-white sm:text-4xl">{f.title}</h3>

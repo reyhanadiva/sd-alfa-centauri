@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (14 Des 2026, putaran 53): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 57): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -25,8 +25,12 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Pin peta tepat di lokasi sekolah.
 
 ### Foto
-- [ ] 9 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua; Galeri River Clean Up, Parents Day, Expo.
-- [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" dan Program Cerdas masih foto kelas komputer lama (resolusi kecil).
+- [ ] 6 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua. (Galeri River Clean Up, Parents Day, Expo sudah foto asli, putaran 57.)
+- [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" masih foto kelas komputer lama (resolusi kecil). Program Cerdas sudah foto Expo asli.
+- [ ] Ekskul baru "Dokter Cilik" (putaran 57, dari foto Drive Ekskul): benar ekskul tersendiri, bukan kegiatan P3K Pramuka? Ikon kotak P3K buatan saya (bukan dari set ikon 3D asli).
+- [ ] Galeri Expo: siswa di meja panel tampak kelas atas; pastikan ini Expo SD (bukan SMP/SMA).
+- [ ] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan.
+- [ ] Fasilitas Internet & AC memakai foto yang dirapikan Gemini (Drive HUMAS). Pastikan tetap menggambarkan perangkat yang benar-benar ada di sekolah.
 - [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
 - [ ] `siswa-membaca.jpg` (FAQ, album Perpustakaan) tampak siswa SMP.
 - [ ] Foto gedung (poster video profil) masih ada spanduk "Tahun Ajaran 2022/2023" di kiri bawah.
@@ -617,3 +621,13 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Video profil di section Tentang diganti ke https://www.youtube.com/watch?v=79Gyb8wAoQQ ("Alfa Centauri Schools Profile Video", kanal SD Alfa Centauri). Video publik dan bisa disematkan (oEmbed YouTube menjawab). Poster foto gedung dan perilaku putar otomatis tanpa suara tetap sama.
 - [x] Perbaikan: video baru tampil "This video is unavailable" (YouTube onError 150) karena parameter `loop=1&playlist=ID`. Diuji di browser: tanpa dua parameter itu video bisa diputar. Pengulangan kini lewat API pemutar (saat selesai: seekTo 0 + playVideo), sudah diuji berputar ulang.
 - [x] Video baru masih kadang ditolak pemutar YouTube (error 150 / "This video is private") walau halaman YouTube-nya publik dan boleh disematkan: diuji berulang, hasilnya berganti-ganti antara bisa diputar dan ditolak untuk URL yang sama, tanda video baru diunggah (15 Des 09.13 WIB) yang statusnya belum merata di semua server YouTube. Ketahanan ditambah: bila pemutar menolak, iframe dimuat ulang sekali setelah 3 detik; bila masih ditolak, tampil foto gedung + tombol "Tonton di YouTube".
+
+## Putaran 57 (15 Des 2026: foto Gemini dan file baru Drive HUMAS)
+
+- [x] Fasilitas Internet 24 jam dan AC diganti foto hasil rapikan Gemini (`Gemini_Generated_Image_1qkq…` = router Ruijie Reyee, `…4whp…` = AC Daikin). Sumber kecil (1157×864, 1344×756), diperbesar 2x dengan model AI (RDN) lalu WebP: `fasilitas-internet-v2.webp` 2314 px, `fasilitas-ac-v2.webp` 2400 px. Foto Internet diberi titik fokus `50% 30%` supaya ujung antena tidak terpotong di bingkai lebar.
+- [x] Galeri: River Clean Up, Parents Day, Expo kini foto asli (bukan stok); Pekan Refleksi memakai foto asli "Pekan Refleksi: Tangguh" (foto lama tari & pentas tetap di albumnya).
+- [x] Program: Cerdas memakai foto Expo "Forest Protector" (label "Siswa memamerkan proyek di Expo"); Taqwa memakai versi baru `Taqwa.jpg` (siswi Tasmi' Juz 30). Titik fokus per ranah (`photoPos`) supaya wajah tetap di bingkai tinggi desktop.
+- [x] Ekskul: tambah "Dokter Cilik" (EN "Junior Doctors") setelah Komik, jadi 12 pilihan (FAQ, menu, EN ikut). Kisi tetap 3 × 4; tombol "Lihat semua foto" pindah jadi bilah di bawah kisi (otomatis kembali jadi sel bila jumlah kegiatan + 1 habis dibagi 3).
+- [x] Bug: `sizes` foto Fasilitas kekecilan di layar lebar (bingkai 892 px di 1440, sebelumnya dianggap 760 px).
+- [x] Cek privasi: tidak ada papan nama siswa yang terbaca di foto baru.
+- [x] Cek: tsc & eslint bersih; build OK; audit resolusi semua foto baru cukup untuk layar 2x/3x; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.
