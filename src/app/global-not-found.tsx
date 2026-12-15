@@ -15,10 +15,10 @@ export default function GlobalNotFound() {
     <html lang="id" className="h-full">
       <body className="relative isolate flex min-h-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#3ba7ee_0%,#48b9f2_40%,#8fd3fb_75%,#cdeeff_100%)] px-6 py-16 text-center">
         <div aria-hidden className="absolute -right-10 top-10 -z-10 w-40 sm:right-[12%] sm:w-52">
-          <Image src="/toys/planet-orange.webp" alt="" width={350} height={259} className="bob h-auto w-full" />
+          <Image src="/toys/planet-orange-v2.webp" alt="" width={350} height={259} className="bob h-auto w-full" />
         </div>
         <div aria-hidden className="absolute -left-6 bottom-16 -z-10 w-32 sm:left-[10%] sm:w-40">
-          <Image src="/toys/cloud.webp" alt="" width={326} height={227} className="h-auto w-full" />
+          <Image src="/toys/cloud-v2.webp" alt="" width={326} height={227} className="h-auto w-full" />
         </div>
         <Image src="/toys/ufo.webp" alt="" width={344} height={282} loading="eager" className="bob h-auto w-40 drop-shadow-[0_14px_18px_rgb(20_70_140/0.3)] sm:w-52" />
         <p className="mt-6 font-display text-[clamp(4.5rem,16vw,8rem)] font-black leading-none tracking-[-0.04em] text-ink [text-shadow:0_6px_0_rgb(255_255_255/0.7)]">404</p>

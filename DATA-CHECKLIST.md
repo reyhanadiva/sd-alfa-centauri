@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 57): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 58): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -30,10 +30,10 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Ekskul baru "Dokter Cilik" (putaran 57, dari foto Drive Ekskul): benar ekskul tersendiri, bukan kegiatan P3K Pramuka? Ikon kotak P3K buatan saya (bukan dari set ikon 3D asli).
 - [ ] Galeri Expo: siswa di meja panel tampak kelas atas; pastikan ini Expo SD (bukan SMP/SMA).
 - [ ] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan.
-- [ ] Fasilitas Internet & AC memakai foto yang dirapikan Gemini (Drive HUMAS). Pastikan tetap menggambarkan perangkat yang benar-benar ada di sekolah.
+- [ ] Fasilitas Internet, AC, TV interaktif, Proyektor, CCTV memakai foto yang dirapikan Gemini (Drive HUMAS). Perangkatnya sama dengan foto asli, tapi Gemini juga: menghapus foto Presiden/Wapres dan Garuda di atas TV serta tulisan papan tulis; "menyalakan" proyektor (sorot cahaya dan layar biru buatan); mengganti tulisan stiker peringatan proyektor dengan huruf acak (tidak terbaca di ukuran website). Pastikan sekolah setuju.
 - [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
 - [ ] `siswa-membaca.jpg` (FAQ, album Perpustakaan) tampak siswa SMP.
-- [ ] Foto gedung (poster video profil) masih ada spanduk "Tahun Ajaran 2022/2023" di kiri bawah.
+- [x] Foto gedung (poster video profil): baris "Tahun Ajaran 2022/2023" di spanduk kiri dihapus (putaran 58); spanduk kini hanya "Peserta Didik Baru SD Alfa Centauri".
 - [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; halaman artikel belum ada. Tautan masih "#" (mockup; dikembalikan di putaran 54).
 
 ### Izin dan keputusan
@@ -631,3 +631,12 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Bug: `sizes` foto Fasilitas kekecilan di layar lebar (bingkai 892 px di 1440, sebelumnya dianggap 760 px).
 - [x] Cek privasi: tidak ada papan nama siswa yang terbaca di foto baru.
 - [x] Cek: tsc & eslint bersih; build OK; audit resolusi semua foto baru cukup untuk layar 2x/3x; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.
+
+## Putaran 58 (15 Des 2026: sisa pekerjaan)
+
+- [x] Tiga foto Gemini baru di folder Fasilitas (`3bj3…` TV interaktif BenQ, `s6wx…` Proyektor Epson, `uvhx…` CCTV Imou) dipasang: diperbesar 2x (RDN) lalu WebP 2400 px (`fasilitas-*-v2.webp`). Foto CCTV punya tag EXIF orientasi 8, diputar dulu sebelum diproses.
+- [x] Poster video profil: baris tahun ajaran lama di spanduk dihapus (`gedung-sd-v2.webp`).
+- [x] Halaman 404 memakai versi HD planet dan awan.
+- [x] Dicek, tidak perlu diubah: awan di kanvas hero (digambar maks. 230 px × 1,5; sumber 283–519 px, sudah tajam).
+- [x] Dicari di seluruh SharePoint: belum ada foto asli Tahsin, Robotik, Komik, Futsal, Badminton, Mushola. Tetap foto stok sampai HUMAS mengunggah.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran.

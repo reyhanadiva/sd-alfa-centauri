@@ -41,7 +41,7 @@ export const profileVideo: { mp4?: string; youtubeId?: string; poster: string } 
   mp4: undefined,
   // "Alfa Centauri Schools Profile Video", kanal YouTube SD Alfa Centauri (diganti 15 Des 2026; sebelumnya FFhuIIKqQnQ, 2022).
   youtubeId: "79Gyb8wAoQQ",
-  poster: "/images/gedung-sd.webp",
+  poster: "/images/gedung-sd-v2.webp", // spanduk "Tahun Ajaran 2022/2023" dihapus (putaran 58)
 };
 
 export const lokasi = {

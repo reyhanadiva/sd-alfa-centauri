@@ -177,12 +177,12 @@ export const id = {
     // perlengkapan kelas sesudahnya. Urutan item di en.ts harus sama.
     items: [
       { title: "Perpustakaan", photo: "/images/fasilitas-perpustakaan.webp" },
-      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif.webp" },
+      { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
       { title: "Internet 24 jam", photo: "/images/fasilitas-internet-v2.webp", pos: "50% 30%" }, // Drive HUMAS: hasil rapikan Gemini; pos menjaga ujung antena tidak terpotong di bingkai lebar
-      { title: "Proyektor", photo: "/images/fasilitas-proyektor.webp" },
+      { title: "Proyektor", photo: "/images/fasilitas-proyektor-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "AC", photo: "/images/fasilitas-ac-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
-      { title: "CCTV", photo: "/images/fasilitas-cctv.webp" },
+      { title: "CCTV", photo: "/images/fasilitas-cctv-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "Mushola", photo: px(29832037) },
       { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
     ] as { title: string; caption?: string; photo?: string; pos?: string }[],
