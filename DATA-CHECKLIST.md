@@ -17,7 +17,7 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Masih "#" (mockup; dikembalikan di putaran 54).
 - [ ] Telepon, WhatsApp, email masih aktif.
 - [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
-- [ ] Video profil: versi terbaru (yang sekarang unggahan 2022) dan izin embed.
+- [x] Video profil: diganti "Alfa Centauri Schools Profile Video" (kanal SD Alfa Centauri, ID `79Gyb8wAoQQ`), putaran 56.
 - [ ] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif.
 - [ ] Klaim jenjang TK–SD–SMP–SMA dan nama LCDU di footer.
 - [ ] TV interaktif ada di setiap kelas atau tidak (baris "Di setiap kelas").
@@ -611,3 +611,7 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Lokasi: astronot pindah ke kiri bawah, tidak tertutup tombol asisten.
 - [ ] Saran yang menunggu sekolah: info SPMB (jadwal, syarat, biaya) dan jam sekolah; angka XX+ & prestasi contoh (sembunyikan bila belum ada data saat pindah server); slogan hero yang diulang di Tentang (keputusan brand); baris "Di setiap kelas" yang mengulang daftar fasilitas; halaman artikel berita; 9 foto stok; jam layanan di Lokasi.
 - [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); tidak ada geser-samping 320–1920 px; axe 0 pelanggaran.
+
+## Putaran 56 (15 Des 2026: video profil baru)
+
+- [x] Video profil di section Tentang diganti ke https://www.youtube.com/watch?v=79Gyb8wAoQQ ("Alfa Centauri Schools Profile Video", kanal SD Alfa Centauri). Video publik dan bisa disematkan (oEmbed YouTube menjawab). Poster foto gedung dan perilaku putar otomatis tanpa suara tetap sama.

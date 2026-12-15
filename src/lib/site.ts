@@ -39,8 +39,8 @@ export const links = { yayasan: "https://alfacentauri.sch.id/yayasan/" };
 
 export const profileVideo: { mp4?: string; youtubeId?: string; poster: string } = {
   mp4: undefined,
-  // Video lama (diunggah 26 Sep 2022). Ganti bila ada versi terbaru.
-  youtubeId: "FFhuIIKqQnQ",
+  // "Alfa Centauri Schools Profile Video", kanal YouTube SD Alfa Centauri (diganti 15 Des 2026; sebelumnya FFhuIIKqQnQ, 2022).
+  youtubeId: "79Gyb8wAoQQ",
   poster: "/images/gedung-sd.webp",
 };
 
