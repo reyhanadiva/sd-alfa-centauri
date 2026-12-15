@@ -6,17 +6,17 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 59): yang masih terbuka
+## Status terkini (15 Des 2026, putaran 60): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
 - [ ] Prestasi: total, dan daftar lomba per ranah (masih contoh bertanda [ ]).
 - [ ] Jadwal, syarat, dan biaya SPMB untuk jawaban FAQ no. 5–6; pertanyaan nyata yang sering masuk ke admin.
-- [ ] LSSC: "di bawah pengawasan psikolog" sudah sesuai brosur SPMB 2027-2028. Yang belum ada sumbernya: kartu "Program Pendampingan Individual (PPI)" dan "Layanan Terapi Terintegrasi" (brosur justru meminta "laporan hasil terapi" dari luar, jadi klaim terapi di sekolah perlu dipastikan). Brosur juga menyebut kuota Kelas 1 inklusi 2027/2028 sudah terpenuhi; FAQ ABK belum menyebut kuota.
+- [x] LSSC: dibuat umum sesuai brosur (putaran 60, arahan pengguna). Kartu "PPI" → "Program Sesuai Kebutuhan Anak", "Layanan Terapi Terintegrasi" → "Menunjang Perkembangan Anak"; jawaban FAQ ABK tanpa klaim terapi dan tanpa kuota.
 - [x] Bimbel SSC: "Gratis bimbel SSC" dan "Surala Math" sesuai brosur SPMB 2027-2028 (putaran 59). Rincian kelas/jadwal opsional.
-- [ ] "Gakko Tosho" (buku matematika Jepang) tidak ada di brosur: pastikan masih dipakai.
+- [x] "Gakko Tosho" masih dipakai (konfirmasi pengguna).
 - [ ] Tautan Portal Orang Tua dan Portal Guru; tautan kalender akademik. Masih "#" (mockup; dikembalikan di putaran 54).
-- [ ] Kontak: WhatsApp 0812-2386-2294 sesuai brosur SPMB 2027-2028 (Bu Yani). Telepon 022-7305453 dan email info@sdalfacentauri.sch.id hanya dari website lama, tidak ada di brosur: pastikan masih aktif.
+- [x] Kontak: WhatsApp 0812-2386-2294 sama dengan brosur SPMB 2027-2028; telepon 022-7305453 dan email info@sdalfacentauri.sch.id tetap dipasang (arahan pengguna).
 - [ ] 7 karakter: nama dan urutan (Jujur, Bersih & rapi, Mandiri, Disiplin, Tangguh, Sopan & santun, Bermanfaat).
 - [x] Video profil: diganti "Alfa Centauri Schools Profile Video" (kanal SD Alfa Centauri, ID `79Gyb8wAoQQ`), putaran 56.
 - [ ] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif.
@@ -29,12 +29,12 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [ ] 6 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua. (Galeri River Clean Up, Parents Day, Expo sudah foto asli, putaran 57.)
 - [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" masih foto kelas komputer lama (resolusi kecil). Program Cerdas sudah foto Expo asli.
 - [x] "Dokter Cilik" bukan ekskul tersendiri (konfirmasi pengguna): dilepas, ekskul kembali 11 (putaran 59).
-- [ ] Foto `Dokter Cilik.jpg` (Drive Ekskul) belum dipasang di mana pun: menunggu keputusan tempatnya.
-- [ ] Galeri Expo: siswa di meja panel tampak kelas atas; pastikan ini Expo SD (bukan SMP/SMA).
+- [ ] Foto `Dokter Cilik.jpg` (Drive Ekskul): ditahan dulu (pengguna), belum dipasang.
+- [x] Galeri Expo: acara SD (konfirmasi pengguna).
 - [ ] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan.
 - [x] Fasilitas Internet, AC, TV interaktif, Proyektor, CCTV memakai foto yang dirapikan Gemini (Drive HUMAS); pengguna memutuskan versi Gemini yang dipakai (15 Des 2026). Perangkatnya sama dengan foto asli, tapi Gemini juga: menghapus foto Presiden/Wapres dan Garuda di atas TV serta tulisan papan tulis; "menyalakan" proyektor (sorot cahaya dan layar biru buatan); mengganti tulisan stiker peringatan proyektor dengan huruf acak (tidak terbaca di ukuran website). Pastikan sekolah setuju.
 - [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
-- [ ] `siswa-membaca.webp` (FAQ, album Perpustakaan) tampak siswa SMP, latar parkiran motor, label "Suasana kelas" tidak cocok. Opsi dikirim ke pengguna (putaran 59).
+- [x] `siswa-membaca.webp` (FAQ, album Perpustakaan): tetap dipakai (keputusan pengguna).
 - [x] Foto gedung (poster video profil): baris "Tahun Ajaran 2022/2023" di spanduk kiri dihapus (putaran 58); spanduk kini hanya "Peserta Didik Baru SD Alfa Centauri".
 - [ ] Berita: 4 kartu memakai judul website lama; ringkasan dan tanggal tulisan saya; halaman artikel belum ada. Tautan masih "#" (mockup; dikembalikan di putaran 54).
 
@@ -649,3 +649,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Izin foto siswa dan testimoni: aman (pengguna).
 - [x] Foto Gemini: dipakai (pengguna).
 - [x] Brosur SPMB 2027-2028 (PDF di repo, berupa gambar) dibaca ulang untuk mencocokkan klaim: WhatsApp, pengawasan psikolog LSSC, gratis bimbel SSC, Surala Math, dan daftar ekskul cocok. Telepon, email, PPI, terapi terintegrasi, Gakko Tosho tidak ada di brosur.
+
+## Putaran 60 (15 Des 2026: jawaban pengguna, LSSC umum)
+
+- [x] FAQ ABK dan dua kartu LSSC dibuat umum mengikuti rumusan brosur (program sesuai kebutuhan dan kemampuan murid, di bawah pengawasan psikolog). Asisten ikut memakai jawaban FAQ yang baru. EN ikut.
+- [x] Ikon kartu "Program Sesuai Kebutuhan Anak" sebelumnya kepingan puzzle, padahal panduan aset melarang simbol puzzle untuk inklusi. Diganti ikon buku berhati (`program-refleksi`, juga dipakai Pekan Refleksi di section Program). Kegiatan "Puzzle" (nama kegiatan) tetap.
+- [x] Ditutup: Gakko Tosho (masih dipakai), kontak (WA sama dengan brosur, telepon & email tetap), Expo (acara SD), siswa-membaca (tetap). Dokter Cilik: ditahan.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran.

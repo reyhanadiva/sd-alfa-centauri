@@ -30,7 +30,7 @@ const roleEn = (r: string) =>
     .replace(/^Guru LSU Kelas (\d)$/, "LSU Teacher, Grade $1");
 
 const faqItems = [
-  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we run a **Learning Support & Stimulation Center (LSSC)** **supervised by psychologists**, with **individual support** for academics and behavior, plus integrated therapy services." },
+  { q: "Does SD Alfa Centauri accept children with special needs?", a: "Yes. As an inclusive school, we have a **Learning Support & Stimulation Center (LSSC)**, a unit offering **programs suited to each student's needs and abilities**, **supervised by psychologists**." },
   { q: "Which curriculum do you use?", a: "The **national curriculum**, adapted to students' needs so every child can grow **according to their talents and uniqueness**." },
   { q: "How do children learn in class?", a: "Learning is **student-centered** and collaborative, makes use of technology, and is paired with good daily habits to instill our **7 student characters**." },
   { q: "What extracurriculars are offered?", a: "There are **11 options**: Scouts, Tahsin (Qur'an recitation), robotics, comics, dance, swimming, futsal, badminton, archery, karate, and pencak silat." },
@@ -183,8 +183,8 @@ export const en: Content = {
     sub: "Every child learns in their own way.",
     points: mix(id.inklusi.points, [
       { title: "Professional Psychologist Supervision", desc: "Programs designed and monitored by experts." },
-      { title: "Individual Support Program (PPI)", desc: "Academic and behavioral support for each child." },
-      { title: "Integrated Therapy Services", desc: "Woven into everyday learning." },
+      { title: "Programs Tailored to Each Child", desc: "Adjusted to each student's abilities." },
+      { title: "Supporting Every Child's Growth", desc: "So each child can grow to their full potential." },
     ]),
     activitiesLabel: "Support activities",
     activitiesSub: "Motor, balance, and focus practice through everyday activities. Move your cursor over a star to light it up.",

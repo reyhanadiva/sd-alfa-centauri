@@ -9,7 +9,7 @@ const wa = (text: string) => waLink(`Halo SD Alfa Centauri, ${text}`);
 const waLabel = "Lanjut ke admin (WhatsApp)";
 
 const faqItems = [
-  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki **Learning Support & Stimulation Center (LSSC)** di bawah **pengawasan psikolog**, dengan **pendampingan individual** untuk akademik dan perilaku serta layanan terapi." },
+  { q: "Apakah SD Alfa Centauri menerima anak berkebutuhan khusus?", a: "Ya. Sebagai sekolah penyelenggara pendidikan inklusif, kami memiliki **Learning Support & Stimulation Center (LSSC)**, unit layanan dengan **program sesuai kebutuhan dan kemampuan setiap murid**, di bawah **pengawasan psikolog**." }, // rumusan umum sesuai brosur SPMB 2027-2028 (putaran 60)
   { q: "Kurikulum apa yang digunakan?", a: "**Kurikulum Nasional** yang disesuaikan dengan kebutuhan siswa, supaya tiap anak bisa berkembang **sesuai bakat dan keunikannya**." },
   { q: "Bagaimana cara anak belajar di kelas?", a: "Pembelajaran **berpusat pada siswa** dan kolaboratif, memanfaatkan teknologi, serta dibarengi pembiasaan baik untuk menanamkan **7 karakter siswa**." },
   { q: "Apa saja ekstrakurikulernya?", a: "Ada **11 pilihan**: Pramuka, Tahsin, robotik, komik, menari, renang, futsal, badminton, panahan, karate, dan pencak silat." },
@@ -193,8 +193,8 @@ export const id = {
     sub: "Setiap anak belajar dengan caranya.",
     points: [
       { icon: "psikolog", title: "Pengawasan Psikolog Profesional", desc: "Program dirancang dan dipantau tenaga ahli." },
-      { icon: "ppi", title: "Program Pendampingan Individual (PPI)", desc: "Pendampingan akademik dan perilaku per anak." },
-      { icon: "terapi", title: "Layanan Terapi Terintegrasi", desc: "Terpadu dengan kegiatan belajar." },
+      { icon: "ppi", title: "Program Sesuai Kebutuhan Anak", desc: "Disesuaikan dengan kemampuan tiap murid." }, // rumusan umum (brosur), putaran 60
+      { icon: "terapi", title: "Menunjang Perkembangan Anak", desc: "Agar setiap anak tumbuh sesuai potensinya." }, // rumusan umum (brosur), putaran 60
     ],
     activitiesLabel: "Kegiatan pendampingan",
     // TODO(konfirmasi): kalimat ini rumusan saya dari daftar kegiatan.

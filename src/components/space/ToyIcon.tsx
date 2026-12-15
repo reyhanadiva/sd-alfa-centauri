@@ -13,7 +13,8 @@ const ART: Record<string, string> = {
   ssc: "program-ssc", project: "program-pbl", trophy: "program-olimpiade", reflect: "program-refleksi",
   parents: "program-parents", palette: "program-kreativitas", expo: "program-expo", trip: "program-fieldtrip",
   // LSSC (t5)
-  psikolog: "lssc-psikolog", ppi: "lssc-ppi", terapi: "lssc-terapi", manik: "lssc-manik", yoga: "lssc-yoga",
+  // ppi: bukan lagi kepingan puzzle (panduan aset: hindari simbol puzzle untuk inklusi), pakai buku berhati (putaran 60)
+  psikolog: "lssc-psikolog", ppi: "program-refleksi", terapi: "lssc-terapi", manik: "lssc-manik", yoga: "lssc-yoga",
   puzzle: "lssc-puzzle", seimbang: "lssc-seimbang", gambar: "lssc-gambar", kancing: "lssc-kancing",
   // Fasilitas tiap kelas (t6)
   proyektor: "kelas-proyektor", ac: "kelas-ac", cctv: "kelas-cctv", internet: "kelas-internet",
