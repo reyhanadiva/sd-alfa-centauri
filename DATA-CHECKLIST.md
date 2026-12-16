@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (16 Des 2026, putaran 65): yang masih terbuka
+## Status terkini (16 Des 2026, putaran 66): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -22,16 +22,16 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 - [x] Tanggal berdiri 12 Juli 2009, "didirikan oleh Sony Sugema (alm.)", di bawah Yayasan Taqwa Cerdas Kreatif. **Selesai:** brosur SPMB 2027-2028 hal. 2: berdiri 12 Juli 2009 di bawah Yayasan Taqwa Cerdas Kreatif, pimpinan Sony Sugema. Website tidak lagi memuat "(alm.)" (putaran 63).
 - [ ] Klaim jenjang TK–SD–SMP–SMA dan nama LCDU di footer.
 - [x] TV interaktif ada di setiap kelas atau tidak (baris "Di setiap kelas"). **Selesai:** brosur SPMB 2027-2028 hal. 2 menyebut "TV interactive/Proyektor" per ruangan; baris "Di setiap kelas" dan jawaban asisten diubah jadi "TV interaktif/proyektor" (putaran 63).
-- [ ] Data untuk asisten: jam sekolah, seragam, antar-jemput, katering, UKS.
-- [ ] Pin peta tepat di lokasi sekolah.
+- [ ] Data untuk asisten: jam sekolah, seragam, antar-jemput, katering, UKS. (Petunjuk: profil Google Maps mencantumkan jam 07.00–15.00; belum dipakai sampai dikonfirmasi sekolah.)
+- [x] Pin peta tepat di lokasi sekolah. **Selesai:** kueri peta di website mengarah ke profil Google Maps resmi "SD Alfa Centauri", Jl. Terate No.10, Samoja, Batununggal, Bandung 40273; telepon di profil itu sama dengan website (putaran 66).
 
 ### Foto
-- [ ] 6 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola, Portal Orang Tua. (Galeri River Clean Up, Parents Day, Expo sudah foto asli, putaran 57.)
+- [ ] 5 foto stok Pexels: Ekskul Tahsin, Robotik, Komik, Futsal; Fasilitas Mushola. (Portal Orang Tua sudah tangkapan layar asli, putaran 66.) (Galeri River Clean Up, Parents Day, Expo sudah foto asli, putaran 57.)
 - [ ] Ekskul Badminton (foto dilepas, menunggu foto resmi); Fasilitas "Ruang multimedia" masih foto kelas komputer lama (resolusi kecil). Program Cerdas sudah foto Expo asli.
 - [x] "Dokter Cilik" bukan ekskul tersendiri (konfirmasi pengguna): dilepas, ekskul kembali 11 (putaran 59).
 - [x] Dokter Cilik = ekskul ke-12 (konfirmasi pengguna, putaran 62), memakai foto `Dokter Cilik.jpg` dari Drive Ekskul.
 - [x] Galeri Expo: acara SD (konfirmasi pengguna).
-- [ ] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan.
+- [x] Galeri Parents Day: spanduk besar "FREE PALESTINE" terbaca di kartu; pastikan sekolah nyaman menampilkannya di website publik. Foto gelap, bayangan sedikit dicerahkan. **Selesai:** tetap dipakai (keputusan pengguna, putaran 65).
 - [x] Fasilitas Internet, AC, TV interaktif, Proyektor, CCTV memakai foto yang dirapikan Gemini (Drive HUMAS); pengguna memutuskan versi Gemini yang dipakai (15 Des 2026). Perangkatnya sama dengan foto asli, tapi Gemini juga: menghapus foto Presiden/Wapres dan Garuda di atas TV serta tulisan papan tulis; "menyalakan" proyektor (sorot cahaya dan layar biru buatan); mengganti tulisan stiker peringatan proyektor dengan huruf acak (tidak terbaca di ukuran website). Pastikan sekolah setuju.
 - [ ] Foto yang sumbernya kecil sudah diperbesar 2x dengan model AI yang setia pada aslinya (putaran 53), jadi tajam di layar, tapi detailnya tetap sebatas foto aslinya: Pencak Silat, Munaqosyah (1248 px), Duta Bersih & Rapi (900 px), kelas komputer, 6 foto Fasilitas, foto-foto website lama, sertifikat, 4 foto testimoni. Bila HUMAS punya file aslinya yang lebih besar, ganti saja.
 - [x] `siswa-membaca.webp` (FAQ, album Perpustakaan): tetap dipakai (keputusan pengguna).
@@ -41,10 +41,10 @@ butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di 
 ### Izin dan keputusan
 - [x] Izin orang tua untuk foto siswa di website: aman (konfirmasi pengguna, 15 Des 2026).
 - [x] Testimoni: izin aman (konfirmasi pengguna, 15 Des 2026). Sisa catatan teks: kalimat terakhir Pak Luthfi di sumbernya janggal.
-- [ ] Deskripsi meta "integrasi nilai keislaman": dipertahankan atau dihapus.
-- [ ] Foto Olimpiade di HP: papan "Elementary School Pribadi Bandung" disamarkan atau dibiarkan.
+- [x] Deskripsi meta "integrasi nilai keislaman": dipertahankan atau dihapus. **Selesai:** diganti deskripsi meta baru (putaran 65).
+- [x] Foto Olimpiade di HP: papan "Elementary School Pribadi Bandung" disamarkan atau dibiarkan. **Selesai:** dibiarkan (keputusan pengguna, putaran 65).
 - [ ] Hero: frame lain (pose anak tengah) ditunda.
-- [ ] FAQ memakai "Anda", asisten memakai "kamu": disamakan atau tidak.
+- [x] FAQ memakai "Anda", asisten memakai "kamu": disamakan atau tidak. **Selesai:** semua "Anda" (putaran 64).
 - [ ] Domain `sdalfacentauri.sch.id` diarahkan ke Vercel.
 
 ### Teks tulisan saya yang perlu dibaca sekolah
@@ -688,3 +688,12 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Ikon Dokter Cilik versi ChatGPT kedua (sudut tiga-perempat, tanpa stetoskop, salib putih) dipasang sebagai `/ekskul/dokter-cilik-v2.webp` (192 px, margin 2,5% seperti ikon lain). "Lantai" krem sisa latar putih ChatGPT di bawah kotak dan perban dibuang (GrabCut berbenih); alpha objek yang 253 dibuat pekat. Ikon gambaran Claude dihapus.
 - [x] Deskripsi meta (usulan A, nilai jual diganti sesuai permintaan pengguna): "SD Alfa Centauri, sekolah dasar inklusif terakreditasi A di Bandung. Pendampingan diawasi psikolog, pembentukan karakter, gratis bimbel SSC. SPMB 2027/2028." (156 karakter). EN 154 karakter. Dipakai juga oleh JSON-LD.
 - [x] Foto Parents Day (spanduk "FREE PALESTINE") tetap dipakai; foto Olimpiade (papan nama sekolah tuan rumah) dibiarkan. Keduanya keputusan pengguna.
+
+## Putaran 66 (16 Des 2026: file baru Drive HUMAS, peta, data terstruktur)
+
+- [x] File baru di Drive HUMAS: `Fasilitas/Portal Orang tua.png` dan `Taqwa-Cerdas-Kreatif/Kreatif.jpg`. Folder lain dan folder Kebutuhan Brosur (222 foto, terakhir Agustus 2026) tidak berubah.
+- [x] Fasilitas Portal Orang Tua: foto stok diganti tangkapan layar portal asli, diperbesar 2x (RDN), lalu dipotong ke bagian atas kartu (logo, judul, kolom NIS) supaya tulisannya terbaca di bingkai lebar 2:1; kartu digeser sedikit ke kanan supaya tidak tertimpa judul di laptop (`fasilitas-portal-orang-tua-v2.webp`, 1800×900).
+- [x] Program Kreatif: foto `ekskul-tari.webp` (dobel dengan ekskul Menari) diganti `Kreatif.jpg` (pentas tari bertema Palestina). Layar latar di tengah foto menampilkan sosok bertopeng berikat kepala hijau berlambang; foto dipotong ke kelompok anak di kanan (latar pola keffiyeh dan tirai) supaya sosok itu tidak tampak di ukuran layar mana pun. Diperbesar 2x (RDN), `program-kreatif-pentas.webp` 1800×2742, fokus `50% 30%`. Label "Penampilan tari siswa" / EN "Students performing a dance".
+- [x] JSON-LD: tambah kode pos 40273, koordinat (GeoCoordinates) dan tautan peta (`hasMap`) dari profil Google Maps.
+- [x] Checklist: butir Parents Day, Olimpiade, "Anda", dan deskripsi meta lama yang sudah diputuskan kini dicentang.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.

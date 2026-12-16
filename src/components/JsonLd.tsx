@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { lokasi, site } from "@/lib/site";
 import { siteUrl } from "@/lib/meta";
 import { getT, type Lang } from "@/lib/i18n";
 
@@ -23,8 +23,12 @@ export function JsonLd({ lang }: { lang: Lang }) {
       streetAddress: "Jl. Terate No. 10",
       addressLocality: "Bandung",
       addressRegion: "Jawa Barat",
+      postalCode: "40273",
       addressCountry: "ID",
     },
+    // Koordinat dan kode pos dari profil Google Maps "SD Alfa Centauri" (Jl. Terate No.10, Samoja, Batununggal), dicek 16 Des 2026.
+    geo: { "@type": "GeoCoordinates", latitude: -6.9199229, longitude: 107.6250142 },
+    hasMap: lokasi.mapLink,
     sameAs: [site.instagram],
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

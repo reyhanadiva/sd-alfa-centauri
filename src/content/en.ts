@@ -146,7 +146,7 @@ export const en: Content = {
           { title: "Project Based Learning", desc: "Learning through real projects" },
           { title: "FLS2N & Olympiad Coaching", desc: "Guidance toward contests and olympiads" },
         ]) },
-      { key: "Kreatif", photoLabel: "Students dancing", tagline: "Room to create and perform.",
+      { key: "Kreatif", photoLabel: "Students performing a dance", tagline: "Room to create and perform.",
         items: mix(id.program.ranah[2].items, [
           { title: "Reflection Week", desc: "Time to reflect on the learning journey" },
           { title: "Parents Day", desc: "A day for school and parents together" },

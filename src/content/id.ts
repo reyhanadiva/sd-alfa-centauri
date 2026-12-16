@@ -134,7 +134,7 @@ export const id = {
           { icon: "trophy", title: "Pembinaan FLS2N & Olimpiade", desc: "Bimbingan menuju lomba dan olimpiade" },
         ],
         chips: undefined },
-      { key: "Kreatif", photo: "/images/ekskul-tari.webp" as string | undefined, photoPos: undefined as string | undefined, photoLabel: "Siswa menari", tagline: "Ruang untuk berkarya dan tampil.",
+      { key: "Kreatif", photo: "/images/program-kreatif-pentas.webp" as string | undefined, photoPos: "50% 30%" as string | undefined, photoLabel: "Penampilan tari siswa", /* Drive HUMAS Kreatif.jpg (putaran 66), dipotong ke kelompok kanan: layar di tengah menampilkan sosok bertopeng berikat kepala hijau */ tagline: "Ruang untuk berkarya dan tampil.",
         items: [
           { icon: "reflect", title: "Pekan Refleksi", desc: "Waktu merefleksikan perjalanan belajar" },
           { icon: "parents", title: "Parents Day", desc: "Hari kebersamaan sekolah dan orang tua" },
@@ -185,7 +185,7 @@ export const id = {
       { title: "AC", photo: "/images/fasilitas-ac-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "CCTV", photo: "/images/fasilitas-cctv-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "Mushola", photo: px(29832037) },
-      { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: px(4624908) },
+      { title: "Portal Orang Tua", caption: "Memantau perkembangan akademik dan karakter ananda.", photo: "/images/fasilitas-portal-orang-tua-v2.webp" }, // Drive HUMAS: tangkapan layar portal, dipotong ke bagian atas kartu supaya tulisannya terbaca di bingkai lebar (putaran 66)
     ] as { title: string; caption?: string; photo?: string; pos?: string }[],
   },
 
