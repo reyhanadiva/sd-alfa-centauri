@@ -331,13 +331,13 @@ export const id = {
 
   assistant: {
     name: "Asisten SD Alfa Centauri",
-    tagline: "Kami bantu jawab pertanyaanmu",
+    tagline: "Kami bantu jawab pertanyaan Anda",
     bubbles: ["Bingung soal pendaftaran?", `Ada pertanyaan soal SPMB ${spmb.academicYear}?`, "Ingin tahu biaya dan program?", "Mau jadwalkan kunjungan ke sekolah?", "Kesulitan menemukan informasi?"],
     bubbleClose: "Tutup sapaan",
     fab: "Buka asisten, kami bisa bantu menjawab",
     fabClose: "Tutup asisten",
     close: "Tutup", dialog: "Asisten SD Alfa Centauri",
-    greeting: "Halo! Kami siap membantu. Pilih topik di bawah atau tulis pertanyaanmu.",
+    greeting: "Halo! Kami siap membantu. Pilih topik di bawah atau tulis pertanyaan Anda.",
     placeholder: "Tulis pertanyaan…", question: "Pertanyaan", send: "Kirim", typing: "Mengetik",
     fallback: "Maaf, kami belum punya jawaban untuk itu. Pilih topik di bawah, atau tanyakan langsung ke admin kami.",
     waLabel,

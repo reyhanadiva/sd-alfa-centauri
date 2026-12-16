@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (15 Des 2026, putaran 63): yang masih terbuka
+## Status terkini (16 Des 2026, putaran 64): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -675,3 +675,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Koreksi: "Di setiap kelas: Proyektor" → "TV interaktif/proyektor" (brosur: "TV interactive/Proyektor"), ID & EN, termasuk jawaban asisten (ditambah perpustakaan). Diberi titik potong setelah garis miring supaya tidak terpotong di HP 320–390 px.
 - [x] Butir lama di bagian bawah checklist yang sebenarnya sudah selesai di putaran sebelumnya kini dicentang dengan catatan.
 - [ ] Ikon Dokter Cilik masih buatan Claude; versi dari ChatGPT (gaya set ikon ekskul) akan lebih serasi. Prompt sudah dikirim ke pengguna.
+
+## Putaran 64 (16 Des 2026: keputusan kecil)
+
+- [x] Sapaan: pakai "Anda" (pengguna). Dua teks asisten yang masih "pertanyaanmu" (tagline dan sapaan pembuka) diganti "pertanyaan Anda"; teks lain sudah netral/"Anda".
+- [ ] Ikon Dokter Cilik versi ChatGPT pertama dinilai pengguna "masih AI banget" (tampak lurus-depan dan simetris, anatomi stetoskop keliru, warna krem kusam, terlalu ramai). Prompt perbaikan + lembar referensi 5 ikon ekskul dikirim; menunggu hasil ulang dari ChatGPT.
+- [ ] Parents Day (tulisan "FREE PALESTINE" di latar panggung, tema Parents Day 10th) dan Olimpiade (papan "Elementary School Pribadi Bandung" terlihat di HP/perbesar): lembar foto dikirim, menunggu keputusan.
+- [ ] Deskripsi meta: deskripsi sekarang 192 karakter (terpotong di Google). Tiga usulan ±146–148 karakter dikirim, menunggu pilihan.
