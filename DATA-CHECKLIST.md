@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (16 Des 2026, putaran 64): yang masih terbuka
+## Status terkini (16 Des 2026, putaran 65): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -674,11 +674,17 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] Brosur SPMB 2027-2028 (6 halaman) dibaca lengkap. Yang terkonfirmasi: 7 karakter (nama & urutan), berdiri 12 Juli 2009 di bawah Yayasan Taqwa Cerdas Kreatif pimpinan Sony Sugema, terakreditasi A, kelas maks. 20 murid, Kurikulum Nasional, daftar ekskul, Instagram @sdalfacentauri_official, WA Bu Yani, nama penulis testimoni.
 - [x] Koreksi: "Di setiap kelas: Proyektor" → "TV interaktif/proyektor" (brosur: "TV interactive/Proyektor"), ID & EN, termasuk jawaban asisten (ditambah perpustakaan). Diberi titik potong setelah garis miring supaya tidak terpotong di HP 320–390 px.
 - [x] Butir lama di bagian bawah checklist yang sebenarnya sudah selesai di putaran sebelumnya kini dicentang dengan catatan.
-- [ ] Ikon Dokter Cilik masih buatan Claude; versi dari ChatGPT (gaya set ikon ekskul) akan lebih serasi. Prompt sudah dikirim ke pengguna.
+- [x] Ikon Dokter Cilik masih buatan Claude; versi dari ChatGPT (gaya set ikon ekskul) akan lebih serasi. Prompt sudah dikirim ke pengguna.
 
 ## Putaran 64 (16 Des 2026: keputusan kecil)
 
 - [x] Sapaan: pakai "Anda" (pengguna). Dua teks asisten yang masih "pertanyaanmu" (tagline dan sapaan pembuka) diganti "pertanyaan Anda"; teks lain sudah netral/"Anda".
-- [ ] Ikon Dokter Cilik versi ChatGPT pertama dinilai pengguna "masih AI banget" (tampak lurus-depan dan simetris, anatomi stetoskop keliru, warna krem kusam, terlalu ramai). Prompt perbaikan + lembar referensi 5 ikon ekskul dikirim; menunggu hasil ulang dari ChatGPT.
-- [ ] Parents Day (tulisan "FREE PALESTINE" di latar panggung, tema Parents Day 10th) dan Olimpiade (papan "Elementary School Pribadi Bandung" terlihat di HP/perbesar): lembar foto dikirim, menunggu keputusan.
-- [ ] Deskripsi meta: deskripsi sekarang 192 karakter (terpotong di Google). Tiga usulan ±146–148 karakter dikirim, menunggu pilihan.
+- [x] Ikon Dokter Cilik versi ChatGPT pertama dinilai pengguna "masih AI banget" (tampak lurus-depan dan simetris, anatomi stetoskop keliru, warna krem kusam, terlalu ramai). Prompt perbaikan + lembar referensi 5 ikon ekskul dikirim; menunggu hasil ulang dari ChatGPT.
+- [x] Parents Day (tulisan "FREE PALESTINE" di latar panggung, tema Parents Day 10th) dan Olimpiade (papan "Elementary School Pribadi Bandung" terlihat di HP/perbesar): lembar foto dikirim, menunggu keputusan.
+- [x] Deskripsi meta: deskripsi sekarang 192 karakter (terpotong di Google). Tiga usulan ±146–148 karakter dikirim, menunggu pilihan.
+
+## Putaran 65 (16 Des 2026: ikon Dokter Cilik baru, meta, keputusan foto)
+
+- [x] Ikon Dokter Cilik versi ChatGPT kedua (sudut tiga-perempat, tanpa stetoskop, salib putih) dipasang sebagai `/ekskul/dokter-cilik-v2.webp` (192 px, margin 2,5% seperti ikon lain). "Lantai" krem sisa latar putih ChatGPT di bawah kotak dan perban dibuang (GrabCut berbenih); alpha objek yang 253 dibuat pekat. Ikon gambaran Claude dihapus.
+- [x] Deskripsi meta (usulan A, nilai jual diganti sesuai permintaan pengguna): "SD Alfa Centauri, sekolah dasar inklusif terakreditasi A di Bandung. Pendampingan diawasi psikolog, pembentukan karakter, gratis bimbel SSC. SPMB 2027/2028." (156 karakter). EN 154 karakter. Dipakai juga oleh JSON-LD.
+- [x] Foto Parents Day (spanduk "FREE PALESTINE") tetap dipakai; foto Olimpiade (papan nama sekolah tuan rumah) dibiarkan. Keduanya keputusan pengguna.

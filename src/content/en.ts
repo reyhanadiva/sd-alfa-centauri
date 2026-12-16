@@ -49,7 +49,7 @@ export const en: Content = {
   meta: {
     title: "SD Alfa Centauri Bandung | Inclusive Elementary School with Character",
     description:
-      "SD Alfa Centauri, Bandung, Indonesia. Accredited A. Raising a generation that is Taqwa (devout), Cerdas (smart), and Kreatif (creative) through inclusive support, character education, and the integration of faith values with science and technology.",
+      "SD Alfa Centauri: A-accredited inclusive primary school in Bandung. Psychologist-supervised support, character building, free SSC tutoring. Enrol 2027/28.",
     ogTitle: "SD Alfa Centauri Bandung",
     ogDescription: "To Be The Finest School In The World.",
   },

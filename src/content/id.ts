@@ -26,9 +26,10 @@ export const id = {
   path: "/",
   meta: {
     title: "SD Alfa Centauri Bandung | Sekolah Dasar Inklusif & Berkarakter",
-    // TODO(tanya): kalimat "integrasi nilai keislaman" dipertahankan dulu; sekolah menyatakan bukan "SD Islam".
+    // Deskripsi meta (putaran 65, disetujui pengguna): <160 karakter, kata kunci "sekolah dasar inklusif ... Bandung" di depan,
+    // nilai jual dari brosur SPMB 2027-2028 (psikolog, karakter, gratis bimbel SSC). Sengaja tanpa "SD Islam" (sekolah bukan SD Islam).
     description:
-      "SD Alfa Centauri, Bandung. Terakreditasi A. Mencetak generasi Taqwa, Cerdas, dan Kreatif dengan pendampingan inklusi, pendidikan karakter, dan integrasi nilai keislaman dengan sains teknologi.",
+      "SD Alfa Centauri, sekolah dasar inklusif terakreditasi A di Bandung. Pendampingan diawasi psikolog, pembentukan karakter, gratis bimbel SSC. SPMB 2027/2028.",
     ogTitle: "SD Alfa Centauri Bandung",
     ogDescription: "To Be The Finest School In The World.",
   },
@@ -153,7 +154,7 @@ export const id = {
         { icon: "tahsin", art: "/ekskul/tahsin.webp", label: "Tahsin", photo: px(8164742) },
         { icon: "bot", art: "/ekskul/robotik.webp", label: "Robotik", photo: px(7868892) },
         { icon: "komik", art: "/ekskul/komik.webp", label: "Komik", photo: px(33568904) },
-        { icon: "dokter", art: "/ekskul/dokter-cilik.webp", label: "Dokter Cilik", photo: "/images/ekskul-dokter-cilik.webp" }, // Drive HUMAS (Ekskul/Dokter Cilik.jpg); ekskul ke-12, dikonfirmasi pengguna (putaran 62)
+        { icon: "dokter", art: "/ekskul/dokter-cilik-v2.webp", label: "Dokter Cilik", photo: "/images/ekskul-dokter-cilik.webp" }, // Drive HUMAS (Ekskul/Dokter Cilik.jpg); ekskul ke-12, dikonfirmasi pengguna (putaran 62)
         { icon: "dance", art: "/ekskul/menari.webp", label: "Menari", photo: "/images/ekskul-tari.webp" },
         { icon: "swim", art: "/ekskul/renang.webp", label: "Renang", photo: "/images/ekskul-renang.webp" },
         { icon: "goal", art: "/ekskul/futsal.webp", label: "Futsal", photo: px(8813564) },
