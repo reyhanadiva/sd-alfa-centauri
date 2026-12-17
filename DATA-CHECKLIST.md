@@ -6,7 +6,7 @@ Catatan kerja website SD Alfa Centauri: data yang perlu dikonfirmasi sekolah dan
 **Cara membaca**: bagian *Status terkini* di bawah ini adalah satu-satunya daftar yang masih berlaku. Bagian lain adalah riwayat;
 butir terbuka di riwayat ditandai "→ *Status terkini*" dan sudah dirangkum di sini.
 
-## Status terkini (16 Des 2026, putaran 66): yang masih terbuka
+## Status terkini (17 Des 2026, putaran 67): yang masih terbuka
 
 ### Data dari sekolah
 - [ ] Jumlah siswa aktif dan alumni (masih "XX+").
@@ -697,3 +697,10 @@ Sumber: SharePoint HUMAS SD Alfa Centauri > Shared Documents > Website SD Alfa C
 - [x] JSON-LD: tambah kode pos 40273, koordinat (GeoCoordinates) dan tautan peta (`hasMap`) dari profil Google Maps.
 - [x] Checklist: butir Parents Day, Olimpiade, "Anda", dan deskripsi meta lama yang sudah diputuskan kini dicentang.
 - [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran; tidak ada geser-samping 320–1920 px.
+
+## Putaran 67 (17 Des 2026: proyektor versi perbaikan, foto Membaca Bersama)
+
+- [x] File baru di Drive HUMAS: `Fasilitas/Gemini_Generated_Image_d15c860ae8af0684.jpeg` (proyektor versi perbaikan: sorot cahaya dan layar buatan dihapus) dan `Galeri Kegiatan/Membaca Bersama.jpeg`. Folder lain tidak berubah.
+- [x] Fasilitas Proyektor: diganti versi perbaikan, diperbesar 2x (RDN), `fasilitas-proyektor-v3.webp` 2400 px. Catatan: tulisan stiker peringatan masih huruf acak buatan Gemini; samar tapi terbaca di layar tajam. Ditawarkan untuk disamarkan.
+- [x] Galeri "Membaca Bersama": sampul kini foto asli siswa membaca di perpustakaan (diperbesar 2x, `galeri-membaca-bersama.webp` 2304 px, fokus `38% 60%`). Foto `siswa-membaca` pindah ke album, jadi tidak lagi tampil dobel dengan FAQ.
+- [x] Cek: tsc & eslint bersih; build OK; 0 error konsol (ID/EN, 1440/390); axe 0 pelanggaran.

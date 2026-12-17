@@ -181,7 +181,7 @@ export const id = {
       { title: "TV interaktif", photo: "/images/fasilitas-tv-interaktif-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "Ruang multimedia", photo: "/images/kelas-komputer.webp" },
       { title: "Internet 24 jam", photo: "/images/fasilitas-internet-v2.webp", pos: "50% 30%" }, // Drive HUMAS: hasil rapikan Gemini; pos menjaga ujung antena tidak terpotong di bingkai lebar
-      { title: "Proyektor", photo: "/images/fasilitas-proyektor-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
+      { title: "Proyektor", photo: "/images/fasilitas-proyektor-v3.webp" }, // Drive HUMAS: Gemini versi perbaikan (tanpa sorot cahaya buatan), 17 Des 2026
       { title: "AC", photo: "/images/fasilitas-ac-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "CCTV", photo: "/images/fasilitas-cctv-v2.webp" }, // Drive HUMAS: hasil rapikan Gemini
       { title: "Mushola", photo: px(29832037) },
@@ -265,7 +265,7 @@ export const id = {
   galeri: {
     title: ["Galeri ", "kegiatan"], aria: "Galeri kegiatan", zoom: "Perbesar: {x}", close: "Tutup", prev: "Sebelumnya", next: "Berikutnya",
     items: [
-      { title: "Membaca Bersama", caption: "Menumbuhkan kebiasaan membaca sejak dini.", photo: "/images/siswa-membaca.webp", pos: "85% 40%" }, // kegiatan, bukan tempat (putaran 61); foto ruang perpustakaan kosong tetap di Fasilitas; pos beda dari FAQ supaya tidak tampak sama
+      { title: "Membaca Bersama", caption: "Menumbuhkan kebiasaan membaca sejak dini.", photo: "/images/galeri-membaca-bersama.webp", pos: "38% 60%", more: ["/images/siswa-membaca.webp"] }, // Drive HUMAS Galeri/Membaca Bersama.jpeg (putaran 67): siswa membaca di perpustakaan; foto lama tetap di album
       { title: "River Clean Up", caption: "Belajar peduli lingkungan lewat aksi nyata.", photo: "/images/galeri-river-clean-up.webp", pos: "50% 78%" },
       { title: "Parents Day", caption: "Hari kebersamaan sekolah dan orang tua.", photo: "/images/galeri-parents-day.webp" },
       { title: "Munaqosyah", caption: "Ujian hafalan Al-Qur'an siswa.", photo: "/images/galeri-munaqosyah-wisuda.webp" },
